@@ -14,6 +14,10 @@ export const estaPaga = (g: GastoFixo, mes: string) => Boolean(g.pagamentos[mes]
 export const totalFixos = (e: Estado, mes: string) => arred(soma(e.gastosFixos.map((g) => valorDoMes(g, mes))));
 export const fixosPagos = (e: Estado, mes: string) => arred(soma(e.gastosFixos.filter((g) => estaPaga(g, mes)).map((g) => g.pagamentos[mes].valorPago)));
 export const faltaPagar = (e: Estado, mes: string) => Math.max(0, arred(totalFixos(e, mes) - fixosPagos(e, mes)));
+/** Contas de meses seguintes pagas (adiantadas) durante `mes`: o dinheiro saiu neste mês. */
+export const adiantadoNoMes = (e: Estado, mes: string) => arred(soma(e.gastosFixos.flatMap((g) => Object.entries(g.pagamentos).filter(([m, p]) => m > mes && mesDe(p.pagoEm) === mes).map(([, p]) => p.valorPago))));
+/** Contas de `mes` que já foram pagas antes (adiantadas num mês anterior): não saem de novo do dinheiro deste mês. */
+export const pagoAntesDoMes = (e: Estado, mes: string) => arred(soma(e.gastosFixos.filter((g) => g.pagamentos[mes] && mesDe(g.pagamentos[mes].pagoEm) < mes).map((g) => g.pagamentos[mes].valorPago)));
 
 export const lancamentosDoMes = (e: Estado, mes: string): Lancamento[] => e.lancamentos.filter((l) => mesDe(l.data) === mes);
 export const totalVariaveis = (e: Estado, mes: string) => arred(soma(lancamentosDoMes(e, mes).map((l) => l.valor)));
@@ -135,7 +139,8 @@ export function detalheDisponivel(e: Estado, mes: string, hojeISO: string = hoje
   }
   const recebida = somaReceitas(e, mes, 'salario') > 0;
   linhas.push({ id: 'renda', rotulo: recebida || e.config.renda <= 0 ? 'Renda recebida no mês' : 'Renda mensal (informada)', valor: renda, sinal: '+', confianca: recebida ? 'confirmado' : 'estimado', nota: recebida ? undefined : 'ainda não registrada como recebida' });
-  sai('fixos', 'Contas fixas do mês', totalFixos(e, mes), 'confirmado');
+  sai('fixos', 'Contas fixas do mês', totalFixos(e, mes) - pagoAntesDoMes(e, mes), 'confirmado', pagoAntesDoMes(e, mes) > 0 ? 'sem as que você adiantou no mês passado' : undefined);
+  sai('adiantadas', 'Contas do mês que vem já adiantadas', adiantadoNoMes(e, mes), 'confirmado', 'o dinheiro saiu neste mês');
   sai('parcelas', 'Parcelas de dívida', folgaMensal(e, mes).parcelas, 'estimado');
   sai('fatura', 'Fatura do cartão em aberto', fatura, 'confirmado');
   sai('reserva', 'Reserva combinada (pague-se primeiro)', guardar, 'estimado');

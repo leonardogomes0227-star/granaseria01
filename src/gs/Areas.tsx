@@ -8,7 +8,7 @@ import { atrasosAbertos } from './atrasosBase';
 import { FormConta } from './MeuMes';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
-import { brl, brl0, diaCurto, diasNoMes, mesDe, nomeMes } from './datas';
+import { brl, brl0, diaCurto, diasNoMes, mesDe, nomeMes, somaMes } from './datas';
 import { contasDoMes, detalheDisponivel, guardadoNoMes, patrimonioGuardado, reservaMeta, sequenciaDeDias, totalVariaveis } from './selectores';
 import { saldoAtual } from './dividas';
 import { prioridades } from './prioridades';
@@ -135,6 +135,7 @@ export function AreaPagar() {
   const [params, setParams] = useSearchParams();
   const [filtro, setFiltro] = useState<FiltroContas>('mes');
   const [baixa, setBaixa] = useState<string | null>(null);
+  const [baixaMes, setBaixaMes] = useState(mes);
   const [nova, setNova] = useState(false);
   // "?nova=1" (do botão + e do Início) abre o cadastro de conta
   useEffect(() => {
@@ -210,7 +211,7 @@ export function AreaPagar() {
             <Lista rotulo="Contas por data de vencimento">
               {mostra.map((l) => (
                 <ListItem key={l.chave} faixa={diaCurto(l.data)} tomFaixa={TOM_LINHA[l.estado]} titulo={l.titulo} sub={l.sub} valor={m(brl(l.valor))}
-                  acao={l.estado === 'paga' ? <span className="gs-check" aria-label="Paga" style={{ flex: 'none' }}>✓</span> : l.contaId ? <button type="button" className={`gs-btn pequeno${l.estado === 'em-dia' ? ' sec' : ''}`} onClick={() => setBaixa(l.contaId!)}>Pagar</button> : <Link to={l.rota} className="gs-btn sec pequeno">Abrir</Link>} />
+                  acao={l.estado === 'paga' ? (l.contaId && filtro === 'mes' && !e.gastosFixos.find((g) => g.id === l.contaId)?.pagamentos[somaMes(mes, 1)] ? <button type="button" className="gs-btn sec pequeno" title={`Pagar agora a de ${mesCurto(somaMes(mes, 1))}`} onClick={() => { setBaixaMes(somaMes(mes, 1)); setBaixa(l.contaId!); }}>Adiantar</button> : <span className="gs-check" aria-label="Paga" style={{ flex: 'none' }}>✓</span>) : l.contaId ? <button type="button" className={`gs-btn pequeno${l.estado === 'em-dia' ? ' sec' : ''}`} onClick={() => { setBaixaMes(mes); setBaixa(l.contaId!); }}>Pagar</button> : <Link to={l.rota} className="gs-btn sec pequeno">Abrir</Link>} />
               ))}
             </Lista>
           )}
@@ -233,7 +234,7 @@ export function AreaPagar() {
         <GradeFerramentas area="pagar" />
       </details>
       </>)}
-      <BaixaSheet gasto={e.gastosFixos.find((g) => g.id === baixa) ?? null} mes={mes} onFechar={() => setBaixa(null)} />
+      <BaixaSheet gasto={e.gastosFixos.find((g) => g.id === baixa) ?? null} mes={baixaMes} onFechar={() => setBaixa(null)} />
       <FormConta valor={nova ? 'novo' : null} onFechar={() => setNova(false)} onExcluir={() => setNova(false)} />
       </>)}
     </JanelaArea>
