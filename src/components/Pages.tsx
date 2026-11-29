@@ -22,13 +22,13 @@ export function PrivacyPage() {
   return (
     <PageShell title="Política de privacidade" kicker="Legal">
       <p>
-        A Grana Séria coleta as informações que você preenche no diagnóstico — renda, gastos, dívidas e reserva
-        de emergência — apenas para calcular o seu resultado e o seu plano de ação. Não vendemos nem
+        A Grana Séria coleta as informações que você preenche no diagnóstico: renda, gastos, dívidas e reserva
+        de emergência: apenas para calcular o seu resultado e o seu plano de ação. Não vendemos nem
         compartilhamos esses dados com terceiros para fins de publicidade.
       </p>
       <h3>Onde seus dados ficam</h3>
       <p>
-        Sem conta, tudo o que você preenche fica salvo apenas no seu próprio navegador — é isso que permite
+        Sem conta, tudo o que você preenche fica salvo apenas no seu próprio navegador: é isso que permite
         continuar o diagnóstico de onde parou e acompanhar o plano mês a mês. Para apagar, basta limpar os dados
         de navegação deste site.
       </p>

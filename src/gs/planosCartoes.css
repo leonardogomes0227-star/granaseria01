@@ -14,3 +14,11 @@ html.gs-app body .gs-plano .gs-plano-selo { display: inline-block; margin-bottom
 .pl-pagina { max-width: 920px; margin: 0 auto; }
 html.gs-app body .gs-plano li.breve, html.gs-app body .gs-plano li.breve span { color: #6F6858 !important; }
 html.gs-app body .gs-plano li.breve em { color: #8A5A0A !important; -webkit-text-fill-color: #8A5A0A; background: none; font-style: normal; }
+.ob { max-width: 620px; margin: 6vh auto; padding: 34px 28px; border-radius: 28px; background: #fff; border: 1px solid rgba(28, 25, 20, .1); box-shadow: 0 30px 60px -36px rgba(100, 70, 12, .45); text-align: center; }
+html.gs-app body .ob h1, .ob h1 { margin: 18px 0 10px !important; font: 300 clamp(26px, 5vw, 34px)/1.15 'Outfit', sans-serif !important; letter-spacing: -.02em; }
+.ob > p { margin: 0 auto; max-width: 460px; color: #5F5848; font-size: 15.5px; line-height: 1.6; }
+.ob ol { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; text-align: left; }
+.ob li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #F7F2E7; font-size: 14.5px; line-height: 1.5; }
+.ob li svg { flex: none; margin-top: 2px; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: linear-gradient(180deg, #F3DC9C, #D2A24A); color: #1E1604; }
+.ob-acoes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; } .ob-acoes .gs-btn { text-decoration: none; }
+.ob small { display: block; margin-top: 20px; color: #7a7366; font-size: 12.5px; }

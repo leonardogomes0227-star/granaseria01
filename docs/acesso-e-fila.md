@@ -26,7 +26,7 @@ Faça uma compra de teste e olhe os logs da Vercel (`cakto: ...`): confirma que 
 - **Quem já usava** (modo `convite`): vê um aviso com o prazo e os dois links de fundador (mensal e anual). Até `ACESSO_CORTE` o acesso segue. Depois, sem assinatura, o app mostra "acesso encerrado", com os links, **Baixar os meus dados** e o contato.
 - **Quem chega agora:** entra na fila na página inicial (nome + WhatsApp). A posição é real e sobe 5 lugares por indicação. Se criar conta sem convite (depois de `ACESSO_NOVOS_DESDE`), vê "O Grana Séria é por convite", com o botão da fila, e não o preço de fundador.
 - **/planos:** os botões de assinar também só abrem para quem tem convite válido.
-- **Convite:** você chama os próximos (passo 5). A pessoa recebe `https://www.granaseria.com.br/?convite=CÓDIGO` e, com o convite válido, os botões de assinar se abrem.
+- **Convite:** você chama os próximos (passo 5). A resposta já traz o `link` de cada pessoa (`https://www.granaseria.com.br/?convite=CÓDIGO.assinatura`). Só esse link assinado destrava os planos: o código de indicação sozinho não vale. A assinatura usa `CONVITE_SECRET` (ou `ADMIN_SECRET` se não houver).
 
 ## 5. Chamar a próxima onda
 ```
@@ -34,7 +34,7 @@ curl -X POST https://www.granaseria.com.br/api/fila \
   -H "Authorization: Bearer $ADMIN_SECRET" -H "Content-Type: application/json" \
   -d '{"acao":"convidar","quantidade":50,"dias":7}'
 ```
-Devolve `nome`, `whatsapp`, `codigo` e `ate` de cada chamado. Para ver a fila toda: `GET /api/fila?lista=1` com o mesmo cabeçalho.
+Devolve `nome`, `whatsapp`, `codigo`, `ate` e o `link` do convite de cada chamado. Para ver a fila toda: `GET /api/fila?lista=1` com o mesmo cabeçalho.
 
 ## 6. Mensagens (WhatsApp)
 Mensagens que **você** inicia precisam de modelo aprovado pela Meta. Textos sugeridos:

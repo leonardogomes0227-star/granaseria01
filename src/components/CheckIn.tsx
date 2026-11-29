@@ -109,7 +109,7 @@ export function CheckInTool(nav: ToolNavProps) {
 
         {showForm && (
           <>
-            <p className="wizard-sub">Leva 1 minuto — só os números principais do mês.</p>
+            <p className="wizard-sub">Leva 1 minuto: só os números principais do mês.</p>
             <MoneyField label="Renda mensal" value={income} onChange={setIncome} autoFocus />
             <MoneyField label="Quanto guardou esse mês" value={savings} onChange={setSavings} />
             <MoneyField label="Total de gastos esse mês" value={expenses} onChange={setExpenses} />

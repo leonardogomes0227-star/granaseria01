@@ -158,27 +158,6 @@ const escolher = (sel: string): Element | null => {
     return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
   }) ?? els[0] ?? null;
 };
-const obstaculos = (foco: DOMRect | null): Caixa[] => {
-  const lista: Caixa[] = [];
-  for (const el of document.querySelectorAll('nav.cm-abas, .cm-lateral, .cm-topo')) {
-    const r = el.getBoundingClientRect();
-    if (r.width > 8 && r.height > 8) lista.push(rectDe(r));
-  }
-  if (foco && foco.width > 8 && foco.width < 220 && foco.height < 180) lista.push(rectDe(foco));
-  let n = 0;
-  for (const el of document.querySelectorAll('a, button, input, select, textarea, [role="button"]')) {
-    if (n >= 24) break;
-    if (el.closest('.as-mascote, .as-fala, nav.cm-abas, .cm-lateral, .cm-topo')) continue;
-    const s = getComputedStyle(el);
-    if (s.display === 'none' || s.visibility === 'hidden' || s.pointerEvents === 'none') continue;
-    const r = el.getBoundingClientRect();
-    // Um bloco grande (o herói, um grupo) não empurra a fala para o canto oposto.
-    if (r.width < 8 || r.height < 8 || r.width > 220 || r.height > 160 || r.bottom < 0 || r.top > window.innerHeight) continue;
-    lista.push(rectDe(r));
-    n += 1;
-  }
-  return lista;
-};
 const preso = (el: Element) => getComputedStyle(el).position === 'fixed' || !!el.closest('nav.cm-abas, .cm-lateral');
 /** O anel marca o topo do alvo. Uma seção mais alta que a tela não vira um buraco do tamanho da página. */
 const anelDe = (r: DOMRect) => {

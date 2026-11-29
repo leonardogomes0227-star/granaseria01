@@ -63,12 +63,12 @@ export function QuoteTool(nav: ToolNavProps) {
   const share = async () => {
     if (!canvasRef.current) return;
     setStatus('working');
-    const r = await shareOrDownload(canvasRef.current, `frase-grana-seria-${format}.png`, 'Frase do dia — Grana Séria');
+    const r = await shareOrDownload(canvasRef.current, `frase-grana-seria-${format}.png`, 'Frase do dia | Grana Séria');
     setStatus(r === 'cancelled' ? 'idle' : 'done');
     if (r !== 'cancelled') setTimeout(() => setStatus('idle'), 2500);
   };
 
-  const caption = `"${quote}"\n\nFrase do dia da Grana Séria — faça seu diagnóstico financeiro grátis: ${window.location.host.replace(/^www\./, '')}\n\n${CAPTION_HASHTAGS}`;
+  const caption = `"${quote}"\n\nFrase do dia da Grana Séria. Descubra para onde o seu dinheiro vai: ${window.location.host.replace(/^www\./, '')}\n\n${CAPTION_HASHTAGS}`;
   const copyCaption = async () => {
     try {
       await navigator.clipboard.writeText(caption);

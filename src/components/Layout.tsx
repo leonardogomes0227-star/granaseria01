@@ -102,7 +102,7 @@ export function SiteHeader({
     <>
       <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
         <nav className="site-nav">
-          <a href="#topo" className="brand" aria-label="Grana Séria — início">
+          <a href="#topo" className="brand" aria-label="Grana Séria, início">
             <BrandMark />
             <span className="logo">Grana <em className="nome-seria">Séria</em></span>
           </a>
@@ -124,7 +124,7 @@ export function SiteHeader({
                   ))}
                 </div>
                 <div className="mega-foot">
-                  <span>Comece pelo diagnóstico — ele alimenta as ferramentas.</span>
+                  <span>Comece pelo diagnóstico: ele alimenta as ferramentas.</span>
                   <button type="button" onClick={() => { setMegaOpen(false); onStart(); }}>
                     Fazer diagnóstico <ArrowRight size={14} />
                   </button>

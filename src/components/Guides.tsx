@@ -11,7 +11,7 @@ export function GuidesIndex() {
     <div className="page-wrap anim-in guides">
       <div className="kicker"><span className="wedge" />Guias</div>
       <h1>Guias pra resolver sua vida financeira</h1>
-      <p className="wizard-sub">Respostas diretas pras dúvidas mais comuns — e a ferramenta certa pra resolver cada uma.</p>
+      <p className="wizard-sub">Respostas diretas pras dúvidas mais comuns e a ferramenta certa pra resolver cada uma.</p>
       <div className="guide-list stagger">
         {GUIDES.map((g) => (
           <Link className="guide-item" key={g.slug} to={`/guias/${g.slug}`}>

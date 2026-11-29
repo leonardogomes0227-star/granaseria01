@@ -33,7 +33,7 @@ export const LEAKS: Leak[] = [
     title: 'Anuidade do cartão',
     what: 'Procure "anuidade" ou "tarifa de anuidade" na fatura.',
     typical: 35,
-    fix: 'Peça isenção — muitos bancos isentam pra não perder o cliente. Se não isentarem, troque por um cartão sem anuidade.',
+    fix: 'Peça isenção: muitos bancos isentam pra não perder o cliente. Se não isentarem, troque por um cartão sem anuidade.',
     message:
       'Olá! Estou sendo cobrado de anuidade no meu cartão e gostaria de pedir a isenção. Se não for possível, peço o cancelamento do cartão. Aguardo retorno com o protocolo. Obrigado!',
   },
@@ -67,7 +67,7 @@ export const LEAKS: Leak[] = [
     title: 'Multa e juros de contas atrasadas',
     what: 'Luz, água, boleto ou fatura pagos depois do vencimento.',
     typical: 30,
-    fix: 'Coloque as contas fixas no débito automático ou mude o vencimento pra logo depois do dia do pagamento — a empresa é obrigada a oferecer opções de data.',
+    fix: 'Coloque as contas fixas no débito automático ou mude o vencimento pra logo depois do dia do pagamento: a empresa é obrigada a oferecer opções de data.',
   },
   {
     id: 'carro',
@@ -90,9 +90,9 @@ export const RIGHTS: Right[] = [
   {
     id: 'portabilidade',
     title: 'Levar sua dívida pra outro banco com juros menores',
-    law: 'Portabilidade de crédito — Resolução CMN 4.292/2013',
+    law: 'Portabilidade de crédito: Resolução CMN 4.292/2013',
     summary:
-      'Empréstimo, consignado e financiamento podem ser transferidos pra outra instituição que cobre menos. O banco atual não pode impedir — no máximo, fazer uma contraproposta.',
+      'Empréstimo, consignado e financiamento podem ser transferidos pra outra instituição que cobre menos. O banco atual não pode impedir: no máximo, fazer uma contraproposta.',
     message:
       'Olá! Tenho um contrato de crédito com outra instituição e quero fazer a portabilidade pra vocês. Podem me enviar uma proposta com a taxa de juros e o Custo Efetivo Total (CET)? Obrigado!',
   },
@@ -110,7 +110,7 @@ export const RIGHTS: Right[] = [
     title: 'Teto pros juros do cartão',
     law: 'Lei 14.690/2023 e Resolução CMN 4.549/2017',
     summary:
-      'Juros e encargos do rotativo não podem passar de 100% do valor da dívida original. E o banco só pode deixar a dívida no rotativo por um mês — depois, tem que oferecer parcelamento com juros menores.',
+      'Juros e encargos do rotativo não podem passar de 100% do valor da dívida original. E o banco só pode deixar a dívida no rotativo por um mês: depois, tem que oferecer parcelamento com juros menores.',
   },
   {
     id: 'cheque',
@@ -121,7 +121,7 @@ export const RIGHTS: Right[] = [
   {
     id: 'superendividamento',
     title: 'Renegociar tudo de uma vez, preservando o mínimo pra viver',
-    law: 'Lei do Superendividamento — Lei 14.181/2021',
+    law: 'Lei do Superendividamento: Lei 14.181/2021',
     summary:
       'Se as dívidas não cabem mais na renda, você pode pedir uma conciliação com todos os credores juntos, pelo Procon ou pela Justiça, num plano de até 5 anos que preserve o mínimo pros seus gastos básicos.',
   },

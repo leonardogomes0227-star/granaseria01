@@ -15,7 +15,8 @@ export interface EstadoAcesso { estado: 'liberado' | 'ativo' | 'carencia' | 'blo
 const LIBERADO: EstadoAcesso = { estado: 'liberado' };
 const CHAVE = 'gs-acesso';
 
-async function token(): Promise<string | null> {
+/** O token de quem está logado (link do WhatsApp ou sessão de e-mail), para chamar o servidor. */
+export async function tokenDaSessao(): Promise<string | null> {
   const link = painelToken();
   if (link) return link;
   const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
@@ -39,7 +40,7 @@ export function useAcesso(): EstadoAcesso | null {
     const limite = setTimeout(() => ctl.abort(), 6000);
     (async () => {
       try {
-        const t = await token();
+        const t = await tokenDaSessao();
         if (!t) throw new Error('sem login');
         const res = await fetch('/api/acesso', { headers: { Authorization: `Bearer ${t}` }, signal: ctl.signal });
         if (!res.ok) throw new Error(String(res.status));

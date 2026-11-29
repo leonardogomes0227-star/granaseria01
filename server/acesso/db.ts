@@ -1,6 +1,6 @@
 // Fila de espera e acessos no Supabase, pelo servidor (service role). Mesma abordagem do resto: REST com fetch.
 
-import { randomInt } from 'node:crypto';
+import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 import { rest } from '../whatsapp/db.js';
 
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sem 0/O e 1/I
@@ -58,7 +58,7 @@ function pontuar(fila: Leve[]): Map<string, number> {
   return new Map(fila.map((r) => [r.codigo, r.id - SALTO_POR_INDICACAO * (indicacoes.get(r.codigo) ?? 0)]));
 }
 
-export interface Situacao { posicao: number | null; total: number; indicacoes: number; status: StatusFila; conviteAte: string | null; nome: string }
+export interface Situacao { posicao: number | null; total: number; indicacoes: number; status: StatusFila; conviteAte: string | null }
 /** Onde a pessoa está na fila agora (a posição é de verdade: conta quem está na frente, com o salto das indicações). */
 export async function situacaoDe(codigo: string): Promise<Situacao | null> {
   const [eu] = await pegar<FilaRow>(`fila_espera?${new URLSearchParams({ codigo: `eq.${codigo}`, select: '*', limit: '1' })}`);
@@ -68,15 +68,34 @@ export async function situacaoDe(codigo: string): Promise<Situacao | null> {
   const indicacoes = fila.filter((r) => r.indicado_por === codigo).length;
   const meu = pts.get(codigo);
   const posicao = eu.status === 'espera' && meu !== undefined ? 1 + fila.filter((r) => { const p = pts.get(r.codigo)!; return p < meu || (p === meu && r.id < eu.id); }).length : null;
-  return { posicao, total: fila.length, indicacoes, status: eu.status, conviteAte: eu.convite_ate, nome: eu.nome };
+  return { posicao, total: fila.length, indicacoes, status: eu.status, conviteAte: eu.convite_ate };
 }
 
 export async function totalNaFila(): Promise<number> {
   return (await naEspera()).length;
 }
 
-/** O convite desse código ainda vale? */
-export async function conviteValido(codigo: string): Promise<{ valido: boolean; ate: string | null }> {
+/* O convite é o código da pessoa + uma assinatura secreta (CONVITE_SECRET, ou ADMIN_SECRET). Sem a assinatura,
+   o código de indicação (que a pessoa espalha) não destrava nada. Não precisa de coluna nova no banco. */
+const segredoConvite = () => process.env.CONVITE_SECRET || process.env.ADMIN_SECRET || '';
+export function assinarConvite(codigo: string): string | null {
+  const s = segredoConvite();
+  return s ? `${codigo}.${createHmac('sha256', s).update(`convite:${codigo}`).digest('hex').slice(0, 16)}` : null;
+}
+/** Confere a assinatura e devolve o código da pessoa, ou null. */
+export function codigoDoConvite(convite: string): string | null {
+  const m = /^([A-Z0-9]{6})\.([a-f0-9]{16})$/.exec(convite);
+  if (!m) return null;
+  const esperado = assinarConvite(m[1]);
+  if (!esperado) return null;
+  const a = Buffer.from(esperado), b = Buffer.from(convite);
+  return a.length === b.length && timingSafeEqual(a, b) ? m[1] : null;
+}
+
+/** O convite ainda vale? Recebe o convite assinado ("CODIGO.assinatura"). */
+export async function conviteValido(convite: string): Promise<{ valido: boolean; ate: string | null }> {
+  const codigo = codigoDoConvite(convite);
+  if (!codigo) return { valido: false, ate: null };
   const [r] = await pegar<FilaRow>(`fila_espera?${new URLSearchParams({ codigo: `eq.${codigo}`, select: 'status,convite_ate', limit: '1' })}`);
   const valido = Boolean(r && r.status === 'convidado' && r.convite_ate && new Date(r.convite_ate).getTime() > Date.now());
   return { valido, ate: valido ? r!.convite_ate : null };

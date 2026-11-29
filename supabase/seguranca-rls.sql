@@ -23,7 +23,7 @@ do $$
 declare
   tabelas text[] := array[
     'expenses', 'incomes', 'wa_sessions', 'wa_profiles', 'wa_usage', 'wa_events', 'wa_processed',
-    'coach_perfil', 'coach_chat', 'coach_plano', 'coach_aportes'
+    'coach_perfil', 'coach_chat', 'coach_plano', 'coach_aportes', 'fila_espera', 'acessos'
   ];
   t text;
 begin

@@ -25,6 +25,7 @@ const Dividas = lazy(() => importarComRetry(() => import('./gs/Dividas')).then((
 const Atrasos = lazy(() => importarComRetry(() => import('./gs/Atrasos')).then((m) => ({ default: m.Atrasos })));
 const PossoComprar = lazy(() => importarComRetry(() => import('./gs/PossoComprar')).then((m) => ({ default: m.PossoComprar })));
 const Assinaturas = lazy(() => importarComRetry(() => import('./gs/Assinaturas')).then((m) => ({ default: m.Assinaturas })));
+const Obrigado = lazy(() => importarComRetry(() => import('./gs/Obrigado')).then((m) => ({ default: m.Obrigado })));
 const Reserva = lazy(() => importarComRetry(() => import('./gs/Reserva')).then((m) => ({ default: m.Reserva })));
 const Renda = lazy(() => importarComRetry(() => import('./gs/Renda')).then((m) => ({ default: m.Renda })));
 const Emprestimos = lazy(() => importarComRetry(() => import('./gs/Emprestimos')).then((m) => ({ default: m.Emprestimos })));
@@ -318,6 +319,7 @@ function App() {
           element={<ToolRoute data={data} onClose={backToTools} onSwitch={openTool} onStart={startWizard} />}
         />
         <Route path="/politica-de-privacidade" element={<Titled title="Política de privacidade"><AppShell><Suspense fallback={null}><PrivacyPage /></Suspense></AppShell></Titled>} />
+        <Route path="/obrigado" element={<Titled title="Pagamento recebido"><AppShell><Suspense fallback={null}><Obrigado /></Suspense></AppShell></Titled>} />
         <Route path="/termos-de-uso" element={<Titled title="Termos de uso"><AppShell><Suspense fallback={null}><TermsPage /></Suspense></AppShell></Titled>} />
         <Route path="/guias" element={<Titled title="Guias"><AppShell><Suspense fallback={null}><GuidesIndex /></Suspense></AppShell></Titled>} />
         <Route path="/guias/:slug" element={<GuideRoute onStart={startWizard} />} />

@@ -1,3 +1,4 @@
+import { tokenDaSessao } from '../acesso';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Send } from 'lucide-react';
@@ -37,9 +38,10 @@ export function Conversar() {
     add('user', t, true);
     setDigitando(true);
     try {
+      const sessao = await tokenDaSessao();
       const r = await fetch('/api/investimentos/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(sessao ? { Authorization: `Bearer ${sessao}` } : {}) },
         body: JSON.stringify({
           messages: historico.slice(-10).map(({ role, content }) => ({ role, content })),
           contexto: { renda: e.config.renda, livreParaGastar: livreParaGastar(e, mes), patrimonioGuardado: patrimonioGuardado(e), reservaMeta: reservaMeta(e, mes), totalDividas: totalDividas(e.dividas), maiorJuroMensal: maiorJuroMensal(e.dividas), perfilRisco: e.investir.perfilRisco, aporteMensalPlanejado: e.investir.aporteMensalPlanejado },
@@ -49,7 +51,7 @@ export function Conversar() {
       if (r.ok && j.texto) {
         setGuiado(false);
         add('assistant', j.texto);
-      } else if (j.guiado || r.status === 404 || r.status >= 500) {
+      } else if (j.guiado || r.status === 401 || r.status === 404 || r.status >= 500) {
         setGuiado(true);
         add('assistant', respostaGuiada(t, e, mes));
       } else add('assistant', j.error ?? 'Não consegui responder agora. Tente de novo em instantes.');

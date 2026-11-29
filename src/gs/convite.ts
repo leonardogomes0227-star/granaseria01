@@ -9,9 +9,9 @@ const ler = () => { try { return localStorage.getItem(CHAVE); } catch { return n
 export function useConvite(): Convite {
   const [c, setC] = useState<Convite>({ valido: false, ate: null });
   useEffect(() => {
-    const codigo = (new URLSearchParams(window.location.search).get('convite') ?? ler() ?? '').toUpperCase();
-    if (!/^[A-Z0-9]{6}$/.test(codigo)) return;
-    fetch(`/api/fila?convite=${codigo}`)
+    const codigo = (new URLSearchParams(window.location.search).get('convite') ?? ler() ?? '').trim();
+    if (!/^[A-Z0-9]{6}\.[a-f0-9]{16}$/.test(codigo)) return;
+    fetch(`/api/fila?convite=${encodeURIComponent(codigo)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((j: Convite | null) => { if (j?.valido) { guardar(codigo); setC(j); } })
       .catch(() => undefined);

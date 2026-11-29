@@ -4,6 +4,7 @@
 import { obterMercado } from '../../server/mercado/fontes.js';
 import { bumpUsage } from '../../server/whatsapp/hubdb.js';
 import { ipDoCliente } from '../../server/rede.js';
+import { quemE } from '../../server/acesso/quem.js';
 
 const MODELO = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
 const LIMITE_DIA = 20;
@@ -70,6 +71,11 @@ async function limiteAtingido(ip: string, hoje: string): Promise<boolean> {
 
 export async function POST(request: Request): Promise<Response> {
   if (!mesmaOrigem(request)) return json({ error: 'Não consegui responder a partir desta página.' }, 403);
+  // só quem está logado conversa com a IA (cada mensagem custa): sem login, o app usa as respostas guiadas
+  const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim() ?? '';
+  const eu = token ? await quemE(token).catch(() => null) : null;
+  const pessoa = eu?.phone || eu?.email || null;
+  if (!pessoa) return json({ guiado: true, error: 'Entre na sua conta para conversar com o assistente.' }, 401);
   const chave = process.env.ANTHROPIC_API_KEY;
   if (!chave) return json({ guiado: true, error: 'A conversa livre ainda não está ligada. As respostas guiadas continuam funcionando.' }, 503);
 
@@ -91,7 +97,8 @@ export async function POST(request: Request): Promise<Response> {
 
   const ip = ipDoCliente(request);
   const hoje = new Date().toISOString().slice(0, 10);
-  const bateuLimite = await limiteAtingido(ip, hoje);
+  // limite por pessoa e por IP: trocar de rede não dá mensagens a mais
+  const bateuLimite = (await limiteAtingido(`p:${pessoa}`, hoje)) || (await limiteAtingido(ip, hoje));
   if (bateuLimite) return json({ error: 'Você chegou ao limite de 20 mensagens por hoje. Volte amanhã.' }, 429);
 
   const mercado = await obterMercado().catch(() => null);

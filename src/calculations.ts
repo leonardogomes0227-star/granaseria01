@@ -126,13 +126,13 @@ export function checkinActionPlan(entry: { monthlyIncome: number; currentSavings
   const plan: string[] = [];
   const rate = entry.monthlyIncome > 0 ? (entry.currentSavings / entry.monthlyIncome) * 100 : 0;
   if (rate < 10) {
-    plan.push(`Aumente sua poupança mensal até 10% da renda — hoje está em ${rate.toFixed(0)}%.`);
+    plan.push(`Aumente sua poupança mensal até 10% da renda: hoje está em ${rate.toFixed(0)}%.`);
   }
   if (entry.totalDebt > 0) {
     plan.push(`Priorize quitar suas dívidas, que hoje somam ${formatBRL(entry.totalDebt)}.`);
   }
   if (plan.length === 0) {
-    plan.push('Você está em dia com pague-se primeiro e proteja-se de perdas — continue assim.');
+    plan.push('Você está em dia com pague-se primeiro e proteja-se de perdas: continue assim.');
   }
   return plan;
 }

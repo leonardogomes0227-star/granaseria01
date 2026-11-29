@@ -4,11 +4,11 @@
 //  - cakto:  aviso de pagamento (webhook), protegido por CAKTO_WEBHOOK_SECRET.
 //  - acesso: o app pergunta se a pessoa está liberada, assinando, no prazo ou sem acesso. Na dúvida, libera.
 
-import { acessoDe, convidarProximos, conviteValido, entrarNaFila, gravarAcesso, normalizarFone, situacaoDe, totalNaFila } from './db.js';
+import { acessoDe, assinarConvite, convidarProximos, conviteValido, entrarNaFila, gravarAcesso, normalizarFone, situacaoDe, totalNaFila } from './db.js';
 import { interpretarAviso } from './cakto.js';
 import { decidirAcesso } from './decisao.js';
-import { accountsConfigured, findUserById } from '../account/db.js';
-import { phoneFromWebLink } from '../whatsapp/hubdb.js';
+import { quemE } from './quem.js';
+import { accountsConfigured } from '../account/db.js';
 import { mesmoSegredo } from '../segredo.js';
 import { contarLimite, excedeuLimite, ipDoCliente } from '../rede.js';
 import { rest } from '../whatsapp/db.js';
@@ -41,8 +41,8 @@ export async function rotaFilaGet(request: Request): Promise<Response> {
       const s = await situacaoDe(codigo);
       return s ? jsonFila(s) : jsonFila({ error: 'Não achei esse código.' }, 404);
     }
-    const convite = (q.get('convite') ?? '').toUpperCase();
-    if (convite) return CODIGO.test(convite) ? jsonFila(await conviteValido(convite)) : jsonFila({ valido: false, ate: null });
+    const convite = (q.get('convite') ?? '').trim();
+    if (convite) return jsonFila(await conviteValido(convite));
     if (q.get('total')) return jsonFila({ total: await totalNaFila() });
     if (q.get('lista')) {
       if (!ehDono(request)) return jsonFila({ error: 'Não autorizado.' }, 401);
@@ -68,7 +68,7 @@ export async function rotaFilaPost(request: Request): Promise<Response> {
       const quantidade = Math.min(500, Math.max(1, Math.floor(Number(body.quantidade) || 50)));
       const dias = Math.min(30, Math.max(1, Math.floor(Number(body.dias) || 7)));
       const chamados = await convidarProximos(quantidade, dias);
-      return jsonFila({ chamados: chamados.map((c) => ({ nome: c.nome, whatsapp: c.whatsapp, codigo: c.codigo, ate: c.convite_ate })), total: chamados.length });
+      return jsonFila({ chamados: chamados.map((c) => { const conv = assinarConvite(c.codigo); return { nome: c.nome, whatsapp: c.whatsapp, codigo: c.codigo, ate: c.convite_ate, link: conv ? `https://www.granaseria.com.br/?convite=${conv}` : null }; }), total: chamados.length });
     }
 
     const ip = ipDoCliente(request);
@@ -112,7 +112,7 @@ export async function rotaCakto(request: Request): Promise<Response> {
     // só o lugar e o tamanho do que chegou, nunca a chave: aparece na janela de teste da Cakto e ajuda a achar a diferença
     const lugar = doCorpo ? 'corpo' : doCabecalho ? 'cabecalho' : 'nenhum';
     console.warn('cakto: segredo não bateu', lugar, enviado.length);
-    return Response.json({ error: 'Não autorizado.', recebido: { lugar, caracteres: enviado.length }, campos_do_aviso: Object.keys(corpo).slice(0, 12) }, { status: 401 });
+    return Response.json({ error: 'Não autorizado.' }, { status: 401 });
   }
 
   const av = interpretarAviso(corpo);
@@ -130,19 +130,6 @@ export async function rotaCakto(request: Request): Promise<Response> {
 
 const jsonAcesso = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
-async function quemE(token: string): Promise<{ phone: string | null; email: string | null; criadoEm: string | null } | null> {
-  const porLink = await phoneFromWebLink(token).catch(() => null);
-  if (porLink) return { phone: porLink, email: null, criadoEm: null };
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, '');
-  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !chave || token.split('.').length !== 3) return null;
-  const res = await fetch(`${url}/auth/v1/user`, { headers: { apikey: chave, Authorization: `Bearer ${token}` } });
-  if (!res.ok) return null;
-  const u = (await res.json()) as { id?: string; email?: string | null; phone?: string | null; created_at?: string };
-  let phone = u.phone ? u.phone.replace(/\D/g, '') : null;
-  if (!phone && u.id) phone = (await findUserById(u.id).catch(() => null))?.phone ?? null;
-  return { phone, email: u.email ?? null, criadoEm: u.created_at ?? null };
-}
 
 export async function rotaAcesso(request: Request): Promise<Response> {
   if (process.env.ACESSO_MODO !== 'convite') return jsonAcesso({ estado: 'liberado' });

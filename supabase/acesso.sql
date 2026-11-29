@@ -31,3 +31,8 @@ create table if not exists public.acessos (
 alter table public.fila_espera enable row level security;
 alter table public.acessos     enable row level security;
 -- sem nenhuma policy: o navegador não enxerga estas tabelas; a service role (servidor) ignora o RLS.
+
+-- Defesa extra: tira a permissão padrão da chave pública. O RLS já esconde e bloqueia, mas se alguém desligar o RLS
+-- por engano, a chave pública não passa a ler nem gravar. O servidor usa a service role e não é afetado.
+revoke all on table public.fila_espera from anon, authenticated;
+revoke all on table public.acessos from anon, authenticated;

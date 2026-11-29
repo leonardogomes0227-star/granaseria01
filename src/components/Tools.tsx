@@ -214,7 +214,7 @@ export function ImpulseTool({ monthlyIncome, ...nav }: { monthlyIncome: number }
 
   const verdict =
     pctOfIncome >= 30
-      ? { cls: 'status-bad', text: 'Compra pesada — pense pelo menos 7 dias antes' }
+      ? { cls: 'status-bad', text: 'Compra pesada: pense pelo menos 7 dias antes' }
       : pctOfIncome >= 10
         ? { cls: 'status-warn', text: 'Vale esperar 48h e ver se a vontade continua' }
         : { cls: 'status-good', text: 'Cabe no orçamento, se não sair da poupança' };
@@ -351,7 +351,7 @@ export function DebtSimulator({ debts, data, onStart, ...nav }: { debts: DebtIte
             <ul className="debt-quick-list">
               {own.map((d) => (
                 <li key={d.id}>
-                  {d.description} — {formatBRL(d.value)}
+                  {d.description}: {formatBRL(d.value)}
                   <button type="button" className="plan-more" onClick={() => setOwn(own.filter((x) => x.id !== d.id))}>tirar</button>
                 </li>
               ))}
@@ -651,7 +651,7 @@ export function LoanComparator(nav: ToolNavProps) {
               <strong style={{ color: 'var(--ink)' }}>As duas propostas custam praticamente o mesmo no total.</strong>
             ) : (
               <>
-                <strong style={{ color: 'var(--ink)' }}>Proposta {cheaper} sai mais barata</strong> — diferença de{' '}
+                <strong style={{ color: 'var(--ink)' }}>Proposta {cheaper} sai mais barata</strong>: diferença de{' '}
                 {formatBRL(Math.abs(resA.total - resB.total))} no total pago.
               </>
             )}

@@ -6,7 +6,7 @@ import { brl0 } from './datas';
 import { Titulo } from './ui';
 import { useConvite } from './convite';
 
-/* ---------- Planos: grátis, mensal e anual. Os preços e os links de pagamento ficam em src/config.ts ---------- */
+/* ---------- Planos: mensal e anual. Os preços e os links de pagamento ficam em src/config.ts ---------- */
 
 const NO_PAGO = [
   'Painel completo: funil do mês, contas, gastos, dívidas e metas',

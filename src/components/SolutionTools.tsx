@@ -75,7 +75,7 @@ export function ExtraMoneyTool({ data, onStart, ...nav }: { data: WizardData; on
         onChange={setAmount}
         hint={
           kind === '13'
-            ? 'O 13º vem em duas parcelas: a 1ª até 30 de novembro e a 2ª (com desconto de INSS e IR) até 20 de dezembro. Preenchemos com uma renda mensal — ajuste se precisar.'
+            ? 'O 13º vem em duas parcelas: a 1ª até 30 de novembro e a 2ª (com desconto de INSS e IR) até 20 de dezembro. Preenchemos com uma renda mensal: ajuste se precisar.'
             : kind === 'fgts'
               ? 'Saque-aniversário ou rescisão: use o valor que vai cair na conta.'
               : undefined
@@ -250,7 +250,7 @@ export function LeaksTool({ data, ...nav }: { data: WizardData } & ToolNavProps)
 
   return (
     <ToolShell id="leaks" {...nav}>
-      <p className="wizard-sub">Marque o que acontece com você. Cada item tem o caminho pra resolver — e, quando dá, a mensagem pronta.</p>
+      <p className="wizard-sub">Marque o que acontece com você. Cada item tem o caminho pra resolver: e, quando dá, a mensagem pronta.</p>
 
       <div className="leaks-total result-card">
         <p className="diag-label">Você achou</p>

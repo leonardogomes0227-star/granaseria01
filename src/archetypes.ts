@@ -41,7 +41,7 @@ export const ARCHETYPES: Record<ArchetypeId, Archetype> = {
     name: 'O Semeador',
     tagline: 'Toda árvore começa com uma semente.',
     traits: ['Começo forte', 'Paciência', 'Crescimento'],
-    power: 'Você já guarda alguma coisa todo mês — o hábito existe.',
+    power: 'Você já guarda alguma coisa todo mês: o hábito existe.',
     quest: 'Chegar aos 10% da renda guardados.',
   },
   escriba: {
@@ -59,7 +59,7 @@ export const ARCHETYPES: Record<ArchetypeId, Archetype> = {
     name: 'O Guerreiro em Batalha',
     tagline: 'Toda dívida vencida é uma muralha derrubada.',
     traits: ['Coragem', 'Foco', 'Recomeço'],
-    power: 'Você encarou os números de frente — o primeiro passo da vitória.',
+    power: 'Você encarou os números de frente: o primeiro passo da vitória.',
     quest: 'Vencer a dívida mais cara primeiro.',
   },
   viajante: {
@@ -68,7 +68,7 @@ export const ARCHETYPES: Record<ArchetypeId, Archetype> = {
     name: 'O Viajante do Deserto',
     tagline: 'A jornada mais rica começa com um passo.',
     traits: ['Recomeço', 'Curiosidade', 'Potencial'],
-    power: 'Você decidiu olhar pro próprio dinheiro — poucos fazem isso.',
+    power: 'Você decidiu olhar pro próprio dinheiro: poucos fazem isso.',
     quest: 'Guardar a primeira moeda: qualquer valor, todo mês.',
   },
 };

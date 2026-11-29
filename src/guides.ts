@@ -27,7 +27,7 @@ export const GUIDES: Guide[] = [
     sections: [
       {
         p: [
-          'Quando você paga menos que o total da fatura, o que ficou pra trás entra no rotativo — e passa a cobrar juros que costumam ficar acima de 10% ao mês. Uma dívida de R$ 2.000 nessa taxa vira mais de R$ 6.000 em um ano se você não fizer nada.',
+          'Quando você paga menos que o total da fatura, o que ficou pra trás entra no rotativo e passa a cobrar juros que costumam ficar acima de 10% ao mês. Uma dívida de R$ 2.000 nessa taxa vira mais de R$ 6.000 em um ano se você não fizer nada.',
         ],
       },
       {
@@ -67,7 +67,7 @@ export const GUIDES: Guide[] = [
       {
         p: [
           'Portabilidade de crédito é levar uma dívida que você já tem pra outra instituição que cobre menos juros. O novo banco quita a dívida no banco antigo e você passa a pagar a ele, com parcelas menores ou prazo mais curto.',
-          'É um direito garantido pela Resolução CMN 4.292/2013: o banco atual não pode impedir. O máximo que ele pode fazer é uma contraproposta pra você ficar — o que também é bom pra você.',
+          'É um direito garantido pela Resolução CMN 4.292/2013: o banco atual não pode impedir. O máximo que ele pode fazer é uma contraproposta pra você ficar: o que também é bom pra você.',
         ],
       },
       {
@@ -79,13 +79,13 @@ export const GUIDES: Guide[] = [
         list: [
           'Pegue no banco atual o saldo devedor e o número do contrato.',
           'Peça propostas em outros bancos e compare o Custo Efetivo Total (CET), não só a taxa de juros.',
-          'Escolha a melhor e peça a portabilidade ao novo banco — ele resolve o resto com o banco antigo.',
+          'Escolha a melhor e peça a portabilidade ao novo banco: ele resolve o resto com o banco antigo.',
           'Antes de assinar, confira se o prazo e o valor total pago fazem sentido pra você.',
         ],
       },
       {
         h: 'Vale a pena?',
-        p: ['Na maioria das vezes, sim — principalmente se você contratou quando os juros estavam altos ou se seu score melhorou. Uma diferença de 1 ponto na taxa mensal muda bastante o total de um empréstimo longo.'],
+        p: ['Na maioria das vezes, sim: principalmente se você contratou quando os juros estavam altos ou se seu score melhorou. Uma diferença de 1 ponto na taxa mensal muda bastante o total de um empréstimo longo.'],
       },
     ],
     cta: {
@@ -102,15 +102,15 @@ export const GUIDES: Guide[] = [
     sections: [
       {
         p: [
-          'O 13º vem em duas parcelas: a primeira até 30 de novembro e a segunda, já com os descontos de INSS e Imposto de Renda, até 20 de dezembro. É o maior dinheiro extra do ano pra muita gente — e some rápido sem um plano.',
+          'O 13º vem em duas parcelas: a primeira até 30 de novembro e a segunda, já com os descontos de INSS e Imposto de Renda, até 20 de dezembro. É o maior dinheiro extra do ano pra muita gente e some rápido sem um plano.',
         ],
       },
       {
         h: 'A ordem que mais rende',
         list: [
-          'Dívidas caras primeiro: cartão de crédito, cheque especial e empréstimo pessoal cobram de 5% a 15% ao mês. Nenhum investimento rende isso — quitar é o melhor retorno que existe.',
+          'Dívidas caras primeiro: cartão de crédito, cheque especial e empréstimo pessoal cobram de 5% a 15% ao mês. Nenhum investimento rende isso: quitar é o melhor retorno que existe.',
           'Depois, a reserva de emergência: até ter uns 6 meses dos seus gastos guardados num lugar com resgate no mesmo dia (CDB de liquidez diária ou Tesouro Selic).',
-          'Depois, dívidas baratas: financiamento e consignado. Amortizar antes reduz os juros — e é seu direito pedir o desconto.',
+          'Depois, dívidas baratas: financiamento e consignado. Amortizar antes reduz os juros e é seu direito pedir o desconto.',
           'Por último, investir pensando no longo prazo.',
         ],
       },
@@ -123,7 +123,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     cta: {
-      text: 'Diga quanto vai receber e veja onde colocar cada real — e quantos meses antes você sai das dívidas.',
+      text: 'Diga quanto vai receber e veja onde colocar cada real e quantos meses antes você sai das dívidas.',
       label: 'Simular meu 13º',
       tool: 'decimo-terceiro',
     },
@@ -142,7 +142,7 @@ export const GUIDES: Guide[] = [
       {
         h: 'Quanto guardar',
         p: [
-          'A referência mais usada é 6 meses dos seus gastos mensais. Quem tem renda instável (autônomo, comissão) pode mirar mais. Se 6 meses parece impossível agora, comece com a meta de 1 mês — já evita muita dívida.',
+          'A referência mais usada é 6 meses dos seus gastos mensais. Quem tem renda instável (autônomo, comissão) pode mirar mais. Se 6 meses parece impossível agora, comece com a meta de 1 mês: já evita muita dívida.',
         ],
       },
       {
@@ -156,7 +156,7 @@ export const GUIDES: Guide[] = [
       {
         h: 'Como montar ganhando pouco',
         list: [
-          'Separe o valor no dia em que o salário cai, antes de qualquer gasto — o "pague-se primeiro" do livro O Homem Mais Rico da Babilônia.',
+          'Separe o valor no dia em que o salário cai, antes de qualquer gasto: o "pague-se primeiro" do livro O Homem Mais Rico da Babilônia.',
           'Programe uma transferência automática, mesmo que pequena.',
           'Corte um vazamento (assinatura esquecida, tarifa do banco) e mande esse valor direto pra reserva.',
         ],
@@ -175,7 +175,7 @@ export const GUIDES: Guide[] = [
     sections: [
       {
         p: [
-          'Muita gente paga todo mês um "pacote de serviços" sem saber. Mas a Resolução CMN 3.919/2010 obriga os bancos a oferecer os serviços essenciais da conta de graça — e o Pix é gratuito pra pessoa física.',
+          'Muita gente paga todo mês um "pacote de serviços" sem saber. Mas a Resolução CMN 3.919/2010 obriga os bancos a oferecer os serviços essenciais da conta de graça e o Pix é gratuito pra pessoa física.',
         ],
       },
       {
@@ -198,7 +198,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     cta: {
-      text: 'O caça-vazamentos tem a mensagem pronta pra cancelar a tarifa — e mais 7 vazamentos comuns pra conferir.',
+      text: 'O caça-vazamentos tem a mensagem pronta pra cancelar a tarifa e mais 7 vazamentos comuns pra conferir.',
       label: 'Caçar meus vazamentos',
       tool: 'caca-vazamentos',
     },
@@ -251,7 +251,7 @@ export const GUIDES: Guide[] = [
       },
       {
         h: 'Avalanche: maior juros primeiro',
-        p: ['Você ataca a dívida que cobra a maior taxa (geralmente o cartão ou o cheque especial). É a que economiza mais dinheiro em juros no total — matematicamente, é sempre a melhor.'],
+        p: ['Você ataca a dívida que cobra a maior taxa (geralmente o cartão ou o cheque especial). É a que economiza mais dinheiro em juros no total: matematicamente, é sempre a melhor.'],
       },
       {
         h: 'Bola de neve: menor saldo primeiro',
@@ -275,19 +275,19 @@ export const GUIDES: Guide[] = [
     sections: [
       {
         p: [
-          'No livro O Homem Mais Rico da Babilônia, a primeira lei do dinheiro é simples: de cada dez moedas que entram, pelo menos uma fica com você. Não o que sobra no fim do mês — o que você separa primeiro.',
+          'No livro O Homem Mais Rico da Babilônia, a primeira lei do dinheiro é simples: de cada dez moedas que entram, pelo menos uma fica com você. Não o que sobra no fim do mês: o que você separa primeiro.',
         ],
       },
       {
         h: 'Por que primeiro',
-        p: ['Quem guarda o que sobra quase nunca guarda nada: os gastos crescem até ocupar todo o dinheiro. Separando no dia do pagamento, você ajusta os gastos ao que ficou — e não o contrário.'],
+        p: ['Quem guarda o que sobra quase nunca guarda nada: os gastos crescem até ocupar todo o dinheiro. Separando no dia do pagamento, você ajusta os gastos ao que ficou e não o contrário.'],
       },
       {
         h: 'Como aplicar hoje',
         list: [
           'Programe uma transferência automática de 10% da renda pro dia em que o salário cai.',
           'Se 10% é impossível agora, comece com 3% ou 5% e suba um pouco a cada mês.',
-          'Com dívida cara, esses 10% vão primeiro pra quitar a dívida — é a forma mais rápida de fazer o dinheiro trabalhar pra você.',
+          'Com dívida cara, esses 10% vão primeiro pra quitar a dívida: é a forma mais rápida de fazer o dinheiro trabalhar pra você.',
         ],
       },
     ],

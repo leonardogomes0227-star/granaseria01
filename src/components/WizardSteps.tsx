@@ -208,7 +208,7 @@ export function SavingsStep({ data, update, onNext, onBack }: StepProps) {
         autoFocus
         error={
           data.monthlyIncome > 0 && data.currentSavings > data.monthlyIncome
-            ? 'Esse valor é maior que sua renda mensal — confere aí.'
+            ? 'Esse valor é maior que sua renda mensal: confere aí.'
             : undefined
         }
       />
@@ -221,7 +221,7 @@ export function SavingsStep({ data, update, onNext, onBack }: StepProps) {
         </Insight>
       )}
       {data.currentSavings === 0 && (
-        <p className="field-hint">Não guarda nada hoje? Sem problema — deixe em branco e continue.</p>
+        <p className="field-hint">Não guarda nada hoje? Sem problema: deixe em branco e continue.</p>
       )}
       <WizardNav onBack={onBack} onNext={onNext} submit />
     </StepCard>
@@ -238,7 +238,7 @@ export function ExpensesStep({ data, updateExpenses, onNext, onBack }: StepProps
       <ProgressDots step={3} total={7} />
       <SeloBadge numeral="II" label="controle os gastos" />
       <h2 className="wizard-h2">Seus gastos mensais, por categoria</h2>
-      <p className="wizard-sub">Vale a estimativa — dá pra ajustar depois.</p>
+      <p className="wizard-sub">Vale a estimativa: dá pra ajustar depois.</p>
       <CurrencyField
         label="Moradia"
         value={data.expenses.moradia}
@@ -264,7 +264,7 @@ export function ExpensesStep({ data, updateExpenses, onNext, onBack }: StepProps
         <Insight tone={left < 0 ? 'bad' : 'info'}>
           Total: <b>{formatBRL(total)}</b> ({pct(total, data.monthlyIncome).toFixed(0)}% da renda).{' '}
           {left < 0
-            ? `Somando com o que você guarda, passa ${formatBRL(-left)} da sua renda — vale conferir.`
+            ? `Somando com o que você guarda, passa ${formatBRL(-left)} da sua renda: vale conferir.`
             : `Sobram ${formatBRL(left)} pra outros gastos.`}
         </Insight>
       )}
@@ -293,7 +293,7 @@ export function DebtsStep({ data, update, onNext, onBack }: StepProps) {
       <ProgressDots step={4} total={7} />
       <SeloBadge numeral="IV" label="proteja-se de perdas" />
       <h2 className="wizard-h2">Você tem alguma dívida?</h2>
-      <p className="wizard-sub">Cadastre cada uma — cartão, empréstimo, financiamento.</p>
+      <p className="wizard-sub">Cadastre cada uma: cartão, empréstimo, financiamento.</p>
 
       {data.debts.map((debt, i) => (
         <div className="debt-card" key={debt.id}>
@@ -359,7 +359,7 @@ export function DebtsStep({ data, update, onNext, onBack }: StepProps) {
 
       {data.debts.length > 0 && (
         <p className="field-hint" style={{ marginTop: -2, marginBottom: 14 }}>
-          Não sabe os juros? Deixe em branco — usamos a taxa típica do tipo de dívida. A parcela é o que você já paga por mês (ou o mínimo da fatura).
+          Não sabe os juros? Deixe em branco: usamos a taxa típica do tipo de dívida. A parcela é o que você já paga por mês (ou o mínimo da fatura).
         </p>
       )}
 
@@ -369,7 +369,7 @@ export function DebtsStep({ data, update, onNext, onBack }: StepProps) {
 
       {data.debts.length > 0 && total > 0 && (
         <Insight tone={total > data.monthlyIncome * 3 ? 'bad' : 'warn'}>
-          Total: <b>{formatBRL(total)}</b> — equivale a {(total / Math.max(data.monthlyIncome, 1)).toFixed(1).replace('.', ',')} mês(es) da sua renda.
+          Total: <b>{formatBRL(total)}</b>: equivale a {(total / Math.max(data.monthlyIncome, 1)).toFixed(1).replace('.', ',')} mês(es) da sua renda.
         </Insight>
       )}
 
@@ -445,7 +445,7 @@ export function ReviewStep({
     <StepCard onSubmit={onNext} style={{ maxWidth: 600 }}>
       <ProgressDots step={6} total={7} />
       <h2 className="wizard-h2">Revisa antes de ver o diagnóstico</h2>
-      <p className="wizard-sub">Confere se os números batem — dá pra editar qualquer etapa daqui.</p>
+      <p className="wizard-sub">Confere se os números batem: dá pra editar qualquer etapa daqui.</p>
 
       <div className="review-list stagger">
         <div className="review-row">
@@ -578,7 +578,7 @@ export function DiagnosisStep({
                   O plano completo traz todos os passos com valores e datas, a mensagem pronta pra renegociar e o calendário mês a mês.
                 </p>
                 <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="btn-primary btn-shine" onClick={() => track('checkout_clique')}>
-                  Desbloquear meu plano de ação — {PRICE_LABEL}
+                  Desbloquear meu plano de ação: {PRICE_LABEL}
                 </a>
               </>
             }

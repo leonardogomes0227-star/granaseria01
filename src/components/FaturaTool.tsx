@@ -123,7 +123,7 @@ export function FaturaTool({ data, ...nav }: { data: WizardData } & ToolNavProps
       ) : !session ? (
         <div className="result-card">
           <p className="plan-step-title"><Lock size={15} style={{ verticalAlign: '-2px' }} /> Entre na sua conta pra usar</p>
-          <p className="field-hint" style={{ marginTop: 4 }}>É grátis, sem senha — mandamos um link pro seu e-mail.</p>
+          <p className="field-hint" style={{ marginTop: 4 }}>É grátis, sem senha: mandamos um link pro seu e-mail.</p>
           <Link className="btn-primary" to="/conta" style={{ marginTop: 12 }}>
             Entrar <ArrowRight size={16} className="arrow" />
           </Link>
@@ -140,7 +140,7 @@ export function FaturaTool({ data, ...nav }: { data: WizardData } & ToolNavProps
             />
             <FileUp size={26} />
             <b>{state === 'reading' ? 'Lendo sua fatura… (leva uns 30 segundos)' : 'Escolher PDF ou foto da fatura'}</b>
-            <small>Até 3 MB. O arquivo é lido e descartado — não fica guardado.</small>
+            <small>Até 3 MB. O arquivo é lido e descartado: não fica guardado.</small>
           </label>
           {state === 'error' && <p className="field-error" style={{ marginTop: 10 }}>{error}</p>}
         </>
@@ -157,7 +157,7 @@ export function FaturaTool({ data, ...nav }: { data: WizardData } & ToolNavProps
             <p className="result-big">{formatBRL(result.total)}</p>
             {leakSum > 0 && (
               <p className="field-hint" style={{ marginTop: 0 }}>
-                Achamos <b>{formatBRL(leakSum)}/mês</b> em cobranças que dá pra cortar ou contestar — {formatBRL(leakSum * 12)} por ano.
+                Achamos <b>{formatBRL(leakSum)}/mês</b> em cobranças que dá pra cortar ou contestar: {formatBRL(leakSum * 12)} por ano.
               </p>
             )}
           </div>

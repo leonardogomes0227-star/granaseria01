@@ -85,7 +85,7 @@ export function ArchetypeShare({ archetype, score }: { archetype: Archetype; sco
           <input type="checkbox" checked={showScore} onChange={(e) => setShowScore(e.target.checked)} />
           <span /> Mostrar minha nota no cartão
         </label>
-        <p className="field-hint">O cartão nunca mostra valores em reais — só o seu perfil.</p>
+        <p className="field-hint">O cartão nunca mostra valores em reais: só o seu perfil.</p>
 
         <div className="archetype-actions">
           <button className="btn-primary btn-shine" type="button" onClick={share} disabled={!preview || status === 'working'}>

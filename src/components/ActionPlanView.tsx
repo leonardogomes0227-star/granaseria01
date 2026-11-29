@@ -620,7 +620,7 @@ function NegotiationCard({ negotiation }: { negotiation: NonNullable<ActionPlan[
       </p>
       <CopyMessage text={negotiation.message} />
       <p className="plan-nego-warn">
-        <ShieldAlert size={15} /> Nunca pague taxa antecipada pra "limpar o nome" ou liberar empréstimo — é golpe.
+        <ShieldAlert size={15} /> Nunca pague taxa antecipada pra "limpar o nome" ou liberar empréstimo: é golpe.
       </p>
     </div>
   );

@@ -128,7 +128,7 @@ export const TOOLS: ToolInfo[] = [
     slug: 'calculadora-de-meta',
     title: 'Juntar pra um objetivo',
     short: 'Objetivo',
-    description: 'Diga aonde quer chegar — viagem, entrada de imóvel — e veja quanto guardar por mês.',
+    description: 'Diga aonde quer chegar: viagem, entrada de imóvel e veja quanto guardar por mês.',
     icon: Target,
     tone: 'gold',
     guide: { serve: 'Saber quanto guardar por mês pra chegar num valor.', quando: 'Quando tiver um sonho com preço: viagem, carro, entrada da casa.', recebe: 'O valor por mês. Salvando, a meta entra no seu plano de ação.' },

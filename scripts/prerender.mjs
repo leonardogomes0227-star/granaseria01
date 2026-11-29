@@ -101,9 +101,9 @@ await writeFile(
   join(dist, 'index.html'),
   page(template, {
     path: '/',
-    title: 'Diagnóstico financeiro',
-    description: 'O Grana Séria mostra pra onde o dinheiro vai, quanto você pode gastar hoje e o caminho pra sair do aperto. Sem precisar entender de finanças.',
-    body: `<h1>O mês acabou e o dinheiro sumiu?</h1><p>O Grana Séria mostra pra onde ele vai, quanto você pode gastar hoje e o caminho pra sair do aperto. Sem precisar entender de finanças.</p><p>Sem senha de banco. Você testa no celular, anota o que entra e o que sai, e segue o próximo passo. Conteúdo educativo, não é consultoria financeira. CNPJ 69.557.683/0001-89.</p>`,
+    title: 'Descubra para onde o seu dinheiro vai',
+    description: 'Descubra para onde o seu dinheiro vai: quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha e sem senha de banco. Acesso por convite.',
+    body: `<h1>Seu dinheiro some todo mês. Descubra para onde.</h1><p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p><p>As vagas abrem em ondas, por convite. Entre na fila de espera e a gente chama você pelo WhatsApp.</p>`,
   })
 );
 
@@ -112,8 +112,8 @@ await writePage(
   page(template, {
     path: '/planos',
     title: 'Planos',
-    description: 'Teste tudo por 7 dias. Depois, o básico segue grátis e o completo é mensal ou anual.',
-    body: `<h1>Planos</h1><p>Teste tudo por 7 dias. Depois, o básico segue grátis e o completo é mensal ou anual.</p><ul><li>Grátis: diagnóstico, Início e Meu mês, com os dados no seu aparelho.</li><li>Mensal e anual: caminho pra sair das dívidas, Coach, WhatsApp, fatura do cartão, reserva, metas e investir.</li></ul><p>Conteúdo educativo, não é consultoria financeira.</p>`,
+    description: 'Acesso completo ao Grana Séria: R$ 30 por mês ou R$ 300 por ano. As vagas abrem por convite, em ondas.',
+    body: `<h1>Planos</h1><p>Acesso completo ao Grana Séria: R$ 30 por mês ou R$ 300 por ano (R$ 25 por mês). As vagas abrem por convite, em ondas: entre na fila de espera na página inicial e o convite chega pelo WhatsApp.</p><ul><li>Painel do mês: entrou, saiu, o que dá para segurar e quanto pode gastar hoje.</li><li>Contas com aviso antes de vencer, o que pagar primeiro e a opção de adiantar a do mês que vem.</li><li>Caminho para sair das dívidas, com a data em que você fica livre.</li><li>Anote pelo WhatsApp: “mercado 35”.</li></ul><p>Garantia de 7 dias e cancelamento quando quiser.</p>`,
   })
 );
 
@@ -144,7 +144,7 @@ await writeFile(
     .map((u) => `  <url><loc>${SITE_URL}${u === '/' ? '/' : u}</loc><lastmod>${today}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`
 );
-await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /conta\nDisallow: /painel\nDisallow: /admin\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /conta\nDisallow: /painel\nDisallow: /admin\nDisallow: /obrigado\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 // rota de guia/ferramenta que não existe: a Vercel serve o 404.html, e o site mostra a página "não encontrada"
 await writeFile(join(dist, '404.html'), template.replace(/<title>[^<]*<\/title>/, '<title>Página não encontrada | Grana Séria</title>'));
 await rm(join(root, 'node_modules', '.prerender'), { recursive: true, force: true });

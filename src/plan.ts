@@ -10,7 +10,7 @@ import type { ToolId } from './tools.js';
 export interface DebtKindInfo {
   id: DebtKind;
   label: string;
-  typicalRate: number; // % ao mês — referência de mercado quando a pessoa não sabe a taxa
+  typicalRate: number; // % ao mês: referência de mercado quando a pessoa não sabe a taxa
 }
 
 // Médias aproximadas do mercado brasileiro (Banco Central). Servem só de ponto de partida:
@@ -363,7 +363,7 @@ export function buildPlan(data: WizardData, opts: PlanOptions = {}): ActionPlan 
       to: debtFreeMonth,
       amount: monthlyPower,
       note: stuck
-        ? 'Com o valor de hoje a dívida não fecha — renegociar vem antes de tudo.'
+        ? 'Com o valor de hoje a dívida não fecha: renegociar vem antes de tudo.'
         : `Ordem de ataque: ${planDebts.map((d) => d.name).join(' → ')}.`,
     });
   }
@@ -657,7 +657,7 @@ export function simulateLumpSum(data: WizardData, amount: number, opts: PlanOpti
 
   payDebts(
     (r) => r >= 3,
-    (r) => `Cobra ${fmtRate(r)} — nenhum investimento rende isso.`
+    (r) => `Cobra ${fmtRate(r)}: nenhum investimento rende isso.`
   );
 
   let emergencyFund = data.emergencyFund;
