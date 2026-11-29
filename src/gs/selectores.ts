@@ -45,11 +45,24 @@ export function atrasoNoMes(e: Estado, mes: string): number {
 
 /** Quanto o mês separa pra reserva: o combinado (10% da renda ou o valor escolhido), ou o que já guardou, se foi mais.
  *  Pausa com conta atrasada (o dinheiro vai pra ela) e quando a reserva já está completa. É o "pague-se primeiro". */
+/** Juro a partir do qual a dívida cobra mais do que a reserva rende (% ao mês). Igual ao JURO_CARO do caminho. */
+const JURO_CARO_RESERVA = 1.5;
+export const temDividaCara = (e: Estado) => e.dividas.some((d) => d.jurosMensal >= JURO_CARO_RESERVA && saldoAtual(d) > 0.005);
+/** Com dívida cara aberta, a reserva para num colchão pequeno (um mês de contas fixas, no mínimo R$ 500):
+ *  o bastante para um imprevisto não virar dívida nova; o resto rende mais quitando a dívida do que guardado. */
+export const colchaoComDivida = (e: Estado, mes: string) => {
+  const meta = reservaMeta(e, mes);
+  const colchao = Math.max(500, totalFixos(e, mes));
+  return arred(meta > 0 ? Math.min(meta, colchao) : colchao);
+};
+export const reservaPausadaPorDivida = (e: Estado, mes: string) => temDividaCara(e) && patrimonioGuardado(e) >= colchaoComDivida(e, mes);
+
 export function guardarNoMes(e: Estado, mes: string): number {
   const ja = guardadoNoMes(e, mes);
   if (e.config.renda <= 0 || temAtrasoAnterior(e, mes)) return ja;
   const meta = reservaMeta(e, mes);
   if (meta > 0 && patrimonioGuardado(e) >= meta) return ja;
+  if (reservaPausadaPorDivida(e, mes)) return ja;
   const plano = e.config.reservaMensal && e.config.reservaMensal > 0 ? e.config.reservaMensal : Math.round((e.config.renda * e.config.reservaPct) / 100);
   return arred(Math.max(ja, plano));
 }
