@@ -26,3 +26,10 @@ playwright-report/
 blob-report/
 
 divulgacao/.fonte/vid/
+divulgacao/.fonte/v3/q/
+divulgacao/.fonte/v3/*.png
+divulgacao/.fonte/v3/*.wav
+divulgacao/.fonte/v3/render.log
+!divulgacao/.fonte/v3/nav.png
+!divulgacao/.fonte/v3/grao.png
+!divulgacao/.fonte/v3/logo-icone.png
