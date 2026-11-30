@@ -313,7 +313,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
                 <p>{disp.livre > 0 ? <>Até o fim do mês: <b>{m(brl0(disp.livre))}</b> para {disp.diasRestantes} {disp.diasRestantes === 1 ? 'dia' : 'dias'}.</> : <>O mês já passou <b>{m(brl0(Math.abs(disp.livre)))}</b> do que cabe. Segure o que der.</>}</p>
                 {(() => {
                   const sq = diasSeguidos(e, hoje);
-                  return <p className={`rv-seq${sq.anotouHoje ? ' ok' : ''}`}>{sq.anotouHoje ? `🔥 ${sq.dias} ${sq.dias === 1 ? 'dia' : 'dias'} seguidos anotando. Volte amanhã para manter!` : sq.dias > 0 ? `🔥 ${sq.dias} ${sq.dias === 1 ? 'dia' : 'dias'} seguidos. Anote um gasto hoje para não perder a sequência.` : 'Anote o primeiro gasto de hoje para começar a sua sequência.'}</p>;
+                  return <p className={`rv-seq${sq.anotouHoje ? ' ok' : ''}`}>{sq.anotouHoje ? `🔥 ${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'} anotando. Volte amanhã para manter!` : sq.dias > 0 ? `🔥 ${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'}. Anote um gasto hoje para não perder a sequência.` : 'Anote o primeiro gasto de hoje para começar a sua sequência.'}</p>;
                 })()}
                 <div className="rv-hoje-acoes">
                   <button type="button" className="rv-ouro" onClick={() => { tocar('tique'); abrirAdicionar(); }}><Plus size={15} aria-hidden="true" />Anotar gasto</button>
