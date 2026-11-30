@@ -1,0 +1,206 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Outfit;src:url(file:///home/user/granaseria01/public/fonts/outfit-variavel.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(file:///home/user/granaseria01/public/fonts/inter-variavel.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#0C0A07;font-family:Inter,sans-serif}
+#c{position:relative;width:540px;height:960px;overflow:hidden;background:#0C0A07}
+.abs{position:absolute;opacity:0}
+#glow{position:absolute;inset:-100px;background:radial-gradient(420px 360px at 78% 10%,rgba(226,188,99,.28),transparent 70%),radial-gradient(500px 420px at 10% 95%,rgba(180,120,40,.16),transparent 70%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(200,40,30,.55) 100%);opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.dia{left:0;right:0;text-align:center;font:700 150px/1 Outfit;color:#F3DC9C;letter-spacing:-5px}
+.sub{left:0;right:0;text-align:center;font:500 40px/1.1 Outfit;color:#F7F2E7}
+.notif{left:22px;right:22px;border-radius:26px;background:rgba(40,34,26,.94);border:1.5px solid rgba(255,255,255,.1);padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 24px 50px -20px #000}
+.notif i{flex:none;width:58px;height:58px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-size:32px}
+.notif b{display:block;font:700 22px/1.15 Inter;color:#fff}
+.notif span{display:block;font:500 21px/1.25 Inter;color:rgba(255,255,255,.78)}
+.notif em{margin-left:auto;font:500 16px Inter;color:rgba(255,255,255,.45);align-self:flex-start;font-style:normal}
+.kin{left:0;right:0;padding:0 38px;font:600 62px/1.08 Outfit;color:#F7F2E7;letter-spacing:-1.5px}
+.kin .w{display:inline-block;opacity:0}
+.kin .g{color:#F3DC9C}
+.under{height:7px;border-radius:4px;background:#E2BC63;transform-origin:left;transform:scaleX(0)}
+.logo{width:170px;height:170px;border-radius:40px;box-shadow:0 30px 80px -20px rgba(226,188,99,.6)}
+.cap{left:0;right:0;text-align:center;padding:0 30px;font:600 49px/1.08 Outfit;color:#F7F2E7;letter-spacing:-1px}
+.cap b{color:#F3DC9C;font-weight:700}
+/* celular */
+#fone{position:absolute;left:115px;top:228px;width:310px;height:650px;border-radius:50px;background:#17130E;padding:9px;box-shadow:0 0 0 2px #4b3f28,0 50px 90px -20px #000,0 0 120px -10px rgba(226,188,99,.35);opacity:0}
+#tela{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#F6F0E3}
+#ilha{position:absolute;left:50%;top:9px;margin-left:-45px;width:90px;height:26px;border-radius:14px;background:#000;z-index:9}
+.tp{position:absolute;inset:0;padding:48px 16px 0}
+.ola{font:500 13px Inter;color:#6b6355}
+.t1{font:600 27px/1.1 Outfit;color:#1c1914;margin:2px 0 10px}
+.hoje{border-radius:22px;padding:16px 16px 14px;background:linear-gradient(160deg,#EBCF8B,#CF9F43);color:#2b1d05;box-shadow:0 16px 30px -16px rgba(120,80,10,.7)}
+.hoje small{font:700 12px Inter;letter-spacing:.4px;text-transform:uppercase;opacity:.75}
+.hoje .v{font:700 54px/1.05 Outfit;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:2px 0}
+.hoje p{font:500 13px/1.3 Inter;opacity:.85}
+.seq{margin-top:9px;font:600 13px Inter;color:#7a5410}
+.sec{font:700 15px Outfit;color:#1c1914;margin:14px 0 6px}
+.lin{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:15px;background:#fff;margin-bottom:7px;box-shadow:0 6px 14px -10px rgba(80,55,10,.5)}
+.lin span{flex:1}.lin b{display:block;font:600 14px Inter;color:#1c1914}.lin small{font:500 11.5px Inter;color:#8a7f69}
+.lin em{font:700 14px Inter;font-style:normal;color:#1c1914}
+.lin u{text-decoration:none;font:700 12px Inter;padding:7px 10px;border-radius:10px;border:1.5px solid #C99A3E;color:#8A6418}
+.lin.ok{background:#E4F4E8}.lin.ok u{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
+#toque{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(60,40,5,.28);border:2px solid rgba(60,40,5,.5);opacity:0;z-index:8}
+/* whatsapp */
+.zt{position:absolute;left:0;right:0;top:0;height:92px;background:#1F6F4A;padding:46px 16px 0;display:flex;align-items:center;gap:10px;color:#fff}
+.zt i{width:30px;height:30px;border-radius:50%;background:#E2BC63;display:grid;place-items:center;font-style:normal;font-size:15px}
+.zt b{font:700 15px Inter}.zt small{display:block;font:500 11px Inter;opacity:.8}
+.zc{position:absolute;left:0;right:0;top:92px;bottom:0;background:#EADFCB;padding:14px 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.m{max-width:84%;padding:9px 12px;border-radius:14px;font:500 15px/1.32 Inter;color:#1c1914;opacity:0;box-shadow:0 2px 3px -1px rgba(0,0,0,.15)}
+.m.eu{align-self:flex-end;background:#D9FDD3;border-top-right-radius:4px}.m.bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.m small{display:block;text-align:right;font:500 10px Inter;color:#8a8a8a;margin-top:2px}
+.btnr{display:inline-block;margin-top:7px;padding:6px 12px;border-radius:10px;background:#EAF6EE;color:#1F6F4A;font:700 13px Inter;border:1.2px solid #bfe0c9}
+.dig{display:none;align-self:flex-start;background:#fff;border-radius:14px;padding:11px 14px;opacity:0;display:flex;gap:4px}
+.dig i{width:7px;height:7px;border-radius:50%;background:#999}
+#push{position:absolute;left:10px;right:10px;top:40px;border-radius:20px;background:rgba(255,255,255,.97);padding:11px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);z-index:7;opacity:0}
+#push i{width:36px;height:36px;border-radius:9px;background:#C99A3E;display:grid;place-items:center;font-style:normal}
+#push b{display:block;font:700 13px Inter;color:#111}#push span{font:500 13px/1.25 Inter;color:#333}
+/* final */
+.gr{left:0;right:0;text-align:center;font:600 46px/1.05 Outfit;color:#F7F2E7}
+.preco{left:0;right:0;text-align:center;font:700 118px/1 Outfit;color:#F3DC9C;letter-spacing:-4px;font-variant-numeric:tabular-nums}
+.pill{left:60px;right:60px;text-align:center;padding:15px 18px;border-radius:18px;background:rgba(226,188,99,.13);border:1.5px solid rgba(226,188,99,.5);font:600 27px/1.2 Outfit;color:#F3DC9C}
+.btn{left:50%;width:400px;margin-left:-200px;text-align:center;padding:22px 0;border-radius:99px;background:linear-gradient(180deg,#EBCF8B,#D6A94F);color:#1E1604;font:700 33px Outfit;box-shadow:0 22px 50px -14px rgba(214,169,79,.75)}
+.url{left:0;right:0;text-align:center;font:600 28px Outfit;color:rgba(247,242,231,.85);letter-spacing:.5px}
+</style></head><body><div id="c">
+<div id="glow"></div><div id="vig"></div>
+
+<!-- A: o aperto -->
+<div id="dia" class="abs dia" style="top:92px">Dia 20.</div>
+<div id="dia2" class="abs sub" style="top:268px">O salário já acabou.</div>
+<div id="n1" class="abs notif" style="top:380px"><i style="background:#8A05BE">💳</i><div><b>Nubank</b><span>Fatura vence amanhã: R$ 1.397</span></div><em>agora</em></div>
+<div id="n2" class="abs notif" style="top:512px"><i style="background:#c0392b">🏦</i><div><b>Banco</b><span>Saldo insuficiente para pagar a conta</span></div><em>agora</em></div>
+<div id="n3" class="abs notif" style="top:644px"><i style="background:#d99a00">💡</i><div><b>Energia</b><span>Conta em atraso. Multa de 2% + juros</span></div><em>agora</em></div>
+
+<!-- B: a dor -->
+<div id="k1" class="abs kin" style="top:300px"></div>
+<div id="k2" class="abs kin" style="top:470px"></div>
+<div id="ul" class="abs under" style="top:628px;left:38px;width:300px"></div>
+
+<!-- C: a virada -->
+<img id="logo" class="abs logo" src="logo-icone.png" style="left:185px;top:250px">
+<div id="nome" class="abs gr" style="top:450px;font-size:62px">Grana <span style="color:#F3DC9C">Séria</span></div>
+<div id="tag" class="abs sub" style="top:548px;padding:0 50px;font-size:34px;line-height:1.2;color:rgba(247,242,231,.8)">Quanto você pode gastar, o que pagar primeiro. Todo dia.</div>
+
+<!-- D/E/F: legenda + celular -->
+<div id="cap1" class="abs cap" style="top:78px">Saiba <b>quanto pode gastar</b> hoje</div>
+<div id="cap2" class="abs cap" style="top:78px">Anote em 3 segundos,<br><b>pelo WhatsApp</b></div>
+<div id="cap3" class="abs cap" style="top:78px">Aviso <b>antes de vencer</b></div>
+<div id="fone"><div id="tela"><div id="ilha"></div>
+  <div id="app" class="tp">
+    <div class="ola">Olá, Marina</div><div class="t1">Seu mês</div>
+    <div class="hoje"><small>Hoje você pode gastar</small><div class="v" id="hv">R$ 0</div><p>Até o fim do mês: <b>R$ 1.276</b> para 15 dias.</p>
+      <div class="seq" id="seq">🔥 6 dias seguidos anotando</div></div>
+    <div class="sec">Contas para pagar</div>
+    <div class="lin" id="l1"><span><b>Aluguel</b><small id="l1s">vence em 2 dias</small></span><em>R$ 900</em><u id="l1b">Paguei</u></div>
+    <div class="lin"><span><b>Internet</b><small>vence em 5 dias</small></span><em>R$ 100</em><u>Paguei</u></div>
+    <div class="lin"><span><b>Energia</b><small>vence em 8 dias</small></span><em>R$ 142</em><u>Paguei</u></div>
+  </div>
+  <div id="zap" style="position:absolute;inset:0;opacity:0">
+    <div class="zt"><i>G</i><div><b>Grana Séria</b><small>online</small></div></div>
+    <div class="zc">
+      <div class="m eu" id="m1">mercado 35<small>14:02 ✓✓</small></div>
+      <div class="dig" id="d1"><i></i><i></i><i></i></div>
+      <div class="m bot" id="m2">✅ <b>Anotado:</b> Mercado, R$ 35,00<br>Hoje ainda pode gastar <b>R$ 47</b>.<small>14:02</small></div>
+      <div class="m eu" id="m3">uber 18,50 no pix<small>14:05 ✓✓</small></div>
+      <div class="m bot" id="m4">✅ <b>Anotado:</b> Transporte, R$ 18,50<br>Ainda pode gastar <b>R$ 28,50</b> hoje.<small>14:05</small></div>
+      <div class="m bot" id="m5">🔔 <b>Aluguel vence amanhã</b> (R$ 900).<br>Já pagou?<br><span class="btnr">Já paguei ✓</span><small>8:00</small></div>
+    </div>
+  </div>
+  <div id="push"><i>🪙</i><div><b>Grana Séria · agora</b><span>Aluguel vence amanhã: R$ 900</span></div></div>
+  <div id="toque"></div>
+</div></div>
+
+<!-- G: oferta -->
+<div id="g1" class="abs gr" style="top:150px">Menos de</div>
+<div id="g2" class="abs preco" style="top:206px">R$ 0,82</div>
+<div id="g3" class="abs gr" style="top:340px;font-size:40px;color:rgba(247,242,231,.85)">por dia, no plano anual</div>
+<div id="g4" class="abs pill" style="top:450px">🛡️ 7 dias de garantia.<br>Não gostou? O dinheiro volta.</div>
+<div id="g5" class="abs pill" style="top:568px">📲 Acesso liberado na hora, no app e no WhatsApp</div>
+<div id="g6" class="abs btn" style="top:700px">Quero assinar</div>
+<div id="g7" class="abs url" style="top:800px">granaseria.com.br</div>
+<img id="logo2" class="abs logo" src="logo-icone.png" style="left:230px;top:40px;width:80px;height:80px;border-radius:20px">
+<div id="flash"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d)=>cl((t-a)/d);
+const vis=(t,a,b,f=.25)=>Math.min(p(t,a,f),1-p(t,b-f,f));
+function palavras(id,html){const el=$(id);el.innerHTML=html.split(' ').map(w=>w.startsWith('*')?`<span class="w g">${w.slice(1)}</span>`:`<span class="w">${w}</span>`).join(' ');}
+palavras('k1','Você trabalha o mês <span></span>inteiro.'.replace('<span></span>',''));
+palavras('k2','e não sabe *pra *onde *foi.');
+function pal(id,t,a,g){[...$(id).querySelectorAll('.w')].forEach((w,i)=>{const k=eo(p(t,a+i*g,.35));w.style.opacity=k;w.style.transform=`translateY(${(1-k)*26}px)`;w.style.filter=`blur(${(1-k)*6}px)`;});}
+function pos(el,o,x=0,y=0,s=1,r=0){el.style.opacity=o;el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;}
+const num=(v)=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+function shake(t,a,amp=7,d=.5){const k=1-p(t,a,d);return t>=a&&k>0?Math.sin((t-a)*90)*amp*k:0;}
+
+function render(t){
+  const c=$('c');
+  // ---------- A (0–4.5)
+  const aV=vis(t,0,4.5,.01)*(1-p(t,4.1,.4));
+  const sx=shake(t,1.3)+shake(t,2.2)+shake(t,3.1);
+  pos($('dia'),aV*eo(p(t,.15,.5)),sx,(1-eo(p(t,.15,.5)))*-30,1+ (1-eo(p(t,.15,.6)))*.25);
+  pos($('dia2'),aV*p(t,.9,.4),0,(1-eo(p(t,.9,.5)))*20);
+  [['n1',1.3],['n2',2.2],['n3',3.1]].forEach(([id,a])=>{const k=eb(p(t,a,.45));pos($(id),aV*p(t,a,.12),shake(t,a,5),(1-k)*-60,.92+.08*k);});
+  $('vig').style.opacity=(.15+.65*p(t,.5,3.8))*(1-p(t,4.1,.4))*(t<4.5?1:0);
+  // ---------- B (4.4–7.4)
+  const bV=vis(t,4.3,7.4,.3);
+  $('k1').style.opacity=bV;$('k2').style.opacity=bV;$('ul').style.opacity=bV;
+  pal('k1',t,4.55,.14);pal('k2',t,5.75,.16);
+  $('ul').style.transform=`scaleX(${eio(p(t,6.6,.6))})`;
+  // ---------- C (7.3–9.6)
+  const cV=vis(t,7.35,9.7,.25);
+  const kL=eb(p(t,7.45,.6));
+  pos($('logo'),cV,0,(1-kL)*40,.5+.5*kL);
+  pos($('nome'),cV*p(t,7.9,.4),0,(1-eo(p(t,7.9,.5)))*24);
+  pos($('tag'),cV*p(t,8.4,.4),0,(1-eo(p(t,8.4,.5)))*20);
+  $('flash').style.opacity=.55*(1-p(t,7.3,.25))*(t>7.3?1:0)+.5*(1-p(t,26.95,.3))*(t>26.95?1:0);
+  // ---------- celular (9.5–27)
+  const fK=eb(p(t,9.5,.8)), fOut=p(t,26.6,.5);
+  const fone=$('fone');
+  const rot=Math.sin(t*.7)*2;
+  fone.style.opacity=Math.min(p(t,9.5,.3),1-fOut);
+  fone.style.transform=`translateY(${(1-fK)*520+fOut*620}px) rotateZ(${(1-fK)*6+rot*.4}deg) scale(${1+ (p(t,9.6,17)*.05)})`;
+  $('cap1').style.opacity=vis(t,9.9,16.2);$('cap2').style.opacity=vis(t,16.4,22.6);$('cap3').style.opacity=vis(t,22.8,26.8);
+  ['cap1','cap2','cap3'].forEach((id,i)=>{const a=[9.9,16.4,22.8][i];$(id).style.transform=`translateY(${(1-eo(p(t,a,.5)))*24}px)`;});
+  // D: tela do app
+  $('hv').textContent=num(82*eo(p(t,10.4,1.6)));
+  $('seq').style.opacity=p(t,12,.4);
+  const toque=$('toque'),tp=p(t,14.0,.5);
+  const tx=235,ty=395;
+  toque.style.left=tx+'px';toque.style.top=ty+'px';
+  toque.style.opacity=(t>14&&t<14.9)?(1-Math.abs(p(t,14,.9)*2-1)*.6):0;
+  toque.style.transform=`scale(${.6+.6*p(t,14.0,.5)})`;
+  const pago=t>14.45;
+  $('l1').className='lin'+(pago?' ok':'');$('l1b').textContent=pago?'✓ Paga':'Paguei';$('l1s').textContent=pago?'paga agora':'vence em 2 dias';
+  $('hv').style.transform=`scale(${1+(pago?Math.max(0,.07*(1-p(t,14.45,.4))):0)})`;
+  // troca de tela app → zap
+  const z=p(t,16.0,.5);
+  $('zap').style.opacity=z;$('app').style.opacity=1-z;
+  // E: chat
+  const m=(id,a)=>{const k=eo(p(t,a,.3));const el=$(id);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*16}px) scale(${.96+.04*k})`;};
+  m('m1',17.2);
+  const d1=vis(t,18.1,19.0,.15);$('d1').style.opacity=d1;$('d1').style.display=(t>18.05&&t<19.05)?'flex':'none';[...$('d1').children].forEach((i,k)=>i.style.transform=`translateY(${Math.sin(t*10+k)*-3}px)`);
+  m('m2',19.0);m('m3',20.4);m('m4',21.3);
+  // F: aviso
+  const pk=eb(p(t,23.2,.5));$('push').style.opacity=p(t,23.2,.15)*(1-p(t,25,.3));$('push').style.transform=`translateY(${(1-pk)*-90}px)`;
+  m('m5',24.0);
+  // ---------- G (27–32)
+  const gA=(id,a,dy=24)=>{const k=eo(p(t,a,.5));pos($(id),k*(t>=a?1:0),0,(1-k)*dy);};
+  gA('g1',27.2);
+  const pk2=eb(p(t,27.45,.6));pos($('g2'),p(t,27.45,.15),0,(1-pk2)*30,.8+.2*pk2);
+  $('g2').textContent='R$ '+(0.82*cl(1)).toFixed(2).replace('.',',');
+  gA('g3',28.0);gA('g4',28.7);gA('g5',29.3);
+  const bk=eb(p(t,30.0,.5));pos($('g6'),p(t,30,.15),0,(1-bk)*30,.85+.15*bk);
+  if(t>31) $('g6').style.transform+=` scale(${1+Math.sin((t-31)*6)*.025})`;
+  gA('g7',30.6);
+  pos($('logo2'),p(t,27.0,.4),0,0,1);
+  // brilho do fundo que respira
+  $('glow').style.transform=`translate(${Math.sin(t*.4)*30}px,${Math.cos(t*.3)*24}px)`;
+  // câmera: leve zoom por cena
+  const cz=1+.02*Math.sin(t*.5);c.style.transform=`scale(${cz})`;
+}
+render(0);
+</script></body></html>
