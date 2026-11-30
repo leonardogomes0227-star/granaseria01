@@ -118,15 +118,15 @@ function CelularesHero() {
 function BarraFixa({ aoClicar }: { aoClicar: () => void }) {
   const [mostrar, setMostrar] = useState(false);
   useEffect(() => {
-    const hero = document.getElementById('topo-lx');
-    const fila = document.getElementById('acesso');
-    if (!hero || !fila || typeof IntersectionObserver === 'undefined') return;
+    // some no topo, nos planos e nos testes (para não cobrir o resultado que a pessoa está vendo)
+    const alvos = ['topo-lx', 'acesso', 'teste-hoje', 'teste'].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => Boolean(x));
+    if (alvos.length < 2 || typeof IntersectionObserver === 'undefined') return;
     const vistos = new Set<string>();
     const io = new IntersectionObserver((lista) => {
       lista.forEach((en) => { if (en.isIntersecting) vistos.add(en.target.id); else vistos.delete(en.target.id); });
       setMostrar(vistos.size === 0);
-    });
-    io.observe(hero); io.observe(fila);
+    }, { rootMargin: '-30% 0px -30% 0px' }); // conta só o que está no meio da tela
+    alvos.forEach((a) => io.observe(a));
     // enquanto a pessoa digita num campo, a barra sai da frente
     const dentro = (e: FocusEvent) => { if ((e.target as HTMLElement)?.matches?.('input, textarea')) { vistos.add('digitando'); setMostrar(false); } };
     const fora = (e: FocusEvent) => { if ((e.target as HTMLElement)?.matches?.('input, textarea')) { vistos.delete('digitando'); setMostrar(vistos.size === 0); } };
@@ -225,6 +225,40 @@ function CalculadoraCusto({ aoClicar }: { aoClicar: () => void }) {
   );
 }
 
+/** O teste que mostra o app em 10 segundos: quanto a pessoa pode gastar hoje, com os números dela. Nada é enviado. */
+function TestePodeGastar({ aoClicar }: { aoClicar: () => void }) {
+  const [renda, setRenda] = useState(0);
+  const [fixas, setFixas] = useState(0);
+  const [gasto, setGasto] = useState(0);
+  const agora = new Date();
+  const ultimo = new Date(agora.getFullYear(), agora.getMonth() + 1, 0).getDate();
+  const dias = Math.max(1, ultimo - agora.getDate() + 1);
+  const livre = renda - fixas - gasto;
+  const porDia = livre / dias;
+  return (
+    <div className="lx-calc">
+      <div className="lx-calc-campos">
+        <CampoDinheiro rotulo="Quanto você ganha por mês?" valor={renda} onChange={setRenda} />
+        <CampoDinheiro rotulo="Contas fixas do mês (aluguel, luz, internet…)" valor={fixas} onChange={setFixas} />
+        <CampoDinheiro rotulo="Quanto já gastou neste mês?" valor={gasto} onChange={setGasto} />
+      </div>
+      <div className="lx-calc-res" aria-live="polite">
+        {renda > 0 ? (
+          livre > 0 ? (
+            <><span>Hoje você pode gastar</span><b>{brl(Math.floor(porDia))}</b><span>Até o fim do mês sobram {brl(livre)} para {dias} {dias === 1 ? 'dia' : 'dias'}.</span></>
+          ) : (
+            <><span>Hoje não sobra para gastar</span><b className="aperto">{brl(livre)}</b><span>O mês já passou do que cabe. O app mostra o que segurar e o que pagar primeiro.</span></>
+          )
+        ) : (
+          <span>Digite quanto você ganha e veja o número que o Grana Séria te mostra todo dia.</span>
+        )}
+      </div>
+      {renda > 0 && <p className="lx-nota-calc">No app essa conta é completa: desconta as contas que ainda vão vencer, as parcelas das dívidas e a reserva, e se atualiza a cada gasto que você anota.</p>}
+      {renda > 0 && <button type="button" className="lx-btn ouro lx-calc-cta" onClick={aoClicar}>Quero ver esse número todo dia <ArrowRight size={18} aria-hidden="true" /></button>}
+    </div>
+  );
+}
+
 function Sanfona({ itens }: { itens: [string, string][] }) {
   const [aberto, setAberto] = useState<number | null>(null);
   return (
@@ -257,11 +291,24 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
             </ul>
             <div className="lx-acoes">
               <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar agora <ArrowRight size={18} aria-hidden="true" /></button>
-              <button type="button" className="lx-btn claro" onClick={() => ir('teste')}>Ver quanto isso me custa</button>
+              <button type="button" className="lx-btn claro" onClick={() => ir('teste-hoje')}>Fazer o teste grátis</button>
             </div>
             <p className="lx-escassez"><span className="lx-ponto" aria-hidden="true" />Acesso liberado logo após o pagamento.</p>
           </div>
           <div className="lx-hero-vis"><CelularesHero /></div>
+        </div>
+      </section>
+
+      {/* ===== o teste: o app em 10 segundos ===== */}
+      <section className="lx-sec" id="teste-hoje">
+        <div className="lx-duo">
+          <Revela className="lx-duo-txt">
+            <span className="lx-eyebrow">Faça o teste</span>
+            <h2>Quanto você pode gastar <em>hoje</em>?</h2>
+            <p>É a pergunta que o Grana Séria responde todo dia, sem você fazer conta. Coloque três números e veja agora.</p>
+            <p className="lx-nota-calc">Nada é enviado nem guardado. A conta fica no seu celular.</p>
+          </Revela>
+          <Revela atraso={80}><TestePodeGastar aoClicar={() => ir('acesso')} /></Revela>
         </div>
       </section>
 
@@ -464,11 +511,27 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       <section className="lx-sec escura" id="acesso">
         <Revela><span className="lx-eyebrow ouro">Planos</span><h2>Menos de <em>R$ 1 por dia</em> para ter o mês sob controle</h2>
           <p className="lx-sub">São {brl0(PRECO_MENSAL)} por mês, o mesmo que o preço de um lanche. Escolha o plano, pague e o acesso é liberado.</p></Revela>
-        <Revela atraso={60} className="lx-garantia">
-          <span><ShieldCheck size={18} aria-hidden="true" /><b>7 dias de garantia.</b> Se não for para você, é só pedir o reembolso.</span>
-          <span><Check size={18} aria-hidden="true" /><b>Cancele quando quiser.</b> Você não perde o que registrou.</span>
+        <Revela atraso={40} className="lx-ancora">
+          <div className="lx-ancora-i">
+            <small>Grana Séria, plano anual</small>
+            <b>{(PRECO_ANUAL / 365).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} por dia</b>
+            <span>{brl(PRECO_ANUAL)} por ano, menos que um café</span>
+          </div>
+          <i aria-hidden="true">vs.</i>
+          <div className="lx-ancora-i ruim">
+            <small>Um mês de rotativo em R$ 1.000</small>
+            <b>R$ 120 só de juros</b>
+            <span>com 12% ao mês (taxa de exemplo), sem abater um real da dívida</span>
+          </div>
         </Revela>
         <Revela atraso={100} className="lx-planos"><CartoesPlanos semNota /></Revela>
+        <Revela atraso={120} className="lx-garantia-forte">
+          <ShieldCheck size={36} aria-hidden="true" />
+          <div>
+            <b>Garantia de 7 dias: ou faz sentido para você, ou o dinheiro volta</b>
+            <p>Use com calma. Se em 7 dias não for para você, peça o reembolso pela própria Cakto e você recebe 100% de volta. E dá para cancelar quando quiser, sem perder o que registrou.</p>
+          </div>
+        </Revela>
         <Revela atraso={140} className="lx-comeca">
           <h3>Como você começa</h3>
           <ol>
