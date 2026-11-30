@@ -18,6 +18,7 @@ import { abrirAdicionar } from './AdicionarMov';
 import { BarraPerguntar } from './Assistente';
 import { ZapPainel } from './ZapPainel';
 import { OQueFazer } from './OQueFazer';
+import { diasSeguidos } from './sequencia';
 import { FERRAMENTAS, GRUPOS, NOME_AREA, type Area } from './registroFerramentas';
 import { ICONES } from './base';
 import { ehGastoDeCorte } from './gastosDeCorte';
@@ -310,6 +311,10 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
                 <span className="rv-hoje-rot">{disp.livre > 0 ? 'Hoje você pode gastar' : 'Hoje não sobra para gastar'}</span>
                 <b className="rv-hoje-v">{m(brl0(Math.max(0, gastarHoje)))}</b>
                 <p>{disp.livre > 0 ? <>Até o fim do mês: <b>{m(brl0(disp.livre))}</b> para {disp.diasRestantes} {disp.diasRestantes === 1 ? 'dia' : 'dias'}.</> : <>O mês já passou <b>{m(brl0(Math.abs(disp.livre)))}</b> do que cabe. Segure o que der.</>}</p>
+                {(() => {
+                  const sq = diasSeguidos(e, hoje);
+                  return <p className={`rv-seq${sq.anotouHoje ? ' ok' : ''}`}>{sq.anotouHoje ? `🔥 ${sq.dias} ${sq.dias === 1 ? 'dia' : 'dias'} seguidos anotando. Volte amanhã para manter!` : sq.dias > 0 ? `🔥 ${sq.dias} ${sq.dias === 1 ? 'dia' : 'dias'} seguidos. Anote um gasto hoje para não perder a sequência.` : 'Anote o primeiro gasto de hoje para começar a sua sequência.'}</p>;
+                })()}
                 <div className="rv-hoje-acoes">
                   <button type="button" className="rv-ouro" onClick={() => { tocar('tique'); abrirAdicionar(); }}><Plus size={15} aria-hidden="true" />Anotar gasto</button>
                   <button type="button" className="pv-b2" onClick={() => { tocar('tique'); onSaldo(); }}>Como calculei</button>

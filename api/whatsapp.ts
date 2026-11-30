@@ -24,7 +24,8 @@ import { analyzeFatura, MAX_BASE64, MEDIA_TYPES, type FaturaResult, type MediaTy
 import { siteLink, siteNoticeText, SITE_URL } from '../server/whatsapp/site.js';
 import { parsePlanCommand, runPlanCommand, PLAN_HELP } from '../server/whatsapp/planbot.js';
 import { parseMessage } from '../server/whatsapp/parse.js';
-import { intencao } from '../server/whatsapp/intencoes.js';
+import { intencao, semSaudacao } from '../server/whatsapp/intencoes.js';
+import { FLAG_BOMDIA } from '../server/bomDia.js';
 import { comandoApp, linhaPodeHoje, paraEntradas, podeComprar, podeGastar, rodarApp } from '../server/whatsapp/appbot.js';
 import { resetIfOld } from '../src/reset.js';
 import { limparMesesFuturos } from '../src/lib/mesesFuturos.js';
@@ -265,6 +266,16 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
     if (!(await markProcessed(msg.id))) return null;
     await deleteWebLinks(phone);
     return text('Pronto, desconectei o painel de todos os navegadores. 🔒 Pra conectar de novo, mande *painel*.');
+  }
+
+  // "resumo diário": liga ou desliga o bom dia da manhã (quanto pode gastar hoje e as contas que vencem)
+  const pedidoDiario = semSaudacao(incoming);
+  const ligarDiario = /^(resumo|aviso|lembrete|bom dia) diario$|^(ligar|quero|receber|ativar) (o )?(resumo|aviso|lembrete) diario$|^me avisa todo dia$|^receber (todo dia|toda manha)$/.test(pedidoDiario);
+  const pararDiario = /^(parar|desligar|cancelar|pausar) (o )?(resumo|aviso|lembrete) diario$/.test(pedidoDiario);
+  if (ligarDiario || pararDiario) {
+    if (!(await markProcessed(msg.id))) return null;
+    await setFlag(phone, FLAG_BOMDIA, ligarDiario);
+    return text(ligarDiario ? '☀️ Combinado! Toda manhã, às 8h, eu te mando quanto você pode gastar hoje e as contas que vencem. Para parar: *parar resumo diário*.' : 'Pronto, parei o resumo diário. Para voltar: *resumo diário*.');
   }
 
   // frases do dia a dia que antes caíam no "Não entendi" (anotar, planos, começar, cancelar, falar com a equipe)

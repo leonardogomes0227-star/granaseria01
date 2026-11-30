@@ -1,4 +1,4 @@
-// Resumo automático pelo WhatsApp. A Vercel chama esta rota todo dia às 10h (horário de Brasília) — ver
+// Resumo automático pelo WhatsApp. A Vercel chama esta rota todo dia às 8h (horário de Brasília) — ver
 // "crons" no vercel.json. No domingo manda o resumo da semana; no dia 1, o do mês que fechou.
 // Só pra quem pediu ("resumo semanal") e só se tiver algo anotado no período.
 // Fora da janela de 24h a Meta só entrega modelos aprovados: ver docs/whatsapp-assistente.md (resumo_semanal, resumo_mensal).
@@ -10,6 +10,7 @@ import { linhaDoCaminho } from '../server/lembretesCoach.js';
 import { monthlySummary, weeklySummary } from '../server/whatsapp/summary.js';
 import { startOfMonthBRT } from '../server/whatsapp/bot.js';
 import { runCoach } from '../server/coach.js';
+import { runBomDia } from '../server/bomDia.js';
 import { mesmoSegredo } from '../server/segredo.js';
 import { contarLimite, excedeuLimite, ipDoCliente } from '../server/rede.js';
 
@@ -39,7 +40,13 @@ export async function GET(request: Request): Promise<Response> {
     return null;
   });
   if (forced === 'coach') return Response.json({ coach });
-  if (!weekly && !monthly) return Response.json({ sent: 0, skipped: 0, coach, reason: 'hoje não é domingo nem dia 1' });
+  // o "bom dia" (quanto pode gastar hoje e as contas que vencem) vai todo dia, para quem pediu
+  const bomDia = forced && forced !== 'bomdia' ? null : await runBomDia(now).catch((err) => {
+    console.error('Bom dia: falhou', err);
+    return null;
+  });
+  if (forced === 'bomdia') return Response.json({ bomDia });
+  if (!weekly && !monthly) return Response.json({ sent: 0, skipped: 0, coach, bomDia, reason: 'hoje não é domingo nem dia 1' });
 
   const language = process.env.WHATSAPP_REMINDER_LANGUAGE || 'pt_BR';
   const weeklyTemplate = process.env.WHATSAPP_WEEKLY_TEMPLATE || 'resumo_semanal';

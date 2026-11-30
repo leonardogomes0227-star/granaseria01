@@ -17,6 +17,7 @@ const FRASES: { rotulo: string; texto: string }[] = [
   { rotulo: 'Meu saldo', texto: 'saldo' },
   { rotulo: 'Gastos de hoje', texto: 'hoje' },
   { rotulo: 'Como anotar uma entrada', texto: 'como anotar uma entrada' },
+  { rotulo: 'Aviso toda manhã', texto: 'resumo diário' },
   { rotulo: 'Últimos anotados', texto: 'últimos' },
 ];
 

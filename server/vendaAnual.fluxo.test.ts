@@ -27,6 +27,7 @@ function filtra(linhas: Linha[], q: URLSearchParams): Linha[] {
       const [col, campo] = k.split('->>');
       out = out.filter((l) => String((l[col] as Linha | undefined)?.[campo] ?? '') === valor(v));
     } else if (v.startsWith('eq.')) out = out.filter((l) => String(l[k] ?? '') === valor(v));
+    else if (v.startsWith('gt.')) out = out.filter((l) => Number(l[k]) > Number(v.slice(3)));
     else if (v.startsWith('in.(')) { const ids = v.slice(4, -1).split(','); out = out.filter((l) => ids.includes(String(l[k]))); }
   }
   const lim = Number(q.get('limit') ?? 0);
@@ -232,5 +233,23 @@ describe('venda do plano anual, de ponta a ponta', () => {
     expect(com).toContain('/painel?t=');
     expect(await acesso(tokenDoLink(com)!)).toMatchObject({ estado: 'ativo' });
     delete process.env.ALLOWED_NUMBERS;
+  });
+
+  it('15. "resumo diário": liga pelo WhatsApp e o cron das 8h manda o bom dia (só para quem tem acesso)', async () => {
+    const { runBomDia } = await import('./bomDia');
+    // o comprador do anual (já pagou) liga o aviso; o estranho (não pagou) tenta e fica sem acesso
+    expect(await zap(COMPRADOR_META, 'resumo diário')).toContain('Toda manhã, às 8h');
+    await zap(ESTRANHO_META, 'resumo diário');
+    enviados.length = 0;
+    const r = await runBomDia(new Date());
+    expect(r.failed).toBe(0);
+    expect(enviados.some((e) => e.to === '5567998765432' && e.corpo.includes('Bom dia'))).toBe(true);
+    expect(enviados.some((e) => e.to === '5511977776666')).toBe(false);
+    // rodar de novo no mesmo dia não manda duas vezes
+    enviados.length = 0;
+    await runBomDia(new Date());
+    expect(enviados.length).toBe(0);
+    // parar desliga
+    expect(await zap(COMPRADOR_META, 'parar resumo diário')).toContain('parei o resumo diário');
   });
 });

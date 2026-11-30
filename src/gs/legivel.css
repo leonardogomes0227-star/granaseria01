@@ -95,3 +95,8 @@ ol.in-passos li::marker { font-weight: 700; color: #8A6418; }
 /* Midas: o pulso do aviso (sombra animada) e o brilho que passa por cima redesenhavam a tela 120 vezes por segundo,
    mesmo parada. Ficam estáticos: o ponto vermelho continua lá, só não pisca. */
 html body .as-orb-btn.tem-aviso::after, html body .as-orb-btn::after, html body .as-orbe::after { animation: none !important; }
+
+/* Sequência de dias e "Ver todas" */
+html.gs-app body .rv-seq { margin: 0 0 6px; font-size: 14px; line-height: 1.4; color: #6b5420; }
+html.gs-app body .rv-seq.ok { color: #246B45; font-weight: 600; }
+html.gs-app body .ms-todas { display: block; width: 100%; min-height: 48px; margin-top: 12px; border-radius: 14px; border: 1.5px dashed rgba(185, 138, 45, .6); background: transparent; color: #8A6418; font: 600 15px 'Inter', sans-serif; cursor: pointer; }

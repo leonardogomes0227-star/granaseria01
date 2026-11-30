@@ -182,6 +182,7 @@ export const HELP_TEXT = [
   '• *era 30*: troca o valor do último',
   '• *apagar*: desfaz o último (*apagar entrada* para entradas)',
   '',
+  '☀️ *resumo diário*: aviso toda manhã com quanto pode gastar e as contas que vencem',
   '📲 *painel*: abre o seu app, já na sua conta',
 ].join('\n');
 

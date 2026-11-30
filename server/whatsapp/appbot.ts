@@ -156,7 +156,7 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
 }
 
 /** O estado do app como está no perfil (mesmo sem contas nem dívidas), ou o estado vazio. */
-function estadoDoPerfil(perfil: StateSnapshot): Estado {
+export function estadoDoPerfil(perfil: StateSnapshot): Estado {
   const bruto = perfil[APP_KEY];
   try { return migrar(typeof bruto === 'string' ? JSON.parse(bruto) : null); } catch { return migrar(null); }
 }
