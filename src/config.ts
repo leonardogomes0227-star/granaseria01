@@ -62,7 +62,7 @@ export function hasDiagnosisCompleted(): boolean {
 
 // Check-in mensal — versão localStorage. Quando a conta (Supabase) entrar, migra pra lá sem
 // mudar a assinatura dessas duas funções, só a implementação por dentro.
-import { CheckinEntry } from './types';
+import { CheckinEntry } from './types.js';
 
 const CHECKINS_KEY = 'selos-checkins';
 
