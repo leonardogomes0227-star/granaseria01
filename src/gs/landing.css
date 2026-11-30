@@ -323,3 +323,22 @@ html.gs-app body .lx .lx-fund-i h3 { margin: 14px 0 0 !important; font-size: 22p
 @media (max-width: 520px) { .lx-duplo { height: 440px; } .lx-fone-a { right: 10%; width: 200px; } .lx-fone-b { width: 150px; top: 80px; } .lx-duplo .lx-flut.b { display: none; } }
 .lx-escassez { display: block; }
 .lx-escassez .lx-ponto { vertical-align: 1px; margin-right: 8px; }
+
+/* WhatsApp na página de venda */
+@media (min-width: 940px) { .lx-duo.inverte > :first-child { order: 2; } }
+.lx-zap .lx-chat-in { background: #EFE7DA; }
+.lx-zap-topo { display: flex; align-items: center; gap: 10px; margin: -24px -24px 4px; padding: 14px 20px; border-radius: 26px 26px 0 0; background: #1F6F4A; color: #fff; }
+.lx-zap-topo b { font: 700 15px 'Inter', sans-serif; } .lx-zap-topo span { margin-left: auto; font-size: 12px; opacity: .8; }
+.lx-zap .voce { background: #D9FDD3; color: #14301E; font-weight: 500; }
+.lx-zap .bot { justify-self: start; max-width: 86%; padding: 12px 16px; border-radius: 16px; border-bottom-left-radius: 5px; background: #fff; color: #1C1914; font-size: 14.5px; line-height: 1.5; }
+.lx-zap small, .lx-chat-in small { color: #8a8170; font-size: 12px; }
+
+/* Como você começa (depois dos planos) */
+.lx-comeca { max-width: 760px; margin: 40px auto 0; padding: 24px; border-radius: 22px; border: 1px solid rgba(226, 188, 99, .3); background: rgba(255, 255, 255, .04); }
+#acesso .lx-comeca h3 { margin: 0 0 16px; font: 600 20px 'Outfit', sans-serif; color: #F7F2E7; }
+.lx-comeca ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 760px) { .lx-comeca ol { grid-template-columns: repeat(3, 1fr); } }
+.lx-comeca li { display: flex; gap: 12px; align-items: flex-start; }
+.lx-comeca li > b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(180deg, #EBCF8B, #D6A94F); color: #1E1604; font: 700 14px 'Inter', sans-serif; }
+.lx-comeca span { font-size: 14.5px; line-height: 1.5; color: rgba(247, 242, 231, .75); }
+.lx-comeca strong { display: block; color: #F7F2E7; }

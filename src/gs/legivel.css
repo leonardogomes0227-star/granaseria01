@@ -1,0 +1,21 @@
+/* Leitura confortável para qualquer idade: nenhum texto de leitura abaixo de 12px no app.
+   Carregado por último. Só aumenta letra pequena; cores e layout ficam iguais. */
+html.gs-app body :is(.cm-eyebrow, .pv-lab, .rv-ir span) { font-size: 12px !important; }
+html.gs-app body :is(.pv-col small, .pv-kpi > em small, .pv-catl .n small, .rv-barras .n small, .rv-conta .bar, .rv-conta .bar small) { font-size: 12px !important; }
+html.gs-app body :is(.pv-metas small, .rv-funil small, .rv-total small, .rv-conta .t, .rv-st, .rv-col header em, .pv-ag a > span:nth-child(2) small) { font-size: 12.5px !important; }
+html.gs-app body :is(.rv-conta p, .rv-segurar small, .rv-ftile small, .rv-conta .b small, .pv-kpi > em, .rv-chave) { font-size: 13px !important; }
+html.gs-app body :is(.pv-col em, .rv-delta, .rv-abas em, .pv-abas em) { font-size: 11.5px !important; }
+html.gs-app body .pv-col .box u { font-size: 10.5px !important; }
+html.gs-app body .pv-ag .dt small { font-size: 10px !important; }
+html.gs-app body .rv-ferr-painel small { font-size: 12.5px !important; }
+html.gs-app body .rv-ferr-painel :is(.gs-rotulo, .cm-eyebrow, [class*="rotulo"]), html.gs-app body .rv-ferr-painel .pu-kpi :is(.pu-rot, .pu-kpi-rot, header, header *) { font-size: 11.5px !important; }
+html.gs-app body .rv-area .pu-kpi small, html.gs-app body .pu-kpi small { font-size: 12px !important; }
+html.gs-app body .pn.pn-v2 .pn-fst { font-size: 12.5px !important; }
+html.gs-app body .rv-chips button { font-size: 12.5px !important; }
+html.gs-app body .gs-principal :is(.cm-eyebrow, .gs-rotulo, .pv-lab) { font-size: 12px !important; }
+html.gs-app body .gs-abas a span { font-size: 12px; }
+html.gs-app body .gs-principal :is(.pu-kpi small, .gs-kpi small) { font-size: 12px !important; }
+html.gs-app body .rv-area .pu-kpi small:first-of-type, html.gs-app body .rv-ferr-painel .pu-kpi small:first-of-type, html.gs-app body .pu-kpis .pu-kpi > small { font-size: 12px !important; }
+html.gs-app body .gs-abas a span { font-size: 12px !important; }
+/* rótulos dos cartões de números: frase normal (sem caixa alta espaçada), quebra em duas linhas em vez de cortar */
+html.gs-app body :is(.rv-area, .rv-ferr-painel, .pu-kpis) .pu-kpi small:first-of-type { text-transform: none !important; letter-spacing: 0 !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.25 !important; }

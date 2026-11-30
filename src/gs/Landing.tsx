@@ -66,6 +66,7 @@ const FAQ: [string, string][] = [
   ['O app pede a senha do meu banco?', 'Nunca. Você digita os valores à mão ou manda por mensagem. Nenhuma conta bancária é conectada.'],
   ['Onde ficam os meus dados?', 'No seu aparelho. Ao entrar com WhatsApp ou e-mail, uma cópia fica guardada na sua conta para você ver em outro aparelho. Só você acessa.'],
   ['Como funciona o pagamento?', `Acesso completo por ${brl0(PRECO_MENSAL)} por mês ou ${brl0(PRECO_ANUAL)} por ano. Cancelar é simples e você não perde o que registrou.`],
+  ['Como recebo o acesso depois de pagar?', 'Em poucos minutos. Depois do pagamento, toque em “Receber meu acesso no WhatsApp” e mande a mensagem pronta do mesmo número que você colocou na compra. A resposta traz o seu link pessoal, que abre o app sem senha. Prefere e-mail? Entre com o e-mail da compra.'],
   ['E se eu não gostar?', 'Você tem 7 dias de garantia: é só pedir o reembolso. E pode cancelar a assinatura quando quiser, sem perder o que registrou.'],
   ['Vou ter muito trabalho para anotar tudo?', 'Não. Pelo WhatsApp você manda “mercado 35” e pronto, leva uns 5 segundos. O que você anota lá aparece no app, e o contrário também.'],
   ['Quanto tempo leva para começar?', 'Cerca de 2 minutos: você informa quanto ganha por mês e já vê quanto pode gastar por dia.'],
@@ -407,6 +408,32 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
         </div>
       </section>
 
+      {/* ===== WhatsApp ===== */}
+      <section className="lx-sec claro" id="whatsapp">
+        <div className="lx-duo inverte">
+          <Revela className="lx-duo-txt">
+            <span className="lx-eyebrow">Pelo WhatsApp</span>
+            <h2>Anote em 3 segundos. <em>Do jeito que você fala.</em></h2>
+            <p>Não precisa abrir app nem preencher formulário. Mande uma mensagem ou um áudio, como se contasse para um amigo, e o gasto entra no seu painel na hora.</p>
+            <ul className="lx-pontos">
+              <li><Wallet size={16} aria-hidden="true" />“gastei 35 no mercado no pix”</li>
+              <li><Compass size={16} aria-hidden="true" />“quanto posso gastar hoje?”</li>
+              <li><Landmark size={16} aria-hidden="true" />“mês” mostra para onde foi o seu dinheiro</li>
+            </ul>
+          </Revela>
+          <Revela atraso={100} className="lx-chat lx-zap">
+            <div className="lx-chat-in" role="img" aria-label="Exemplo de conversa com o Grana Séria no WhatsApp">
+              <div className="lx-zap-topo"><Moeda tamanho={26} /><b>Grana Séria</b><span>online</span></div>
+              <div className="b voce">gastei 35 no mercado no pix</div>
+              <div className="b bot">✅ Anotado: <b>Mercado R$ 35</b> no Pix.<br />Hoje ainda dá para gastar <b>R$ 82</b>.</div>
+              <div className="b voce">contas</div>
+              <div className="b bot">📅 Vence amanhã: <b>Luz R$ 140</b>.<br />Depois: Internet R$ 99 no dia 15.</div>
+              <small>Exemplo ilustrativo</small>
+            </div>
+          </Revela>
+        </div>
+      </section>
+
       {/* ===== por que funciona ===== */}
       <section className="lx-sec claro">
         <Revela><span className="lx-eyebrow">Por que funciona</span><h2>Ideias antigas, <em>aplicadas ao seu celular</em></h2>
@@ -442,6 +469,14 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           <span><Check size={18} aria-hidden="true" /><b>Cancele quando quiser.</b> Você não perde o que registrou.</span>
         </Revela>
         <Revela atraso={100} className="lx-planos"><CartoesPlanos semNota /></Revela>
+        <Revela atraso={140} className="lx-comeca">
+          <h3>Como você começa</h3>
+          <ol>
+            <li><b>1</b><span><strong>Escolha o plano e pague</strong>no Pix ou no cartão, com o seu WhatsApp.</span></li>
+            <li><b>2</b><span><strong>Receba o acesso no WhatsApp</strong>em poucos minutos, com o seu link pessoal. Sem senha.</span></li>
+            <li><b>3</b><span><strong>Diga quanto você ganha</strong>e veja na hora quanto pode gastar hoje.</span></li>
+          </ol>
+        </Revela>
       </section>
 
       {/* ===== dúvidas ===== */}

@@ -67,7 +67,7 @@ export function GradeFerramentas({ area, todas = false }: { area: Area; todas?: 
       )}
       {outras.length > 0 && (
         <>
-          <button type="button" className="cm-link" aria-expanded={ver} onClick={() => setVer(!ver)}>{ver ? 'Esconder as outras' : `Outras ${outras.length} ferramentas de ${NOME_AREA[area]} (fora do seu plano)`}</button>
+          <button type="button" className="cm-link" aria-expanded={ver} onClick={() => setVer(!ver)}>{ver ? 'Esconder as outras' : `${outras.length === 1 ? 'Outra ferramenta' : `Outras ${outras.length} ferramentas`} de ${NOME_AREA[area]} (fora do seu plano)`}</button>
           {ver && <ToolGrid>{outras.map((f) => <div key={f.id} style={{ display: 'grid', gap: 6 }}>{tile(f)}<button type="button" className="gs-btn sec pequeno" onClick={() => { liberarFerramenta(f.id); toast(`${f.titulo} entrou no seu plano.`); }}>Colocar no meu plano</button></div>)}</ToolGrid>}
         </>
       )}
@@ -83,7 +83,7 @@ export function AtalhoFerramentas({ area }: { area: Area }) {
   const hoje = useHoje();
   const lib = ferramentasLiberadas(e, hoje);
   const n = FERRAMENTAS.filter((f) => f.area === area && lib.has(f.id)).length;
-  return n ? <a href="#ferramentas" className="cm-link" onClick={(ev) => { ev.preventDefault(); document.getElementById('ferramentas')?.scrollIntoView({ behavior: 'smooth' }); }}>Suas {n} ferramentas de {NOME_AREA[area]} <ChevronRight size={16} aria-hidden="true" /></a> : null;
+  return n ? <a href="#ferramentas" className="cm-link" onClick={(ev) => { ev.preventDefault(); document.getElementById('ferramentas')?.scrollIntoView({ behavior: 'smooth' }); }}>{n === 1 ? 'Sua ferramenta' : `Suas ${n} ferramentas`} de {NOME_AREA[area]} <ChevronRight size={16} aria-hidden="true" /></a> : null;
 }
 
 /** Na tela inicial: só as ferramentas do plano da pessoa, e a indicação do Coach quando a vida pede uma nova. */
