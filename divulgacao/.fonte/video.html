@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Outfit;src:url(file:///home/user/granaseria01/public/fonts/outfit-variavel.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(file:///home/user/granaseria01/public/fonts/inter-variavel.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#0F0D0A;font-family:Inter,sans-serif}
+#c{position:relative;width:540px;height:960px;overflow:hidden}
+.a{position:absolute;left:0;right:0;opacity:0;text-align:center;padding:0 34px}
+.big{font:600 112px/1 Outfit;color:#F3DC9C;letter-spacing:-2px}
+.h{font:500 50px/1.12 Outfit;color:#F7F2E7;letter-spacing:-1px}
+.h b{color:#F3DC9C;font-weight:700}
+.esq{text-align:left;font:600 54px/1.08 Outfit;color:#F7F2E7;letter-spacing:-1px}
+.peq{text-align:left;font:500 30px/1.25 Inter;color:rgba(247,242,231,.78)}
+.card{margin:0 28px;padding:18px 20px;border-radius:20px;background:#1B1712;border:1.5px solid rgba(242,120,100,.55);color:#F7F2E7;font:600 24px/1.25 Inter;text-align:left;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.card em{font-style:normal;color:#F2A99C;font-weight:700;white-space:nowrap}
+.escuro{color:#1c1914}.ouro-t{color:#7a5410}
+.fone{position:absolute;left:50%;width:300px;margin-left:-150px;border-radius:38px;border:7px solid #1c1914;overflow:hidden;box-shadow:0 40px 80px -30px rgba(80,55,10,.55);background:#fff;opacity:0}
+.fone img{display:block;width:100%}
+.chip{position:absolute;padding:16px 22px;border-radius:20px;background:#fff;color:#1c1914;font:700 26px/1.1 Outfit;box-shadow:0 26px 50px -22px rgba(60,40,5,.55);opacity:0}
+.chip small{display:block;font:600 17px Inter;color:#6b6355;margin-bottom:4px}
+.zap{position:absolute;left:36px;right:36px;border-radius:26px;background:#EFE7DA;overflow:hidden;box-shadow:0 36px 70px -34px rgba(60,40,5,.6);opacity:0}
+.zt{background:#1F6F4A;color:#fff;padding:16px 20px;font:700 24px Inter;display:flex;gap:10px;align-items:center}
+.zb{padding:18px;display:flex;flex-direction:column;gap:12px;min-height:330px}
+.bb{max-width:88%;padding:14px 18px;border-radius:18px;font:500 27px/1.3 Inter;color:#1c1914;opacity:0}
+.bb.eu{align-self:flex-end;background:#D9FDD3}.bb.bot{align-self:flex-start;background:#fff}
+.bene{margin:0 26px;padding:22px 22px;border-radius:26px;background:#fff;border:1.5px solid rgba(185,138,45,.45);box-shadow:0 26px 50px -30px rgba(80,55,10,.5);text-align:left;display:flex;gap:16px;align-items:center;color:#1c1914}
+.bene i{font-style:normal;font-size:46px}.bene b{display:block;font:700 28px/1.15 Outfit}.bene span{font:500 21px/1.3 Inter;color:#5b5240}
+.pill{margin:0 40px;padding:20px 24px;border-radius:22px;font:600 30px/1.2 Outfit;text-align:left}
+.pill.r{background:rgba(242,120,100,.14);border:1.5px solid rgba(242,120,100,.5);color:#F2A99C}
+.pill.o{background:rgba(226,188,99,.16);border:1.5px solid rgba(226,188,99,.6);color:#F3DC9C}
+.btn{display:inline-block;padding:22px 44px;border-radius:99px;background:linear-gradient(180deg,#EBCF8B,#D6A94F);color:#1E1604;font:700 32px Outfit;box-shadow:0 20px 40px -14px rgba(214,169,79,.6)}
+.logo{width:150px;height:150px;border-radius:34px;box-shadow:0 26px 60px -20px rgba(214,169,79,.5)}
+#cont{font:600 86px/1 Outfit;color:#F7F2E7;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+#glow{position:absolute;inset:0;background:radial-gradient(520px 420px at 80% 8%,rgba(226,188,99,.22),transparent 70%)}
+</style></head><body><div id="c"><div id="glow"></div>
+
+<div class="a big" data-i="0.2" data-o="4.0" data-fx="up" style="top:250px">Dia 20.</div>
+<div class="a h" data-i="1.5" data-o="4.0" data-fx="up" style="top:400px">O salário<br>já acabou.</div>
+<div class="a" id="cont" data-i="0.3" data-o="4.0" data-fx="fade" style="top:600px">R$ 3.200</div>
+
+<div class="a esq" data-i="4.2" data-o="9.0" data-fx="left" style="top:120px">Cartão estourado.</div>
+<div class="a esq" data-i="5.2" data-o="9.0" data-fx="left" style="top:200px">Conta atrasada.</div>
+<div class="a peq" data-i="6.0" data-o="9.0" data-fx="left" style="top:290px">Aquele aperto no peito<br>quando você abre o app do banco.</div>
+<div class="a" data-i="6.8" data-o="9.0" data-fx="pop" style="top:430px;padding:0"><div class="card">Fatura do cartão<em>R$ 2.847,00</em></div></div>
+<div class="a" data-i="7.4" data-o="9.0" data-fx="pop" style="top:520px;padding:0"><div class="card">Aluguel atrasado<em>12 dias</em></div></div>
+<div class="a" data-i="8.0" data-o="9.0" data-fx="pop" style="top:610px;padding:0"><div class="card">Saldo da conta<em>−R$ 47,10</em></div></div>
+
+<div class="a h escuro" data-i="9.5" data-o="12.5" data-fx="up" style="top:300px;color:#1E1604;font-size:56px">E se você soubesse,<br><b style="color:#fff">todo dia</b>,<br>quanto pode gastar?</div>
+
+<div class="a h escuro" data-i="12.9" data-o="16.6" data-fx="up" style="top:48px;font-size:46px">Um número.<br><b style="color:#9A6A12">Todo dia.</b></div>
+<div class="fone" id="f1" data-i="13.0" data-o="16.6" style="top:200px;height:640px"><img src="file:///home/user/granaseria01/public/telas/funil.webp"></div>
+<div class="chip" data-i="14.4" data-o="16.6" data-fx="pop" style="left:20px;top:290px"><small>Hoje você pode gastar</small>R$ 82</div>
+<div class="chip" data-i="15.2" data-o="16.6" data-fx="pop" style="right:16px;top:560px"><small>Livre das dívidas</small>jan/2027</div>
+
+<div class="a h escuro" data-i="16.9" data-o="20.4" data-fx="up" style="top:60px;font-size:46px">Anote em <b style="color:#9A6A12">5 segundos</b>,<br>pelo WhatsApp</div>
+<div class="zap" data-i="17.0" data-o="20.4" data-fx="pop" style="top:250px"><div class="zt">💬 Grana Séria <span style="margin-left:auto;font-weight:500;font-size:18px;opacity:.8">online</span></div><div class="zb">
+<div class="bb eu" data-i="17.5" data-o="20.4" data-fx="pop">mercado 35</div>
+<div class="bb bot" data-i="18.3" data-o="20.4" data-fx="pop">✅ Anotado: Mercado R$ 35,00</div>
+<div class="bb bot" data-i="19.1" data-o="20.4" data-fx="pop">🎯 Hoje ainda dá para gastar <b>R$ 47</b></div></div></div>
+
+<div class="a h escuro" data-i="20.7" data-o="27.0" data-fx="up" style="top:60px;font-size:46px">Tudo no<br><b style="color:#9A6A12">mesmo lugar</b></div>
+<div class="a" data-i="21.4" data-o="27.0" data-fx="pop" style="top:250px;padding:0"><div class="bene"><i>📅</i><div><b>Contas avisadas antes de vencer</b><span>O que pagar primeiro, sem susto</span></div></div></div>
+<div class="a" data-i="22.8" data-o="27.0" data-fx="pop" style="top:430px;padding:0"><div class="bene"><i>💳</i><div><b>A data em que você sai das dívidas</b><span>E quanto pagar por mês</span></div></div></div>
+<div class="a" data-i="24.2" data-o="27.0" data-fx="pop" style="top:610px;padding:0"><div class="bene"><i>🔥</i><div><b>Uma sequência que prende</b><span>Você volta todo dia para manter</span></div></div></div>
+
+<div class="a big" data-i="27.7" data-o="31.9" data-fx="up" style="top:190px;font-size:72px;line-height:1.05">Menos de<br>R$ 1 por dia</div>
+<div class="a" data-i="28.9" data-o="31.9" data-fx="pop" style="top:430px;padding:0"><div class="pill r">Um mês de rotativo em R$ 1.000: <b>R$ 120</b> só de juros</div></div>
+<div class="a" data-i="29.7" data-o="31.9" data-fx="pop" style="top:565px;padding:0"><div class="pill o">Grana Séria anual: <b>R$ 0,82</b> por dia</div></div>
+<div class="a peq" data-i="30.6" data-o="31.9" data-fx="up" style="top:710px;text-align:center;color:#F7F2E7;font-size:28px">🛡️ 7 dias de garantia: se não fizer sentido,<br>o dinheiro volta.</div>
+
+<div class="a" data-i="32.2" data-o="40" data-fx="pop" style="top:130px"><img class="logo" src="file:///home/user/granaseria01/public/icon-512-v4.png"></div>
+<div class="a h" data-i="32.8" data-o="40" data-fx="up" style="top:330px;font-size:54px">Descubra para onde<br><b>seu dinheiro vai.</b></div>
+<div class="a" data-i="33.7" data-o="40" data-fx="up" style="top:560px;font:600 36px Outfit;color:#F7F2E7">granaseria.com.br</div>
+<div class="a" data-i="34.3" data-o="40" data-fx="pop" id="cta" style="top:660px"><span class="btn">Assinar agora</span></div>
+</div><script>
+const E=x=>1-Math.pow(1-x,3), B=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const els=[...document.querySelectorAll('[data-i]')];
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+const DARK=[15,13,10],GOLD=[217,174,85],CREAM=[244,238,224];
+function bg(t){let c=DARK; if(t>=9.2&&t<12.4)c=mix(DARK,GOLD,E(cl((t-9.2)/.5))); else if(t>=12.4&&t<27.0)c=t<13?mix(GOLD,CREAM,E(cl((t-12.4)/.6))):CREAM; else if(t>=27.0)c=mix(CREAM,DARK,E(cl((t-27)/.5))); return `rgb(${c})`}
+function cont(t){const k=cl((t-.3)/2.9); const v=Math.round(3200*(1-E(k))); const el=document.getElementById('cont'); el.textContent='R$ '+v.toLocaleString('pt-BR')+(v===0?',00':''); el.style.color=k>.9?'#F2786A':'#F7F2E7'; const sh=k>.9?Math.sin(t*90)*5:0; el.dataset.sx=sh}
+window.render=t=>{
+ document.body.style.background=bg(t); document.getElementById('c').style.background=bg(t); document.getElementById('glow').style.opacity=(t<9.2||t>=27.5)?1:0;
+ cont(t);
+ for(const e of els){const i=+e.dataset.i,o=+e.dataset.o,fx=e.dataset.fx||'fade';
+  const k=cl((t-i)/(fx==='pop'?.45:.55)), out=cl((o-t)/.25);
+  let op=(t>=i&&t<o)?Math.min(1,k*1.6)*Math.min(1,out):0, tr='';
+  if(fx==='up')tr=`translateY(${(1-E(k))*46}px)`; else if(fx==='left')tr=`translateX(${-(1-E(k))*120}px)`; else if(fx==='pop')tr=`scale(${.7+.3*B(k)})`;
+  if(e.id==='cont'&&e.dataset.sx)tr+=` translateX(${e.dataset.sx}px)`;
+  if(e.id==='f1'){const kk=E(cl((t-i)/.9));tr=`translateY(${(1-kk)*520}px)`; op=(t>=i&&t<o)?Math.min(1,kk*2)*out:0}
+  if(e.id==='cta'){tr=`scale(${1+.045*Math.sin(t*6)})`}
+  e.style.opacity=op; e.style.transform=tr;}
+}; render(0);
+</script></body></html>
