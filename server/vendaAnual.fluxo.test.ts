@@ -183,11 +183,15 @@ describe('venda do plano anual, de ponta a ponta', () => {
     expect(await exigirPlano(new Request('https://x.test', { headers: { authorization: 'Bearer jwt.do.comprador' } }))).toBeNull();
   });
 
-  it('9. o aviso de sem acesso não vira spam: no máximo 3 por dia', async () => {
+  it('9. sem acesso: explicação completa 3 vezes por dia, depois uma linha curta; nunca fica mudo', async () => {
     const de = '5521966665555';
     const respostas = [];
     for (let i = 0; i < 5; i++) respostas.push(await zap(de, `oi ${i}`));
-    expect(respostas.filter((m) => m.includes('ainda não tem acesso')).length).toBe(3);
+    expect(respostas.filter((m) => m.includes('Oi! 👋 O Grana Séria é por assinatura')).length).toBe(3);
+    // depois das 3, nunca fica mudo (mudo parece que quebrou): uma linha curta com os planos
+    expect(respostas.every((m) => m.includes('ainda não tem acesso ativo'))).toBe(true);
+    // e o aviso de novidades não vem misturado
+    expect(respostas.some((m) => m.includes('são uma coisa só'))).toBe(false);
   });
 
   it('10. banco fora do ar: não libera ninguém novo (pede para tentar de novo)', async () => {

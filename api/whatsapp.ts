@@ -195,13 +195,17 @@ const SEM_ACESSO_ZAP = `Oi! 👋 O Grana Séria é por assinatura, e este númer
 
 Pagou com outro número ou e-mail? Responda aqui com o comprovante que a gente libera.`;
 
-/** Avisa quem não tem acesso, no máximo 3 vezes por dia (não vira spam). */
+/** Avisa quem não tem acesso. Nunca fica mudo (mudo parece que o bot quebrou): a explicação completa vai até 3 vezes
+    por dia; depois disso, uma linha curta. */
 async function avisarSemAcesso(phone: string, estado: Portao): Promise<Outgoing[] | null> {
+  console.log(`WhatsApp: número final ${phone.slice(-4)} sem acesso (${estado})`);
   if (estado === 'incerto') return text('Não consegui confirmar o seu acesso agora. 🙏 Tenta de novo em alguns minutos.');
   const dia = new Date().toISOString().slice(0, 10);
-  const pode = await bumpUsage(phone, `semacesso:${dia}`, 3).catch(() => false);
-  return pode ? text(SEM_ACESSO_ZAP) : null;
+  const completa = await bumpUsage(phone, `semacesso:${dia}`, 3).catch(() => true);
+  return text(completa ? SEM_ACESSO_ZAP : `Este número ainda não tem acesso ativo ao Grana Séria. Os planos estão aqui: ${SITE_URL}/planos`);
 }
+/** Respostas para quem não tem acesso: não levam o aviso de novidades nem o pedido de opinião. */
+const respostasSemAcesso = new WeakSet<Outgoing[]>();
 
 async function reply(msg: { id: string; from: string; text: string; profileName?: string }): Promise<Outgoing[] | null> {
   const phone = normalizeBrPhone(msg.from);
@@ -239,7 +243,9 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
   }
   if (passe !== 'segue') {
     if (!(await markProcessed(msg.id))) return null;
-    return avisarSemAcesso(phone, passe);
+    const aviso = await avisarSemAcesso(phone, passe);
+    if (aviso) respostasSemAcesso.add(aviso);
+    return aviso;
   }
 
   // registros que não mudam a resposta: correm em paralelo, a pessoa não espera por eles
@@ -554,13 +560,14 @@ export async function POST(request: Request): Promise<Response> {
       const answer = await reply(msg);
       const phoneN = normalizeBrPhone(msg.from);
       // o "oi" já explica a novidade do site: o aviso de uma vez só fica marcado como visto e não vem junto
-      const notice = answer ? await siteNotice(phoneN) : [];
+      const semAcesso = answer ? respostasSemAcesso.has(answer) : false;
+      const notice = answer && !semAcesso ? await siteNotice(phoneN) : [];
       const heardLine: Outgoing[] = msg.heard ? [{ kind: 'text', text: `🎧 Entendi: _"${msg.text}"_` }] : [];
       const out = answer ? await withLoginLinks([...heardLine, ...(isGreeting(msg.text) ? [] : notice), ...answer], phoneN) : null;
       if (out) {
         for (const o of out) await sendOutgoing(msg.from, o);
         console.log(`WhatsApp: ${out.length} resposta(s) enviada(s) para o número final ${msg.from.slice(-4)}`);
-        await maybeAskFeedback(msg.from, out);
+        if (!semAcesso) await maybeAskFeedback(msg.from, out);
       } else {
         console.log(`WhatsApp: sem resposta para a mensagem ${msg.id}`);
       }
