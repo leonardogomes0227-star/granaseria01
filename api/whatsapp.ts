@@ -167,7 +167,7 @@ async function loadBalance(phone: string, now: Date): Promise<{ income: number; 
  * Responde uma mensagem. Quem vinculou a conta no site usa tudo (plano + gastos);
  * quem não vinculou só usa se estiver em ALLOWED_NUMBERS (fase de teste) — ou manda "vincular <código>".
  */
-/* ---------- Portão do WhatsApp (só com ACESSO_MODO=convite): o bot atende quem pagou. ---------- */
+/* ---------- Portão do WhatsApp (ligado por padrão; ACESSO_MODO=aberto desliga): o bot atende quem pagou. ---------- */
 
 
 type Portao = 'segue' | 'ignora' | 'sem-acesso' | 'incerto';

@@ -2,11 +2,11 @@
 // /api/fila, /api/cakto e /api/acesso viram /api/admin?rota=... pelas regras de reescrita do vercel.json.
 //  - fila:   cadastro público (nome + WhatsApp), posição, validação de convite e, para o dono, chamar os próximos.
 //  - cakto:  aviso de pagamento (webhook), protegido por CAKTO_WEBHOOK_SECRET.
-//  - acesso: o app pergunta se a pessoa está liberada, assinando, no prazo ou sem acesso. No modo convite é fechado.
+//  - acesso: o app pergunta se a pessoa está liberada, assinando, no prazo ou sem acesso. Fechado por padrão (ACESSO_MODO=aberto desliga).
 
 import { assinarConvite, convidarProximos, conviteValido, entrarNaFila, gravarAcesso, normalizarFone, situacaoDe, totalNaFila } from './db.js';
 import { interpretarAviso } from './cakto.js';
-import { decidirPara } from './portao.js';
+import { acessoLigado, decidirPara } from './portao.js';
 import { quemE } from './quem.js';
 import { caktoAutorizado, eventoRepetido, idDoEvento, tabelaDeEventoAusente } from './webhook.js';
 import { accountsConfigured } from '../account/db.js';
@@ -151,7 +151,7 @@ const jsonAcesso = (body: unknown, status = 200) => Response.json(body, { status
 
 export async function rotaAcesso(request: Request): Promise<Response> {
   if (request.method === 'POST') return rotaLiberar(request);
-  if (process.env.ACESSO_MODO !== 'convite' || !accountsConfigured()) return jsonAcesso({ estado: 'liberado' });
+  if (!acessoLigado()) return jsonAcesso({ estado: 'liberado' });
   // modo convite: fechado. Sem login, a pessoa precisa entrar com o WhatsApp ou e-mail da compra.
   const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim() ?? '';
   if (!token) return jsonAcesso({ estado: 'entrar' });

@@ -68,9 +68,10 @@ beforeAll(() => {
   Object.assign(process.env, {
     SUPABASE_URL: 'https://falso.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'chave-servico',
     CAKTO_WEBHOOK_SECRET: 'segredo-da-cakto', ADMIN_SECRET: 'segredo-do-dono',
-    ACESSO_MODO: 'convite', ACESSO_NOVOS_DESDE: '2026-11-30T00:00:00-03:00', ACESSO_CORTE: '2026-12-10T23:59:00-03:00',
     WHATSAPP_APP_SECRET: 'segredo-meta', WHATSAPP_TOKEN: 'tk', WHATSAPP_PHONE_NUMBER_ID: '123',
   });
+  // como na Vercel hoje: nenhuma variável de acesso configurada (a trava vem ligada por padrão)
+  delete process.env.ACESSO_MODO; delete process.env.ACESSO_NOVOS_DESDE; delete process.env.ACESSO_CORTE;
   delete process.env.ALLOWED_NUMBERS; delete process.env.WHATSAPP_OPEN; delete process.env.ANTHROPIC_API_KEY;
   vi.stubGlobal('fetch', async (entrada: string | URL | Request, init?: RequestInit) => {
     const url = new URL(typeof entrada === 'string' ? entrada : entrada instanceof URL ? entrada.href : entrada.url);
@@ -211,5 +212,12 @@ describe('venda do plano anual, de ponta a ponta', () => {
     expect((await pedido('chute')).status).toBe(401);
     expect((await pedido('segredo-do-dono')).status).toBe(200);
     expect(await zap('556788887777', 'entrar')).toContain('/painel?t=');
+  });
+
+  it('13. amigo que já usava antes (gasto anotado em novembro) segue entrando até 10/12, sem pagar', async () => {
+    (banco.expenses ??= []).push({ phone: '5567991112222', amount: 20, created_at: '2026-11-10T12:00:00Z' });
+    const msg = await zap('556791112222', 'entrar');
+    expect(msg).toContain('/painel?t=');
+    expect(await acesso(tokenDoLink(msg)!)).toMatchObject({ estado: 'carencia' });
   });
 });

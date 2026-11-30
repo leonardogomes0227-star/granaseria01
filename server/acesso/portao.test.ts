@@ -9,7 +9,8 @@ describe('portão do servidor', () => {
     expect(foneCanonico('556799991234')).toBe('5567999991234');
     expect(foneCanonico('5567999991234')).toBe('5567999991234');
   });
-  it('desligado (sem ACESSO_MODO=convite) não barra ninguém', async () => {
+  it('desligado (ACESSO_MODO=aberto) não barra ninguém', async () => {
+    process.env.ACESSO_MODO = 'aberto';
     expect(await barrarFone('5567999991234')).toBeNull();
     expect(await barrarToken(new Request('https://x.test', { headers: { authorization: 'Bearer abc' } }))).toBeNull();
   });

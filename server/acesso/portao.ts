@@ -1,6 +1,6 @@
 // O portão do servidor: decide, pelo telefone e/ou e-mail, se a pessoa pode usar o que custa (bot do WhatsApp,
 // painel, leitor de fatura, IA). O app no navegador só mostra a tela; quem segura de verdade é aqui.
-// Desligado enquanto ACESSO_MODO não for "convite". Ligado, é fechado: erro no banco = não libera.
+// LIGADO POR PADRÃO. Só desliga com ACESSO_MODO=aberto. Ligado, é fechado: erro no banco = não libera.
 
 import { accountsConfigured, findUserByPhone } from '../account/db.js';
 import { rest } from '../whatsapp/db.js';
@@ -9,7 +9,13 @@ import { acessoDe, normalizarFone } from './db.js';
 import { decidirAcesso, type Decisao } from './decisao.js';
 import { quemE } from './quem.js';
 
-export const acessoLigado = () => process.env.ACESSO_MODO === 'convite' && accountsConfigured();
+/** Quem já usava antes deste dia ganha o prazo de fundador; quem chega depois só entra pagando. (Variáveis da Vercel mudam.) */
+export const NOVOS_DESDE_PADRAO = '2026-11-30T00:00:00-03:00';
+/** Fim do prazo de fundador de quem já usava. */
+export const CORTE_PADRAO = '2026-12-10T23:59:00-03:00';
+export const acessoLigado = () => process.env.ACESSO_MODO !== 'aberto' && accountsConfigured();
+const novosDesde = () => process.env.ACESSO_NOVOS_DESDE || NOVOS_DESDE_PADRAO;
+const corte = () => process.env.ACESSO_CORTE || CORTE_PADRAO;
 export const podeEntrar = (d: Decisao) => d.estado !== 'bloqueado';
 
 /** O mesmo número em qualquer formato (com ou sem 55, com ou sem o nono dígito) vira um só. */
@@ -65,7 +71,7 @@ export async function decidirPara(eu: { phone: string | null; email: string | nu
   // conta só pelo WhatsApp não tem data de criação: vale o primeiro uso do número
   let criadoEm = eu.criadoEm;
   if (!criadoEm && fone && !acesso) criadoEm = await primeiroUso(fone);
-  const d = decidirAcesso({ acesso, criadoEm, novosDesde: process.env.ACESSO_NOVOS_DESDE, corte: process.env.ACESSO_CORTE, agora: Date.now() });
+  const d = decidirAcesso({ acesso, criadoEm, novosDesde: novosDesde(), corte: corte(), agora: Date.now() });
   if (memoria.size > 5000) memoria.clear();
   // só guarda o "pode": quem acabou de pagar não pode esbarrar num "não pode" guardado de minutos antes
   if (podeEntrar(d)) memoria.set(chave, { ate: Date.now() + 5 * 60_000, d });

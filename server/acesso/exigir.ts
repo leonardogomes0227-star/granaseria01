@@ -1,4 +1,4 @@
-// Trava de plano no servidor. Só age quando ACESSO_MODO=convite.
+// Trava de plano no servidor. Ligada por padrão; só ACESSO_MODO=aberto desliga.
 // Sem essa variável, o app continua aberto para quem já usa (não corta ninguém por engano).
 // Com ela, rota paga e o WhatsApp consultam a tabela `acessos`. O navegador não decide.
 
@@ -51,7 +51,7 @@ export async function respostaSeNaoPago(token: string, ctx: ContextoPago): Promi
   return null;
 }
 
-/** Rotas pagas: com ACESSO_MODO=convite, sem login → 401; sem plano → 402; banco fora → 503 (não libera).
+/** Rotas pagas: sem login → 401; sem plano → 402; banco fora → 503 (não libera).
     A decisão é a mesma do app e do WhatsApp (server/acesso/portao.ts). */
 export async function exigirPlano(request: Request): Promise<Response | null> {
   if (!acessoLigado()) return null;

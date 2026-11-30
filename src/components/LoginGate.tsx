@@ -74,34 +74,34 @@ function LoginWall({ what, onGo }: { what: string; onGo: () => void }) {
   return (
     <div className="page-wrap anim-in login-wall">
       <div className="kicker"><span className="wedge" />Área do assinante</div>
-      <h1>Entre pra usar {what}</h1>
+      <h1>Assine para usar {what}</h1>
       <p className="wizard-sub">
-        O Grana Séria é <b>só para assinantes</b>. Entre com o <b>mesmo WhatsApp que você usou na compra</b>: sem senha. Seu plano, seus gastos e suas
-        ferramentas ficam salvos, aqui e no WhatsApp.
+        O Grana Séria é <b>só para assinantes</b>. Escolha o seu plano: depois do pagamento, o acesso chega no seu WhatsApp em poucos minutos.
       </p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', margin: '4px 0 22px' }}>
         <a className="btn-primary btn-shine" href={CHECKOUT_MENSAL} target="_blank" rel="noopener noreferrer">Assinar mensal · R$ {PRECO_MENSAL}/mês</a>
         <a className="btn-primary btn-shine" href={CHECKOUT_ANUAL} target="_blank" rel="noopener noreferrer">Assinar anual · R$ {PRECO_ANUAL}/ano</a>
       </div>
-      <p className="wizard-sub"><b>Já é assinante?</b> Seu login é o seu WhatsApp: sem senha.</p>
+      <h2 className="login-sub">Já pagou? Entre com o WhatsApp da compra</h2>
       <ol className="login-steps">
-        <li><b>Toque em Entrar com WhatsApp.</b> A conversa com a Grana Séria abre com a mensagem pronta.</li>
-        <li><b>Envie a mensagem.</b> O assistente responde com o seu link de acesso.</li>
-        <li><b>Toque no link.</b> Você volta pra cá já logado, direto em {what}.</li>
+        <li><b>Toque no botão abaixo.</b> A conversa com o Grana Séria abre com a mensagem pronta.</li>
+        <li><b>Envie do mesmo número que você usou na compra.</b> A gente confere o pagamento e responde com o seu link de acesso.</li>
+        <li><b>Toque no link.</b> O app abre já com a sua conta, sem senha.</li>
       </ol>
       <a
-        className="btn-primary btn-shine login-cta"
+        className="btn-outline login-cta"
         href={waLink('Quero entrar no site')}
         onClick={() => {
           onGo();
           track('login_whatsapp_clique');
         }}
       >
-        <MessageCircle size={17} /> Entrar com WhatsApp
+        <MessageCircle size={17} /> Já paguei: entrar com WhatsApp
       </a>
+      <p className="field-hint" style={{ marginTop: 10 }}><Lock size={13} /> Sem pagamento confirmado, o WhatsApp não envia o link e o app não abre.</p>
       {accountsEnabled && (
         <p className="field-hint" style={{ marginTop: 12 }}>
-          Prefere e-mail? <Link to="/conta" onClick={onGo}>Entrar com e-mail</Link>
+          Pagou com e-mail? <Link to="/conta" onClick={onGo}>Entrar com o e-mail da compra</Link>
         </p>
       )}
       <p className="field-hint login-safe"><Lock size={13} /> O link é só seu. Pra desconectar, mande <b>sair do painel</b> no WhatsApp.</p>

@@ -7,8 +7,16 @@ const get = (u: string, h: Record<string, string> = {}) => new Request(`https://
 const post = (u: string, corpo: unknown, h: Record<string, string> = {}) => new Request(`https://x.test${u}`, { method: 'POST', body: JSON.stringify(corpo), headers: h });
 
 describe('acesso: nada é cortado por engano', () => {
-  it('sem ACESSO_MODO=convite todo mundo fica liberado', async () => {
+  it('só ACESSO_MODO=aberto (ou banco não configurado) deixa todo mundo entrar', async () => {
+    process.env.ACESSO_MODO = 'aberto';
+    process.env.SUPABASE_URL = 'https://x.supabase.co';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'k';
     expect(await (await rotaAcesso(get('/api/acesso', { authorization: 'Bearer qualquer' }))).json()).toEqual({ estado: 'liberado' });
+  });
+  it('ligado por padrão: sem variável nenhuma, sem login pede para entrar', async () => {
+    process.env.SUPABASE_URL = 'https://x.supabase.co';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'k';
+    expect(await (await rotaAcesso(get('/api/acesso'))).json()).toEqual({ estado: 'entrar' });
   });
   it('no modo convite, sem login, não abre: pede para entrar', async () => {
     process.env.ACESSO_MODO = 'convite';
