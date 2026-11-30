@@ -100,4 +100,3 @@ html body .as-orb-btn.tem-aviso::after, html body .as-orb-btn::after, html body 
 html.gs-app body .rv-seq { margin: 0 0 6px; font-size: 14px; line-height: 1.4; color: #6b5420; }
 html.gs-app body .rv-seq.ok { color: #246B45; font-weight: 600; }
 html.gs-app body .ms-todas { display: block; width: 100%; min-height: 48px; margin-top: 12px; border-radius: 14px; border: 1.5px dashed rgba(185, 138, 45, .6); background: transparent; color: #8A6418; font: 600 15px 'Inter', sans-serif; cursor: pointer; }
-.as-msg p { white-space: pre-line; }
