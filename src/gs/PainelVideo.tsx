@@ -39,21 +39,9 @@ function N({ v, oculto }: { v: number; oculto: boolean }) {
 }
 
 /** Título que embaralha as letras e se resolve da esquerda para a direita, como no vídeo. */
+/** O título aparece direto. (Antes as letras se embaralhavam ao abrir; no celular parecia texto quebrado.) */
 export function useEmbaralhar(texto: string): string {
-  const [t, setT] = useState(texto);
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setT(texto); return; }
-    const letras = 'abcdefghijklmnopqrstuvwxyz';
-    let q = 0;
-    const id = window.setInterval(() => {
-      q += 1;
-      const fixo = Math.floor((q / 12) * texto.length);
-      setT(texto.split('').map((c, i) => (i < fixo || c === ' ' ? c : letras[Math.floor(Math.random() * letras.length)])).join(''));
-      if (q >= 12) { window.clearInterval(id); setT(texto); }
-    }, 34);
-    return () => window.clearInterval(id);
-  }, [texto]);
-  return t;
+  return texto;
 }
 
 /** Abas com a pílula que estica: a borda da frente corre rápido e a de trás vem depois (o slidePill do vídeo). */

@@ -1,10 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MessageCircle, Lock, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useSession } from '../account';
 import { accountsEnabled } from '../supabase';
 import { fetchPainel, getName, painelToken, rememberAfterLogin, setName } from '../painel';
-import { waLink } from '../whatsapp';
 import { track } from '../analytics';
 import { CHECKOUT_ANUAL, CHECKOUT_MENSAL, PRECO_ANUAL, PRECO_MENSAL } from '../config';
 
@@ -82,29 +81,13 @@ function LoginWall({ what, onGo }: { what: string; onGo: () => void }) {
         <a className="btn-primary btn-shine" href={CHECKOUT_MENSAL} target="_blank" rel="noopener noreferrer">Assinar mensal · R$ {PRECO_MENSAL}/mês</a>
         <a className="btn-primary btn-shine" href={CHECKOUT_ANUAL} target="_blank" rel="noopener noreferrer">Assinar anual · R$ {PRECO_ANUAL}/ano</a>
       </div>
-      <h2 className="login-sub">Já pagou? Entre com o WhatsApp da compra</h2>
-      <ol className="login-steps">
-        <li><b>Toque no botão abaixo.</b> A conversa com o Grana Séria abre com a mensagem pronta.</li>
-        <li><b>Envie do mesmo número que você usou na compra.</b> A gente confere o pagamento e responde com o seu link de acesso.</li>
-        <li><b>Toque no link.</b> O app abre já com a sua conta, sem senha.</li>
-      </ol>
-      <a
-        className="btn-outline login-cta"
-        href={waLink('Quero entrar no site')}
-        onClick={() => {
-          onGo();
-          track('login_whatsapp_clique');
-        }}
-      >
-        <MessageCircle size={17} /> Já paguei: entrar com WhatsApp
-      </a>
-      <p className="field-hint" style={{ marginTop: 10 }}><Lock size={13} /> Sem pagamento confirmado, o WhatsApp não envia o link e o app não abre.</p>
+      <h2 className="login-sub">Já é assinante?</h2>
       {accountsEnabled && (
-        <p className="field-hint" style={{ marginTop: 12 }}>
-          Pagou com e-mail? <Link to="/conta" onClick={onGo}>Entrar com o e-mail da compra</Link>
-        </p>
+        <Link to="/conta" onClick={onGo} className="btn-outline login-cta">Entrar com o e-mail da compra</Link>
       )}
-      <p className="field-hint login-safe"><Lock size={13} /> O link é só seu. Pra desconectar, mande <b>sair do painel</b> no WhatsApp.</p>
+      <p className="field-hint" style={{ marginTop: 12 }}>
+        Assinou com o WhatsApp? O seu link de acesso chega na conversa com o Grana Séria assim que o pagamento é confirmado.
+      </p>
     </div>
   );
 }

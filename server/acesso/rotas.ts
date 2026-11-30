@@ -8,6 +8,9 @@ import { assinarConvite, convidarProximos, conviteValido, entrarNaFila, gravarAc
 import { interpretarAviso } from './cakto.js';
 import { acessoLigado, decidirPara } from './portao.js';
 import { quemE } from './quem.js';
+import { createEntryLink } from '../whatsapp/hubdb.js';
+import { sendText } from '../whatsapp/meta.js';
+import { SITE_URL } from '../whatsapp/site.js';
 import { caktoAutorizado, eventoRepetido, idDoEvento, tabelaDeEventoAusente } from './webhook.js';
 import { accountsConfigured } from '../account/db.js';
 import { mesmoSegredo } from '../segredo.js';
@@ -143,7 +146,20 @@ export async function rotaCakto(request: Request): Promise<Response> {
     console.error('cakto: erro ao gravar', resumoErro(e));
     return Response.json({ error: 'Não consegui gravar.' }, { status: 500 }); // a Cakto tenta de novo
   }
+  // pagamento aprovado: o acesso já vai para o WhatsApp do comprador, sem ele precisar pedir
+  if (av.aprovado && av.fone) await enviarAcesso(av.fone);
   return ok();
+}
+
+/** Manda o link de entrada para quem acabou de pagar. Se a Meta não deixar (fora da janela de 24h), fica no log:
+    a página de obrigado explica como pedir o link. Nunca derruba o aviso de pagamento. */
+async function enviarAcesso(fone: string): Promise<void> {
+  try {
+    const token = await createEntryLink(fone);
+    await sendText(fone, `✅ *Pagamento confirmado!* Bem-vindo ao Grana Séria.\n\nToque para abrir o seu app (o link é só seu):\n${SITE_URL}/painel?t=${token}&entrada=1\n\nO link vale por 30 minutos. Se vencer, é só mandar *entrar* aqui.`);
+  } catch (e) {
+    console.warn('cakto: não consegui mandar o acesso no WhatsApp', resumoErro(e));
+  }
 }
 
 const jsonAcesso = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });

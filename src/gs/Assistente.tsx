@@ -605,6 +605,10 @@ function Mascote({ oculto, onAbrir }: { oculto: boolean; onAbrir: () => void }) 
     ir(c.x, c.y);
   };
 
+  // no painel (Início) o Midas já está na barra "Pergunte ao Midas": o boneco solto só cobria os números.
+  // Ele volta se um passeio guiado estiver rodando.
+  if ((pathname === '/inicio' || pathname === '/') && tour === null) return null;
+
   return (
     <>
     {foco && !min && !oculto && !pausado && (

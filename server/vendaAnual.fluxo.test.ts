@@ -137,6 +137,10 @@ describe('venda do plano anual, de ponta a ponta', () => {
     const dias = (Date.parse(String(a.valido_ate)) - Date.now()) / 86_400_000;
     expect(dias).toBeGreaterThan(365);
     expect(dias).toBeLessThan(373);
+    // e o acesso já vai sozinho para o WhatsApp do comprador
+    const aviso = enviados.find((e) => e.to === '5567998765432')?.corpo ?? '';
+    expect(aviso).toContain('Pagamento confirmado');
+    expect(tokenDoLink(aviso)).toBeTruthy();
   });
 
   it('4. o mesmo aviso repetido pela Cakto não duplica nada', async () => {

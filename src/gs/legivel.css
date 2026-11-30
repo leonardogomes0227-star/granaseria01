@@ -19,3 +19,10 @@ html.gs-app body .rv-area .pu-kpi small:first-of-type, html.gs-app body .rv-ferr
 html.gs-app body .gs-abas a span { font-size: 12px !important; }
 /* rótulos dos cartões de números: frase normal (sem caixa alta espaçada), quebra em duas linhas em vez de cortar */
 html.gs-app body :is(.rv-area, .rv-ferr-painel, .pu-kpis) .pu-kpi small:first-of-type { text-transform: none !important; letter-spacing: 0 !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.25 !important; }
+
+/* Topo do painel no celular: texto em cima, botões numa linha embaixo (antes ficavam espremidos ao lado) */
+@media (max-width: 640px) {
+  html.gs-app body .pv-ph { flex-direction: column; align-items: stretch; gap: 12px; }
+  html.gs-app body .pv-ph .pv-acoes { justify-content: flex-start; }
+  html.gs-app body .pv-ph p { font-size: 14px; }
+}
