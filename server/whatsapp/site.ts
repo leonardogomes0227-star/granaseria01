@@ -8,15 +8,16 @@ import { buttons, txt } from './hubcore.js';
 // Fixo de propósito: a variável SITE_URL da Vercel já mandou link com domínio errado. O site é este.
 export const SITE_URL = 'https://granaseria.com.br';
 
-type SiteKey = 'diag' | 'painel' | 'plano' | 'dividas' | 'emprestimo' | 'meta' | 'longo' | 'extra' | 'vazamentos' | 'direitos' | 'fatura' | 'compra' | 'checkin' | 'selos' | 'frase';
+type SiteKey = 'diag' | 'painel' | 'plano' | 'dividas' | 'investir' | 'emprestimo' | 'meta' | 'longo' | 'extra' | 'vazamentos' | 'direitos' | 'fatura' | 'compra' | 'checkin' | 'selos' | 'frase';
 
 const TOOLS: Record<SiteKey, { title: string; path: string; why: string }> = {
   diag: { title: 'Diagnóstico', path: '/diagnostico', why: 'umas perguntas rápidas e você recebe sua nota e um plano com valores e datas' },
   painel: { title: 'Meu app', path: '/', why: 'quanto você pode gastar hoje e o seu próximo passo' },
   plano: { title: 'Seu plano', path: '/plano', why: 'o que fazer este mês, com valores e datas' },
-  dividas: { title: 'Sair das dívidas', path: '/ferramentas/quitar-dividas', why: 'a ordem certa pra pagar suas dívidas e quando você fica livre' },
+  dividas: { title: 'Sair das dívidas', path: '/plano/dividas', why: 'a ordem certa pra pagar suas dívidas e o dia em que você fica livre' },
+  investir: { title: 'Investir', path: '/investir', why: 'por onde começar, em passos, com dados reais do mercado (depois da reserva e sem dívida cara)' },
   emprestimo: { title: 'Comparar empréstimos', path: '/ferramentas/comparador-de-emprestimo', why: 'qual proposta sai mais barata no total' },
-  meta: { title: 'Juntar pra um objetivo', path: '/ferramentas/calculadora-de-meta', why: 'quanto guardar por mês pra chegar no valor que você quer' },
+  meta: { title: 'Guardar dinheiro', path: '/guardar', why: 'a sua reserva e as suas metas: quanto guardar por mês e quando chega lá' },
   longo: { title: 'Simulador de longo prazo', path: '/ferramentas/simulador-longo-prazo', why: 'quanto o que você guarda vira com os anos' },
   extra: { title: 'Usar bem o 13º e extras', path: '/ferramentas/decimo-terceiro', why: 'onde colocar cada real do 13º, da restituição ou de um extra' },
   vazamentos: { title: 'Cortar gastos escondidos', path: '/ferramentas/caca-vazamentos', why: 'assinaturas, tarifas e seguros que comem seu dinheiro sem você ver, com a mensagem pronta pra cancelar' },
@@ -62,7 +63,8 @@ const TO_SITE: [RegExp, SiteKey | 'all'][] = [
   [/^(menu:13o|goal:extra|13o|13 salario|decimo terceiro|dinheiro extra|restituicao( do ir)?|extra)$/, 'extra'],
   [/^(menu:vazamentos|goal:sobra|vazamentos?|caca vazamentos?|cacar vazamentos?|assinaturas|tarifas|dinheiro perdido|dinheiro que sobra)$/, 'vazamentos'],
   [/^(menu:direitos|goal:direitos|dir:\S+|direitos?|meus direitos|seus direitos|renegociar|renegociacao|negociar|negociar divida|como renegociar|mensagem pronta)$/, 'direitos'],
-  [/^(calc:meta|job:guardar|goal:guardar|meta|minha meta|calculadora de meta|juntar dinheiro|guardar dinheiro|poupar|quanto guardar)$/, 'meta'],
+  [/^(calc:meta|job:guardar|goal:guardar|meta|minha meta|minhas metas|calculadora de meta|juntar dinheiro|guardar dinheiro|quero guardar dinheiro|quero juntar dinheiro|poupar|quanto guardar|reserva|reserva de emergencia|minha reserva|economizar|quero economizar|me ajuda a economizar)$/, 'meta'],
+  [/^(investir|quero investir|investimentos?|onde investir|como investir|aplicar (o )?dinheiro|renda fixa|tesouro direto|cdb|bitcoin|acoes)$/, 'investir'],
   [/^(calc:longo|longo prazo|simulador|aposentadoria|simulador de longo prazo)$/, 'longo'],
   [/^(calc:emprestimo|goal:emprestimo|emprestimo|comparar emprestimos?|financiamento)$/, 'emprestimo'],
   [/^(calc:compra|goal:comprar|(vale a pena|vale comprar|posso comprar|devo comprar)\b.*)$/, 'compra'],
@@ -75,7 +77,7 @@ const TO_SITE: [RegExp, SiteKey | 'all'][] = [
   [/^(mais:frase|frase:\d+|frase|frase do dia)$/, 'frase'],
   [/^(menu:fatura|fatura|ler fatura|ler minha fatura|leitor de fatura)$/, 'fatura'],
   [
-    /^(menu:tudo|menu:calc|menu:mais|job:(?!anotar)\S+|goal:(?!gastos)\S+|site:todas|ferramentas|mais ferramentas|todas as opcoes|todas as ferramentas|calculadoras?|calcular|site|no site|objetivos?|meus? objetivos?|o que voce faz|o que voce pode fazer)$/,
+    /^(menu:tudo|menu:calc|menu:mais|job:(?!anotar)\S+|goal:(?!gastos)\S+|site:todas|ferramentas|mais ferramentas|todas as opcoes|todas as ferramentas|calculadoras?|calcular|site|no site|objetivos?|meus? objetivos?)$/,
     'all',
   ],
 ];

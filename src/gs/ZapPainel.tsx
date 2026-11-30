@@ -9,15 +9,15 @@ import { ConectarWhatsApp } from './ConectarWhatsApp';
 /* ---------- WhatsApp no painel: conectar com um toque e frases prontas, para quem prefere falar a digitar no app ---------- */
 
 const FRASES: { rotulo: string; texto: string }[] = [
-  { rotulo: 'Anotar um gasto', texto: 'gastei 35 no mercado no pix' },
+  { rotulo: 'Como anotar um gasto', texto: 'como anotar um gasto' },
   { rotulo: 'Quanto posso gastar?', texto: 'quanto posso gastar hoje' },
   { rotulo: 'Posso comprar?', texto: 'posso comprar um tênis de 300' },
   { rotulo: 'Ver meu mês', texto: 'mês' },
   { rotulo: 'Contas a pagar', texto: 'contas' },
   { rotulo: 'Meu saldo', texto: 'saldo' },
   { rotulo: 'Gastos de hoje', texto: 'hoje' },
-  { rotulo: 'Anotar um salário', texto: 'recebi 2500 de salário' },
-  { rotulo: 'Apagar o último', texto: 'apagar' },
+  { rotulo: 'Como anotar uma entrada', texto: 'como anotar uma entrada' },
+  { rotulo: 'Últimos anotados', texto: 'últimos' },
 ];
 
 export function ZapPainel() {

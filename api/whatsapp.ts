@@ -11,7 +11,7 @@ import { insertExpense, listExpensesSince, deleteLastExpense, updateLastExpense,
 import { startOfMonthBRT } from '../server/whatsapp/bot.js';
 import { diagnosisFrom, firstName } from '../server/whatsapp/hubcore.js';
 import { askClaude, smartConfigured } from '../server/whatsapp/smart.js';
-import { hubStep, wantsNextStep, wantsBalance, wantsHistory, welcomeFromSite, isGreeting, isLiveFlow, SITE_CODE, type History } from '../server/whatsapp/hub.js';
+import { simpleMenu, hubStep, wantsNextStep, wantsBalance, wantsHistory, welcomeFromSite, isGreeting, isLiveFlow, SITE_CODE, type History } from '../server/whatsapp/hub.js';
 import { PLAN_BUTTON_TEXT } from '../server/whatsapp/coach.js';
 import { GASTOS_BUTTON_TEXT } from '../server/whatsapp/hubcore.js';
 import { loadShortcuts } from '../server/whatsapp/shortcuts.js';
@@ -24,6 +24,7 @@ import { analyzeFatura, MAX_BASE64, MEDIA_TYPES, type FaturaResult, type MediaTy
 import { siteLink, siteNoticeText, SITE_URL } from '../server/whatsapp/site.js';
 import { parsePlanCommand, runPlanCommand, PLAN_HELP } from '../server/whatsapp/planbot.js';
 import { parseMessage } from '../server/whatsapp/parse.js';
+import { intencao } from '../server/whatsapp/intencoes.js';
 import { comandoApp, linhaPodeHoje, paraEntradas, podeComprar, podeGastar, rodarApp } from '../server/whatsapp/appbot.js';
 import { resetIfOld } from '../src/reset.js';
 import { limparMesesFuturos } from '../src/lib/mesesFuturos.js';
@@ -266,6 +267,14 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
     return text('Pronto, desconectei o painel de todos os navegadores. 🔒 Pra conectar de novo, mande *painel*.');
   }
 
+  // frases do dia a dia que antes caíam no "Não entendi" (anotar, planos, começar, cancelar, falar com a equipe)
+  const quer = intencao(incoming);
+  if (quer) {
+    if (!(await markProcessed(msg.id))) return null;
+    emSegundoPlano(trackEvent(phone, quer.evento ?? 'intencao', quer.nota));
+    return quer.out;
+  }
+
   // veio do site com "Código: GS-XXXXXX": importa o diagnóstico pro número, sem cadastro
   const siteCode = incoming.match(SITE_CODE)?.[1]?.toUpperCase();
   if (siteCode) {
@@ -360,6 +369,10 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
   if (user && parseMessage(incoming).kind === 'help') return text(HELP_TEXT + '\n' + PLAN_HELP);
 
   const answer = await handleText({ id: msg.id, phone, text: incoming }, botDeps(phone, hub?.profile ?? user?.state ?? {}));
+  // não entendeu: em vez de só "não entendi", mostra o menu com as opções para tocar (nunca uma resposta vazia)
+  if (answer && answer.startsWith('Não entendi. 🤔 Me mande assim')) {
+    return [{ kind: 'text', text: 'Não entendi bem. 🤔 Pode escrever do seu jeito, por exemplo *mercado 35*, *quanto posso gastar hoje* ou *contas*. Ou escolha uma opção:' }, ...simpleMenu(msg.profileName)];
+  }
   return answer ? text(answer) : null;
 }
 

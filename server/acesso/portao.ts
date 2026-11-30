@@ -48,9 +48,13 @@ export async function primeiroUso(fone: string): Promise<string | null> {
 }
 
 /** Números postos à mão em ALLOWED_NUMBERS (o dono, testes): entram sempre, no app e no WhatsApp. */
+/** O número do dono: entra sempre, mesmo sem ALLOWED_NUMBERS configurado na Vercel. */
+export const DONOS = ['5567996388108'];
 export const naListaDoDono = (fone: string | null) => {
   const f = foneCanonico(fone);
-  return Boolean(f) && (process.env.ALLOWED_NUMBERS ?? '').split(',').map((n) => foneCanonico(n.trim())).filter(Boolean).includes(f);
+  if (!f) return false;
+  if (DONOS.includes(f)) return true;
+  return (process.env.ALLOWED_NUMBERS ?? '').split(',').map((n) => foneCanonico(n.trim())).filter(Boolean).includes(f);
 };
 
 export async function decidirPara(eu: { phone: string | null; email: string | null; criadoEm: string | null }): Promise<Decisao> {
