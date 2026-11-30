@@ -66,7 +66,7 @@ const FAQ: [string, string][] = [
   ['O app pede a senha do meu banco?', 'Nunca. Você digita os valores à mão ou manda por mensagem. Nenhuma conta bancária é conectada.'],
   ['Onde ficam os meus dados?', 'No seu aparelho. Ao entrar com WhatsApp ou e-mail, uma cópia fica guardada na sua conta para você ver em outro aparelho. Só você acessa.'],
   ['Como funciona o pagamento?', `Acesso completo por ${brl0(PRECO_MENSAL)} por mês ou ${brl0(PRECO_ANUAL)} por ano. Cancelar é simples e você não perde o que registrou.`],
-  ['Como recebo o acesso depois de pagar?', 'Em poucos minutos. Depois do pagamento, toque em “Receber meu acesso no WhatsApp” e mande a mensagem pronta do mesmo número que você colocou na compra. A resposta traz o seu link pessoal, que abre o app sem senha. Prefere e-mail? Entre com o e-mail da compra.'],
+  ['Como recebo o acesso depois de pagar?', 'Em poucos minutos. Depois do pagamento, toque em “Entrar com o e-mail da compra” e use o mesmo e-mail que você colocou ao pagar: mandamos um link, sem senha. O link também pode chegar no WhatsApp do número da compra.'],
   ['E se eu não gostar?', 'Você tem 7 dias de garantia: é só pedir o reembolso. E pode cancelar a assinatura quando quiser, sem perder o que registrou.'],
   ['Vou ter muito trabalho para anotar tudo?', 'Não. Pelo WhatsApp você manda “mercado 35” e pronto, leva uns 5 segundos. O que você anota lá aparece no app, e o contrário também.'],
   ['Quanto tempo leva para começar?', 'Cerca de 2 minutos: você informa quanto ganha por mês e já vê quanto pode gastar por dia.'],
@@ -536,7 +536,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           <h3>Como você começa</h3>
           <ol>
             <li><b>1</b><span><strong>Escolha o plano e pague</strong>no Pix ou no cartão, com o seu WhatsApp.</span></li>
-            <li><b>2</b><span><strong>Receba o acesso no WhatsApp</strong>em poucos minutos, com o seu link pessoal. Sem senha.</span></li>
+            <li><b>2</b><span><strong>Entre com o e-mail da compra</strong>e receba o link de acesso, sem senha. Ele também chega no seu WhatsApp.</span></li>
             <li><b>3</b><span><strong>Diga quanto você ganha</strong>e veja na hora quanto pode gastar hoje.</span></li>
           </ol>
         </Revela>
