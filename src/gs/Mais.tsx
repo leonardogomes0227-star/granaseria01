@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, LayoutGrid, Search, ShieldCheck, UserRound } from 'lucide-react';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
-import { FERRAMENTAS, type Ferramenta, type StatusFerramenta } from './registroFerramentas';
+import { FERRAMENTAS_VISIVEIS, type Ferramenta, type StatusFerramenta } from './registroFerramentas';
 import { ICONES } from './base';
 import { abrirResolver } from './Resolver';
 import { getName } from '../painel';
@@ -63,26 +63,20 @@ function Linha({ item, classe = 'ms-linha' }: { item: ItemMais; classe?: string 
   );
 }
 
-/** As que resolvem quase tudo no dia a dia. As outras ficam recolhidas em "Ver todas". */
-const ESSENCIAIS = ['contas', 'dividas', 'lancamentos', 'reserva', 'comprar', 'cartao', 'cortar', 'investir'];
-
 export function Mais() {
   const e = useEstado();
   const hoje = useHoje();
   const nome = e.config.nome || getName() || '';
   const [filtro, setFiltro] = useState<GrupoMais | 'tudo'>('tudo');
-  const [todas, setTodas] = useState(false);
   const grupos = useMemo(
     () => GRUPOS_MAIS.map((g) => ({
       ...g,
-      itens: ordenar(g.id, FERRAMENTAS.filter((f) => grupoDaFerramenta(f.id) === g.id)).map((f) => ({ f, st: f.status(e, hoje), cont: f.continuar?.(e, hoje) ?? null })),
+      itens: ordenar(g.id, FERRAMENTAS_VISIVEIS.filter((f) => grupoDaFerramenta(f.id) === g.id)).map((f) => ({ f, st: f.status(e, hoje), cont: f.continuar?.(e, hoje) ?? null })),
     })),
     [e, hoje],
   );
   const urgentes = grupos.flatMap((g) => g.itens).filter((i) => i.st.tom === 'perigo' || i.st.tom === 'aviso').slice(0, 3);
   const visiveis = filtro === 'tudo' ? grupos : grupos.filter((g) => g.id === filtro);
-  const simples = filtro === 'tudo' && !todas;
-  const essenciais = ESSENCIAIS.map((id) => grupos.flatMap((g) => g.itens).find((i) => i.f.id === id)).filter((i): i is NonNullable<typeof i> => Boolean(i));
   // só no aparelho em que o dono já entrou no painel (a senha continua sendo pedida lá)
   const dono = (() => { try { return localStorage.getItem('gs-dono') === '1'; } catch { return false; } })();
   return (
@@ -116,18 +110,7 @@ export function Mais() {
         </section>
       )}
 
-      {simples && (
-        <section className="ms-grupo" aria-labelledby="ms-essenciais">
-          <h2 id="ms-essenciais">Mais usadas</h2>
-          <p>As {essenciais.length} que resolvem quase tudo no dia a dia.</p>
-          <div className="ms-lista" role="list">
-            {essenciais.map((item) => <Linha key={item.f.id} item={item} />)}
-          </div>
-          <button type="button" className="ms-todas" onClick={() => setTodas(true)}>Ver todas as {FERRAMENTAS.length} ferramentas</button>
-        </section>
-      )}
-
-      {!simples && visiveis.map((g) => (
+      {visiveis.map((g) => (
         <section key={g.id} className="ms-grupo" aria-labelledby={`ms-${g.id}`}>
           <h2 id={`ms-${g.id}`}>{g.titulo}</h2>
           <p>{g.sub}</p>

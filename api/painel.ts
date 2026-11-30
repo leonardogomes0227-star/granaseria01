@@ -3,6 +3,7 @@
 // estado que o bot usa) e os gastos e entradas do mês. O que a pessoa muda no site volta por aqui (PUT).
 
 import { barrarFone } from '../server/acesso/portao.js';
+import { avisarDoPainel } from '../server/avisosPainel.js';
 import { phoneFromWebLink, getProfileWithDate, saveProfile, trackEvent, eraseWhatsAppData, clearWhatsAppData, HANDOFF_KEYS, sessaoDuravel, bumpUsage } from '../server/whatsapp/hubdb.js';
 import { listExpensesSince, listIncomesSince } from '../server/whatsapp/db.js';
 import { startOfMonthBRT } from '../server/whatsapp/bot.js';
@@ -137,6 +138,8 @@ export async function PUT(request: Request): Promise<Response> {
   // proteção: um estado em branco não apaga um com dados, e o anterior fica guardado como cópia de segurança
   const protegido = protegerEstado(state, next, new Date(), body.permitirReducao === true);
   await (userId ? saveState(userId, protegido) : saveProfile(phone, protegido));
+  // o WhatsApp também sabe: pagou uma conta ou quitou uma dívida no app → aviso curto (só dentro da janela da Meta)
+  if (!stale) await avisarDoPainel(phone, state, protegido);
   // mantido: o servidor não aceitou trocar os dados por um estado bem menor; o aparelho busca o da conta em vez de insistir
   return json({ updatedAt: new Date().toISOString(), mantido: foiMantido(state, next, protegido) });
 }

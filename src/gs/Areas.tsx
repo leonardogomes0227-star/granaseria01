@@ -16,7 +16,7 @@ import { prioridades } from './prioridades';
 import { gastosPorCategoria, matrizCategorias, patrimonioPorMes, serieMensal } from './evolucaoLogica';
 import { passosDoMes, type OrigemPasso, type Passo } from './passos';
 import { calcularCaminho, fraseDoMarco } from './caminho';
-import { FERRAMENTAS, GRUPOS, NOME_AREA, gradeDaArea, urgentesDaArea, type Area } from './registroFerramentas';
+import { FERRAMENTAS, FERRAMENTAS_VISIVEIS, GRUPOS, NOME_AREA, gradeDaArea, urgentesDaArea, type Area } from './registroFerramentas';
 import { BotaoDoPasso, useExecutarPasso } from './PassosUI';
 import { ferramentasLiberadas, indicacoes, resumoDoPlano } from './planoPessoal';
 import { liberarFerramenta } from './acoes';
@@ -82,7 +82,7 @@ export function AtalhoFerramentas({ area }: { area: Area }) {
   const e = useEstado();
   const hoje = useHoje();
   const lib = ferramentasLiberadas(e, hoje);
-  const n = FERRAMENTAS.filter((f) => f.area === area && lib.has(f.id)).length;
+  const n = FERRAMENTAS_VISIVEIS.filter((f) => f.area === area && lib.has(f.id)).length;
   return n ? <a href="#ferramentas" className="cm-link" onClick={(ev) => { ev.preventDefault(); document.getElementById('ferramentas')?.scrollIntoView({ behavior: 'smooth' }); }}>{n === 1 ? 'Sua ferramenta' : `Suas ${n} ferramentas`} de {NOME_AREA[area]} <ChevronRight size={16} aria-hidden="true" /></a> : null;
 }
 
@@ -92,7 +92,7 @@ export function AtalhosDasAreas() {
   const hoje = useHoje();
   const lib = useMemo(() => ferramentasLiberadas(e, hoje), [e, hoje]);
   const ind = useMemo(() => indicacoes(e, hoje)[0], [e, hoje]);
-  const minhas = FERRAMENTAS.filter((f) => lib.has(f.id) && f.area !== 'perfil' && f.id !== 'coach' && f.area !== 'caminho').map((f) => ({ ...f, st: f.status(e, hoje) })).sort((a, b) => (a.st.tom === 'perigo' ? -1 : 0) - (b.st.tom === 'perigo' ? -1 : 0));
+  const minhas = FERRAMENTAS_VISIVEIS.filter((f) => lib.has(f.id) && f.area !== 'perfil' && f.id !== 'coach' && f.area !== 'caminho').map((f) => ({ ...f, st: f.status(e, hoje) })).sort((a, b) => (a.st.tom === 'perigo' ? -1 : 0) - (b.st.tom === 'perigo' ? -1 : 0));
   const fi = ind ? FERRAMENTAS.find((f) => f.id === ind.ferramentaId) : null;
   const [todas, setTodas] = useState(false);
   return (
@@ -112,7 +112,7 @@ export function AtalhosDasAreas() {
       <ToolGrid>{(todas ? minhas : minhas.slice(0, 6)).map((f) => <ToolTile key={f.id} icone={f.icone} titulo={f.titulo} resolve={f.resolve} status={f.st.texto} tom={f.st.tom} rota={f.rota} />)}</ToolGrid>
       <div className="gs-acoes">
         {minhas.length > 6 && <button type="button" className="cm-link" onClick={() => setTodas(!todas)}>{todas ? 'Mostrar menos' : `Ver as ${minhas.length} do seu plano`}</button>}
-        <Link to="/ferramentas" className="cm-link">Todas as {FERRAMENTAS.length} do app <ChevronRight size={16} aria-hidden="true" /></Link>
+        <Link to="/ferramentas" className="cm-link">Todas as {FERRAMENTAS_VISIVEIS.length} do app <ChevronRight size={16} aria-hidden="true" /></Link>
       </div>
     </section>
   );
@@ -390,8 +390,8 @@ export function TodasFerramentas() {
       <h1 className="gs-titulo">Ferramentas</h1>
       <p className="gs-sub">Tudo o que o app faz. Toque na que resolve o que você precisa.</p>
       <FaixaKpis itens={[
-        { rotulo: 'Ferramentas', valor: FERRAMENTAS.length, formato: 'int', icone: Blocks, nota: 'no app inteiro' },
-        { rotulo: 'Liberadas pra você', valor: FERRAMENTAS.filter((f) => lib.has(f.id)).length, formato: 'int', icone: Flag, tom: 'ok', nota: 'pelo seu plano' },
+        { rotulo: 'Ferramentas', valor: FERRAMENTAS_VISIVEIS.length, formato: 'int', icone: Blocks, nota: 'no app inteiro' },
+        { rotulo: 'Liberadas pra você', valor: FERRAMENTAS_VISIVEIS.filter((f) => lib.has(f.id)).length, formato: 'int', icone: Flag, tom: 'ok', nota: 'pelo seu plano' },
         { rotulo: 'Pedindo atenção', valor: urgentes, formato: 'int', icone: TriangleAlert, tom: urgentes ? 'aviso' : 'ok', nota: urgentes ? 'tem coisa para resolver' : 'nada urgente' },
         { rotulo: 'Áreas', valor: areas.length, formato: 'int', icone: NotebookPen, nota: 'Contas, Gastos, Guardar…' },
       ]} />
@@ -452,7 +452,13 @@ function PerfilNumeros() {
 }
 
 /* ---------- Perfil: seus dados, avisos, WhatsApp, planos, instalar, guias, sobre ---------- */
+const LETRA_GRANDE = 'gs-letra-grande';
+const lerGrande = () => { try { return localStorage.getItem(LETRA_GRANDE) === '1'; } catch { return false; } };
+/** Letra grande: guarda no aparelho e liga a classe no <html> (o CSS faz o resto). */
+export function aplicarLetraGrande() { document.documentElement.classList.toggle('gs-grande', lerGrande()); }
+
 export function Perfil() {
+  const [grande, setGrande] = useState(lerGrande);
   const e = useEstado();
   const sons = useSonsLigados();
   const nome = e.config.nome || getName() || 'Você';
@@ -479,6 +485,10 @@ export function Perfil() {
       <SaudeFinanceira />
 
       <GradeFerramentas area="perfil" />
+
+      <h2 className="cm-h2">Letra grande</h2>
+      <Segmented rotulo="Tamanho da letra" valor={grande ? 'on' : 'off'} onChange={(id) => { const l = id === 'on'; try { localStorage.setItem(LETRA_GRANDE, l ? '1' : '0'); } catch { /* sem armazenamento */ } setGrande(l); aplicarLetraGrande(); }}
+        opcoes={[{ id: 'off', nome: 'Normal' }, { id: 'on', nome: 'Letra grande' }]} />
 
       <h2 className="cm-h2">Sons</h2>
       <Segmented rotulo="Sons da interface" valor={sons ? 'on' : 'off'} onChange={(id) => { const ligar = id === 'on'; definirSons(ligar); if (ligar) tocar('sucesso'); }} opcoes={[{ id: 'on', nome: 'Ligados' }, { id: 'off', nome: 'Silêncio' }]} />

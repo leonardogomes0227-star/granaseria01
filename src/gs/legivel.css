@@ -100,3 +100,25 @@ html body .as-orb-btn.tem-aviso::after, html body .as-orb-btn::after, html body 
 html.gs-app body .rv-seq { margin: 0 0 6px; font-size: 14px; line-height: 1.4; color: #6b5420; }
 html.gs-app body .rv-seq.ok { color: #246B45; font-weight: 600; }
 html.gs-app body .ms-todas { display: block; width: 100%; min-height: 48px; margin-top: 12px; border-radius: 14px; border: 1.5px dashed rgba(185, 138, 45, .6); background: transparent; color: #8A6418; font: 600 15px 'Inter', sans-serif; cursor: pointer; }
+
+/* ---- início simples: contas a pagar, últimos gastos, juros, funil recolhido ---- */
+html.gs-app body .rv-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+html.gs-app body .rv-lista li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 0; border-bottom: 1px solid rgba(120, 96, 50, .14); }
+html.gs-app body .rv-lista li:last-child { border-bottom: 0; }
+html.gs-app body .rv-lista li > span { flex: 1; min-width: 0; display: grid; }
+html.gs-app body .rv-lista b { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.gs-app body .rv-lista small { font-size: 13px; opacity: .75; }
+html.gs-app body .rv-lista em { font-style: normal; font-weight: 700; font-size: 16px; white-space: nowrap; }
+html.gs-app body .rv-lista button { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid rgba(185, 138, 45, .6); background: transparent; color: #8A6418; font: 600 14px 'Inter', sans-serif; cursor: pointer; }
+html.gs-app body .rv-agora h2 { font-size: 18px; margin: 0; }
+html.gs-app body .rv-juros b { display: block; font-size: 26px; margin: 4px 0; }
+html.gs-app body .rv-juros small { font-size: 14px; }
+html.gs-app body .rv-funil-det { margin-top: 12px; }
+html.gs-app body .rv-funil-det > summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font: 600 15px 'Inter', sans-serif; color: #8A6418; }
+
+/* ---- letra grande (Perfil → modo simples) ---- */
+html.gs-grande body { font-size: 18px; }
+html.gs-grande body .rv-lista b, html.gs-grande body .rv-lista em { font-size: 19px; }
+html.gs-grande body .rv-lista small { font-size: 15px; }
+html.gs-grande body button, html.gs-grande body a { min-height: 48px; }
+html.gs-grande body .rv-hoje-v { font-size: 52px; }

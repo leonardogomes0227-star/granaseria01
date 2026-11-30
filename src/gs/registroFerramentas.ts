@@ -122,7 +122,10 @@ export const FERRAMENTAS: Ferramenta[] = [
 ];
 
 export const ferramenta = (id: string) => FERRAMENTAS.find((f) => f.id === id);
-export const ferramentasDaArea = (area: Area) => FERRAMENTAS.filter((f) => f.area === area);
+/** As que aparecem nos menus. As outras continuam funcionando (por link e pelo Midas): só saem da lista, para ficar simples. */
+const NOS_MENUS = new Set(['contas', 'atrasos', 'dividas', 'cartao', 'emprestimos', 'fatura', 'lancamentos', 'orcamento', 'cortar', 'comprar', 'relatorios', 'reserva', 'metas', 'investir', 'coach', 'dados', 'assistentes', 'whatsapp']);
+export const FERRAMENTAS_VISIVEIS = FERRAMENTAS.filter((f) => NOS_MENUS.has(f.id));
+export const ferramentasDaArea = (area: Area) => FERRAMENTAS_VISIVEIS.filter((f) => f.area === area);
 
 const PESO: Record<TomStatus, number> = { perigo: 0, aviso: 1, '': 2, ok: 3 };
 /** A grade de uma área: por grupo, com o que está em vermelho no topo de cada grupo. */

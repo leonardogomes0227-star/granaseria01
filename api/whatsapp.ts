@@ -26,6 +26,7 @@ import { parsePlanCommand, runPlanCommand, PLAN_HELP } from '../server/whatsapp/
 import { parseMessage } from '../server/whatsapp/parse.js';
 import { intencao, semSaudacao } from '../server/whatsapp/intencoes.js';
 import { FLAG_BOMDIA } from '../server/bomDia.js';
+import { FLAG_SEM_AVISOS } from '../server/avisosPainel.js';
 import { comandoApp, linhaPodeHoje, paraEntradas, podeComprar, podeGastar, rodarApp } from '../server/whatsapp/appbot.js';
 import { resetIfOld } from '../src/reset.js';
 import { limparMesesFuturos } from '../src/lib/mesesFuturos.js';
@@ -276,6 +277,14 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
     if (!(await markProcessed(msg.id))) return null;
     await setFlag(phone, FLAG_BOMDIA, ligarDiario);
     return text(ligarDiario ? '☀️ Combinado! Toda manhã, às 8h, eu te mando quanto você pode gastar hoje e as contas que vencem. Para parar: *parar resumo diário*.' : 'Pronto, parei o resumo diário. Para voltar: *resumo diário*.');
+  }
+
+  // "parar avisos" / "ligar avisos": os avisos do que acontece no painel (conta paga, dívida quitada)
+  if (/^(parar|desligar|pausar) (os )?avisos$/.test(pedidoDiario) || /^(ligar|ativar|voltar) (os )?avisos$/.test(pedidoDiario)) {
+    if (!(await markProcessed(msg.id))) return null;
+    const ligar = /^(ligar|ativar|voltar)/.test(pedidoDiario);
+    await setFlag(phone, FLAG_SEM_AVISOS, !ligar);
+    return text(ligar ? '🔔 Avisos ligados: quando você pagar uma conta ou quitar uma dívida no app, eu te aviso aqui.' : '🔕 Avisos desligados. Para voltar: *ligar avisos*.');
   }
 
   // frases do dia a dia que antes caíam no "Não entendi" (anotar, planos, começar, cancelar, falar com a equipe)

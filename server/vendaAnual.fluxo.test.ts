@@ -252,4 +252,27 @@ describe('venda do plano anual, de ponta a ponta', () => {
     // parar desliga
     expect(await zap(COMPRADOR_META, 'parar resumo diário')).toContain('parei o resumo diário');
   });
+
+  it('17. conta paga no painel vira aviso no WhatsApp (dentro da janela de 24h), e "parar avisos" desliga', async () => {
+    const { PUT } = await import('../api/painel');
+    const { RESET_ID, RESET_KEY } = await import('../src/reset');
+    const app = (pag: Record<string, unknown>) => JSON.stringify({ schemaVersion: 99, config: { renda: 4000, onboardingFeito: true }, gastosFixos: [{ id: 'f1', nome: 'Aluguel', valor: 1200, diaVencimento: 5, categoria: 'Casa', pagamentos: pag, criadaEm: '2026-11-01' }], dividas: [] });
+    const fone = '5567998765432';
+    const perfil = (banco.wa_profiles ??= []).find((r) => r.phone === fone);
+    if (perfil) perfil.state = { ...(perfil.state as object), 'grana-seria:v1': app({}) };
+    else banco.wa_profiles.push({ phone: fone, state: { 'grana-seria:v1': app({}) }, updated_at: new Date().toISOString() });
+    // quem entra pelo link do WhatsApp (e acabou de falar com o bot, então a janela de 24h está aberta)
+    process.env.ALLOWED_NUMBERS = '67998765432'; // o comprador já foi reembolsado no teste 11; aqui ele só precisa do link
+    const msg = await zap(COMPRADOR_META, 'entrar');
+    const token = tokenDoLink(msg)!;
+    expect(token).toBeTruthy();
+    enviados.length = 0;
+    const pagar = () => PUT(new Request('https://x.test/api/painel', { method: 'PUT', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', origin: 'https://x.test' }, body: JSON.stringify({ state: { 'grana-seria:v1': app({ [new Date().toISOString().slice(0, 7)]: { valorPago: 1200, pagoEm: new Date().toISOString().slice(0, 10) } }), [RESET_KEY]: RESET_ID }, permitirReducao: true }) }));
+    const r = await pagar();
+    expect(r.status).toBe(200);
+    delete process.env.ALLOWED_NUMBERS;
+    expect(enviados.some((e) => e.to === fone && e.corpo.includes('paga pelo app'))).toBe(true);
+    // "parar avisos" desliga: uma segunda conta paga não manda nada
+    expect(await zap(COMPRADOR_META, 'parar avisos')).toContain('Avisos desligados');
+  });
 });

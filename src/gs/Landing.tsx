@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Check, ChevronDown, Compass, Landmark, Lock, MessageCircle, ShieldCheck, Smartphone, Sparkles, Wallet, X } from 'lucide-react';
-import { CampoDinheiro, CampoNumero } from './ui';
-import { horasDeTrabalho } from './ferramentas';
+import { ArrowRight, Check, ChevronDown, Compass, Landmark, Lock, MessageCircle, ShieldCheck, Smartphone, Sparkles, Wallet } from 'lucide-react';
+import { CampoDinheiro } from './ui';
 import { Moeda } from '../components/ui/Moeda';
 import { CartoesPlanos } from './Planos';
 import { PRECO_ANUAL, PRECO_MENSAL } from '../config';
 import { brl0 } from './datas';
 import { useContagem } from './base';
-import { FERRAMENTAS } from './registroFerramentas';
+import { FERRAMENTAS_VISIVEIS as FERRAMENTAS } from './registroFerramentas';
 import './landing.css';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
@@ -38,20 +37,7 @@ const LINHA_DO_TEMPO: { q: string; t: string; d: string }[] = [
   { q: 'Em 3 meses', t: 'Você vê a diferença', d: 'Os relatórios comparam mês a mês e mostram se você está melhorando.' },
 ];
 
-const FUNDAMENTOS: { t: string; d: string; no: string }[] = [
-  { t: 'Pague-se primeiro', d: 'A regra mais antiga da Babilônia: antes de pagar qualquer conta, uma parte do que entra é sua.', no: 'No app: a reserva combinada sai do “pode gastar” antes de tudo.' },
-  { t: 'Necessidade não é desejo', d: 'Quem separa o que precisa do que quer decide melhor e se arrepende menos.', no: 'No app: cada gasto é classificado e o “dá pra segurar” mostra o que é vontade.' },
-  { t: 'Ativo põe dinheiro no bolso, passivo tira', d: 'A lição de Pai Rico, Pai Pobre: o que você tem rende ou custa?', no: 'No app: o Placar mostra o que rende e o que custa.' },
-];
 
-const ANTES_DEPOIS: [string, string][] = [
-  ['No fim do mês: “para onde foi o dinheiro?”', 'Você vê para onde cada real foi, por categoria, em um painel só'],
-  ['A conta vence e você lembra tarde', 'Aviso antes de vencer, com o que pagar primeiro'],
-  ['Dívida sem data para acabar', 'O dia exato em que você fica livre, e quanto pagar por mês'],
-  ['Parcela que parece pequena', 'Todas as parcelas somadas, com o juro que está escondido'],
-  ['Compra por impulso', 'O preço em horas do seu trabalho, antes de pagar'],
-  ['Planilha que você abandona na semana 2', 'Anota por mensagem: “mercado 35”, e pronto'],
-];
 
 const TELAS: { img: string; t: string; d: string }[] = [
   { img: 'funil', t: 'Para onde foi cada real', d: 'Da renda ao que sobrou, mês a mês, em um painel só.' },
@@ -119,7 +105,7 @@ function BarraFixa({ aoClicar }: { aoClicar: () => void }) {
   const [mostrar, setMostrar] = useState(false);
   useEffect(() => {
     // some no topo, nos planos e nos testes (para não cobrir o resultado que a pessoa está vendo)
-    const alvos = ['topo-lx', 'acesso', 'teste-hoje', 'teste'].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => Boolean(x));
+    const alvos = ['topo-lx', 'acesso', 'teste-hoje'].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => Boolean(x));
     if (alvos.length < 2 || typeof IntersectionObserver === 'undefined') return;
     const vistos = new Set<string>();
     const io = new IntersectionObserver((lista) => {
@@ -141,28 +127,6 @@ function BarraFixa({ aoClicar }: { aoClicar: () => void }) {
   );
 }
 
-function Calculadora() {
-  const [renda, setRenda] = useState(0);
-  const [preco, setPreco] = useState(0);
-  const horas = renda > 0 && preco > 0 ? horasDeTrabalho(preco, renda, 220) : 0;
-  const h = Math.round(horas);
-  const dias = Math.round(horas / 8);
-  return (
-    <div>
-      <div className="lx-calc-campos">
-        <CampoDinheiro rotulo="Quanto você ganha por mês?" valor={renda} onChange={setRenda} />
-        <CampoDinheiro rotulo="Quanto custa o que você quer?" valor={preco} onChange={setPreco} />
-      </div>
-      <div className="lx-calc-res" aria-live="polite">
-        {horas > 0 ? (
-          <><b>{h} {h === 1 ? 'hora' : 'horas'}</b><span>de trabalho{dias >= 1 ? `, quase ${dias} ${dias === 1 ? 'dia' : 'dias'} inteiros` : ''}. Ainda vale a pena?</span></>
-        ) : (
-          <span>Digite os dois valores. Considero 220 horas de trabalho por mês.</span>
-        )}
-      </div>
-    </div>
-  );
-}
 
 
 /** "Isso é com você?": a pessoa marca o que sente e a página responde. */
@@ -189,41 +153,6 @@ function Identificacao({ aoClicar }: { aoClicar: () => void }) {
 
 const brl = (v: number) => `R$ ${Math.round(v).toLocaleString('pt-BR')}`;
 
-/** O gancho: quanto o dinheiro está custando por ano (conta simples, com os números que a pessoa digita). */
-function CalculadoraCusto({ aoClicar }: { aoClicar: () => void }) {
-  const [aba, setAba] = useState<'custo' | 'horas'>('custo');
-  const [divida, setDivida] = useState(0);
-  const [juros, setJuros] = useState<number | ''>(12);
-  const [assin, setAssin] = useState(0);
-  const jurosMes = divida > 0 && typeof juros === 'number' ? (divida * juros) / 100 : 0;
-  const ano = jurosMes * 12 + assin * 12;
-  return (
-    <div className="lx-calc">
-      <div className="lx-abas2" role="tablist">
-        <button type="button" role="tab" aria-selected={aba === 'custo'} className={aba === 'custo' ? 'on' : ''} onClick={() => setAba('custo')}>Quanto custa não saber</button>
-        <button type="button" role="tab" aria-selected={aba === 'horas'} className={aba === 'horas' ? 'on' : ''} onClick={() => setAba('horas')}>Quanto vale em horas</button>
-      </div>
-      {aba === 'custo' ? (
-        <>
-          <div className="lx-calc-campos">
-            <CampoDinheiro rotulo="Quanto você deve no cartão ou em empréstimos?" valor={divida} onChange={setDivida} />
-            <CampoNumero rotulo="Juros ao mês" sufixo="%, taxa de exemplo: confira a sua" valor={juros} onChange={setJuros} min={0} max={30} placeholder="12" />
-            <CampoDinheiro rotulo="Assinaturas e tarifas que você paga por mês" valor={assin} onChange={setAssin} />
-          </div>
-          <div className="lx-calc-res" aria-live="polite">
-            {ano > 0 ? (
-              <><span>Só de juros e assinaturas, saem pelo menos</span><b>{brl(ano)} por ano</b><span>{jurosMes > 0 ? `${brl(jurosMes)} por mês em juros` : ''}{jurosMes > 0 && assin > 0 ? ' + ' : ''}{assin > 0 ? `${brl(assin)} por mês em assinaturas` : ''}. Dinheiro que não traz nada de volta.</span>
-                <span className="lx-roi">O Grana Séria custa {brl(PRECO_MENSAL * 12)} por ano. {PRECO_MENSAL * 12 >= ano ? 'Já a sua conta é pequena, mas o mês sem controle costuma custar bem mais que isso.' : `Se ele ajudar você a evitar só ${Math.max(1, Math.round(((PRECO_MENSAL * 12) / ano) * 100))}% disso, já se paga.`}</span></>
-            ) : (
-              <span>Digite os valores e veja quanto sai por ano sem você perceber.</span>
-            )}
-          </div>
-          {ano > 0 && <button type="button" className="lx-btn ouro lx-calc-cta" onClick={aoClicar}>Quero parar de perder isso <ArrowRight size={18} aria-hidden="true" /></button>}
-        </>
-      ) : <Calculadora />}
-    </div>
-  );
-}
 
 /** O teste que mostra o app em 10 segundos: quanto a pessoa pode gastar hoje, com os números dela. Nada é enviado. */
 function TestePodeGastar({ aoClicar }: { aoClicar: () => void }) {
@@ -299,6 +228,19 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
         </div>
       </section>
 
+      {/* ===== como funciona + vídeo ===== */}
+      <section className="lx-sec lx-como" id="como-funciona">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Como funciona</span><h2>Três passos. <em>Sem planilha.</em></h2></Revela>
+        <div className="lx-como-grade">
+          <ol className="lx-passos3">
+            <li><b>1</b><span><strong>Assine e entre</strong>Com o e-mail da compra. O acesso libera na hora.</span></li>
+            <li><b>2</b><span><strong>Diga quanto ganha e o que paga</strong>Leva 2 minutos. Eu monto o seu mês.</span></li>
+            <li><b>3</b><span><strong>Mande os gastos pelo WhatsApp</strong>“mercado 35”. O painel atualiza e eu aviso as contas.</span></li>
+          </ol>
+          <video className="lx-video" controls playsInline preload="none" poster="/video-venda-poster.jpg" src="/video-venda-grana-seria.mp4" aria-label="Vídeo: o Grana Séria em 36 segundos" />
+        </div>
+      </section>
+
       {/* ===== o teste: o app em 10 segundos ===== */}
       <section className="lx-sec" id="teste-hoje">
         <div className="lx-duo">
@@ -332,19 +274,6 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       </section>
 
       {/* ===== o custo de não saber ===== */}
-      <section className="lx-sec escura" id="teste">
-        <div className="lx-duo">
-          <Revela className="lx-duo-txt">
-            <span className="lx-eyebrow ouro">O custo de não saber</span>
-            <h2>Quanto o seu dinheiro está <em>custando por ano</em>?</h2>
-            <p>Juros e assinaturas esquecidas fazem o dinheiro sair em silêncio. Ninguém sente no mês, mas no ano é um salário que escorre. Coloque os seus números e veja.</p>
-            <p className="lx-nota-calc">A conta é simples: valor × juros × 12 meses. Nada é enviado nem guardado.</p>
-          </Revela>
-          <Revela atraso={80}><CalculadoraCusto aoClicar={() => ir('acesso')} /></Revela>
-        </div>
-      </section>
-
-      {/* ===== o que muda na vida ===== */}
       <section className="lx-sec" id="muda">
         <Revela className="lx-centro"><span className="lx-eyebrow">O que muda na sua vida</span><h2>Não é sobre planilha. <em>É sobre dormir tranquilo.</em></h2>
           <p className="lx-sub">O app é só o meio. O que você leva é isto:</p></Revela>
@@ -380,56 +309,6 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       </section>
 
       {/* ===== antes e depois ===== */}
-      <section className="lx-sec claro">
-        <Revela><span className="lx-eyebrow">A diferença</span><h2>Sem o app, <em>é no escuro</em></h2></Revela>
-        <Revela atraso={60} className="lx-vs">
-          <div className="lx-vs-cab"><span>Sem o Grana Séria</span><span>Com o Grana Séria</span></div>
-          {ANTES_DEPOIS.map(([a, b]) => (
-            <div key={a} className="lx-vs-lin"><p className="nao"><X size={16} aria-hidden="true" />{a}</p><p className="sim"><Check size={16} aria-hidden="true" />{b}</p></div>
-          ))}
-        </Revela>
-      </section>
-
-      {/* ===== números que você passa a ter ===== */}
-      <section className="lx-sec escura">
-        <Revela><span className="lx-eyebrow ouro">Na prática</span><h2>Quatro números que <em>mudam o seu mês</em></h2></Revela>
-        <div className="lx-bento">
-          <Revela className="lx-bl grande">
-            <span className="lx-ganho-k">Clareza</span>
-            <h3>Um número por dia</h3>
-            <p>Quanto você pode gastar hoje, já descontando contas, dívidas e a reserva combinada.</p>
-            <div className="lx-pilulas" aria-label="Já descontado"><span>contas fixas</span><span>parcelas das dívidas</span><span>reserva combinada</span></div>
-            <div className="lx-gnum"><b>R$ 82</b><small>pode gastar hoje</small></div>
-            <div className="lx-barrinha"><i style={{ width: '64%' }} /></div>
-            <small className="lx-ex">Exemplo ilustrativo</small>
-          </Revela>
-          <Revela atraso={60} className="lx-bl">
-            <span className="lx-ganho-k">Direção</span>
-            <h3>Uma data de saída</h3>
-            <p>O dia em que você fica livre das dívidas, com o plano mês a mês e o aviso antes de cada parcela.</p>
-            <div className="lx-gnum"><b>jan/2027</b><small>livre das dívidas</small></div>
-          </Revela>
-          <Revela atraso={100} className="lx-bl">
-            <span className="lx-ganho-k">Segurança</span>
-            <h3>Decisão sem culpa</h3>
-            <p>O preço de uma compra em horas de trabalho, o juro escondido do parcelado, o empréstimo mais barato.</p>
-            <div className="lx-gnum"><b>18 h</b><small>de trabalho num tênis</small></div>
-          </Revela>
-          <Revela atraso={140} className="lx-bl largo">
-            <span className="lx-ganho-k">Progresso</span>
-            <h3>Um caminho guiado</h3>
-            <p>Do atraso à reserva e ao investimento, um passo de cada vez. Você sempre sabe qual é o próximo.</p>
-            <ol className="lx-trilha" aria-label="Exemplo de caminho">
-              <li className="feito"><Check size={14} aria-hidden="true" />Contas em dia</li>
-              <li className="feito"><Check size={14} aria-hidden="true" />Dívida cara quitada</li>
-              <li className="agora"><span aria-hidden="true" />Reserva de emergência</li>
-              <li><span aria-hidden="true" />Começar a investir</li>
-            </ol>
-          </Revela>
-        </div>
-      </section>
-
-      {/* ===== Midas ===== */}
       <section className="lx-sec">
         <div className="lx-duo">
           <Revela className="lx-duo-txt">
@@ -482,22 +361,6 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       </section>
 
       {/* ===== por que funciona ===== */}
-      <section className="lx-sec claro">
-        <Revela><span className="lx-eyebrow">Por que funciona</span><h2>Ideias antigas, <em>aplicadas ao seu celular</em></h2>
-          <p className="lx-sub">O Grana Séria transforma as lições de <i>O Homem Mais Rico da Babilônia</i> e de <i>Pai Rico, Pai Pobre</i> em números do seu mês.</p></Revela>
-        <div className="lx-fund">
-          {FUNDAMENTOS.map((f, i) => (
-            <Revela key={f.t} atraso={i * 70} className="lx-fund-i">
-              <BookOpen size={20} aria-hidden="true" />
-              <h3>{f.t}</h3>
-              <p>{f.d}</p>
-              <div className="lx-prova"><Check size={14} strokeWidth={3} aria-hidden="true" /><span>{f.no}</span></div>
-            </Revela>
-          ))}
-        </div>
-      </section>
-
-      {/* ===== segurança ===== */}
       <section className="lx-seg">
         <Revela className="lx-seg-in">
           {[[Lock, 'Sem senha de banco', 'Nenhuma conta bancária é conectada. Você digita ou manda por mensagem.'], [ShieldCheck, 'Os dados são seus', 'Só você acessa. Exporte tudo ou apague quando quiser, em Meus dados.'], [Smartphone, 'No seu celular', 'Instale na tela inicial e use como um aplicativo, sem baixar nada pesado.'], [MessageCircle, 'Anote pelo WhatsApp', 'Mande “mercado 35” e o gasto aparece no app, e o mês também no WhatsApp.']].map(([I, t, d]) => {

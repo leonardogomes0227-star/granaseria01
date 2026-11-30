@@ -362,3 +362,12 @@ html.gs-app body .lx .lx-fund-i h3 { margin: 14px 0 0 !important; font-size: 22p
 .lx-garantia-forte svg { flex: none; color: #4FCB93; }
 .lx-garantia-forte b { display: block; font: 600 19px/1.3 'Outfit', sans-serif; color: #F7F2E7; }
 .lx-garantia-forte p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: #D8CFBA; }
+
+/* como funciona + vídeo */
+.lx-como-grade { display: grid; gap: 24px; max-width: 980px; margin: 24px auto 0; align-items: center; }
+.lx-passos3 { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lx-passos3 li { display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.45; }
+.lx-passos3 li > b { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #C99A3E; color: #1d1608; font-size: 18px; }
+.lx-passos3 strong { display: block; font-size: 18px; margin-bottom: 2px; }
+.lx-video { width: 100%; max-width: 320px; margin: 0 auto; display: block; border-radius: 18px; background: #000; aspect-ratio: 9 / 16; }
+@media (min-width: 860px) { .lx-como-grade { grid-template-columns: 1fr 320px; gap: 48px; } }

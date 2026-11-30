@@ -13,6 +13,7 @@ import { sendTemplate, sendText } from './whatsapp/meta.js';
 import { mesclarDoServidor, type EntradaServidor } from '../src/gs/mesclar.js';
 import { brl, brl0, mesDe } from '../src/gs/datas.js';
 import { contasDoMes, detalheDisponivel } from '../src/gs/selectores.js';
+import { diasSeguidos } from '../src/gs/sequencia.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const FLAG_BOMDIA = 'bomdia';
@@ -38,6 +39,7 @@ export function textoBomDia(perfil: StateSnapshot, entradas: EntradaServidor[], 
     ...(atrasadas.length ? [`🔴 Atrasada: ${lista(atrasadas)}`] : []),
     ...(hojeVence.length ? [`📅 Vence hoje: ${lista(hojeVence)}`] : []),
     ...(amanha.length ? [`⏰ Vence amanhã: ${lista(amanha)}`] : []),
+    ...(() => { const sq = diasSeguidos(e, hoje); return sq.dias >= 2 ? [`🔥 ${sq.dias} dias seguidos anotando. Não quebre a sequência!`] : sq.dias === 0 && e.lancamentos.length > 0 ? ['Ontem ficou sem anotação. Mande o gasto de ontem que faltou: *mercado 35*.'] : []; })(),
     '',
     'Gastou e não anotou? Mande aqui: *mercado 35*.',
     '_Para parar este aviso: *parar resumo diário*._',

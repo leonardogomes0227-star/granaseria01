@@ -2,7 +2,7 @@
 // e o painel grande à direita com a ferramenta de verdade. Não mexe em nada do que a ferramenta faz.
 import { useMemo, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FERRAMENTAS, NOME_AREA, type Ferramenta } from './registroFerramentas';
+import { FERRAMENTAS, FERRAMENTAS_VISIVEIS, NOME_AREA, type Ferramenta } from './registroFerramentas';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
 import { tocar } from './sons';
@@ -20,7 +20,7 @@ export function FerramentaLayout({ children }: { children: ReactNode }) {
   const irmas = useMemo(() => {
     if (!atual) return [];
     const vistas = new Set<string>();
-    return FERRAMENTAS.filter((f) => f.area === atual.area && semAncora(f.rota).startsWith('/') && (semAncora(f.rota).startsWith('/plano/') || semAncora(f.rota) === '/investir') && !vistas.has(semAncora(f.rota)) && vistas.add(semAncora(f.rota)));
+    return FERRAMENTAS_VISIVEIS.filter((f) => f.area === atual.area && semAncora(f.rota).startsWith('/') && (semAncora(f.rota).startsWith('/plano/') || semAncora(f.rota) === '/investir') && !vistas.has(semAncora(f.rota)) && vistas.add(semAncora(f.rota)));
   }, [atual]);
   if (!atual || irmas.length < 2) return <>{children}</>;
   return (
