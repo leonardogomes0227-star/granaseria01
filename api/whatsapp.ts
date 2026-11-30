@@ -518,6 +518,15 @@ async function handleMedia(m: IncomingMedia): Promise<void> {
   }
 }
 
+/** Responde como o bot responderia a esta mensagem, sem passar pela Meta: usado pela tela de teste do dono (/testar-bot).
+    Faz o mesmo caminho de um WhatsApp de verdade (gasto anotado, contas, menu…), só que devolve o texto em vez de enviar. */
+export async function responderComoBot(fone: string, texto: string, nome?: string): Promise<Outgoing[]> {
+  const id = `teste-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const out = (await reply({ id, from: fone, text: texto, profileName: nome })) ?? [];
+  await Promise.allSettled(pendentes.splice(0));
+  return withLoginLinks(out, normalizeBrPhone(fone));
+}
+
 export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url);
   const mode = url.searchParams.get('hub.mode');

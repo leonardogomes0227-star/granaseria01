@@ -14,6 +14,8 @@ import { mesmoSegredo } from '../server/segredo.js';
 import { resumoErro } from '../server/logSeguro.js';
 import { contarLimite, excedeuLimite, ipDoCliente } from '../server/rede.js';
 import { rotaAcesso, rotaCakto, rotaFilaGet, rotaFilaPost } from '../server/acesso/rotas.js';
+import { rotaTestarBot } from '../server/acesso/testarBot.js';
+import { responderComoBot } from './whatsapp.js';
 
 const PAGE = 1000;
 const MAX_ROWS = 100_000;
@@ -125,6 +127,7 @@ export async function POST(request: Request): Promise<Response> {
   const rotaPublica = new URL(request.url).searchParams.get('rota');
   if (rotaPublica === 'fila') return rotaFilaPost(request);
   if (rotaPublica === 'cakto') return rotaCakto(request);
+  if (rotaPublica === 'testar-bot') return rotaTestarBot(request, responderComoBot);
   const status = acesso(request);
   if (status !== 200) return new Response(status === 429 ? 'Muitas tentativas' : 'Unauthorized', { status });
   // ?acao=restaurar: devolve a maior cópia para quem perdeu dados (todas, ou só os ids do corpo). O estado de agora vira cópia.

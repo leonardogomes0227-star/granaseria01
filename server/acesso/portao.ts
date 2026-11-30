@@ -50,6 +50,9 @@ export async function primeiroUso(fone: string): Promise<string | null> {
 /** Números postos à mão em ALLOWED_NUMBERS (o dono, testes): entram sempre, no app e no WhatsApp. */
 /** O número do dono: entra sempre, mesmo sem ALLOWED_NUMBERS configurado na Vercel. */
 export const DONOS = ['5567996388108'];
+/** E-mails do dono: entram sempre (login por e-mail), e abrem a tela de teste do bot. */
+export const DONOS_EMAIL = ['leonardogomes0227@gmail.com'];
+export const emailDoDono = (email: string | null | undefined) => Boolean(email) && DONOS_EMAIL.includes(String(email).trim().toLowerCase());
 export const naListaDoDono = (fone: string | null) => {
   const f = foneCanonico(fone);
   if (!f) return false;
@@ -58,7 +61,7 @@ export const naListaDoDono = (fone: string | null) => {
 };
 
 export async function decidirPara(eu: { phone: string | null; email: string | null; criadoEm: string | null }): Promise<Decisao> {
-  if (naListaDoDono(eu.phone)) return { estado: 'ativo' };
+  if (naListaDoDono(eu.phone) || emailDoDono(eu.email)) return { estado: 'ativo' };
   const fone = foneCanonico(eu.phone);
   const email = eu.email?.trim().toLowerCase() || null;
   const chave = `${fone ?? ''}|${email ?? ''}`;
