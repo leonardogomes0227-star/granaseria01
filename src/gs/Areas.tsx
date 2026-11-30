@@ -170,7 +170,13 @@ export function AreaPagar() {
         <p>{vazio ? 'Cadastre suas contas para eu te mostrar o que pagar primeiro.' : atrasadas.length ? `${atrasadas.length} ${atrasadas.length === 1 ? 'conta atrasada' : 'contas atrasadas'}. Comece por ${atrasadas.length === 1 ? 'ela' : 'elas'}.` : abertasMes.length ? `${abertasMes.length} ${abertasMes.length === 1 ? 'conta em aberto' : 'contas em aberto'} neste mês.` : 'Tudo pago por aqui. Pode respirar.'}</p>
         {total > 0 && <div className="cm-prog" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pagoPct)} aria-label="Quanto já foi pago"><i style={{ width: `${pagoPct}%` }} /></div>}
         <div className="gs-acoes" style={{ marginTop: 14 }}>
-          <button type="button" className="gs-btn" onClick={() => setNova(true)}><Plus size={18} aria-hidden="true" /> Nova conta</button>
+          {(() => {
+            // a próxima a pagar (a atrasada primeiro): um toque e paga, sem procurar na lista
+            const prox = [...linhas.filter((l) => l.estado === 'atrasada' && l.contaId), ...abertasMes.filter((l) => l.contaId)][0];
+            if (prox?.contaId) return <button type="button" className="gs-btn" onClick={() => { setBaixaMes(mes); setBaixa(prox.contaId!); }}>Pagar {prox.titulo} · {m(brl0(prox.valor))}</button>;
+            if (atrasadas.length) return <Link to={atrasadas[0].rota} className="gs-btn">Resolver {atrasadas[0].titulo}</Link>;
+            return vazio ? <button type="button" className="gs-btn" onClick={() => setNova(true)}><Plus size={18} aria-hidden="true" /> Cadastrar a primeira conta</button> : null;
+          })()}
         </div>
       </section>
 
@@ -180,7 +186,7 @@ export function AreaPagar() {
             { rotulo: 'Já pago', valor: Math.max(0, total - falta), icone: CalendarCheck, tom: 'ok', nota: total > 0 ? `${Math.round(pagoPct)}% das contas do mês` : undefined },
             { rotulo: 'Em aberto', valor: abertasMes.length, formato: 'int', icone: Receipt, nota: abertasMes.length === 1 ? 'conta para pagar' : 'contas para pagar' },
             { rotulo: 'Atrasadas', valor: atrasadas.length, formato: 'int', icone: TriangleAlert, tom: atrasadas.length ? 'perigo' : 'ok', nota: atrasadas.length ? 'resolva essas primeiro' : 'tudo em dia' },
-            { rotulo: 'Próxima a vencer', valor: (() => { const p = abertasMes.find((l) => l.estado !== 'atrasada'); return p ? diaCurto(p.data) : '—'; })(), icone: CalendarClock, nota: abertasMes.find((l) => l.estado !== 'atrasada')?.titulo ?? 'nada pendente' },
+            { rotulo: 'Próxima a vencer', valor: (() => { const p = abertasMes.find((l) => l.estado !== 'atrasada'); return p ? diaCurto(p.data) : 'Nenhuma'; })(), icone: CalendarClock, nota: abertasMes.find((l) => l.estado !== 'atrasada')?.titulo ?? 'nada mais vence este mês' },
           ]} />
           <GraficoBarras
             titulo="Vencimentos do mês" sub={nomeMes(mes).split(' ')[0]} mascara={m}

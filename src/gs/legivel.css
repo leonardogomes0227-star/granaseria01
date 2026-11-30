@@ -42,3 +42,6 @@ html.gs-app body .rv-hoje.aperto .rv-hoje-v { color: #9A3B30; }
 html.gs-app body .rv-hoje p { margin: 2px 0 6px; font-size: 15px; line-height: 1.45; color: #4f4737; }
 html.gs-app body .rv-hoje-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
 html.gs-app body .rv-hoje-acoes > * { min-height: 44px; }
+
+/* Midas recolhido no celular: menor e meio transparente, para não cobrir o conteúdo */
+@media (max-width: 700px) { html.gs-app body .as-mascote.min { transform-origin: bottom right; scale: .72; opacity: .9; } }

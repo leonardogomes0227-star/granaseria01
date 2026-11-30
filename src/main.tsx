@@ -37,7 +37,12 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
   const havia = Boolean(navigator.serviceWorker.controller);
   let recarregou = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (havia && !recarregou) { recarregou = true; window.location.reload(); } });
-  window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').then((r) => r.update()).catch(() => undefined));
+  window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').then((r) => {
+    void r.update();
+    // procura versão nova ao voltar para o app e a cada 30 minutos: achou, troca e recarrega sozinho (controllerchange)
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void r.update().catch(() => undefined); });
+    window.setInterval(() => void r.update().catch(() => undefined), 30 * 60_000);
+  }).catch(() => undefined));
 }
 
 createRoot(document.getElementById('root')!).render(

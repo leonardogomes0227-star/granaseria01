@@ -56,7 +56,7 @@ type PrefMidas = { tour?: boolean; min?: boolean; auto?: boolean };
 const lerMidas = (): PrefMidas => {
   try {
     const j = JSON.parse(localStorage.getItem(CHAVE_MIDAS) || '{}') as PrefMidas;
-    return { tour: j.tour === true, min: j.min === true, auto: j.auto === true };
+    return { tour: j.tour === true, min: typeof j.min === 'boolean' ? j.min : undefined, auto: j.auto === true };
   } catch { return {}; }
 };
 const gravarMidas = (p: PrefMidas) => {
@@ -178,7 +178,8 @@ function Mascote({ oculto, onAbrir }: { oculto: boolean; onAbrir: () => void }) 
   const e = useEstado();
   const hoje = useHoje();
   const reduz = useReduz();
-  const [min, setMin] = useState(() => lerMidas().min === true);
+  // no celular começa recolhido (pequeno, num canto) para não cobrir os números; quem quiser abre com um toque
+  const [min, setMin] = useState(() => { const p = lerMidas().min; return p === undefined ? typeof window !== 'undefined' && window.innerWidth < 700 : p === true; });
   // Calado por padrão: só fala quando a pessoa toca nele. "Dicas sozinho" é opção no menu dele.
   const [auto, setAuto] = useState(() => lerMidas().auto === true);
   const autoRef = useRef(auto);
