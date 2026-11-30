@@ -2,6 +2,7 @@ import { FerramentaLayout } from './gs/FerramentaLayout';
 import { useState, useEffect, lazy, Suspense, ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { useAdiantarTelas } from './gs/adiantar';
+import { PaginaInstalar } from './gs/InstalarApp';
 import { importarComRetry } from './gs/importar';
 import { Routes, Route, useLocation, useNavigate, useParams, useSearchParams, Navigate } from 'react-router-dom';
 const PrivacyPage = lazy(() => importarComRetry(() => import('./components/Pages')).then((m) => ({ default: m.PrivacyPage })));
@@ -322,6 +323,7 @@ function App() {
           path="/ferramentas/:slug"
           element={<ToolRoute data={data} onClose={backToTools} onSwitch={openTool} onStart={startWizard} />}
         />
+        <Route path="/instalar" element={<Titled title="Instalar o app"><AppShell><PaginaInstalar /></AppShell></Titled>} />
         <Route path="/faq" element={<Titled title="Perguntas frequentes"><AppShell><Suspense fallback={null}><FaqPage /></Suspense></AppShell></Titled>} />
         <Route path="/politica-de-privacidade" element={<Titled title="Política de privacidade"><AppShell><Suspense fallback={null}><PrivacyPage /></Suspense></AppShell></Titled>} />
         <Route path="/obrigado" element={<Titled title="Pagamento recebido"><AppShell><Suspense fallback={null}><Obrigado /></Suspense></AppShell></Titled>} />

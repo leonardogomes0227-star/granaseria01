@@ -16,9 +16,13 @@ function posicionar(grupo: HTMLElement, som: boolean) {
     grupo.prepend(pl);
   }
   const btn = Array.from(grupo.children).find((c) => c !== pl && c.matches(ATIVO)) as HTMLElement | undefined;
-  if (!btn || btn.offsetWidth === 0) { pl.classList.remove('pronta'); return; }
+  if (!btn || btn.offsetWidth === 0) { if (pl.classList.contains('pronta')) pl.classList.remove('pronta'); return; }
   const esq = btn.offsetLeft;
   const antes = pl.dataset.esq === undefined ? null : Number(pl.dataset.esq);
+  // nada mudou: não toca em nada (mexer na classe do grupo disparava o observador de novo, num laço de 60 vezes por segundo)
+  const medida = `${esq}:${btn.offsetWidth}:${btn.offsetHeight}:${btn.offsetTop}`;
+  if (pl.dataset.medida === medida && pl.classList.contains('pronta') && grupo.classList.contains('gl-com-pilula')) return;
+  pl.dataset.medida = medida;
   const indo = antes === null || esq >= antes;
   pl.style.setProperty('--pl-esq', `${esq}px`);
   pl.style.setProperty('--pl-larg', `${btn.offsetWidth}px`);
@@ -26,8 +30,8 @@ function posicionar(grupo: HTMLElement, som: boolean) {
   pl.style.setProperty('--pl-top', `${btn.offsetTop}px`);
   pl.style.setProperty('--pl-t-esq', antes === null ? '0s' : indo ? '.5s' : '.3s');
   pl.style.setProperty('--pl-t-larg', antes === null ? '0s' : indo ? '.3s' : '.5s');
-  pl.classList.add('pronta');
-  grupo.classList.add('gl-com-pilula');
+  if (!pl.classList.contains('pronta')) pl.classList.add('pronta');
+  if (!grupo.classList.contains('gl-com-pilula')) grupo.classList.add('gl-com-pilula');
   if (antes !== null && antes !== esq && som) tocar('deslizar');
   pl.dataset.esq = String(esq);
 }

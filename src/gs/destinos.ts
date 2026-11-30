@@ -14,6 +14,7 @@ export const DESTINOS: Destino[] = [
   { titulo: 'Coach', rota: '/coach', palavras: 'coach conselho resolver orientacao plano' },
   { titulo: 'Seu caminho', rota: '/caminho', palavras: 'caminho passos marcos jornada proximo passo' },
   { titulo: 'Todas as ferramentas', rota: '/ferramentas', palavras: 'ferramentas ferramenta todas lista menu' },
+  { titulo: 'Instalar o app', rota: '/instalar', palavras: 'instalar instala baixar baixo download aplicativo app atalho icone tela inicial celular' },
   { titulo: 'Perfil', rota: '/perfil', palavras: 'perfil conta dados nome renda configuracoes whatsapp avisos' },
 ];
 

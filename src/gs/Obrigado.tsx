@@ -18,6 +18,7 @@ export function Obrigado() {
         <li><Check size={18} aria-hidden="true" /><span><b>O seu acesso vai sozinho para o seu WhatsApp</b>, no número que você colocou na compra, assim que o pagamento é confirmado.</span></li>
         <li><Check size={18} aria-hidden="true" /><span><b>Toque no link da mensagem.</b> O app abre já com a sua conta, sem senha.</span></li>
         <li><Check size={18} aria-hidden="true" /><span><b>Informe quanto você ganha.</b> Em 2 minutos você vê quanto pode gastar hoje.</span></li>
+        <li><Check size={18} aria-hidden="true" /><span><b>Coloque o app na tela inicial</b>, com ícone, como um aplicativo. <Link to="/instalar">Veja como</Link>.</span></li>
       </ol>
       <div className="ob-acoes">
         <a href={waLink('entrar')} target="_blank" rel="noopener noreferrer" className="gs-btn sec"><MessageCircle size={18} aria-hidden="true" /> Não chegou? Pedir o link no WhatsApp</a>

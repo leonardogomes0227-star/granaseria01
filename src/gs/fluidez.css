@@ -61,12 +61,5 @@ html.gs-app :is(.lx-faixa-in, .lx-flut, .reveal, .medallion-wrap, .home-coin .me
   html.gs-app :is(.as-painel, .gs-folha) { background-color: #FBF8F2 !important; }
   html.gs-app[data-tema="escuro"] :is(.cm-topo, .cm-abas) { background-color: #141210 !important; }
   html.gs-app[data-tema="escuro"] :is(.as-painel, .gs-folha) { background-color: #171512 !important; }
-  .lx-sec, .lx-seg, .lx-fim, .gs-faq-item {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 720px;
-  }
-  .ms-linha, .ms-agora {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 160px;
-  }
+  /* content-visibility foi tirado: no celular ele fazia a tela redesenhar tudo ao rolar (40x mais trabalho na tela Mais) */
 }

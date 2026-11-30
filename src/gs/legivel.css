@@ -57,3 +57,41 @@ html.gs-app body .rv-precisa-grade i { display: grid; place-items: center; width
 html.gs-app body .rv-precisa-grade b { font: 700 15px/1.25 'Inter', sans-serif; }
 html.gs-app body .rv-precisa-grade small { font-size: 12.5px; line-height: 1.35; color: #6b6355; }
 html.gs-app body .rv-precisa-guia { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px dashed rgba(185, 138, 45, .6); background: transparent; color: #8A6418; font: 600 14px 'Inter', sans-serif; cursor: pointer; }
+
+/* Instalar como aplicativo */
+.in-cartao { position: relative; display: grid; gap: 8px; margin: 0 2px 14px; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1.5px solid rgba(185, 138, 45, .45); }
+.in-cartao > b { display: flex; align-items: center; gap: 8px; font: 700 16px 'Inter', sans-serif; color: #1c1914; padding-right: 30px; }
+.in-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #F3EEE4; color: #4f4737; cursor: pointer; }
+.in-passos { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; color: #3a3428; }
+.in-passos p { margin: 0 0 10px; }
+.in-passos svg { vertical-align: -3px; color: #8A6418; }
+div.in-passos { padding-left: 0; }
+.in-ok { display: flex; gap: 8px; align-items: center; margin: 6px 0 0; font-size: 15px; color: #246B45; }
+.in-pagina { max-width: 620px; margin: 0 auto; padding: 24px 18px 40px; }
+.in-pagina h1 { font: 600 clamp(26px, 6vw, 34px)/1.15 'Inter', sans-serif; margin: 6px 0 10px; }
+.in-pagina > p { font-size: 16px; line-height: 1.55; color: #4f4737; margin: 0 0 16px; }
+html.gs-app body ol.in-passos, ol.in-passos { list-style: decimal !important; padding-left: 22px !important; }
+ol.in-passos li { display: list-item !important; padding-left: 2px; }
+ol.in-passos li::marker { font-weight: 700; color: #8A6418; }
+.in-passos svg { display: inline-block !important; vertical-align: -3px; margin: 0 2px; }
+
+/* Rolagem leve no celular: animação de entrada em blocos enormes (a página inteira) mantinha camadas de ~3000px
+   que o celular redesenhava a cada rolagem. A entrada fica só nos cartões pequenos. */
+@media (max-width: 900px) {
+  html.gs-app body :is(.rv-pagina, .pn-palco, .pv, .gs-principal, .gs-principal > *, .rv-moldura, .rv-ferr, .in-cartao) { animation: none !important; }
+}
+
+/* Rolagem leve no celular: faixas que rolam para o lado custavam muito para desenhar a cada rolagem da página.
+   No celular viram grade (nada rola para o lado). */
+@media (max-width: 900px) {
+  html.gs-app body .rv-zap-frases { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible !important; }
+  html.gs-app body .rv-zap-frases > :nth-child(n+7) { display: none !important; }
+  html.gs-app body .rv-zap-frases a { min-width: 0; }
+  html.gs-app body .rv-zap-frases span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html.gs-app body .pn-acoes { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible !important; gap: 10px; }
+  html.gs-app body .pn-acoes > * { min-width: 0 !important; width: auto !important; }
+}
+
+/* Midas: o pulso do aviso (sombra animada) e o brilho que passa por cima redesenhavam a tela 120 vezes por segundo,
+   mesmo parada. Ficam estáticos: o ponto vermelho continua lá, só não pisca. */
+html body .as-orb-btn.tem-aviso::after, html body .as-orb-btn::after, html body .as-orbe::after { animation: none !important; }

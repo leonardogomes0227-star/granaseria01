@@ -24,7 +24,7 @@ import { toast } from '../components/ui/Toast';
 import { BaixaSheet } from './BaixaSheet';
 import { Metas } from './Metas';
 import { ComoCalculei } from './ComoCalculei';
-import { InstalarApp } from './InstalarApp';
+import { PassosInstalar } from './InstalarApp';
 import { abrirAdicionar } from './AdicionarMov';
 import { abrirResolver } from './Resolver';
 import { Card, Eyebrow, Lista, ListItem, Moeda, ProgressRing, Segmented, ToolGrid, ToolTile } from './base';
@@ -484,7 +484,7 @@ export function Perfil() {
       <Segmented rotulo="Sons da interface" valor={sons ? 'on' : 'off'} onChange={(id) => { const ligar = id === 'on'; definirSons(ligar); if (ligar) tocar('sucesso'); }} opcoes={[{ id: 'on', nome: 'Ligados' }, { id: 'off', nome: 'Silêncio' }]} />
       <p className="cm-mudo" style={{ marginTop: -6 }}>Toque, troca de tela e um aviso baixinho quando você salva. Começa ligado.</p>
 
-      <div id="instalar" style={{ marginTop: 24 }}><InstalarApp /></div>
+      <div id="instalar" style={{ marginTop: 24 }}><h2 className="cm-h2">Instalar como aplicativo</h2><PassosInstalar /></div>
 
       <h2 className="cm-h2">Mais</h2>
       <Lista>
