@@ -107,6 +107,11 @@ const LINK_RE = new RegExp(`${SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(/
 async function withLoginLinks(out: Outgoing[], phone: string): Promise<Outgoing[]> {
   if (!out.some((o) => 'text' in o && LINK_RE.test(o.text))) return out;
   LINK_RE.lastIndex = 0;
+  // com a trava ligada, só quem pode entrar recebe link já logado (quem não pagou recebe o link comum)
+  if (acessoLigado()) {
+    const d = await decidirPara({ phone, email: null, criadoEm: null }).catch(() => null);
+    if (!d || !podeEntrar(d)) return out;
+  }
   let token: string;
   try {
     token = await createEntryLink(phone);

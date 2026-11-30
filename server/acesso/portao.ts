@@ -15,7 +15,7 @@ export const podeEntrar = (d: Decisao) => d.estado !== 'bloqueado';
 /** O mesmo número em qualquer formato (com ou sem 55, com ou sem o nono dígito) vira um só. */
 export const foneCanonico = (fone: string | null | undefined) => (fone ? normalizarFone(fone) ?? fone.replace(/\D/g, '') : null);
 
-// guarda a resposta por pouco tempo: liberado por 5 minutos; bloqueado só 30 segundos (quem acabou de pagar entra logo)
+// guarda só a resposta "pode entrar", por 5 minutos (menos idas ao banco a cada mensagem)
 const memoria = new Map<string, { ate: number; d: Decisao }>();
 
 /** O e-mail da conta do site, pelo id (a tabela de contas não guarda e-mail; vem do login do Supabase). */
@@ -67,7 +67,8 @@ export async function decidirPara(eu: { phone: string | null; email: string | nu
   if (!criadoEm && fone && !acesso) criadoEm = await primeiroUso(fone);
   const d = decidirAcesso({ acesso, criadoEm, novosDesde: process.env.ACESSO_NOVOS_DESDE, corte: process.env.ACESSO_CORTE, agora: Date.now() });
   if (memoria.size > 5000) memoria.clear();
-  memoria.set(chave, { ate: Date.now() + (podeEntrar(d) ? 5 * 60_000 : 30_000), d });
+  // só guarda o "pode": quem acabou de pagar não pode esbarrar num "não pode" guardado de minutos antes
+  if (podeEntrar(d)) memoria.set(chave, { ate: Date.now() + 5 * 60_000, d });
   return d;
 }
 

@@ -52,8 +52,10 @@ describe('webhook da Cakto: assinatura e replay', () => {
   const segredo = 'certo';
   const mac = createHmac('sha256', segredo).update(raw).digest('hex');
 
-  it('assinatura errada não passa, mesmo com o segredo no corpo', () => {
-    expect(caktoAutorizado(raw, 'certo', 'sha256=00', segredo)).toBe(false);
+  it('passa só com o segredo: assinatura certa ou segredo certo; os dois errados recusam', () => {
+    expect(caktoAutorizado(raw, 'errado', 'sha256=00', segredo)).toBe(false);
+    // segredo certo no corpo vale mesmo com um cabeçalho de assinatura em outro formato (não perde venda)
+    expect(caktoAutorizado(raw, 'certo', 'sha256=00', segredo)).toBe(true);
     expect(hmacConfere(raw, `sha256=${mac}`, segredo)).toBe(true);
     expect(caktoAutorizado(raw, 'errado', `sha256=${mac}`, segredo)).toBe(true);
   });

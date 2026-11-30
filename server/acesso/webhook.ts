@@ -12,11 +12,13 @@ export function hmacConfere(raw: string, header: string, segredo: string): boole
   return mesmoSegredo(got.toLowerCase(), mac);
 }
 
-/** true só quando o aviso é da Cakto. Assinatura presente e errada não cai no segredo do corpo. */
+/** true só quando o aviso é da Cakto: assinatura HMAC certa OU o segredo certo no corpo/cabeçalho.
+    Os dois exigem o seu segredo, então aceitar qualquer um não abre brecha. E evita recusar uma venda de verdade
+    se a Cakto mandar um cabeçalho de assinatura em outro formato junto com o segredo no corpo (o jeito de hoje). */
 export function caktoAutorizado(raw: string, enviado: string, assinatura: string | null, segredo: string | undefined): boolean {
   if (!segredo) return false;
-  if (assinatura) return hmacConfere(raw, assinatura, segredo);
-  return mesmoSegredo(enviado, segredo);
+  if (assinatura && hmacConfere(raw, assinatura, segredo)) return true;
+  return Boolean(enviado) && mesmoSegredo(enviado, segredo);
 }
 
 /** O mesmo corpo, duas vezes, vira o mesmo id. Um corpo diferente (mesmo que o segredo bata) é outro evento. */
