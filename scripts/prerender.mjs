@@ -62,7 +62,7 @@ const template = await readFile(join(dist, 'index.html'), 'utf8');
 const { GUIDES } = await load('src/guides.ts');
 const { TOOLS } = await load('src/tools.ts');
 
-const urls = ['/', '/guias', '/planos', '/politica-de-privacidade', '/termos-de-uso'];
+const urls = ['/', '/guias', '/planos', '/faq', '/obrigado', '/politica-de-privacidade', '/termos-de-uso'];
 
 await writePage(
   '/guias',
@@ -104,6 +104,26 @@ await writeFile(
     title: 'Descubra para onde o seu dinheiro vai',
     description: 'Descubra para onde o seu dinheiro vai: quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha e sem senha de banco. Acesso por convite.',
     body: `<h1>Seu dinheiro some todo mês. Descubra para onde.</h1><p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p><p>As vagas abrem em ondas, por convite. Entre na fila de espera e a gente chama você pelo WhatsApp.</p>`,
+  })
+);
+
+await writePage(
+  '/faq',
+  page(template, {
+    path: '/faq',
+    title: 'Perguntas frequentes',
+    description: 'Respostas curtas sobre dados, pagamento, login e como anotar um gasto no Grana Séria.',
+    body: `<h1>Perguntas frequentes</h1><p>O app não pede senha de banco. O plano pago só libera quando o servidor confirma o pagamento. Você pode apagar os seus dados em Meus dados.</p>`,
+  })
+);
+
+await writePage(
+  '/obrigado',
+  page(template, {
+    path: '/obrigado',
+    title: 'Pagamento recebido',
+    description: 'O plano entra sozinho depois que o pagamento é confirmado. Entre com o mesmo WhatsApp ou e-mail da compra.',
+    body: `<h1>Recebemos o seu pedido</h1><p>Se o pagamento foi aprovado, o plano entra em alguns minutos. Entre com o mesmo WhatsApp ou e-mail usado na compra.</p>`,
   })
 );
 

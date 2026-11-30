@@ -2,7 +2,7 @@
 // painel, leitor de fatura, IA). O app no navegador só mostra a tela; quem segura de verdade é aqui.
 // Desligado enquanto ACESSO_MODO não for "convite". Ligado, é fechado: erro no banco = não libera.
 
-import { accountsConfigured } from '../account/db.js';
+import { accountsConfigured, findUserByPhone } from '../account/db.js';
 import { rest } from '../whatsapp/db.js';
 import { personHash } from '../whatsapp/hubdb.js';
 import { acessoDe, normalizarFone } from './db.js';
@@ -17,6 +17,16 @@ export const foneCanonico = (fone: string | null | undefined) => (fone ? normali
 
 // guarda a resposta por pouco tempo: liberado por 5 minutos; bloqueado só 30 segundos (quem acabou de pagar entra logo)
 const memoria = new Map<string, { ate: number; d: Decisao }>();
+
+/** O e-mail da conta do site, pelo id (a tabela de contas não guarda e-mail; vem do login do Supabase). */
+export async function emailDoUsuario(userId: string): Promise<string | null> {
+  const url = process.env.SUPABASE_URL?.replace(/\/$/, '');
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !chave || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) return null;
+  const res = await fetch(`${url}/auth/v1/admin/users/${userId}`, { headers: { apikey: chave, Authorization: `Bearer ${chave}` } });
+  if (!res.ok) return null;
+  return ((await res.json()) as { email?: string | null }).email ?? null;
+}
 
 /** Quando o número apareceu pela primeira vez (primeiro gasto, entrada ou mensagem). Nunca apareceu: null. */
 export async function primeiroUso(fone: string): Promise<string | null> {
@@ -45,7 +55,13 @@ export async function decidirPara(eu: { phone: string | null; email: string | nu
   const chave = `${fone ?? ''}|${email ?? ''}`;
   const guardada = memoria.get(chave);
   if (guardada && guardada.ate > Date.now()) return guardada.d;
-  const acesso = await acessoDe(fone, email);
+  let acesso = await acessoDe(fone, email);
+  // pagou com o e-mail e conectou o WhatsApp à conta do site: vale o e-mail da conta
+  if (!acesso && fone && !email) {
+    const conta = await findUserByPhone(fone).catch(() => null);
+    const daConta = conta ? await emailDoUsuario(conta.user_id).catch(() => null) : null;
+    if (daConta) acesso = await acessoDe(fone, daConta);
+  }
   // conta só pelo WhatsApp não tem data de criação: vale o primeiro uso do número
   let criadoEm = eu.criadoEm;
   if (!criadoEm && fone && !acesso) criadoEm = await primeiroUso(fone);

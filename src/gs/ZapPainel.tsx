@@ -3,6 +3,8 @@ import { MessageCircle, ArrowRight } from 'lucide-react';
 import { openWhatsApp, waLink } from '../whatsapp';
 import { painelToken } from '../painel';
 import { tocar } from './sons';
+import { useSession } from '../account';
+import { ConectarWhatsApp } from './ConectarWhatsApp';
 
 /* ---------- WhatsApp no painel: conectar com um toque e frases prontas, para quem prefere falar a digitar no app ---------- */
 
@@ -19,6 +21,8 @@ const FRASES: { rotulo: string; texto: string }[] = [
 
 export function ZapPainel() {
   const ligado = Boolean(painelToken());
+  const session = useSession();
+  const porEmail = !ligado && Boolean(session); // entrou por e-mail: conecta com o código VINCULAR
   const [abrindo, setAbrindo] = useState(false);
   const conectar = async () => {
     tocar('tique');
@@ -33,10 +37,13 @@ export function ZapPainel() {
           <h2>{ligado ? 'Seu WhatsApp está ligado ao painel' : 'Anote pelo WhatsApp'}</h2>
           <p>Mande uma mensagem ou um áudio, como se falasse com alguém. Cai aqui no painel na hora.</p>
         </div>
-        <button type="button" className="rv-ouro rv-zap-bt" onClick={conectar} disabled={abrindo}>
-          {ligado ? 'Abrir conversa' : 'Conectar WhatsApp'} <ArrowRight size={15} aria-hidden="true" />
-        </button>
+        {!porEmail && (
+          <button type="button" className="rv-ouro rv-zap-bt" onClick={conectar} disabled={abrindo}>
+            {ligado ? 'Abrir conversa' : 'Conectar WhatsApp'} <ArrowRight size={15} aria-hidden="true" />
+          </button>
+        )}
       </div>
+      {porEmail && <ConectarWhatsApp />}
       <div className="rv-zap-frases" role="list" aria-label="Frases prontas para mandar">
         {FRASES.map((f) => (
           <a key={f.rotulo} role="listitem" href={waLink(f.texto)} target="_blank" rel="noopener noreferrer" onClick={() => tocar('tique')}>

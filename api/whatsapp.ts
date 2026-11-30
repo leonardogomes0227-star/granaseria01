@@ -180,7 +180,7 @@ const SEM_ACESSO_ZAP = `Oi! 👋 O Grana Séria é por assinatura, e este númer
 
 *Acabou de pagar?* A confirmação leva alguns minutos. Mande *entrar* de novo daqui a pouco. Use o mesmo número que você colocou na compra.
 
-*Ainda não assinou?* Entre na fila de espera: ${SITE_URL}/#fila
+*Ainda não assinou?* Os planos estão aqui: ${SITE_URL}/planos
 
 Pagou com outro número ou e-mail? Responda aqui com o comprovante que a gente libera.`;
 

@@ -46,7 +46,7 @@ Use `"email"` no lugar de `"whatsapp"` se for o caso, e `"cortesia": true` para 
 
 ## 5. Como funciona para a pessoa
 - **Quem já usava** (modo `convite`): vê um aviso com o prazo e os dois links de fundador (mensal e anual). Até `ACESSO_CORTE` o acesso segue. Depois, sem assinatura, o app mostra "acesso encerrado", com os links, **Baixar os meus dados** e o contato.
-- **Quem chega agora:** entra na fila na página inicial (nome + WhatsApp). A posição é real e sobe 5 lugares por indicação. Se criar conta sem convite (depois de `ACESSO_NOVOS_DESDE`), vê "O Grana Séria é por convite", com o botão da fila, e não o preço de fundador.
+- **Quem chega agora:** entra na fila na página inicial (nome + WhatsApp). A posição é real e sobe 5 lugares por indicação. (Obs.: a página de venda hoje leva direto aos planos; a fila ficou guardada no servidor.)
 - **/planos:** os botões de assinar também só abrem para quem tem convite válido.
 - **Convite:** você chama os próximos (passo 6). A resposta já traz o `link` de cada pessoa (`https://www.granaseria.com.br/?convite=CÓDIGO.assinatura`). Só esse link assinado destrava os planos: o código de indicação sozinho não vale. A assinatura usa `CONVITE_SECRET` (ou `ADMIN_SECRET` se não houver).
 
