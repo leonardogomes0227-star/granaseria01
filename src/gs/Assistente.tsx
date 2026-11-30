@@ -90,13 +90,13 @@ let posMemoria: { x: number; y: number } | null = null;
 
 type Passo = { sel: string; texto: string; rota?: string };
 const TOUR: Passo[] = [
-  { sel: '.pn-hero', texto: 'Aqui está quanto você pode gastar hoje.', rota: '/' },
-  { sel: '[data-midas="pagar"]', texto: 'Pagar: contas, dívidas e o cartão.', rota: '/' },
-  { sel: '[data-midas="gastar"]', texto: 'Gastar: para onde o dinheiro foi.', rota: '/' },
-  { sel: '[data-midas="guardar"]', texto: 'Guardar: reserva, metas e investir.', rota: '/' },
-  { sel: 'nav.cm-abas a[href="/"], aside.cm-lateral a[href="/"]', texto: 'Início traz o resumo do mês.', rota: '/' },
-  { sel: 'nav.cm-abas a[href="/mais"], aside.cm-lateral a[href="/mais"]', texto: 'Mais guarda todas as ferramentas.', rota: '/' },
-  { sel: '.cm-busca', texto: 'Pergunte o que você quer resolver.', rota: '/mais' },
+  { sel: '.rv-hoje', texto: 'Este é o número mais importante: quanto você pode gastar hoje sem apertar o mês.', rota: '/' },
+  { sel: '.rv-precisa', texto: 'Toque no que você precisa. Cada botão leva direto ao lugar certo.', rota: '/' },
+  { sel: '.rv-midas', texto: 'Não achou? Escreva aqui o seu problema, do seu jeito, que eu levo você até a ferramenta.', rota: '/' },
+  { sel: 'nav.cm-abas .cm-mais, aside.cm-lateral .gs-btn', texto: 'Gastou? Toque no + e anote em segundos.', rota: '/' },
+  { sel: 'nav.cm-abas a[href="/pagar"], aside.cm-lateral a[href="/pagar"]', texto: 'Contas: o que vence e o que pagar primeiro.', rota: '/' },
+  { sel: 'nav.cm-abas a[href="/plano/dividas"], aside.cm-lateral a[href="/plano/dividas"]', texto: 'Dívidas: quanto falta e o dia em que você fica livre.', rota: '/' },
+  { sel: 'nav.cm-abas a[href="/mais"], aside.cm-lateral a[href="/mais"]', texto: 'Mais: todas as outras ferramentas, separadas pelo que você quer resolver.', rota: '/' },
 ];
 const DICAS_TELA: { teste: (p: string) => boolean; sel: string; texto: string }[] = [
   { teste: (p) => p === '/pagar', sel: '.gs-btn', texto: 'A próxima conta se paga por aqui.' },
@@ -605,6 +605,21 @@ function Mascote({ oculto, onAbrir }: { oculto: boolean; onAbrir: () => void }) 
     const c = cantoLivre();
     ir(c.x, c.y);
   };
+
+  // "Me mostra onde fica cada coisa" (botão do Início) e a primeira visita ao painel: o Midas faz a visita guiada
+  const comecarVisitaRef = useRef(() => {});
+  // conta como vista ao começar: quem sai no meio não recebe a visita de novo sozinho (o botão do Início traz de volta)
+  comecarVisitaRef.current = () => { setMin(false); gravarMidas({ min: false, tour: true }); seguir(0); };
+  useEffect(() => {
+    const pedir = () => comecarVisitaRef.current();
+    window.addEventListener('gs:visita-guiada', pedir);
+    return () => window.removeEventListener('gs:visita-guiada', pedir);
+  }, []);
+  useEffect(() => {
+    if (tour !== null || lerMidas().tour || rotaAtual(pathname) !== '/') return;
+    const t = window.setTimeout(() => { if (document.querySelector('.rv-hoje, .rv-precisa') && !lerMidas().tour) comecarVisitaRef.current(); }, 1500);
+    return () => window.clearTimeout(t);
+  }, [pathname, tour]);
 
   // no painel (Início) o Midas já está na barra "Pergunte ao Midas": o boneco solto só cobria os números.
   // Ele volta se um passeio guiado estiver rodando.
