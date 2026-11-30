@@ -225,7 +225,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
   const tituloBruto = vista === 'funil' ? 'Funil do mês' : vista === 'contas' ? 'Contas' : vista === 'mapa' ? 'Mapa do mês' : 'Ferramentas';
   const titulo = useEmbaralhar(tituloBruto);
   const subtitulo = vista === 'funil'
-    ? <>{saldo === null ? 'Conte quanto você ganha para ver quanto sobra' : <>Sobrou <b><N v={saldo} oculto={oculto} /></b> até agora</>}{gastarHoje !== null && <> · hoje dá para gastar <b>{m(brl0(gastarHoje))}</b></>}</>
+    ? <>{saldo === null ? 'Conte quanto você ganha para ver quanto sobra' : <>Do que entrou neste mês, sobrou <b><N v={saldo} oculto={oculto} /></b> até agora</>}</>
     : vista === 'contas'
       ? <>{abertas.length} {abertas.length === 1 ? 'conta aberta' : 'contas abertas'} · <b>{m(brl0(totalAberto))}</b> para pagar em {mesNome}</>
       : vista === 'ferramentas' ? <>{FERRAMENTAS.length} ferramentas em {Object.keys(GRUPOS).length} áreas. Toque na que resolve o que você precisa.</>
@@ -286,7 +286,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
         </div>
         <div className="pv-acoes">
           <button type="button" className="rv-olho" onClick={() => { definirOculto(!oculto); tocar('tique2'); }} aria-pressed={oculto} aria-label={oculto ? 'Mostrar valores' : 'Ocultar valores'}>{oculto ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}</button>
-          {vista === 'funil' && <><button type="button" className="pv-b2" onClick={() => { tocar('tique'); onCompartilhar(); }}><Share2 size={15} aria-hidden="true" />Compartilhar</button><button type="button" className="rv-ouro" onClick={() => { tocar('tique'); onSaldo(); }}>Como calculei</button></>}
+          {vista === 'funil' && <button type="button" className="pv-b2" onClick={() => { tocar('tique'); onCompartilhar(); }}><Share2 size={15} aria-hidden="true" />Compartilhar</button>}
           {vista === 'contas' && <Link to="/pagar?nova=1" className="rv-ouro" onClick={() => tocar('tique')}><Plus size={15} aria-hidden="true" />Nova conta</Link>}
           {vista === 'mapa' && <button type="button" className="rv-ouro" onClick={() => { tocar('tique'); abrirAdicionar(); }}><Plus size={15} aria-hidden="true" />Anotar gasto</button>}
         </div>
@@ -309,6 +309,18 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
           <section className="pv-p rv-card"><p className="pv-vazio">O funil abre quando houver renda ou gasto neste mês.</p></section>
         ) : (
           <>
+            {/* o número que mais importa, grande e em palavras simples */}
+            {gastarHoje !== null && (
+              <section className={`rv-hoje rv-card${disp.livre <= 0 ? ' aperto' : ''}`} aria-label="Quanto você pode gastar hoje">
+                <span className="rv-hoje-rot">{disp.livre > 0 ? 'Hoje você pode gastar' : 'Hoje não sobra para gastar'}</span>
+                <b className="rv-hoje-v">{m(brl0(Math.max(0, gastarHoje)))}</b>
+                <p>{disp.livre > 0 ? <>Até o fim do mês: <b>{m(brl0(disp.livre))}</b> para {disp.diasRestantes} {disp.diasRestantes === 1 ? 'dia' : 'dias'}.</> : <>O mês já passou <b>{m(brl0(Math.abs(disp.livre)))}</b> do que cabe. Segure o que der.</>}</p>
+                <div className="rv-hoje-acoes">
+                  <button type="button" className="rv-ouro" onClick={() => { tocar('tique'); abrirAdicionar(); }}><Plus size={15} aria-hidden="true" />Anotar gasto</button>
+                  <button type="button" className="pv-b2" onClick={() => { tocar('tique'); onSaldo(); }}>Como calculei</button>
+                </div>
+              </section>
+            )}
             <div className="pv-kpis">
               {p.kpis.filter((k) => k.id !== 'patrimonio').slice(0, 4).map((k, i) => {
                 const bom = k.delta ? (k.bomQuando === 'sobe' ? k.delta.sentido === 'sobe' : k.delta.sentido === 'desce') : true;
@@ -323,8 +335,8 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
               })}
             </div>
             <div className="pv-grade">
-              <section className="pv-p pv-metas rv-card" style={{ ['--i' as string]: 0 }} aria-label="Funis salvos">
-                <span className="pv-lab">Funis salvos</span>
+              <section className="pv-p pv-metas rv-card" style={{ ['--i' as string]: 0 }} aria-label="Seus objetivos do mês">
+                <span className="pv-lab">Seus objetivos do mês</span>
                 {funis.map((x, i) => {
                   const base = Math.max(1, x.passos[0].valor);
                   return (
@@ -339,7 +351,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
 
               <section className="pv-p pv-funil rv-card" style={{ ['--i' as string]: 1 }} aria-label={atual.nome}>
                 <header>
-                  <div><h2>{atual.nome === 'Este mês' ? 'Da renda ao que sobrou' : atual.nome}</h2><p>{atual.desc}</p></div>
+                  <div><h2>{atual.nome === 'Este mês' ? 'Para onde foi o seu dinheiro' : atual.nome}</h2><p>{atual.desc}</p></div>
                   {atual.id === 'mes' && (
                     <label className="rv-chave"><span>Mês passado</span><input type="checkbox" checked={comparar} onChange={(ev) => { setComparar(ev.target.checked); tocar('pop'); }} /><i aria-hidden="true" /></label>
                   )}
@@ -353,7 +365,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
                 )}
                 <Colunas passos={atual.passos} sel={Math.min(sel, atual.passos.length - 1)} onSel={setSel} m={m} comparar={comparar && atual.id === 'mes'} rotuloPct={(ps) => atual.id === 'mes' ? ((f?.passos[0].valor ?? 0) <= 0 ? 'sem renda informada' : `${Math.round((ps.valor / recBase) * 100)}% da renda`) : `${Math.round((ps.valor / Math.max(1, atual.passos[0].valor)) * 100)}% do início`} />
                 <div className="pv-pe">
-                  <span><b>Geral</b> {atual.id === 'mes' && (f?.passos[0].valor ?? 0) <= 0 ? 'informe sua renda para calcular' : <>{atual.pct}% {atual.id === 'mes' ? 'da renda sobrou' : atual.id === 'fixas' ? 'já pago' : atual.id === 'dividas' ? 'já quitado' : 'da meta'}</>}{atual.id === 'mes' && comparar ? ' · Tracejado: mês passado' : ''}</span>
+                  <span><b>Geral</b> {atual.id === 'mes' && (f?.passos[0].valor ?? 0) <= 0 ? 'informe sua renda para calcular' : <>{atual.pct}% {atual.id === 'mes' ? 'da renda sobrou' : atual.id === 'fixas' ? 'já pago' : atual.id === 'dividas' ? 'já quitado' : 'da meta'}</>}{atual.id === 'mes' && comparar ? ' · A linha pontilhada é o mês passado' : ''}</span>
                   <span>{atual.passos[Math.min(sel, atual.passos.length - 1)].rotulo}: <b>{m(brl0(atual.passos[Math.min(sel, atual.passos.length - 1)].valor))}</b>{atual.passos[Math.min(sel, atual.passos.length - 1)].nota ? ` · ${atual.passos[Math.min(sel, atual.passos.length - 1)].nota}` : ''}</span>
                 </div>
               </section>
@@ -362,7 +374,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
             {atual.id === 'mes' && cat.length > 0 && (
               <div className="pv-grade b">
                 <section className="pv-p rv-card" style={{ ['--i' as string]: 2 }} aria-label="Gasto por categoria">
-                  <h2>Variáveis por categoria</h2><p className="s">{f ? `${m(brl0(f.passos[2].valor))} do dia a dia em ${mesNome}` : ''}</p>
+                  <h2>Gastos do dia a dia, por tipo</h2><p className="s">{f ? `${m(brl0(f.passos[2].valor))} do dia a dia em ${mesNome}` : ''}</p>
                   <div className="rv-barras">
                     {cat.slice(0, 6).map((c, i) => (
                       <Link key={c.categoria} to="/gastos" className={chip === c.categoria ? 'on' : ''} onClick={() => tocar('tique')} style={{ animationDelay: `${0.2 + i * 0.07}s` }}>

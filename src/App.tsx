@@ -1,6 +1,7 @@
 import { FerramentaLayout } from './gs/FerramentaLayout';
 import { useState, useEffect, lazy, Suspense, ReactNode } from 'react';
 import { flushSync } from 'react-dom';
+import { useAdiantarTelas } from './gs/adiantar';
 import { importarComRetry } from './gs/importar';
 import { Routes, Route, useLocation, useNavigate, useParams, useSearchParams, Navigate } from 'react-router-dom';
 const PrivacyPage = lazy(() => importarComRetry(() => import('./components/Pages')).then((m) => ({ default: m.PrivacyPage })));
@@ -418,6 +419,7 @@ function WizardRoute({
 
 /** Página do app: casca com as 5 abas, login e (na primeira vez) a pergunta da renda. */
 function Pagina({ titulo, o, children, aberto = false }: { titulo: string; o: string; children: ReactNode; aberto?: boolean }) {
+  useAdiantarTelas();
   return (
     <Titled title={titulo}>
       <AppShell>

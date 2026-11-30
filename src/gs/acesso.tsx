@@ -38,7 +38,15 @@ export function esquecerAcesso() { try { localStorage.removeItem(CHAVE); } catch
 export function useAcesso(): { acesso: EstadoAcesso | null; deNovo: () => void } {
   const [rodada, setRodada] = useState(0);
   // para não piscar: começa com a última resposta boa, e confere logo em seguida
-  const [a, setA] = useState<EstadoAcesso | null>(() => { const c = lerCache(); return c && podeUsar(c.v) && Date.now() - c.t < FRESCO ? c.v : null; });
+  // abre na hora com a última confirmação de pagamento desta mesma pessoa (até 3 dias), e confere com o servidor logo em seguida;
+  // se o servidor disser que não tem acesso, a tela fecha
+  const [a, setA] = useState<EstadoAcesso | null>(() => {
+    const c = lerCache();
+    const link = painelToken();
+    if (!c || !podeUsar(c.v)) return null;
+    if (Date.now() - c.t < FRESCO) return c.v;
+    return link && c.quem === marca(link) && pagoGuardado(c.v) && Date.now() - c.t < OFFLINE ? c.v : null;
+  });
   useEffect(() => {
     if (import.meta.env.DEV) { setA({ estado: 'liberado' }); return; } // no computador de quem programa não há /api
     let vivo = true;

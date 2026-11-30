@@ -26,3 +26,19 @@ html.gs-app body :is(.rv-area, .rv-ferr-painel, .pu-kpis) .pu-kpi small:first-of
   html.gs-app body .pv-ph .pv-acoes { justify-content: flex-start; }
   html.gs-app body .pv-ph p { font-size: 14px; }
 }
+
+/* Mais: a grade de 2 colunas não pode passar da tela (nomes longos empurravam a coluna para fora) */
+html.gs-app body .ms-luxo .ms-lista { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (min-width: 900px) { html.gs-app body .ms-luxo .ms-lista { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+html.gs-app body :is(.ms-sub-bloco, .ms-sub, .ms-lista) { max-width: 100%; min-width: 0; box-sizing: border-box; }
+html.gs-app body .ms-lista > * { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+
+/* Início: o número principal, grande e claro */
+html.gs-app body .rv-hoje { display: grid; gap: 6px; padding: 20px; margin: 0 2px 14px; border-radius: 20px !important; background: linear-gradient(160deg, #FFF8E6, #F6E7C4) !important; border: 1px solid rgba(185, 138, 45, .35) !important; }
+html.gs-app body .rv-hoje.aperto { background: linear-gradient(160deg, #FFF1EE, #F8DDD7) !important; border-color: rgba(154, 59, 48, .3) !important; }
+html.gs-app body .rv-hoje-rot { font: 600 15px 'Inter', sans-serif; color: #6b5420; }
+html.gs-app body .rv-hoje-v { font: 700 clamp(38px, 11vw, 52px)/1.05 'Inter', sans-serif; letter-spacing: -.03em; color: #1c1914; font-variant-numeric: tabular-nums; }
+html.gs-app body .rv-hoje.aperto .rv-hoje-v { color: #9A3B30; }
+html.gs-app body .rv-hoje p { margin: 2px 0 6px; font-size: 15px; line-height: 1.45; color: #4f4737; }
+html.gs-app body .rv-hoje-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+html.gs-app body .rv-hoje-acoes > * { min-height: 44px; }

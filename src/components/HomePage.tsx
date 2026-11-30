@@ -6,6 +6,7 @@ import { importarComRetry } from '../gs/importar';
 const Caderno = lazy(() => importarComRetry(() => import('../gs/Caderno')).then((m) => ({ default: m.Caderno })));
 const Landing = lazy(() => importarComRetry(() => import('../gs/Landing')).then((m) => ({ default: m.Landing })));
 import { Porteiro } from '../gs/Porteiro';
+import { useAdiantarTelas } from '../gs/adiantar';
 import { ErroGlobal } from '../gs/ErroGlobal';
 
 /** Enquanto o painel carrega: o mesmo desenho, sem números. */
@@ -53,6 +54,7 @@ export function HomePage({
   const session = useSession();
   // o mesmo critério do LoginGate: link do WhatsApp ou sessão de e-mail
   const logged = Boolean(painelToken() || session);
+  useAdiantarTelas(logged);
   const resume = savedProgress && savedProgress.step > 0 && savedProgress.step < 7 ? savedProgress.step : null;
   if (!logged) return <Suspense fallback={<AberturaRapida />}><Landing resume={resume} onStart={onStart} onResume={onResume} /></Suspense>;
   return (
