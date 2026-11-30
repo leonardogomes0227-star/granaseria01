@@ -114,7 +114,11 @@ export function responderLocal(pergunta: string, e: Estado, hoje: string): Respo
 /** O único ponto que a tela chama. Hoje responde localmente; é aqui que a API entra. */
 export async function perguntarAoAssistente(pergunta: string, e: Estado, hoje: string, _historico: MensagemAssistente[] = []): Promise<RespostaAssistente> {
   void _historico;
-  // primeiro vê se é um comando ("mercado 35", "recebi 3000"): aí o Midas anota de verdade, com Desfazer
+  // primeiro as perguntas do bot do WhatsApp (contas, dívidas, "paguei o aluguel", "posso comprar X", mês, saldo, hoje…):
+  // "posso comprar um tênis de 300" é pergunta, não um gasto de 300
+  const bot = await import('./botLocal').then((m) => m.respostaDoBot(pergunta, e)).catch(() => null); // carrega só quando alguém conversa
+  if (bot) return { texto: bot.texto };
+  // depois vê se é um comando ("mercado 35", "recebi 3000"): aí o Midas anota de verdade, com Desfazer
   const feito = agirPorFrase(pergunta, hoje);
   if (feito) return feito;
   return responderLocal(pergunta, e, hoje);
