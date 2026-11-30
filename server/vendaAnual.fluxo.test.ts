@@ -252,4 +252,18 @@ describe('venda do plano anual, de ponta a ponta', () => {
     // parar desliga
     expect(await zap(COMPRADOR_META, 'parar resumo diário')).toContain('parei o resumo diário');
   });
+
+  it('16. saúde do WhatsApp no painel do dono: só com a senha; mostra que a mensagem chegou e foi respondida', async () => {
+    const { GET } = await import('../api/admin');
+    const ver = (senha: string | null) => GET(new Request('https://x.test/api/admin?acao=whatsapp', { headers: senha ? { authorization: `Bearer ${senha}` } : {} }));
+    expect((await ver(null)).status).toBe(401);
+    expect((await ver('chute')).status).toBe(401);
+    await zap(COMPRADOR_META, 'menu'); // gera o evento "recebido" e "envio_ok"
+    const r = await ver('segredo-do-dono');
+    expect(r.status).toBe(200);
+    const j = (await r.json()) as { ultimaRecebida: string | null; ultimoEnvio: { ok: boolean } | null; token: { ok: boolean } };
+    expect(j.ultimaRecebida).toBeTruthy();
+    expect(j.ultimoEnvio?.ok).toBe(true);
+    expect(j.token.ok).toBe(true);
+  });
 });

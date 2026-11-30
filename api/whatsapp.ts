@@ -581,6 +581,7 @@ export async function POST(request: Request): Promise<Response> {
 
   for (const msg of texts) {
     try {
+      emSegundoPlano(trackEvent(normalizeBrPhone(msg.from), 'recebido')); // o painel do dono mostra quando a última mensagem chegou
       const answer = await reply(msg);
       const phoneN = normalizeBrPhone(msg.from);
       // o "oi" já explica a novidade do site: o aviso de uma vez só fica marcado como visto e não vem junto
@@ -589,7 +590,13 @@ export async function POST(request: Request): Promise<Response> {
       const heardLine: Outgoing[] = msg.heard ? [{ kind: 'text', text: `🎧 Entendi: _"${msg.text}"_` }] : [];
       const out = answer ? await withLoginLinks([...heardLine, ...(isGreeting(msg.text) ? [] : notice), ...answer], phoneN) : null;
       if (out) {
-        for (const o of out) await sendOutgoing(msg.from, o);
+        try {
+          for (const o of out) await sendOutgoing(msg.from, o);
+          emSegundoPlano(trackEvent(phoneN, 'envio_ok'));
+        } catch (e) {
+          emSegundoPlano(trackEvent(phoneN, 'envio_falhou', e instanceof Error ? e.message : String(e)));
+          throw e;
+        }
         console.log(`WhatsApp: ${out.length} resposta(s) enviada(s) para o número final ${msg.from.slice(-4)}`);
         if (!semAcesso) await maybeAskFeedback(msg.from, out);
       } else {

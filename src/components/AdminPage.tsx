@@ -49,6 +49,41 @@ const num = (n: number) => n.toLocaleString('pt-BR');
 const shortDay = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 const when = (iso: string) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
+/** Saúde do WhatsApp: o token da Meta vale? A última mensagem chegou? Diz o que fazer, sem abrir a Vercel. */
+function SaudeWhatsapp({ secret }: { secret: string }) {
+  const [s, setS] = useState<{ token: { ok: boolean; motivo: string; numero?: string }; ultimaRecebida: string | null; ultimoEnvio: { quando: string; ok: boolean; nota: string | null } | null; conclusao: string } | null>(null);
+  const [erro, setErro] = useState(false);
+  const [carregando, setCarregando] = useState(false);
+  const ver = async () => {
+    setCarregando(true); setErro(false);
+    try {
+      const res = await fetch('/api/admin?acao=whatsapp', { headers: { Authorization: `Bearer ${secret}` }, cache: 'no-store' });
+      if (!res.ok) throw new Error(String(res.status));
+      setS(await res.json());
+    } catch { setErro(true); } finally { setCarregando(false); }
+  };
+  useEffect(() => { void ver(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+  const quando = (iso: string | null) => (iso ? new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'nunca (desde a atualização)');
+  const ok = s?.token.ok && s.ultimaRecebida && (!s.ultimoEnvio || s.ultimoEnvio.ok);
+  return (
+    <section className="admin-card" style={{ padding: 16, margin: '0 0 18px', borderRadius: 16, border: `2px solid ${ok ? '#2E9E6B' : '#D9803A'}`, background: '#fff' }} aria-label="Saúde do WhatsApp">
+      <h2 className="admin-h2" style={{ marginTop: 0 }}>{ok ? '✅' : '⚠️'} Saúde do WhatsApp</h2>
+      {erro && <p>Não consegui consultar agora.</p>}
+      {s && (
+        <>
+          <p style={{ margin: '0 0 8px', fontWeight: 600 }}>{s.conclusao}</p>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, lineHeight: 1.6 }}>
+            <li>Token da Meta: {s.token.ok ? `valendo${s.token.numero ? ` (${s.token.numero})` : ''}` : s.token.motivo}</li>
+            <li>Última mensagem recebida: {quando(s.ultimaRecebida)}</li>
+            <li>Último envio: {s.ultimoEnvio ? `${s.ultimoEnvio.ok ? 'deu certo' : 'FALHOU'} em ${quando(s.ultimoEnvio.quando)}${s.ultimoEnvio.nota ? ` (${s.ultimoEnvio.nota})` : ''}` : 'nenhum ainda'}</li>
+          </ul>
+        </>
+      )}
+      <button type="button" className="admin-btn" onClick={() => void ver()} disabled={carregando} style={{ marginTop: 10 }}>{carregando ? 'Consultando…' : 'Atualizar'}</button>
+    </section>
+  );
+}
+
 export function AdminPage() {
   const [secret, setSecret] = useState(readKey);
   const [input, setInput] = useState('');
@@ -170,6 +205,7 @@ export function AdminPage() {
       </div>
 
       <DadosDasPessoas secret={secret} />
+      {secret && <SaudeWhatsapp secret={secret} />}
       <h2 className="admin-h2">Últimos 14 dias</h2>
       <div className="admin-chart" role="img" aria-label="Pessoas ativas por dia">
         {stats.daily.map((d) => (
