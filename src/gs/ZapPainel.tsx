@@ -1,0 +1,49 @@
+import { useState } from 'react';
+import { MessageCircle, ArrowRight } from 'lucide-react';
+import { openWhatsApp, waLink } from '../whatsapp';
+import { painelToken } from '../painel';
+import { tocar } from './sons';
+
+/* ---------- WhatsApp no painel: conectar com um toque e frases prontas, para quem prefere falar a digitar no app ---------- */
+
+const FRASES: { rotulo: string; texto: string }[] = [
+  { rotulo: 'Anotar um gasto', texto: 'gastei 35 no mercado no pix' },
+  { rotulo: 'Quanto posso gastar?', texto: 'quanto posso gastar hoje' },
+  { rotulo: 'Ver meu mês', texto: 'mês' },
+  { rotulo: 'Contas a pagar', texto: 'contas' },
+  { rotulo: 'Meu saldo', texto: 'saldo' },
+  { rotulo: 'Gastos de hoje', texto: 'hoje' },
+  { rotulo: 'Anotar um salário', texto: 'recebi 2500 de salário' },
+  { rotulo: 'Apagar o último', texto: 'apagar' },
+];
+
+export function ZapPainel() {
+  const ligado = Boolean(painelToken());
+  const [abrindo, setAbrindo] = useState(false);
+  const conectar = async () => {
+    tocar('tique');
+    setAbrindo(true);
+    try { await openWhatsApp('painel'); } catch { window.location.href = waLink('menu'); } finally { setAbrindo(false); }
+  };
+  return (
+    <section className="rv-zap rv-card" aria-label="Grana Séria no WhatsApp">
+      <div className="rv-zap-cab">
+        <span className="rv-zap-ic" aria-hidden="true"><MessageCircle size={20} /></span>
+        <div>
+          <h2>{ligado ? 'Seu WhatsApp está ligado ao painel' : 'Anote pelo WhatsApp'}</h2>
+          <p>Mande uma mensagem ou um áudio, como se falasse com alguém. Cai aqui no painel na hora.</p>
+        </div>
+        <button type="button" className="rv-ouro rv-zap-bt" onClick={conectar} disabled={abrindo}>
+          {ligado ? 'Abrir conversa' : 'Conectar WhatsApp'} <ArrowRight size={15} aria-hidden="true" />
+        </button>
+      </div>
+      <div className="rv-zap-frases" role="list" aria-label="Frases prontas para mandar">
+        {FRASES.map((f) => (
+          <a key={f.rotulo} role="listitem" href={waLink(f.texto)} target="_blank" rel="noopener noreferrer" onClick={() => tocar('tique')}>
+            <b>{f.rotulo}</b><span>“{f.texto}”</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -122,11 +122,19 @@ export async function acessoDe(whatsapp: string | null, email: string | null): P
   return linhas.sort((a, b) => new Date(b.valido_ate ?? 0).getTime() - new Date(a.valido_ate ?? 0).getTime())[0] ?? null;
 }
 
-export async function gravarAcesso(r: { whatsapp: string | null; email: string | null; plano: 'mensal' | 'anual'; fundador: boolean; status: 'ativo' | 'cancelado'; validoAte: string | null; ref: string | null }): Promise<void> {
+export async function gravarAcesso(r: { whatsapp: string | null; email: string | null; plano: 'mensal' | 'anual'; fundador: boolean; status: 'ativo' | 'cancelado'; validoAte: string | null; ref: string | null; tipo?: 'assinante' | 'cortesia' }): Promise<void> {
   const chave = r.whatsapp ? 'whatsapp' : r.email ? 'email' : null;
   if (!chave) throw new Error('Pagamento sem telefone nem e-mail.');
-  const linha: Record<string, unknown> = { whatsapp: r.whatsapp, email: r.email?.toLowerCase() ?? null, tipo: 'assinante', plano: r.plano, fundador: r.fundador, status: r.status, cakto_ref: r.ref, atualizado_em: new Date().toISOString() };
+  const linha: Record<string, unknown> = { whatsapp: r.whatsapp, email: r.email?.toLowerCase() ?? null, tipo: r.tipo ?? 'assinante', plano: r.plano, fundador: r.fundador, status: r.status, cakto_ref: r.ref, atualizado_em: new Date().toISOString() };
   if (r.validoAte) linha.valido_ate = r.validoAte;
   const res = await rest(`acessos?on_conflict=${chave}`, { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify([linha]) });
-  if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
+  if (res.ok) return;
+  const msg = await res.text();
+  // o e-mail já está em outra linha (comprou antes com outro número): atualiza essa linha pelo e-mail
+  if (chave === 'whatsapp' && r.email && /duplicate|unique|23505/i.test(msg)) {
+    const porEmail = await rest(`acessos?${new URLSearchParams({ email: `eq.${r.email.toLowerCase()}` })}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ ...linha, whatsapp: undefined }) });
+    if (porEmail.ok) return;
+    throw new Error(`Supabase ${porEmail.status}: ${await porEmail.text()}`);
+  }
+  throw new Error(`Supabase ${res.status}: ${msg}`);
 }

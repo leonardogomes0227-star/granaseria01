@@ -9,6 +9,7 @@
 // Login: token do link do WhatsApp ou sessão de e-mail (Supabase). Limite por dia (CONSELHEIRO_DAILY_LIMIT).
 
 import Anthropic from '@anthropic-ai/sdk';
+import { barrarToken } from '../server/acesso/portao.js';
 import { bumpUsage, getProfile, phoneFromWebLink } from '../server/whatsapp/hubdb.js';
 import { accountsConfigured, findUserById, findUserByPhone, userIdFromToken, type StateSnapshot } from '../server/account/db.js';
 import { contextoDoCoach } from '../server/coachContexto.js';
@@ -61,6 +62,8 @@ export async function POST(request: Request): Promise<Response> {
   if (!process.env.ANTHROPIC_API_KEY) return json({ error: 'A conversa com o coach ainda não foi ativada neste app. As recomendações calculadas continuam funcionando.' }, 503);
   const quem = await pessoa(request);
   if (!quem) return json({ error: 'Entre na sua conta (ou pelo link do WhatsApp) para conversar com o coach.' }, 401);
+  const barrado = await barrarToken(request);
+  if (barrado) return barrado;
 
   const raw = await request.text();
   if (raw.length > MAX_BYTES) return json({ error: 'Mensagem grande demais.' }, 413);

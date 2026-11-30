@@ -275,3 +275,19 @@ html.gs-app body :is(.rv-ferr-painel, .rv-area) .pu-ico svg { width: 13px; heigh
 .ac-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 22px; font-size: 13.5px; } .ac-links a { display: inline-flex; align-items: center; gap: 7px; color: #8A6418; font-weight: 600; }
 .rv-segurar { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(185, 138, 45, .1); border: 1px solid rgba(185, 138, 45, .25); }
 .rv-segurar strong { font: 600 22px 'Outfit', sans-serif; letter-spacing: -.02em; color: #8A6418; } .rv-segurar small { font-size: 11.5px; color: #6F6858; line-height: 1.4; }
+
+/* WhatsApp no painel */
+.rv-zap { padding: 16px; margin: 0 2px 16px; display: grid; gap: 14px; }
+.rv-zap-cab { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.rv-zap-cab h2 { margin: 0; font: 700 16px 'Outfit', sans-serif; color: #1c1914; }
+.rv-zap-cab p { margin: 2px 0 0; font-size: 13px; color: #6b6355; line-height: 1.4; }
+.rv-zap-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #e7f6ec; color: #1f8a4c; }
+.rv-zap-bt { grid-column: 1 / -1; justify-content: center; min-height: 44px; }
+@media (min-width: 700px) { .rv-zap-cab { grid-template-columns: auto 1fr auto; } .rv-zap-bt { grid-column: auto; } }
+.rv-zap-frases { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.rv-zap-frases a { flex: none; display: grid; gap: 2px; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(28, 25, 20, .1); background: rgba(255, 255, 255, .75); text-decoration: none; transition: transform .2s, border-color .2s; }
+.rv-zap-frases a:hover { transform: translateY(-1px); border-color: rgba(31, 138, 76, .45); }
+.rv-zap-frases b { font: 600 13px 'Inter', sans-serif; color: #2a251c; }
+.rv-zap-frases span { font-size: 12px; color: #7a7366; }
+.rv-ir .rv-ir-zap { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px; border-radius: 99px; border: 1px solid rgba(31, 138, 76, .35); background: #e7f6ec; color: #17683a; font: 600 12.5px 'Inter', sans-serif; cursor: pointer; }
+@media (min-width: 900px) { .rv-zap-frases { flex-wrap: wrap; overflow: visible; } }

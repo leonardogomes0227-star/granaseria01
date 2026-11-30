@@ -1,6 +1,7 @@
 // O coach em chat: perfil (qual coach), progresso das conversas, plano e aportes mensais.
 // Login pelo token do link do WhatsApp, como no painel. As tabelas são as de supabase/coach.sql.
 
+import { barrarFone } from '../server/acesso/portao.js';
 import { phoneFromWebLink } from '../server/whatsapp/hubdb.js';
 import { rest } from '../server/whatsapp/db.js';
 import { currentMonth, isMonth } from '../src/coachChat/months.js';
@@ -27,6 +28,8 @@ const select = async <T>(table: string, phone: string, extra: Record<string, str
 export async function GET(request: Request): Promise<Response> {
   const phone = await auth(request);
   if (!phone) return json({ error: 'Link inválido ou expirado. Peça um novo no WhatsApp.' }, 401);
+  const barrado = await barrarFone(phone);
+  if (barrado) return barrado;
   try {
     const [perfil, chats, plano, aportes] = await Promise.all([
       select<{ coach: string }>('coach_perfil', phone),
@@ -51,6 +54,8 @@ type Body = { action?: string; coach?: string; script?: string; history?: unknow
 export async function POST(request: Request): Promise<Response> {
   const phone = await auth(request);
   if (!phone) return json({ error: 'Link inválido ou expirado. Peça um novo no WhatsApp.' }, 401);
+  const barrado = await barrarFone(phone);
+  if (barrado) return barrado;
   const raw = await request.text();
   if (raw.length > MAX_BYTES) return json({ error: 'Isso ficou grande demais.' }, 413);
   let b: Body;

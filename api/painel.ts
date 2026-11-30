@@ -2,6 +2,7 @@
 // ("Authorization: Bearer <token>") e recebe o que está guardado pelo número: diagnóstico, plano e vazamentos (o mesmo
 // estado que o bot usa) e os gastos e entradas do mês. O que a pessoa muda no site volta por aqui (PUT).
 
+import { barrarFone } from '../server/acesso/portao.js';
 import { phoneFromWebLink, getProfileWithDate, saveProfile, trackEvent, eraseWhatsAppData, clearWhatsAppData, HANDOFF_KEYS, sessaoDuravel, bumpUsage } from '../server/whatsapp/hubdb.js';
 import { listExpensesSince, listIncomesSince } from '../server/whatsapp/db.js';
 import { startOfMonthBRT } from '../server/whatsapp/bot.js';
@@ -109,6 +110,8 @@ export async function GET(request: Request): Promise<Response> {
 export async function PUT(request: Request): Promise<Response> {
   const phone = await auth(request);
   if (!phone) return json({ error: 'Link inválido ou expirado. Peça um novo no WhatsApp.' }, 401);
+  const barrado = await barrarFone(phone);
+  if (barrado) return barrado;
   const raw = await request.text();
   if (raw.length > MAX_BYTES) return json({ error: 'Isso ficou grande demais.' }, 413);
   let body: { state?: Record<string, unknown>; permitirReducao?: unknown };
@@ -143,6 +146,8 @@ export async function POST(request: Request): Promise<Response> {
   if (new URL(request.url).searchParams.get('acao') === 'vincular') return criarVinculo(request);
   const phone = await auth(request);
   if (!phone) return json({ error: 'Link inválido ou expirado. Peça um novo no WhatsApp.' }, 401);
+  const barrado = await barrarFone(phone);
+  if (barrado) return barrado;
   let body: { event?: unknown; feedback?: { tool?: unknown; kind?: unknown; note?: unknown } };
   try {
     body = JSON.parse((await request.text()).slice(0, 4000));

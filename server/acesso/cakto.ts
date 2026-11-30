@@ -55,10 +55,13 @@ export function interpretarAviso(corpo: unknown, agora = Date.now()): AvisoCakto
   const fone = normalizarFone(txt(cliente.phone ?? cliente.cellphone ?? cliente.whatsapp));
   const { plano, fundador } = planoDoItem(item);
   const aprovado = /(approved|aprovad|paid|pago|renew|renov)/.test(evento) && !/(cancel|refund|reembols|charge|expir|refus|recus)/.test(evento);
-  const encerrado = /(cancel|refund|reembols|chargeback|expir)/.test(evento);
+  const encerrado = /(cancel|refund|reembols|chargeback|estorn|expir)/.test(evento);
   // vale a partir do dia do pagamento (nunca no futuro), com uma folga de dias
   const pagoEm = Date.parse(txt(item.paidAt));
   const base = Number.isFinite(pagoEm) && pagoEm <= agora ? pagoEm : agora;
-  const validoAte = aprovado ? new Date(base + (plano === 'anual' ? 372 : 35) * 86_400_000).toISOString() : null;
+  // reembolso e estorno cortam na hora (senão dava para pagar, pedir o dinheiro de volta na garantia e seguir usando);
+  // cancelamento simples da assinatura mantém o que já foi pago até o fim do período
+  const devolvido = /(refund|reembols|chargeback|estorn)/.test(evento);
+  const validoAte = aprovado ? new Date(base + (plano === 'anual' ? 372 : 35) * 86_400_000).toISOString() : devolvido ? new Date(agora).toISOString() : null;
   return { evento, aprovado, encerrado, email, fone, plano, fundador, validoAte, ref: txt(item.id) || null };
 }

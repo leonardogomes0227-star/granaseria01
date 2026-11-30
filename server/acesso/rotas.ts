@@ -2,11 +2,11 @@
 // /api/fila, /api/cakto e /api/acesso viram /api/admin?rota=... pelas regras de reescrita do vercel.json.
 //  - fila:   cadastro público (nome + WhatsApp), posição, validação de convite e, para o dono, chamar os próximos.
 //  - cakto:  aviso de pagamento (webhook), protegido por CAKTO_WEBHOOK_SECRET.
-//  - acesso: o app pergunta se a pessoa está liberada, assinando, no prazo ou sem acesso. Na dúvida, libera.
+//  - acesso: o app pergunta se a pessoa está liberada, assinando, no prazo ou sem acesso. No modo convite é fechado.
 
-import { acessoDe, assinarConvite, convidarProximos, conviteValido, entrarNaFila, gravarAcesso, normalizarFone, situacaoDe, totalNaFila } from './db.js';
+import { assinarConvite, convidarProximos, conviteValido, entrarNaFila, gravarAcesso, normalizarFone, situacaoDe, totalNaFila } from './db.js';
 import { interpretarAviso } from './cakto.js';
-import { decidirAcesso } from './decisao.js';
+import { decidirPara } from './portao.js';
 import { quemE } from './quem.js';
 import { accountsConfigured } from '../account/db.js';
 import { mesmoSegredo } from '../segredo.js';
@@ -132,17 +132,37 @@ const jsonAcesso = (body: unknown, status = 200) => Response.json(body, { status
 
 
 export async function rotaAcesso(request: Request): Promise<Response> {
-  if (process.env.ACESSO_MODO !== 'convite') return jsonAcesso({ estado: 'liberado' });
-  if (!accountsConfigured()) return jsonAcesso({ estado: 'liberado' });
+  if (request.method === 'POST') return rotaLiberar(request);
+  if (process.env.ACESSO_MODO !== 'convite' || !accountsConfigured()) return jsonAcesso({ estado: 'liberado' });
+  // modo convite: fechado. Sem login, a pessoa precisa entrar com o WhatsApp ou e-mail da compra.
   const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim() ?? '';
-  if (!token) return jsonAcesso({ estado: 'liberado' });
+  if (!token) return jsonAcesso({ estado: 'entrar' });
   try {
     const eu = await quemE(token);
-    if (!eu || (!eu.phone && !eu.email)) return jsonAcesso({ estado: 'liberado' });
-    const a = await acessoDe(eu.phone, eu.email);
-    return jsonAcesso(decidirAcesso({ acesso: a, criadoEm: eu.criadoEm, novosDesde: process.env.ACESSO_NOVOS_DESDE, corte: process.env.ACESSO_CORTE, agora: Date.now() }));
+    if (!eu || (!eu.phone && !eu.email)) return jsonAcesso({ estado: 'entrar' });
+    return jsonAcesso(await decidirPara(eu));
   } catch (e) {
     console.error('acesso:', e instanceof Error ? e.message : e);
-    return jsonAcesso({ estado: 'liberado' });
+    return jsonAcesso({ error: 'Não consegui confirmar o acesso agora.' }, 503);
+  }
+}
+
+/** Só o dono (ADMIN_SECRET): libera alguém na mão. Ex.: pagou com outro número, ou cortesia.
+    POST /api/acesso { "whatsapp": "67999999999" ou "email": "...", "dias": 35, "cortesia": false } */
+async function rotaLiberar(request: Request): Promise<Response> {
+  if (!ehDono(request)) return jsonAcesso({ error: 'Não autorizado.' }, 401);
+  if (!accountsConfigured()) return jsonAcesso({ error: 'Contas não configuradas.' }, 503);
+  let b: { whatsapp?: string; email?: string; dias?: number; cortesia?: boolean; plano?: 'mensal' | 'anual' };
+  try { b = JSON.parse((await request.text()).slice(0, MAX_BYTES)); } catch { return jsonAcesso({ error: 'JSON inválido.' }, 400); }
+  const fone = b.whatsapp ? normalizarFone(b.whatsapp) : null;
+  const email = b.email?.trim().toLowerCase() || null;
+  if (!fone && !email) return jsonAcesso({ error: 'Diga o WhatsApp ou o e-mail.' }, 400);
+  const dias = Math.min(400, Math.max(1, Math.floor(Number(b.dias) || 35)));
+  try {
+    await gravarAcesso({ whatsapp: fone, email, plano: b.plano === 'anual' ? 'anual' : 'mensal', fundador: false, status: 'ativo', validoAte: new Date(Date.now() + dias * 86_400_000).toISOString(), ref: 'manual', tipo: b.cortesia ? 'cortesia' : 'assinante' });
+    return jsonAcesso({ ok: true, whatsapp: fone, email, dias });
+  } catch (e) {
+    console.error('liberar:', e instanceof Error ? e.message : e);
+    return jsonAcesso({ error: 'Não consegui gravar.' }, 500);
   }
 }

@@ -2,6 +2,7 @@
 // São as mesmas tabelas do WhatsApp (expenses e incomes): o que muda aqui aparece no bot e vice-versa.
 // Login pelo token do link do WhatsApp, como no painel. Nunca mês futuro (fuso de Brasília).
 
+import { barrarFone } from '../server/acesso/portao.js';
 import { phoneFromWebLink } from '../server/whatsapp/hubdb.js';
 import { deleteEntry, insertSiteEntry, listEntriesBetween, restoreEntry, updateEntry, type EntryKind } from '../server/whatsapp/db.js';
 import { addMonths, currentMonth, isMonth, todaySP } from '../src/coachChat/months.js';
@@ -55,6 +56,8 @@ function checkDay(v: unknown): string | null | 'futuro' {
 export async function GET(request: Request): Promise<Response> {
   const phone = await auth(request);
   if (!phone) return json({ error: 'Entre pelo link do WhatsApp para ver seus lançamentos.' }, 401);
+  const barrado = await barrarFone(phone);
+  if (barrado) return barrado;
   const mes = new URL(request.url).searchParams.get('mes') ?? currentMonth();
   if (!isMonth(mes)) return json({ error: 'Mês inválido.' }, 400);
   if (mes > currentMonth()) return json({ error: 'Esse mês ainda não chegou.' }, 400);
@@ -70,6 +73,8 @@ export async function GET(request: Request): Promise<Response> {
 export async function POST(request: Request): Promise<Response> {
   const phone = await auth(request);
   if (!phone) return json({ error: 'Entre pelo link do WhatsApp para anotar.' }, 401);
+  const barrado = await barrarFone(phone);
+  if (barrado) return barrado;
   const b = await readBody(request);
   if (!b) return json({ error: 'Não entendi o pedido. Tente de novo.' }, 400);
   const kind = kindOf(b.kind);
@@ -107,6 +112,8 @@ export async function POST(request: Request): Promise<Response> {
 export async function PATCH(request: Request): Promise<Response> {
   const phone = await auth(request);
   if (!phone) return json({ error: 'Entre pelo link do WhatsApp para editar.' }, 401);
+  const barrado = await barrarFone(phone);
+  if (barrado) return barrado;
   const b = await readBody(request);
   const kind = kindOf(b?.kind);
   const id = Number(b?.id);
@@ -137,6 +144,8 @@ export async function PATCH(request: Request): Promise<Response> {
 export async function DELETE(request: Request): Promise<Response> {
   const phone = await auth(request);
   if (!phone) return json({ error: 'Entre pelo link do WhatsApp.' }, 401);
+  const barrado = await barrarFone(phone);
+  if (barrado) return barrado;
   const b = await readBody(request);
   const kind = kindOf(b?.kind);
   const id = Number(b?.id);

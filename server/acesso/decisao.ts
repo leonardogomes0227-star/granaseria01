@@ -1,5 +1,6 @@
 // A decisão de acesso, pura e testada: quem entra, quem tem prazo e quem fica de fora.
-// Na dúvida, libera: só bloqueia quando há certeza (data de corte definida e nenhuma assinatura valendo).
+// Só roda com ACESSO_MODO=convite. Aí a regra é fechada: entra quem pagou (ou ganhou cortesia). O prazo de fundador
+// só vale para quem comprovadamente já usava antes de ACESSO_NOVOS_DESDE e enquanto ACESSO_CORTE não chegou.
 
 import type { AcessoRow } from './db.js';
 
@@ -26,10 +27,12 @@ export function decidirAcesso({ acesso, criadoEm, novosDesde, corte, agora }: En
   if (a && a.status === 'ativo' && (!a.valido_ate || ate > agora)) return { estado: 'ativo', ate: a.valido_ate, fundador: a.fundador };
   // assinatura cancelada: vale até o fim do período já pago
   if (a && Number.isFinite(ate) && ate > agora) return { estado: 'ativo', ate: a.valido_ate, fundador: a.fundador, cancelada: true };
-  // conta criada depois de ACESSO_NOVOS_DESDE é de quem chegou agora: não ganha o prazo de quem já usava
+  // prazo de fundador: só para conta antiga comprovada (criada antes de ACESSO_NOVOS_DESDE) e antes do corte
   const desde = novosDesde ? Date.parse(novosDesde) : NaN;
-  if (Number.isFinite(desde) && criadoEm && Date.parse(criadoEm) > desde) return { estado: 'bloqueado', novo: true };
   const fim = corte ? Date.parse(corte) : NaN;
+  const criada = criadoEm ? Date.parse(criadoEm) : NaN;
+  const antiga = Number.isFinite(desde) && Number.isFinite(criada) && criada <= desde;
+  if (!antiga) return { estado: 'bloqueado', novo: true };
   if (Number.isFinite(fim) && fim > agora) return { estado: 'carencia', ate: new Date(fim).toISOString(), dias: Math.max(0, Math.ceil((fim - agora) / DIA)) };
-  return Number.isFinite(fim) ? { estado: 'bloqueado' } : { estado: 'liberado' };
+  return { estado: 'bloqueado' };
 }

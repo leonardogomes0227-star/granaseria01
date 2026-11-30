@@ -4,6 +4,7 @@
 import { obterMercado } from '../../server/mercado/fontes.js';
 import { bumpUsage } from '../../server/whatsapp/hubdb.js';
 import { ipDoCliente } from '../../server/rede.js';
+import { barrarToken } from '../../server/acesso/portao.js';
 import { quemE } from '../../server/acesso/quem.js';
 
 const MODELO = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
@@ -76,6 +77,8 @@ export async function POST(request: Request): Promise<Response> {
   const eu = token ? await quemE(token).catch(() => null) : null;
   const pessoa = eu?.phone || eu?.email || null;
   if (!pessoa) return json({ guiado: true, error: 'Entre na sua conta para conversar com o assistente.' }, 401);
+  const barrado = await barrarToken(request);
+  if (barrado) return barrado;
   const chave = process.env.ANTHROPIC_API_KEY;
   if (!chave) return json({ guiado: true, error: 'A conversa livre ainda não está ligada. As respostas guiadas continuam funcionando.' }, 503);
 

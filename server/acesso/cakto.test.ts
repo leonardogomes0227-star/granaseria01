@@ -32,7 +32,8 @@ describe('aviso da Cakto (modelo agrupado)', () => {
       const a = interpretarAviso(modelo(ev, 'hquo3d7'), AGORA);
       expect(a.encerrado, ev).toBe(true);
       expect(a.aprovado, ev).toBe(false);
-      expect(a.validoAte).toBeNull();
+      // reembolso e chargeback cortam na hora; cancelamento simples mantém o período já pago
+      expect(a.validoAte, ev).toBe(ev === 'subscription_canceled' ? null : new Date(AGORA).toISOString());
     }
   });
   it('renovação conta como pagamento', () => {

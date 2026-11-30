@@ -5,7 +5,7 @@
 // A pílula das abas estica e desliza como no vídeo; o título embaralha; o conteúdo entra com desfoque, cartão por cartão.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDownRight, ArrowUpRight, CalendarDays, CalendarRange, ChevronRight, Eye, EyeOff, Filter, Flame, Grid3x3, LayoutGrid, Search, MoreHorizontal, PiggyBank, Plus, Receipt, Share2, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, CalendarDays, CalendarRange, ChevronRight, Eye, EyeOff, Filter, Flame, Grid3x3, LayoutGrid, Search, MoreHorizontal, PiggyBank, Plus, Receipt, Share2, TrendingUp, MessageCircle, Wallet, type LucideIcon } from 'lucide-react';
 import { brl0, mesDe, nomeMes } from './datas';
 import { useContagem } from './base';
 import { painelVidro } from './painelVidro';
@@ -16,6 +16,8 @@ import { useHoje } from './useHoje';
 import { tocar } from './sons';
 import { abrirAdicionar } from './AdicionarMov';
 import { BarraPerguntar } from './Assistente';
+import { ZapPainel } from './ZapPainel';
+import { openWhatsApp } from '../whatsapp';
 import { FERRAMENTAS, GRUPOS, NOME_AREA, type Area } from './registroFerramentas';
 import { ICONES } from './base';
 import { ehGastoDeCorte } from './gastosDeCorte';
@@ -306,6 +308,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
         <BarraPerguntar />
         <nav className="rv-ir" aria-label="Ir direto para">
           <span>Ir para</span>
+          <button type="button" className="rv-ir-zap" onClick={() => { tocar('tique'); const card = document.querySelector('.rv-zap'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); else openWhatsApp('painel').catch(() => undefined); }}><MessageCircle size={14} aria-hidden="true" />WhatsApp</button>
           {[['Contas', '/pagar'], ['Gastos', '/gastos'], ['Dívidas', '/plano/dividas'], ['Guardar', '/guardar'], ['Relatórios', '/relatorios'], ['Coach', '/coach']].map(([n, r]) => <Link key={r} to={r} onClick={() => tocar('tique')}>{n}</Link>)}
         </nav>
       </div>
@@ -540,6 +543,8 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
           </>
         )}
       </div>
+
+      {vista === 'funil' && <ZapPainel />}
     </div>
   );
 }

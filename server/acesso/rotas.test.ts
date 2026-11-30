@@ -10,9 +10,17 @@ describe('acesso: nada é cortado por engano', () => {
   it('sem ACESSO_MODO=convite todo mundo fica liberado', async () => {
     expect(await (await rotaAcesso(get('/api/acesso', { authorization: 'Bearer qualquer' }))).json()).toEqual({ estado: 'liberado' });
   });
-  it('no modo convite, sem saber quem é, também libera', async () => {
+  it('no modo convite, sem login, não abre: pede para entrar', async () => {
     process.env.ACESSO_MODO = 'convite';
-    expect(await (await rotaAcesso(get('/api/acesso'))).json()).toEqual({ estado: 'liberado' });
+    process.env.SUPABASE_URL = 'https://x.supabase.co';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'k';
+    expect(await (await rotaAcesso(get('/api/acesso'))).json()).toEqual({ estado: 'entrar' });
+  });
+  it('liberar alguém na mão exige o segredo do dono', async () => {
+    process.env.SUPABASE_URL = 'https://x.supabase.co';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'k';
+    process.env.ADMIN_SECRET = 'dono';
+    expect((await rotaAcesso(post('/api/acesso', { whatsapp: '67999991234' }, { authorization: 'Bearer errado' }))).status).toBe(401);
   });
 });
 

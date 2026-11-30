@@ -75,8 +75,8 @@ function LoginWall({ what, onGo }: { what: string; onGo: () => void }) {
       <div className="kicker"><span className="wedge" />Entrar</div>
       <h1>Entre pra usar {what}</h1>
       <p className="wizard-sub">
-        Seu login é o seu WhatsApp: <b>sem senha e sem e-mail</b>. Assim seu plano, seus gastos e suas ferramentas ficam salvos e você continua de onde
-        parou, aqui e no WhatsApp.
+        O Grana Séria é <b>só para assinantes</b>. Entre com o <b>mesmo WhatsApp que você usou na compra</b>: sem senha. Seu plano, seus gastos e suas
+        ferramentas ficam salvos, aqui e no WhatsApp.
       </p>
       <ol className="login-steps">
         <li><b>Toque em Entrar com WhatsApp.</b> A conversa com a Grana Séria abre com a mensagem pronta.</li>
@@ -93,6 +93,9 @@ function LoginWall({ what, onGo }: { what: string; onGo: () => void }) {
       >
         <MessageCircle size={17} /> Entrar com WhatsApp
       </a>
+      <p className="field-hint" style={{ marginTop: 12 }}>
+        Ainda não é assinante? <a href="/#fila">Entre na fila de espera</a>.
+      </p>
       {accountsEnabled && (
         <p className="field-hint" style={{ marginTop: 12 }}>
           Prefere e-mail? <Link to="/conta" onClick={onGo}>Entrar com e-mail</Link>

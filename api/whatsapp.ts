@@ -19,6 +19,7 @@ import { FEEDBACK_ASK, loadFeedbackEvents, shouldAskFeedback } from '../server/w
 import { bumpUsage, getFlag, setFlag, setLastInbound, takeHandoff, createEntryLink, deleteWebLinks, NOTICE_FLAG, clearSession, eraseWhatsAppData, getProfile, getSession, refundUsage, saveProfile, saveSession, trackEvent } from '../server/whatsapp/hubdb.js';
 import { ErroCripto } from '../server/cripto.js';
 import { mesmoSegredo } from '../server/segredo.js';
+import { acessoLigado, decidirPara, podeEntrar } from '../server/acesso/portao.js';
 import { analyzeFatura, MAX_BASE64, MEDIA_TYPES, type FaturaResult, type MediaType } from '../server/fatura.js';
 import { siteLink, siteNoticeText, SITE_URL } from '../server/whatsapp/site.js';
 import { parsePlanCommand, runPlanCommand, PLAN_HELP } from '../server/whatsapp/planbot.js';
@@ -161,6 +162,36 @@ async function loadBalance(phone: string, now: Date): Promise<{ income: number; 
  * Responde uma mensagem. Quem vinculou a conta no site usa tudo (plano + gastos);
  * quem não vinculou só usa se estiver em ALLOWED_NUMBERS (fase de teste) — ou manda "vincular <código>".
  */
+/* ---------- Portão do WhatsApp (só com ACESSO_MODO=convite): o bot atende quem pagou. ---------- */
+
+
+type Portao = 'segue' | 'ignora' | 'sem-acesso' | 'incerto';
+async function portao(from: string, user: UserRow | null): Promise<Portao> {
+  if (!acessoLigado()) return user || isAllowed(from, process.env.ALLOWED_NUMBERS) ? 'segue' : 'ignora';
+  try {
+    return podeEntrar(await decidirPara({ phone: normalizeBrPhone(from), email: null, criadoEm: null })) ? 'segue' : 'sem-acesso';
+  } catch (err) {
+    console.error('WhatsApp: portão', err instanceof Error ? err.message : err);
+    return 'incerto';
+  }
+}
+
+const SEM_ACESSO_ZAP = `Oi! 👋 O Grana Séria é por assinatura, e este número ainda não tem acesso ativo.
+
+*Acabou de pagar?* A confirmação leva alguns minutos. Mande *entrar* de novo daqui a pouco. Use o mesmo número que você colocou na compra.
+
+*Ainda não assinou?* Entre na fila de espera: ${SITE_URL}/#fila
+
+Pagou com outro número ou e-mail? Responda aqui com o comprovante que a gente libera.`;
+
+/** Avisa quem não tem acesso, no máximo 3 vezes por dia (não vira spam). */
+async function avisarSemAcesso(phone: string, estado: Portao): Promise<Outgoing[] | null> {
+  if (estado === 'incerto') return text('Não consegui confirmar o seu acesso agora. 🙏 Tenta de novo em alguns minutos.');
+  const dia = new Date().toISOString().slice(0, 10);
+  const pode = await bumpUsage(phone, `semacesso:${dia}`, 3).catch(() => false);
+  return pode ? text(SEM_ACESSO_ZAP) : null;
+}
+
 async function reply(msg: { id: string; from: string; text: string; profileName?: string }): Promise<Outgoing[] | null> {
   const phone = normalizeBrPhone(msg.from);
   // linha "Meu plano" do menu e botões "Já fiz" / "Não consegui" valem como os comandos de sempre
@@ -189,9 +220,14 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
   }
 
   const user = accounts ? await findUserByPhone(phone) : null;
-  if (!user && !isAllowed(msg.from, process.env.ALLOWED_NUMBERS)) {
+  const passe = await portao(msg.from, user);
+  if (passe === 'ignora') {
     console.warn(`WhatsApp: mensagem ignorada, número final ${phone.slice(-4)} não vinculado e fora de ALLOWED_NUMBERS`);
     return null;
+  }
+  if (passe !== 'segue') {
+    if (!(await markProcessed(msg.id))) return null;
+    return avisarSemAcesso(phone, passe);
   }
 
   await trackEvent(phone, 'msg'); // alimenta o painel (pessoas ativas, dias de uso); falha em silêncio
@@ -396,8 +432,14 @@ async function readFatura(m: IncomingMedia, phone: string, say: (t: string) => P
 async function handleMedia(m: IncomingMedia): Promise<void> {
   const phone = normalizeBrPhone(m.from);
   const user = accountsConfigured() ? await findUserByPhone(phone) : null;
-  if (!user && !isAllowed(m.from, process.env.ALLOWED_NUMBERS)) return;
+  const passe = await portao(m.from, user);
+  if (passe === 'ignora') return;
   if (!(await markProcessed(m.id))) return; // reenvio da Meta: já estamos lendo
+  if (passe !== 'segue') {
+    const aviso = await avisarSemAcesso(phone, passe);
+    if (aviso?.[0]?.kind === 'text') await sendText(m.from, aviso[0].text);
+    return;
+  }
 
   const say = (t: string) => sendText(m.from, t);
   // o link do leitor de fatura vai com o login da pessoa, como os outros links do bot
@@ -524,7 +566,7 @@ export async function POST(request: Request): Promise<Response> {
 
   for (const msg of others) {
     const linked = accountsConfigured() ? await findUserByPhone(normalizeBrPhone(msg.from)).catch(() => null) : null;
-    if (!linked && !isAllowed(msg.from, process.env.ALLOWED_NUMBERS)) continue;
+    if ((await portao(msg.from, linked)) !== 'segue') continue;
     try {
       await sendText(
         msg.from,

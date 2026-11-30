@@ -1,0 +1,86 @@
+// O portão do servidor: decide, pelo telefone e/ou e-mail, se a pessoa pode usar o que custa (bot do WhatsApp,
+// painel, leitor de fatura, IA). O app no navegador só mostra a tela; quem segura de verdade é aqui.
+// Desligado enquanto ACESSO_MODO não for "convite". Ligado, é fechado: erro no banco = não libera.
+
+import { accountsConfigured } from '../account/db.js';
+import { rest } from '../whatsapp/db.js';
+import { personHash } from '../whatsapp/hubdb.js';
+import { acessoDe, normalizarFone } from './db.js';
+import { decidirAcesso, type Decisao } from './decisao.js';
+import { quemE } from './quem.js';
+
+export const acessoLigado = () => process.env.ACESSO_MODO === 'convite' && accountsConfigured();
+export const podeEntrar = (d: Decisao) => d.estado !== 'bloqueado';
+
+/** O mesmo número em qualquer formato (com ou sem 55, com ou sem o nono dígito) vira um só. */
+export const foneCanonico = (fone: string | null | undefined) => (fone ? normalizarFone(fone) ?? fone.replace(/\D/g, '') : null);
+
+// guarda a resposta por pouco tempo: liberado por 5 minutos; bloqueado só 30 segundos (quem acabou de pagar entra logo)
+const memoria = new Map<string, { ate: number; d: Decisao }>();
+
+/** Quando o número apareceu pela primeira vez (primeiro gasto, entrada ou mensagem). Nunca apareceu: null. */
+export async function primeiroUso(fone: string): Promise<string | null> {
+  const q = (tabela: string, filtro: Record<string, string>) => `${tabela}?${new URLSearchParams({ ...filtro, select: 'created_at', order: 'created_at.asc', limit: '1' })}`;
+  const pedidos = [q('expenses', { phone: `eq.${fone}` }), q('incomes', { phone: `eq.${fone}` }), q('wa_events', { person: `eq.${personHash(fone)}` })];
+  const datas = await Promise.all(pedidos.map(async (p) => {
+    const r = await rest(p);
+    if (!r.ok) throw new Error(`Supabase ${r.status}`);
+    const [linha] = (await r.json()) as { created_at?: string }[];
+    return linha?.created_at ? Date.parse(linha.created_at) : NaN;
+  }));
+  const validas = datas.filter(Number.isFinite);
+  return validas.length ? new Date(Math.min(...validas)).toISOString() : null;
+}
+
+/** Números postos à mão em ALLOWED_NUMBERS (o dono, testes): entram sempre, no app e no WhatsApp. */
+export const naListaDoDono = (fone: string | null) => {
+  const f = foneCanonico(fone);
+  return Boolean(f) && (process.env.ALLOWED_NUMBERS ?? '').split(',').map((n) => foneCanonico(n.trim())).filter(Boolean).includes(f);
+};
+
+export async function decidirPara(eu: { phone: string | null; email: string | null; criadoEm: string | null }): Promise<Decisao> {
+  if (naListaDoDono(eu.phone)) return { estado: 'ativo' };
+  const fone = foneCanonico(eu.phone);
+  const email = eu.email?.trim().toLowerCase() || null;
+  const chave = `${fone ?? ''}|${email ?? ''}`;
+  const guardada = memoria.get(chave);
+  if (guardada && guardada.ate > Date.now()) return guardada.d;
+  const acesso = await acessoDe(fone, email);
+  // conta só pelo WhatsApp não tem data de criação: vale o primeiro uso do número
+  let criadoEm = eu.criadoEm;
+  if (!criadoEm && fone && !acesso) criadoEm = await primeiroUso(fone);
+  const d = decidirAcesso({ acesso, criadoEm, novosDesde: process.env.ACESSO_NOVOS_DESDE, corte: process.env.ACESSO_CORTE, agora: Date.now() });
+  if (memoria.size > 5000) memoria.clear();
+  memoria.set(chave, { ate: Date.now() + (podeEntrar(d) ? 5 * 60_000 : 30_000), d });
+  return d;
+}
+
+const SEM_ACESSO = 'Seu acesso ao Grana Séria não está ativo. Assine em granaseria.com.br para continuar.';
+const negado = () => Response.json({ error: SEM_ACESSO, semAcesso: true }, { status: 402, headers: { 'Cache-Control': 'no-store' } });
+const incerto = () => Response.json({ error: 'Não consegui confirmar o seu acesso agora. Tente de novo em instantes.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+
+/** Para as rotas que já sabem o telefone (link do WhatsApp). null = pode seguir. */
+export async function barrarFone(fone: string | null, email: string | null = null): Promise<Response | null> {
+  if (!acessoLigado() || (!fone && !email)) return null;
+  try {
+    return podeEntrar(await decidirPara({ phone: fone, email, criadoEm: null })) ? null : negado();
+  } catch (e) {
+    console.error('portão:', e instanceof Error ? e.message : e);
+    return incerto();
+  }
+}
+
+/** Para as rotas que aceitam link do WhatsApp ou login por e-mail. Sem token, deixa a própria rota responder 401. */
+export async function barrarToken(request: Request): Promise<Response | null> {
+  if (!acessoLigado()) return null;
+  const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim() ?? '';
+  if (!token) return null;
+  try {
+    const eu = await quemE(token);
+    if (!eu || (!eu.phone && !eu.email)) return null; // token inválido: a rota responde 401
+    return podeEntrar(await decidirPara(eu)) ? null : negado();
+  } catch (e) {
+    console.error('portão:', e instanceof Error ? e.message : e);
+    return incerto();
+  }
+}

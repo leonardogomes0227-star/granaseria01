@@ -1,5 +1,5 @@
 // Acesso ao app: o servidor diz se a pessoa está liberada, assinando, no prazo de fundador ou sem acesso.
-// Regra de ouro: na dúvida, libera. Só mostra a tela de "acesso encerrado" quando o servidor responde isso com certeza.
+// Quem decide é o servidor (/api/acesso). Sem resposta e sem uma resposta boa recente, o app não abre.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, MessageCircle, X } from 'lucide-react';
@@ -11,9 +11,10 @@ import { Moeda } from '../components/ui/Moeda';
 import { waLink } from '../whatsapp';
 import { brl0 } from './datas';
 
-export interface EstadoAcesso { estado: 'liberado' | 'ativo' | 'carencia' | 'bloqueado'; ate?: string; dias?: number; novo?: boolean }
-const LIBERADO: EstadoAcesso = { estado: 'liberado' };
-const CHAVE = 'gs-acesso';
+export interface EstadoAcesso { estado: 'liberado' | 'ativo' | 'carencia' | 'bloqueado' | 'entrar' | 'erro'; ate?: string; dias?: number; novo?: boolean }
+const CHAVE = 'gs-acesso:v2';
+const FRESCO = 10 * 60_000; // não pergunta de novo por 10 minutos
+const OFFLINE = 72 * 3600_000; // sem internet, vale a última resposta boa por até 3 dias
 
 /** O token de quem está logado (link do WhatsApp ou sessão de e-mail), para chamar o servidor. */
 export async function tokenDaSessao(): Promise<string | null> {
@@ -23,37 +24,44 @@ export async function tokenDaSessao(): Promise<string | null> {
   return data.session?.access_token ?? null;
 }
 
-function lerCache(): EstadoAcesso | null {
-  try {
-    const c = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null') as { t: number; v: EstadoAcesso } | null;
-    return c && Date.now() - c.t < 10 * 60_000 ? c.v : null;
-  } catch { return null; }
+type Cache = { t: number; v: EstadoAcesso; quem: string };
+function lerCache(): Cache | null {
+  try { return JSON.parse(localStorage.getItem(CHAVE) ?? 'null'); } catch { return null; }
 }
+const podeUsar = (v: EstadoAcesso) => v.estado === 'liberado' || v.estado === 'ativo' || v.estado === 'carencia';
+/** Um pedaço do token, só para saber se a resposta guardada é da mesma pessoa logada. */
+const marca = (t: string | null) => (t ? t.slice(-12) : '');
+/** Esquece a resposta guardada (ao sair da conta ou depois de pagar). */
+export function esquecerAcesso() { try { localStorage.removeItem(CHAVE); } catch { /* ok */ } }
 
-/** null enquanto pergunta; depois sempre uma resposta (erro ou demora viram "liberado"). */
-export function useAcesso(): EstadoAcesso | null {
-  const [a, setA] = useState<EstadoAcesso | null>(() => lerCache());
+/** null enquanto pergunta. O servidor decide; sem resposta, vale a última boa da mesma pessoa (até 3 dias). Sem nada, não abre. */
+export function useAcesso(): { acesso: EstadoAcesso | null; deNovo: () => void } {
+  const [rodada, setRodada] = useState(0);
+  // para não piscar: começa com a última resposta boa, e confere logo em seguida
+  const [a, setA] = useState<EstadoAcesso | null>(() => { const c = lerCache(); return c && podeUsar(c.v) && Date.now() - c.t < FRESCO ? c.v : null; });
   useEffect(() => {
-    if (a) return;
+    if (import.meta.env.DEV) { setA({ estado: 'liberado' }); return; } // no computador de quem programa não há /api
     let vivo = true;
     const ctl = new AbortController();
-    const limite = setTimeout(() => ctl.abort(), 6000);
+    const limite = setTimeout(() => ctl.abort(), 8000);
     (async () => {
+      const t = await tokenDaSessao().catch(() => null);
+      const c = lerCache();
+      if (rodada === 0 && c && c.quem === marca(t) && podeUsar(c.v) && Date.now() - c.t < FRESCO) { if (vivo) setA(c.v); clearTimeout(limite); return; }
       try {
-        const t = await tokenDaSessao();
-        if (!t) throw new Error('sem login');
-        const res = await fetch('/api/acesso', { headers: { Authorization: `Bearer ${t}` }, signal: ctl.signal });
+        const res = await fetch('/api/acesso', { headers: t ? { Authorization: `Bearer ${t}` } : {}, signal: ctl.signal, cache: 'no-store' });
         if (!res.ok) throw new Error(String(res.status));
         const v = (await res.json()) as EstadoAcesso;
-        try { sessionStorage.setItem(CHAVE, JSON.stringify({ t: Date.now(), v })); } catch { /* sem storage */ }
+        if (!v?.estado) throw new Error('resposta estranha');
+        try { localStorage.setItem(CHAVE, JSON.stringify({ t: Date.now(), v, quem: marca(t) })); } catch { /* sem storage */ }
         if (vivo) setA(v);
       } catch {
-        if (vivo) setA(LIBERADO);
+        if (vivo) setA(c && c.quem === marca(t) && podeUsar(c.v) && Date.now() - c.t < OFFLINE ? c.v : { estado: 'erro' });
       } finally { clearTimeout(limite); }
     })();
     return () => { vivo = false; clearTimeout(limite); ctl.abort(); };
-  }, [a]);
-  return a;
+  }, [rodada]);
+  return { acesso: a, deNovo: () => { setA(null); setRodada((r) => r + 1); } };
 }
 
 const dataBR = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }) : '');
@@ -93,8 +101,27 @@ function OfertasNormais() {
 }
 
 /** Sem assinatura e fora do prazo: o app não abre, mas a pessoa leva os dados. Quem já usava vê o preço de fundador; quem chegou agora precisa do convite. */
-export function TelaAcesso({ novo = false }: { novo?: boolean }) {
+export function TelaAcesso({ novo = false, motivo = 'bloqueado', deNovo }: { novo?: boolean; motivo?: 'bloqueado' | 'entrar' | 'erro'; deNovo?: () => void }) {
   const convite = useConvite();
+  if (motivo === 'erro') return (
+    <section className="ac-tela" aria-label="Confirmando acesso">
+      <Moeda tamanho={64} />
+      <h1>Não consegui confirmar o seu acesso</h1>
+      <p>Confira a internet e tente de novo. Os seus dados continuam guardados neste aparelho.</p>
+      <div className="ac-ofertas"><button type="button" className="gs-btn" onClick={deNovo}>Tentar de novo <ArrowRight size={16} aria-hidden="true" /></button></div>
+    </section>
+  );
+  if (motivo === 'entrar') return (
+    <section className="ac-tela" aria-label="Entrar">
+      <Moeda tamanho={64} />
+      <h1>Entre para abrir o Grana Séria</h1>
+      <p>O app é só para assinantes. Entre com o <b>mesmo WhatsApp ou e-mail</b> que você usou na compra.</p>
+      <div className="ac-ofertas">
+        <Link to="/entrar" className="gs-btn">Já sou assinante: entrar <ArrowRight size={16} aria-hidden="true" /></Link>
+        <a className="gs-btn sec" href={convite.valido ? '/planos' : '/#fila'}>{convite.valido ? 'Escolher meu plano' : 'Ainda não tenho: entrar na fila'}</a>
+      </div>
+    </section>
+  );
   return (
     <section className="ac-tela" aria-label={novo ? 'Acesso por convite' : 'Acesso encerrado'}>
       <Moeda tamanho={64} />

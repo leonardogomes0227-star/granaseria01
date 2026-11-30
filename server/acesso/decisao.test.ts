@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { decidirAcesso } from './decisao';
 
 const AGORA = Date.parse('2026-12-01T12:00:00Z');
-const base = { criadoEm: null, novosDesde: undefined, corte: '2026-12-10T23:59:00-03:00', agora: AGORA };
+const base = { criadoEm: '2026-05-01T10:00:00Z', novosDesde: '2026-11-28T00:00:00Z', corte: '2026-12-10T23:59:00-03:00', agora: AGORA };
 const paga = (extra = {}) => ({ tipo: 'assinante' as const, status: 'ativo' as const, valido_ate: '2027-01-05T00:00:00Z', fundador: true, ...extra });
 
 describe('decidirAcesso', () => {
@@ -35,8 +35,15 @@ describe('decidirAcesso', () => {
   it('conta antiga (criada antes de ACESSO_NOVOS_DESDE) segue com o prazo', () => {
     expect(decidirAcesso({ ...base, novosDesde: '2026-11-28T00:00:00Z', criadoEm: '2026-05-01T10:00:00Z', acesso: null }).estado).toBe('carencia');
   });
-  it('sem data de corte definida, ninguém é bloqueado por engano', () => {
-    expect(decidirAcesso({ ...base, corte: undefined, acesso: null })).toEqual({ estado: 'liberado' });
-    expect(decidirAcesso({ ...base, corte: 'data-invalida', acesso: null })).toEqual({ estado: 'liberado' });
+  it('fechado por padrão: sem data de corte ou sem ACESSO_NOVOS_DESDE, quem não pagou não entra', () => {
+    expect(decidirAcesso({ ...base, corte: undefined, acesso: null }).estado).toBe('bloqueado');
+    expect(decidirAcesso({ ...base, corte: 'data-invalida', acesso: null }).estado).toBe('bloqueado');
+    expect(decidirAcesso({ ...base, novosDesde: undefined, acesso: null })).toEqual({ estado: 'bloqueado', novo: true });
+  });
+  it('sem saber quando a conta nasceu, não ganha prazo', () => {
+    expect(decidirAcesso({ ...base, criadoEm: null, acesso: null })).toEqual({ estado: 'bloqueado', novo: true });
+  });
+  it('reembolso corta na hora (valido_ate = agora)', () => {
+    expect(decidirAcesso({ ...base, acesso: paga({ status: 'cancelado', valido_ate: new Date(AGORA).toISOString() }) }).estado).not.toBe('ativo');
   });
 });

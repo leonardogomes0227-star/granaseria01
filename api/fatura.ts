@@ -9,6 +9,7 @@
 
 import { accountsConfigured, findUserById, updateUser, userIdFromToken } from '../server/account/db.js';
 import { analyzeFatura, MAX_BASE64, MEDIA_TYPES, type MediaType } from '../server/fatura.js';
+import { barrarToken } from '../server/acesso/portao.js';
 import { bumpUsage, phoneFromWebLink } from '../server/whatsapp/hubdb.js';
 import { analyzeReceipt } from '../server/receipt.js';
 import { todaySP } from '../src/coachChat/months.js';
@@ -53,6 +54,8 @@ async function comprovante(request: Request, body: { mediaType?: string; data?: 
 }
 
 export async function POST(request: Request): Promise<Response> {
+  const barrado = await barrarToken(request);
+  if (barrado) return barrado;
   let body: { mediaType?: string; data?: string; tipo?: string };
   try {
     body = await request.json();
