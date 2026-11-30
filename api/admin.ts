@@ -14,7 +14,6 @@ import { mesmoSegredo } from '../server/segredo.js';
 import { resumoErro } from '../server/logSeguro.js';
 import { contarLimite, excedeuLimite, ipDoCliente } from '../server/rede.js';
 import { rotaAcesso, rotaCakto, rotaFilaGet, rotaFilaPost } from '../server/acesso/rotas.js';
-import { saudeWhatsapp } from '../server/whatsappSaude.js';
 
 const PAGE = 1000;
 const MAX_ROWS = 100_000;
@@ -99,15 +98,6 @@ export async function GET(request: Request): Promise<Response> {
     return new Response(status === 429 ? 'Muitas tentativas' : 'Unauthorized', { status, headers: { 'Cache-Control': 'no-store' } });
   }
   // ?acao=dados: alguém perdeu dados? (compara o estado de cada conta com a maior cópia de segurança guardada)
-  if (new URL(request.url).searchParams.get('acao') === 'whatsapp') {
-    const ultimo = async (filtro: string) => {
-      const r = await rest(`wa_events?${filtro}&select=event,note,created_at&order=created_at.desc&limit=1`);
-      return r.ok ? (((await r.json()) as { event: string; note: string | null; created_at: string }[])[0] ?? null) : null;
-    };
-    const [recebida, envio] = await Promise.all([ultimo('event=eq.recebido').catch(() => null), ultimo('event=in.(envio_ok,envio_falhou)').catch(() => null)]);
-    const saude = await saudeWhatsapp(process.env, { ultimaRecebida: recebida?.created_at ?? null, ultimoEnvio: envio ? { quando: envio.created_at, ok: envio.event === 'envio_ok', nota: envio.note } : null });
-    return Response.json(saude, { headers: { 'Cache-Control': 'no-store' } });
-  }
   if (new URL(request.url).searchParams.get('acao') === 'dados') {
     try {
       return Response.json(auditarDados(await contasGuardadas()), { headers: { 'Cache-Control': 'no-store' } });
