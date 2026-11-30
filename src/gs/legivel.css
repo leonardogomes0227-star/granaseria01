@@ -95,22 +95,3 @@ ol.in-passos li::marker { font-weight: 700; color: #8A6418; }
 /* Midas: o pulso do aviso (sombra animada) e o brilho que passa por cima redesenhavam a tela 120 vezes por segundo,
    mesmo parada. Ficam estáticos: o ponto vermelho continua lá, só não pisca. */
 html body .as-orb-btn.tem-aviso::after, html body .as-orb-btn::after, html body .as-orbe::after { animation: none !important; }
-
-/* Teste do bot (só o dono) */
-.tb { max-width: 640px; margin: 0 auto; padding: 18px 16px 28px; display: grid; gap: 12px; }
-.tb h1 { margin: 4px 0 6px; font: 600 clamp(26px, 6vw, 32px)/1.15 'Inter', sans-serif; }
-.tb header p { margin: 0; font-size: 14.5px; line-height: 1.5; color: #4f4737; }
-.tb-atalhos { display: flex; gap: 8px; flex-wrap: wrap; }
-.tb-atalhos button { min-height: 38px; padding: 0 12px; border-radius: 99px; border: 1px solid rgba(185, 138, 45, .5); background: #fff; color: #5b4310; font: 600 13px 'Inter', sans-serif; cursor: pointer; }
-.tb-chat { display: grid; gap: 10px; align-content: start; min-height: 320px; max-height: 46vh; overflow-y: auto; padding: 14px; border-radius: 18px; background: #EFE7DA; border: 1px solid rgba(28, 25, 20, .1); }
-.tb-vazio { margin: auto; color: #7a7366; font-size: 14px; }
-.tb-b { display: grid; gap: 6px; max-width: 88%; }
-.tb-b.eu { justify-self: end; } .tb-b.bot { justify-self: start; }
-.tb-t { padding: 10px 13px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; color: #1c1914; background: #fff; }
-.tb-b.eu .tb-t { background: #D9FDD3; border-bottom-right-radius: 4px; } .tb-b.bot .tb-t { border-bottom-left-radius: 4px; }
-.tb-t a { color: #17683a; text-decoration: underline; } .tb-dig { color: #7a7366; font-style: italic; }
-.tb-op { display: flex; gap: 6px; flex-wrap: wrap; } .tb-op.lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tb-op button { display: grid; gap: 1px; text-align: left; min-height: 40px; padding: 8px 11px; border-radius: 12px; border: 1px solid rgba(31, 138, 76, .4); background: #fff; color: #17683a; font: 600 13px 'Inter', sans-serif; cursor: pointer; }
-.tb-op button small { font-weight: 500; font-size: 11.5px; color: #6b6355; }
-.tb-form { display: flex; gap: 8px; } .tb-form input { flex: 1; min-height: 46px; padding: 0 14px; border-radius: 14px; border: 1.5px solid rgba(28, 25, 20, .18); font: 15px 'Inter', sans-serif; background: #fff; }
-.tb-form button { min-width: 52px; min-height: 46px; display: grid; place-items: center; }

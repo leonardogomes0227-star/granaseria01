@@ -12,7 +12,6 @@ const UNICOS: Record<string, string[]> = { acessos: ['whatsapp', 'email'], cakto
 // contas de e-mail do Supabase: token → usuário
 const contas: Record<string, { id: string; email: string; created_at: string }> = {
   'jwt.do.comprador': { id: '11111111-1111-1111-1111-111111111111', email: 'joao.comprador@exemplo.com', created_at: new Date().toISOString() },
-  'jwt.do.dono': { id: '33333333-3333-3333-3333-333333333333', email: 'leonardogomes0227@gmail.com', created_at: new Date().toISOString() },
   'jwt.de.estranho': { id: '22222222-2222-2222-2222-222222222222', email: 'estranho@exemplo.com', created_at: new Date().toISOString() },
 };
 
@@ -233,22 +232,5 @@ describe('venda do plano anual, de ponta a ponta', () => {
     expect(com).toContain('/painel?t=');
     expect(await acesso(tokenDoLink(com)!)).toMatchObject({ estado: 'ativo' });
     delete process.env.ALLOWED_NUMBERS;
-  });
-
-  it('14. tela de teste do bot: só o dono entra e a resposta vem com botões e links', async () => {
-    const { POST } = await import('../api/admin');
-    const pedir = (token: string | null, texto: unknown) => POST(new Request('https://x.test/api/admin?rota=testar-bot', { method: 'POST', body: JSON.stringify({ texto }), headers: token ? { authorization: `Bearer ${token}` } : {} }));
-    expect((await pedir(null, 'menu')).status).toBe(403);
-    expect((await pedir('jwt.de.estranho', 'menu')).status).toBe(403);
-    expect((await pedir('jwt.do.comprador', 'menu')).status).toBe(403);
-    expect((await pedir('jwt.do.dono', '')).status).toBe(400);
-    const r = await pedir('jwt.do.dono', 'menu');
-    expect(r.status).toBe(200);
-    const j = (await r.json()) as { mensagens: { tipo: string; itens?: unknown[] }[] };
-    expect(j.mensagens.some((m) => m.tipo === 'lista' && (m.itens?.length ?? 0) >= 5)).toBe(true);
-    const gasto = (await (await pedir('jwt.do.dono', 'gastei 35 no mercado no pix')).json()) as { mensagens: { texto: string }[] };
-    expect(gasto.mensagens.map((m) => m.texto).join(' ')).toMatch(/R\$\s35,00/);
-    const planos = (await (await pedir('jwt.do.dono', 'quanto custa o app')).json()) as { mensagens: { texto: string }[] };
-    expect(planos.mensagens[0].texto).toContain('cakto.com.br');
   });
 });

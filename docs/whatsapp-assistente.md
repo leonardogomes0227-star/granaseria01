@@ -94,7 +94,7 @@ Depois de salvar: **Deployments → ⋯ no último deploy → Redeploy** (as var
 ## Passo 4 — Ligar o webhook
 
 1. developers.facebook.com → seu app → **WhatsApp → Configuração (Configuration) → Webhook → Editar**:
-   - **URL de retorno:** `https://www.granaseria.com.br/api/whatsapp` (COM www: o endereço sem www redireciona e a Meta não segue redirecionamento)
+   - **URL de retorno:** `https://granaseria.com.br/api/whatsapp`
    - **Token de verificação:** o mesmo `WHATSAPP_VERIFY_TOKEN` do passo 3
    - Clique **Verificar e salvar**. Se der erro, confira se fez o *Redeploy*.
 2. Ainda em Webhook → **Campos (Webhook fields)** → assine o campo **messages**.

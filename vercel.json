@@ -13,10 +13,6 @@
       "destination": "/api/admin?rota=acesso"
     },
     {
-      "source": "/api/testar-bot",
-      "destination": "/api/admin?rota=testar-bot"
-    },
-    {
       "source": "/guias",
       "destination": "/guias/index.html"
     },
