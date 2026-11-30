@@ -214,10 +214,15 @@ describe('venda do plano anual, de ponta a ponta', () => {
     expect(await zap('556788887777', 'entrar')).toContain('/painel?t=');
   });
 
-  it('13. amigo que já usava antes (gasto anotado em novembro) segue entrando até 10/12, sem pagar', async () => {
+  it('13. ninguém entra de graça: nem quem já usava antes; só entra se o dono puser o número na lista', async () => {
     (banco.expenses ??= []).push({ phone: '5567991112222', amount: 20, created_at: '2026-11-10T12:00:00Z' });
-    const msg = await zap('556791112222', 'entrar');
-    expect(msg).toContain('/painel?t=');
-    expect(await acesso(tokenDoLink(msg)!)).toMatchObject({ estado: 'carencia' });
+    const sem = await zap('556791112222', 'entrar');
+    expect(sem).toContain('ainda não tem acesso ativo');
+    expect(tokenDoLink(sem)).toBeNull();
+    process.env.ALLOWED_NUMBERS = '67991112222';
+    const com = await zap('556791112222', 'entrar');
+    expect(com).toContain('/painel?t=');
+    expect(await acesso(tokenDoLink(com)!)).toMatchObject({ estado: 'ativo' });
+    delete process.env.ALLOWED_NUMBERS;
   });
 });

@@ -56,7 +56,7 @@ import { RESPOSTA_DO_SLUG } from './gs/respostas';
 const DevUI = lazy(() => importarComRetry(() => import('./gs/DevUI')).then((m) => ({ default: m.DevUI })));
 const Sobre = lazy(() => importarComRetry(() => import('./gs/Sobre')).then((m) => ({ default: m.Sobre })));
 const Planos = lazy(() => importarComRetry(() => import('./gs/Planos')).then((m) => ({ default: m.Planos })));
-import { Porteiro } from './gs/Porteiro';
+import { Porteiro, SoAssinante } from './gs/Porteiro';
 import { ErroGlobal } from './gs/ErroGlobal';
 import { startPainelSync, captureLoginFromUrl, siteEvent } from './painel';
 import { LoginGate } from './components/LoginGate';
@@ -251,6 +251,7 @@ function App() {
           path="/diagnostico"
           element={
             <LoginGate what="o diagnóstico" header={<AppBar onHome={goHome} />}>
+            <SoAssinante>
             <WizardRoute
               data={data}
               setData={setData}
@@ -261,6 +262,7 @@ function App() {
               onRestart={onRestart}
               onOpenTool={openTool}
             />
+            </SoAssinante>
             </LoginGate>
           }
         />
@@ -283,7 +285,7 @@ function App() {
         <Route path="/perfil" element={<Pagina titulo="Perfil" o="o seu perfil"><Perfil /></Pagina>} />
         <Route path="/mais" element={<Pagina titulo="Mais" o="o menu"><Mais /></Pagina>} />
         <Route path="/ferramentas" element={<Pagina titulo="Todas as ferramentas" o="as ferramentas"><TodasFerramentas /></Pagina>} />
-        <Route path="/dev/ui" element={<Pagina titulo="Componentes" o="" aberto><DevUI /></Pagina>} />
+        {import.meta.env.DEV && <Route path="/dev/ui" element={<Pagina titulo="Componentes" o="" aberto><DevUI /></Pagina>} />}
         <Route path="/lancamentos" element={<Pagina titulo="Lançamentos" o="os seus lançamentos"><MeuMes padrao="historico" /></Pagina>} />
         <Route path="/plano/cortar" element={<Pagina titulo="Onde cortar" o="a ferramenta"><Cortar /></Pagina>} />
         <Route path="/recuperacao" element={<Pagina titulo="Modo recuperação" o="o modo recuperação"><Recuperacao /></Pagina>} />
@@ -490,6 +492,7 @@ function ToolRoute({
   return (
     <AppShell>
       <LoginGate what={tool.title.charAt(0).toLowerCase() + tool.title.slice(1)}>
+      <SoAssinante>
       <ToolOpened id={tool.id} />
       {/* ferramenta antiga: no topo, a resposta com os números que a pessoa já cadastrou no app */}
       {slug && RESPOSTA_DO_SLUG[slug] && <div className="gs-principal" style={{ paddingBottom: 0 }}><RespostaFerramenta id={RESPOSTA_DO_SLUG[slug]} /></div>}
@@ -497,6 +500,7 @@ function ToolRoute({
       <Suspense fallback={<p className="gs-mudo" role="status" style={{ padding: 16 }}>Carregando…</p>}>
         <FerramentaAntiga id={tool.id} data={data} onClose={onClose} onSwitch={onSwitch} onStart={onStart} />
       </Suspense>
+      </SoAssinante>
       </LoginGate>
     </AppShell>
   );

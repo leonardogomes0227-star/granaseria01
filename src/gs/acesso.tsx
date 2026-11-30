@@ -11,7 +11,7 @@ import { waLink } from '../whatsapp';
 import { brl0 } from './datas';
 
 export interface EstadoAcesso { estado: 'liberado' | 'ativo' | 'carencia' | 'bloqueado' | 'entrar' | 'erro'; ate?: string; dias?: number; novo?: boolean }
-const CHAVE = 'gs-acesso:v2';
+const CHAVE = 'gs-acesso:v3'; // v3: respostas antigas (de quando a trava estava desligada) não valem
 const FRESCO = 10 * 60_000; // não pergunta de novo por 10 minutos
 const OFFLINE = 72 * 3600_000; // sem internet, vale a última resposta boa por até 3 dias
 
@@ -28,6 +28,8 @@ function lerCache(): Cache | null {
   try { return JSON.parse(localStorage.getItem(CHAVE) ?? 'null'); } catch { return null; }
 }
 const podeUsar = (v: EstadoAcesso) => v.estado === 'liberado' || v.estado === 'ativo' || v.estado === 'carencia';
+/** Sem internet, só vale uma resposta "pagou" guardada (nunca um "liberado" geral). */
+const pagoGuardado = (v: EstadoAcesso) => v.estado === 'ativo' || v.estado === 'carencia';
 /** Um pedaço do token, só para saber se a resposta guardada é da mesma pessoa logada. */
 const marca = (t: string | null) => (t ? t.slice(-12) : '');
 /** Esquece a resposta guardada (ao sair da conta ou depois de pagar). */
@@ -55,7 +57,7 @@ export function useAcesso(): { acesso: EstadoAcesso | null; deNovo: () => void }
         try { localStorage.setItem(CHAVE, JSON.stringify({ t: Date.now(), v, quem: marca(t) })); } catch { /* sem storage */ }
         if (vivo) setA(v);
       } catch {
-        if (vivo) setA(c && c.quem === marca(t) && podeUsar(c.v) && Date.now() - c.t < OFFLINE ? c.v : { estado: 'erro' });
+        if (vivo) setA(c && c.quem === marca(t) && pagoGuardado(c.v) && Date.now() - c.t < OFFLINE ? c.v : { estado: 'erro' });
       } finally { clearTimeout(limite); }
     })();
     return () => { vivo = false; clearTimeout(limite); ctl.abort(); };

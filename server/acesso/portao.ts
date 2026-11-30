@@ -11,11 +11,10 @@ import { quemE } from './quem.js';
 
 /** Quem já usava antes deste dia ganha o prazo de fundador; quem chega depois só entra pagando. (Variáveis da Vercel mudam.) */
 export const NOVOS_DESDE_PADRAO = '2026-11-30T00:00:00-03:00';
-/** Fim do prazo de fundador de quem já usava. */
-export const CORTE_PADRAO = '2026-12-10T23:59:00-03:00';
 export const acessoLigado = () => process.env.ACESSO_MODO !== 'aberto' && accountsConfigured();
 const novosDesde = () => process.env.ACESSO_NOVOS_DESDE || NOVOS_DESDE_PADRAO;
-const corte = () => process.env.ACESSO_CORTE || CORTE_PADRAO;
+// sem prazo grátis por padrão: só entra quem pagou. Um prazo para quem já usava só existe se ACESSO_CORTE for definido na Vercel.
+const corte = () => process.env.ACESSO_CORTE || undefined;
 export const podeEntrar = (d: Decisao) => d.estado !== 'bloqueado';
 
 /** O mesmo número em qualquer formato (com ou sem 55, com ou sem o nono dígito) vira um só. */
