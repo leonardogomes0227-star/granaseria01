@@ -9,10 +9,12 @@ import { arred, brl, brl0, mesCurto, mesDe, somaMes, mesAtual } from '../../src/
 import { contasDoMes, faltaPagar, totalFixos } from '../../src/gs/selectores.js';
 import { ordenar, paraSim, saldoAtual, simular } from '../../src/gs/dividas.js';
 import type { Estado } from '../../src/gs/tipos.js';
+import { detalheDisponivel } from '../../src/gs/selectores.js';
+import { mesclarDoServidor, type EntradaServidor } from '../../src/gs/mesclar.js';
 
 export const APP_KEY = 'grana-seria:v1';
 
-export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pagou'; alvo: string; valor: number | null };
+export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null };
 
 const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[!?.,]+$/g, '').replace(/\s+/g, ' ').trim();
 const FILLER = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'o', 'a', 'os', 'as', 'meu', 'minha', 'r$', 'reais', 'real', 'pro', 'pra', 'para', 'um', 'uma']);
@@ -28,8 +30,20 @@ function achaValor(t: string): { valor: number; resto: string } | null {
 
 export function comandoApp(texto: string): ComandoApp | null {
   const t = sem(texto);
-  if (/^(contas|minhas contas|contas fixas|contas do mes|o que vence|o que vence essa semana|o que vence hoje|o que falta pagar|calendario|calendario de contas|o que (eu )?pago primeiro|o que pagar primeiro|quais contas faltam|quais contas vencem|contas a vencer|contas que vencem|que contas faltam|o que (eu )?tenho (que|pra) pagar|contas a pagar|contas atrasadas|o que ta atrasado|o que esta atrasado|proximas contas|proximos vencimentos)$/.test(t)) return { kind: 'contas' };
-  if (/^(dividas|minhas dividas|quanto devo|quanto eu devo|o que eu devo|situacao das dividas|quando (eu )?fico livre|quando (eu )?saio das dividas|quando (eu )?quito)$/.test(t)) return { kind: 'dividas' };
+  if (/^(contas|minhas contas|contas fixas|contas do mes|o que vence|o que vence essa semana|o que vence hoje|o que falta pagar|calendario|calendario de contas|o que (eu )?pago primeiro|o que pagar primeiro|quais contas faltam|quais contas vencem|contas a vencer|contas que vencem|que contas faltam|o que (eu )?tenho (que|pra) pagar|contas a pagar|contas atrasadas|o que ta atrasado|o que esta atrasado|proximas contas|proximos vencimentos|tenho (alguma )?contas? atrasadas?|tem (alguma )?conta (pra|para) pagar( hoje)?|vence (algo|alguma coisa|alguma conta) hoje|o que vence hoje|minhas contas do mes|boletos|meus boletos)$/.test(t)) return { kind: 'contas' };
+  if (/^(quanto (eu )?(ainda )?posso gastar( hoje| por dia| esse mes| este mes| nesse mes| ate o fim do mes)?|(eu )?posso gastar quanto( hoje)?|quanto (ainda )?(da|dá) pra gastar( hoje)?|quanto (ainda )?sobra( pra gastar)?( hoje)?|quanto (ainda )?(tenho|resta) (pra|para) gastar( hoje)?|pode gastar|posso gastar|quanto posso|limite (de )?hoje|meu limite|orcamento|meu orcamento|quanto ainda posso gastar neste mes|(to|tou|estou|eu to|eu estou) (sem dinheiro|sem grana|duro|dura|liso|lisa|quebrado|quebrada|apertado|apertada|no vermelho)|da pra gastar( hoje)?|tenho quanto pra gastar( hoje)?)$/.test(t)) return { kind: 'pode' };
+  const compra = t.match(/^(?:sera que )?(?:eu )?(?:posso|da pra|consigo|devo|vale a pena|cabe) (?:comprar|gastar|pegar|parcelar)? ?(.*)$/);
+  if (compra) {
+    const v = achaValor(compra[1]);
+    if (v) {
+      const item = v.resto.split(' ').filter((w) => w && !FILLER.has(w) && !['por', 'com', 'esse', 'essa', 'isso'].includes(w)).join(' ');
+      // devolve as palavras como a pessoa escreveu (com acento): "tênis", não "tenis"
+      const original = new Map(texto.split(/\s+/).map((w) => [sem(w), w.replace(/[!?.,]+$/g, '')] as const));
+      const bonito = item.split(' ').map((w) => original.get(w) ?? w).join(' ');
+      return { kind: 'comprar', item: bonito || 'isso', valor: v.valor };
+    }
+  }
+  if (/^(dividas|minhas dividas|quanto devo|quanto eu devo|o que eu devo|situacao das dividas|quando (eu )?fico livre( das dividas| das minhas dividas| de tudo)?|quando (eu )?saio das dividas|quando (eu )?quito( tudo| as dividas)?|minha divida|ver dividas|como estao (as |minhas )?dividas)$/.test(t)) return { kind: 'dividas' };
   const m = t.match(/^(?:paguei|pago|quitei|pagamos)\s+(.+)$/);
   if (!m) return null;
   const v = achaValor(m[1]);
@@ -103,6 +117,7 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
   if (!e) return cmd.kind === 'contas' ? { reply: listaContas(migrar(null), agora) } : null;
   if (cmd.kind === 'contas') return { reply: listaContas(e, agora) };
   if (cmd.kind === 'dividas') return { reply: listaDividas(e) };
+  if (cmd.kind === 'pode' || cmd.kind === 'comprar') return null; // respondidos em api/whatsapp.ts (precisam dos lançamentos do banco)
 
   const alvo = sem(cmd.alvo);
   const hoje = hojeBRT(agora);
@@ -139,3 +154,66 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
   }
   return { reply: `✅ Anotei ${brl(valor)} em *${d.nome}*.${aviso}\nFalta ${brl(resta)}.`, perfil: guardar(perfil, novo) };
 }
+
+/** O estado do app como está no perfil (mesmo sem contas nem dívidas), ou o estado vazio. */
+function estadoDoPerfil(perfil: StateSnapshot): Estado {
+  const bruto = perfil[APP_KEY];
+  try { return migrar(typeof bruto === 'string' ? JSON.parse(bruto) : null); } catch { return migrar(null); }
+}
+
+/** "Quanto posso gastar hoje?": a MESMA conta do painel (renda, contas fixas, dívidas, reserva),
+    com tudo o que foi anotado no WhatsApp e no site somado uma vez só. */
+export function podeGastar(perfil: StateSnapshot, entradas: EntradaServidor[], agora: Date): string {
+  const hoje = hojeBRT(agora);
+  const mes = mesDe(hoje);
+  const e = mesclarDoServidor(estadoDoPerfil(perfil), entradas);
+  const d = detalheDisponivel(e, mes, hoje);
+  if (d.modo === 'incompleto') {
+    const entrou = entradas.filter((x) => x.kind === 'in').reduce((t, x) => t + x.amount, 0);
+    const saiu = entradas.filter((x) => x.kind === 'out').reduce((t, x) => t + x.amount, 0);
+    if (entrou <= 0) return ['🎯 Pra eu dizer quanto você pode gastar hoje, preciso saber quanto você ganha.', '', 'Mande, por exemplo, *recebi 2500 de salário*. Ou informe a sua renda no app (mande *painel*).'].join('\n');
+    const sobra = arred(entrou - saiu);
+    return [`🎯 *Hoje dá para gastar ${brl0(Math.max(0, Math.floor(sobra / d.diasRestantes)))}*`, '', `Entrou ${brl(entrou)} e saiu ${brl(saiu)} neste mês: sobram ${brl(sobra)} para ${d.diasRestantes} ${d.diasRestantes === 1 ? 'dia' : 'dias'}.`, '', '💡 Cadastre as contas fixas no app (mande *painel*) para eu já descontar o que ainda vai vencer.'].join('\n');
+  }
+  const linhas = d.linhas.filter((l) => l.valor > 0.005).slice(0, 6).map((l) => `${l.sinal === '+' ? '➕' : '➖'} ${l.rotulo}: ${brl(l.valor)}`);
+  const titulo = d.livre <= 0 ? '🔴 *Hoje não sobra para gastar*' : `🎯 *Hoje dá para gastar ${brl0(Math.max(0, Math.floor(d.porDia)))}*`;
+  return [
+    titulo,
+    d.livre > 0 ? `Até o fim do mês: ${brl(d.livre)} para ${d.diasRestantes} ${d.diasRestantes === 1 ? 'dia' : 'dias'}.` : `O mês passou ${brl(Math.abs(d.livre))} do que cabe. Segure o que der até entrar dinheiro.`,
+    '',
+    '*Como cheguei nesse número*',
+    ...linhas,
+    ...(d.temEstimativa ? ['', '_Parte é estimada: a renda do mês ainda não entrou toda._'] : []),
+    '',
+    'É o mesmo número do seu painel. 📲 Mande *painel* para ver os detalhes.',
+  ].join('\n');
+}
+
+/** "Posso comprar um tênis de 300?": compara com o que sobra no mês (a mesma conta do painel). */
+export function podeComprar(perfil: StateSnapshot, entradas: EntradaServidor[], agora: Date, item: string, valor: number): string {
+  const hoje = hojeBRT(agora);
+  const e = mesclarDoServidor(estadoDoPerfil(perfil), entradas);
+  const d = detalheDisponivel(e, mesDe(hoje), hoje);
+  const oque = item === 'isso' ? 'isso' : `*${item}*`;
+  if (d.modo === 'incompleto') return `Pra eu dizer se ${oque} de ${brl(valor)} cabe, preciso saber quanto você ganha. Mande, por exemplo, *recebi 2500 de salário*, ou informe a renda no app (mande *painel*).`;
+  const sobra = d.livre - valor;
+  if (d.livre <= 0) return [`🔴 *Agora não cabe.* ${oque.charAt(0).toUpperCase() + oque.slice(1)} de ${brl(valor)} entraria num mês que já passou do limite.`, '', 'Se puder, espere o próximo dinheiro entrar. Mande *quanto posso gastar* para ver a conta.'].join('\n');
+  if (sobra < 0) return [`🟡 *Não cabe neste mês.* Faltam ${brl(-sobra)}: até o fim do mês sobram ${brl(d.livre)}.`, '', 'Dá para esperar o próximo mês ou juntar um pouco por semana. Parcelar? No app tem a ferramenta *À vista ou parcelado?* (mande *painel*).'].join('\n');
+  const porDia = sobra / d.diasRestantes;
+  return [`🟢 *Cabe.* Depois de ${oque} (${brl(valor)}), ainda sobram ${brl(sobra)} até o fim do mês.`, `Fica em uns ${brl0(Math.floor(porDia))} por dia para os outros gastos.`, '', 'Comprou? Me mande, por exemplo, *' + (item === 'isso' ? 'compra' : item) + ' ' + String(valor).replace('.', ',') + '* que eu anoto.'].join('\n');
+}
+
+/** Uma linha para o fim das respostas (depois de anotar, no saldo): o "pode gastar hoje" do painel. null = o app não tem renda. */
+export function linhaPodeHoje(perfil: StateSnapshot, entradas: EntradaServidor[], agora: Date): string | null {
+  const hoje = hojeBRT(agora);
+  const d = detalheDisponivel(mesclarDoServidor(estadoDoPerfil(perfil), entradas), mesDe(hoje), hoje);
+  if (d.modo === 'incompleto') return null;
+  return d.livre > 0 ? `🎯 Hoje ainda dá para gastar *${brl0(Math.floor(d.porDia))}* (o mesmo número do seu painel).` : `🔴 O mês passou ${brl(Math.abs(d.livre))} do que cabe. Segure o que der.`;
+}
+
+/** Gastos e entradas do banco no formato que o app entende. */
+export const paraEntradas = (gastos: { id: number; amount: number; category: string; description: string; created_at: string }[], entradas: { id: number; amount: number; source: string; description: string; created_at: string }[]): EntradaServidor[] => [
+  ...gastos.map((x) => ({ id: x.id, kind: 'out' as const, amount: x.amount, category: x.category, description: x.description, created_at: x.created_at })),
+  ...entradas.map((x) => ({ id: x.id, kind: 'in' as const, amount: x.amount, category: x.source, description: x.description, created_at: x.created_at })),
+];
+

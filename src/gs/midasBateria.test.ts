@@ -30,7 +30,7 @@ const FRASES: { texto: string; espera: string }[] = [
   { texto: 'recebi 200 de freela', espera: 'income' },
   { texto: 'caiu 3000 de salário', espera: 'income' },
   { texto: 'saldo', espera: 'balance' },
-  { texto: 'quanto posso gastar hoje?', espera: 'budget' },
+  { texto: 'quanto posso gastar hoje?', espera: 'app-pode' },
   { texto: 'quanto gastei com comida?', espera: 'categoryQuery' },
   { texto: 'resumo', espera: 'month' },
   { texto: 'apaga o último', espera: 'undo' },

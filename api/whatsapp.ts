@@ -24,7 +24,7 @@ import { analyzeFatura, MAX_BASE64, MEDIA_TYPES, type FaturaResult, type MediaTy
 import { siteLink, siteNoticeText, SITE_URL } from '../server/whatsapp/site.js';
 import { parsePlanCommand, runPlanCommand, PLAN_HELP } from '../server/whatsapp/planbot.js';
 import { parseMessage } from '../server/whatsapp/parse.js';
-import { comandoApp, rodarApp } from '../server/whatsapp/appbot.js';
+import { comandoApp, linhaPodeHoje, paraEntradas, podeComprar, podeGastar, rodarApp } from '../server/whatsapp/appbot.js';
 import { resetIfOld } from '../src/reset.js';
 import { limparMesesFuturos } from '../src/lib/mesesFuturos.js';
 import { transcribe, transcribeConfigured } from '../server/transcribe.js';
@@ -167,6 +167,12 @@ async function loadBalance(phone: string, now: Date): Promise<{ income: number; 
  * Responde uma mensagem. Quem vinculou a conta no site usa tudo (plano + gastos);
  * quem não vinculou só usa se estiver em ALLOWED_NUMBERS (fase de teste) — ou manda "vincular <código>".
  */
+/** Tarefas que não mudam a resposta (registros de uso): rodam junto, e o POST espera por elas só no fim. */
+const pendentes: Promise<unknown>[] = [];
+function emSegundoPlano(p: Promise<unknown>): void {
+  pendentes.push(p.catch(() => undefined));
+}
+
 /* ---------- Portão do WhatsApp (ligado por padrão; ACESSO_MODO=aberto desliga): o bot atende quem pagou. ---------- */
 
 
@@ -224,8 +230,9 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
     );
   }
 
-  const user = accounts ? await findUserByPhone(phone) : null;
-  const passe = await portao(msg.from, user);
+  // quem é e se pode usar: as duas consultas ao mesmo tempo
+  const [user, passeLigado] = await Promise.all([accounts ? findUserByPhone(phone) : Promise.resolve(null), acessoLigado() ? portao(msg.from, null) : Promise.resolve(null)]);
+  const passe = passeLigado ?? (await portao(msg.from, user));
   if (passe === 'ignora') {
     console.warn(`WhatsApp: mensagem ignorada, número final ${phone.slice(-4)} não vinculado e fora de ALLOWED_NUMBERS`);
     return null;
@@ -235,12 +242,13 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
     return avisarSemAcesso(phone, passe);
   }
 
-  await trackEvent(phone, 'msg'); // alimenta o painel (pessoas ativas, dias de uso); falha em silêncio
-  await setLastInbound(phone).catch(() => undefined); // janela de 24h da Meta (pro "Avisar todo mundo")
+  // registros que não mudam a resposta: correm em paralelo, a pessoa não espera por eles
+  emSegundoPlano(trackEvent(phone, 'msg')); // alimenta o painel (pessoas ativas, dias de uso)
+  emSegundoPlano(setLastInbound(phone)); // janela de 24h da Meta (pro "Avisar todo mundo")
 
   // painel no site: o WhatsApp é o login. O link é pessoal e liga o navegador a este número.
   const t = parseMessage(incoming).kind === 'unknown' ? incoming.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[!?.]+$/, '') : '';
-  if (/^(painel|meu painel|site:painel|meu site|abrir painel|abrir o painel|link do painel|meu link|acessar o site|entrar no site|quero entrar no site|entrar|login|logar|fazer login)$/.test(t)) {
+  if (/^(painel|meu painel|site:painel|meu site|abrir painel|abrir o painel|link do painel|meu link|acessar o site|entrar no site|quero entrar no site|entrar|login|logar|fazer login|quero ver (o |meu )?painel|ver (o |meu )?painel|me (manda|passa|envia|mande) o link|manda o link|link|meu app|abrir (o )?app|app|abrir o site|site)$/.test(t)) {
     if (!(await markProcessed(msg.id))) return null;
     await trackEvent(phone, 'painel_link');
     await rememberName(user, phone, msg.profileName);
@@ -278,6 +286,15 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
   // contas fixas e dívidas do app novo: "contas", "dívidas", "paguei o aluguel", "paguei 450 no rotativo".
   // Só quando não há conversa em andamento; se o nome não bate com nada cadastrado, a mensagem segue como gasto.
   const doApp = hub && !hub.session ? comandoApp(incoming) : null;
+  if ((doApp?.kind === 'pode' || doApp?.kind === 'comprar') && hub) {
+    if (!(await markProcessed(msg.id))) return null;
+    const agora = new Date();
+    const desde = startOfMonthBRT(agora);
+    const [gastos, entradas] = await Promise.all([listExpensesSince(phone, desde).catch(() => []), listIncomesSince(phone, desde).catch(() => [])]);
+    const lista = paraEntradas(gastos, entradas);
+    emSegundoPlano(trackEvent(phone, doApp.kind === 'comprar' ? 'tool:app-posso-comprar' : 'tool:app-pode-gastar'));
+    return text(doApp.kind === 'comprar' ? podeComprar(hub.profile, lista, agora, doApp.item, doApp.valor) : podeGastar(hub.profile, lista, agora));
+  }
   if (doApp && hub) {
     const r = rodarApp(doApp, hub.profile, new Date());
     if (r) {
@@ -354,6 +371,7 @@ function botDeps(phone: string, profile: StateSnapshot): BotDeps {
     listIncomesSince,
     deleteLastIncome,
     offerOnce,
+    disponivel: (gastos, entradas, agora) => { try { return linhaPodeHoje(profile, paraEntradas(gastos, entradas), agora); } catch { return null; } },
     setSummary: (p, on) => setFlag(p, SUMMARY_FLAG, on),
     summaryOn: (p) => getFlag(p, SUMMARY_FLAG),
     budgets,
@@ -584,6 +602,8 @@ export async function POST(request: Request): Promise<Response> {
     }
   }
 
+  // termina o que ficou correndo em paralelo antes de responder (a Vercel encerra a função depois da resposta)
+  await Promise.allSettled(pendentes.splice(0));
   // Sempre 200: se a Meta receber erro, ela reenvia a mesma mensagem várias vezes.
   return new Response('OK', { status: 200 });
 }

@@ -11,6 +11,7 @@ import { ConectarWhatsApp } from './ConectarWhatsApp';
 const FRASES: { rotulo: string; texto: string }[] = [
   { rotulo: 'Anotar um gasto', texto: 'gastei 35 no mercado no pix' },
   { rotulo: 'Quanto posso gastar?', texto: 'quanto posso gastar hoje' },
+  { rotulo: 'Posso comprar?', texto: 'posso comprar um tênis de 300' },
   { rotulo: 'Ver meu mês', texto: 'mês' },
   { rotulo: 'Contas a pagar', texto: 'contas' },
   { rotulo: 'Meu saldo', texto: 'saldo' },
@@ -35,7 +36,7 @@ export function ZapPainel() {
         <span className="rv-zap-ic" aria-hidden="true"><MessageCircle size={20} /></span>
         <div>
           <h2>{ligado ? 'Seu WhatsApp está ligado ao painel' : 'Anote pelo WhatsApp'}</h2>
-          <p>Mande uma mensagem ou um áudio, como se falasse com alguém. Cai aqui no painel na hora.</p>
+          <p>Mande uma mensagem ou um áudio, como se falasse com alguém. Cai aqui no painel na hora, e o bot responde com o mesmo número que você vê aqui.</p>
         </div>
         {!porEmail && (
           <button type="button" className="rv-ouro rv-zap-bt" onClick={conectar} disabled={abrindo}>

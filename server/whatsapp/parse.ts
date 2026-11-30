@@ -267,7 +267,7 @@ export function parseMessage(input: string): Command {
   const text = expandWords(input.trim());
   const t = normalize(text).replace(/[!?.]+$/, '');
 
-  if (/^(oi|ola|oie|e ai|eae|opa|salve|hey|bom dia|boa tarde|boa noite|menu|ajuda|help|comandos|inicio|comecar|como funciona|como usar|\?)$/.test(t)) return { kind: 'help' };
+  if (/^(oi|ola|oie|e ai|eae|opa|salve|hey|bom dia|boa tarde|boa noite|menu|ajuda|help|comandos|inicio|comecar|como funciona|como usar|o que (voce|vc) faz|o que (voce|vc) sabe fazer|como (voce|vc) funciona|o que da pra fazer( aqui)?|o que eu posso (fazer|mandar)|me ajuda|preciso de ajuda|nao sei usar|como (eu )?uso|como (eu )?anoto|como anotar|\?)$/.test(t)) return { kind: 'help' };
   if (/^(obrigad[oa]|muito obrigad[oa]|brigad[oa]|valeu|vlw|show|top|massa|beleza|blz|ok|okay|certo|perfeito|otimo|tmj|👍|🙏|❤️|😊|🙂|👏)+$/u.test(t)) return { kind: 'thanks' };
   if (/^(k{2,}|(ha){2,}h?|(rs){1,}|(he){2,}|tchau|ate mais|ate logo|ate amanha|falou|fui|boa|show de bola|legal|entendi|combinado|ta bom|tudo bem|de nada|😂|🤣|😅)+$/u.test(t)) return { kind: 'thanks' };
   if (/^(corrigir|corrige|corrija|quero corrigir|como corrijo|como corrigir|editar|alterar|mudar( o)? valor)$/.test(t)) return { kind: 'correct', amount: null };
@@ -275,12 +275,12 @@ export function parseMessage(input: string): Command {
   const c1 = c2 ? null : (t.match(CORRIGE_1) ?? t.match(CORRIGE_FOI));
   const certo = c2 ? parseAmount(c2[2]) : c1 ? parseAmount(c1[1] ?? c1[2]) : null;
   if (certo !== null) return { kind: 'correct', amount: certo };
-  if (/^(hoje|gastos de hoje|quanto gastei hoje)$/.test(t)) return { kind: 'today' };
-  if (/^(ontem|gastos de ontem|quanto gastei ontem)$/.test(t)) return { kind: 'yesterday' };
+  if (/^(hoje|gastos de hoje|meus gastos de hoje|quanto (eu )?gastei hoje|o que (eu )?gastei hoje|quanto (ja )?saiu hoje|gastei quanto hoje)$/.test(t)) return { kind: 'today' };
+  if (/^(ontem|gastos de ontem|quanto (eu )?gastei ontem|o que (eu )?gastei ontem)$/.test(t)) return { kind: 'yesterday' };
   if (/^(ultimos|ultimos gastos|meus ultimos gastos|lista|listar)$/.test(t)) return { kind: 'recent' };
   if (/^((quanto )?(eu )?(ainda )?posso gastar( quanto)?( hoje| por dia| esse mes| este mes| nesse mes)?|quanto (ainda )?(posso|da pra|sobra pra) gastar (hoje|por dia|esse mes|este mes|nesse mes)|quanto da pra gastar|quanto (ainda )?(sobra|falta)|orcamento|meu orcamento|quanto ainda posso gastar neste mes)$/.test(t)) return { kind: 'budget' };
   if (/^(semana|essa semana|esta semana|gastos da semana|quanto (eu )?gastei (na|nesta|nessa|essa|esta) semana)$/.test(t)) return { kind: 'week' };
-  if (/^(mes|esse mes|este mes|resumo|extrato|gastos do mes|total|quanto (eu )?gastei( no| neste| nesse| esse| este)? mes|quanto (eu )?gastei no total|quanto (eu )?gastei ate agora|quanto (eu )?(ja )?gastei|como (ta|esta|anda|vai) (o )?meu mes|meus gastos|ver (meus )?gastos|dashboard|meu dashboard|balanco|meu balanco|painel do mes|meu painel do mes|para onde foi (o )?meu dinheiro|pra onde foi (o )?meu dinheiro|onde gastei)$/.test(t)) return { kind: 'month' };
+  if (/^(mes|esse mes|este mes|resumo|extrato|gastos do mes|total|quanto (eu )?gastei( no| neste| nesse| esse| este)? mes|quanto (eu )?gastei no total|quanto (eu )?gastei ate agora|quanto (eu )?(ja )?gastei|como (ta|esta|anda|vai) (o )?meu mes|meus gastos|ver (meus )?gastos|dashboard|meu dashboard|balanco|meu balanco|painel do mes|meu painel do mes|para onde foi (o )?meu dinheiro|pra onde foi (o )?meu dinheiro|onde gastei|onde (eu )?mais gastei|cade (o )?meu dinheiro|cade meu salario|resumo do mes|meu resumo|resumo do meu mes|relatorio|meu relatorio|como (to|tou|estou|eu to|eu estou|ta|esta) (esse|este|nesse|neste|o) mes|como (ta|esta|anda) (minha|a minha) (vida financeira|situacao|grana)|minha situacao|me mostra (o|meu) mes)$/.test(t)) return { kind: 'month' };
   const cq = t.match(/^quanto (?:eu )?(?:ja )?gastei (?:com|de|em|no|na|nos|nas) (.+?)( (neste|nesse|esse|este|no) mes)?$/);
   if (cq) return { kind: 'categoryQuery', term: cq[1] };
   if (/^(apagar|apaga|desfazer|desfaz|cancelar|cancela|apagar (o )?ultimo|apaga o ultimo|apaga (isso|esse|esse ultimo)|remove|remover|excluir|exclui|tira (isso|esse)|errei|foi errado|mandei errado|anotei errado)$/.test(t)) return { kind: 'undo' };

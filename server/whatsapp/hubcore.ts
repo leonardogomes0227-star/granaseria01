@@ -72,6 +72,8 @@ export const GASTOS_BUTTON_TEXT: Record<string, string> = {
   'gastos:saldo': 'saldo',
   'gastos:formas': 'formas de pagamento',
   'gastos:resumo': 'resumo semanal',
+  'gastos:contas': 'contas',
+  'gastos:dividas': 'dívidas',
 };
 
 export const txt = (text: string): Outgoing => ({ kind: 'text', text });

@@ -58,7 +58,7 @@ function supabaseFalso(url: URL, init: RequestInit = {}): Response {
       if (achado) Object.assign(achado, n); else linhas.push({ id: linhas.length + 1, created_at: new Date().toISOString(), ...n });
     } else {
       if ((UNICOS[tabela] ?? []).some((c) => n[c] != null && linhas.some((l) => l[c] === n[c]))) return json({ code: '23505', message: 'duplicate key' }, 409);
-      linhas.push({ created_at: new Date().toISOString(), ...n });
+      linhas.push({ id: linhas.length + 1, created_at: new Date().toISOString(), ...n });
     }
   }
   return new Response(null, { status: 201 });

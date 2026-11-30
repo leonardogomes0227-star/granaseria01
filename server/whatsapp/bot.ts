@@ -29,6 +29,8 @@ export interface BotDeps {
   setSummary?: (phone: string, on: boolean) => Promise<void>;
   summaryOn?: (phone: string) => Promise<boolean>;
   now?: () => Date;
+  /** "Hoje ainda dá para gastar X": a MESMA conta do painel (renda, contas fixas, dívidas). null = sem dados do app. */
+  disponivel?: (expenses: Expense[], incomes: Income[], now: Date) => string | null;
 }
 
 const brl = (n: number) =>
@@ -97,7 +99,7 @@ function bySource(rows: Income[]): string {
 const sumIncome = (rows: Income[]) => rows.reduce((t, r) => t + r.amount, 0);
 
 /** "Entrou X, saiu Y, sobrou Z": a conta do mês em uma linha por item. */
-function balanceLines(expenses: Expense[], incomes: Income[], now: Date): string[] {
+function balanceLines(expenses: Expense[], incomes: Income[], now: Date, painel?: string | null): string[] {
   const inc = sumIncome(incomes);
   const out = sum(expenses);
   const left = inc - out;
@@ -108,7 +110,8 @@ function balanceLines(expenses: Expense[], incomes: Income[], now: Date): string
     `📥 Entrou: ${brl(inc)}`,
     `📤 Saiu: ${brl(out)}`,
     left >= 0 ? `🟢 Saldo do mês: ${brl(left)}` : `🔴 Saldo do mês: -${brl(-left)} (saiu mais do que entrou)`,
-    ...(left > 0 ? [`🎯 Dá pra gastar uns ${brl(Math.floor(left / daysLeft))} por dia até o fim do mês.`] : []),
+    // com os dados do app, vale o número do painel; sem eles, a conta simples do que entrou e saiu
+    ...(painel ? [painel] : left > 0 ? [`🎯 Dá pra gastar uns ${brl(Math.floor(left / daysLeft))} por dia até o fim do mês.`] : []),
   ];
 }
 
@@ -156,35 +159,30 @@ function budgetText(rows: Expense[], budgets: Record<string, number> | undefined
 }
 
 export const HELP_TEXT = [
-  '👋 *Assistente de gastos Grana Séria*',
+  '👋 *Grana Séria no WhatsApp*',
+  'Fale do seu jeito, por escrito ou por áudio. Eu anoto e o seu painel atualiza na hora.',
   '',
-  'Pra registrar, é só mandar o gasto:',
-  '• gastei 35 no mercado',
-  '• uber 18,50',
-  '• farmácia 42',
-  '• mercado 80 no pix (ou débito, crédito, dinheiro)',
+  '✍️ *Anotar*',
+  '• _gastei 35 no mercado no pix_',
+  '• _uber 18,50_ · _farmácia 42 no débito_',
+  '• _recebi 2500 de salário_',
+  '• Foto do cupom ou da nota também vale',
   '',
-  'Dinheiro que entrou:',
-  '• recebi 200 de freela',
-  '• caiu 3000 salário',
+  '🎯 *Saber*',
+  '• *quanto posso gastar hoje*',
+  '• *mês*: para onde foi o seu dinheiro',
+  '• *saldo* · *hoje* · *semana* · *últimos*',
   '',
-  'Comandos:',
-  '• *hoje* — gastos de hoje',
-  '• *ontem* — gastos de ontem',
-  '• *semana* — total da semana',
-  '• *mês* — seu painel do mês: entrou, saiu, para onde foi e o que dá pra segurar',
-  '• *últimos* — os últimos gastos anotados',
-  '• *entradas* — o dinheiro que entrou no mês',
-  '• *saldo* — o que entrou menos o que saiu',
-  '• *formas de pagamento* — como você pagou (pix, cartão…)',
-  '• *quanto ainda posso gastar* — o que sobra do que você planejou',
-  '• *era 30* — corrige o valor do último gasto',
-  '• *apagar* — desfaz o último gasto (*apagar entrada* desfaz a última entrada)',
-  '• *resumo semanal* — um resumo da semana todo domingo',
-  '• *painel* — seu painel no site (seu mês, seu plano e as ferramentas)',
-  '• *contas* — o que vence e o que falta pagar (as contas que você cadastrou no site)',
-  '• *dívidas* — suas dívidas do site e quando você fica livre',
-  '• *paguei o aluguel* ou *paguei 450 no rotativo* — marca a conta ou abate a dívida',
+  '📅 *Contas e dívidas*',
+  '• *contas*: o que vence e o que falta pagar',
+  '• *paguei o aluguel*: marca a conta como paga',
+  '• *dívidas* · *paguei 450 no rotativo*',
+  '',
+  '🛠️ *Corrigir*',
+  '• *era 30*: troca o valor do último',
+  '• *apagar*: desfaz o último (*apagar entrada* para entradas)',
+  '',
+  '📲 *painel*: abre o seu app, já na sua conta',
 ].join('\n');
 
 /** "ontem" vira meio-dia de ontem no horário de Brasília (assim cai no dia certo em qualquer resumo). */
@@ -205,11 +203,11 @@ export interface NewExpense {
 export async function recordExpense(phone: string, e: NewExpense, waMessageId: string, deps: BotDeps, now: Date, intro?: string): Promise<string | null> {
   const inserted = await deps.insertExpense({ phone, amount: e.amount, category: e.category, description: e.description, waMessageId, method: e.method, createdAt: e.createdAt });
   if (!inserted) return null; // mensagem repetida pela Meta — já respondemos antes
-  const monthRows = await deps.listExpensesSince(phone, startOfMonthBRT(now));
+  // gastos e entradas do mês ao mesmo tempo (uma espera só)
+  const [monthRows, incomes] = await Promise.all([deps.listExpensesSince(phone, startOfMonthBRT(now)), deps.listIncomesSince?.(phone, startOfMonthBRT(now)).catch(() => [] as Income[]) ?? Promise.resolve(undefined)]);
   const todayStart = startOfDayBRT(now).getTime();
   const today = sum(monthRows.filter((r) => new Date(r.created_at).getTime() >= todayStart));
-  // quem anota entradas vê, a cada gasto, o saldo e quanto ainda dá por dia
-  const incomes = await deps.listIncomesSince?.(phone, startOfMonthBRT(now)).catch(() => [] as Income[]);
+  const painel = deps.disponivel?.(monthRows, incomes ?? [], now) ?? null;
   const when = e.createdAt && new Date(e.createdAt).getTime() < todayStart ? ` _(${dayLabel(new Date(e.createdAt), now)})_` : '';
   return [
     ...(intro ? [intro] : []),
@@ -217,7 +215,7 @@ export async function recordExpense(phone: string, e: NewExpense, waMessageId: s
     `_${e.description}_`,
     '',
     `Hoje: ${brl(today)} · Mês: ${brl(sum(monthRows))}`,
-    ...(incomes?.length ? balanceLines(monthRows, incomes, now).slice(2) : []),
+    ...(painel ? [painel] : incomes?.length ? balanceLines(monthRows, incomes, now).slice(2) : []),
     ...(budgetLine(e.category, monthRows, deps.budgets) ? [budgetLine(e.category, monthRows, deps.budgets) as string] : []),
     ...(e.category === 'Outros' ? ['\nDica: inclua o que foi (ex.: "mercado", "uber") pra eu categorizar.'] : []),
     ...(e.category === SAVED_CATEGORY ? ['\n👏 Guardar antes de gastar é o primeiro hábito do livro. Isso sai do saldo do mês, mas é dinheiro seu.'] : []),
@@ -255,7 +253,7 @@ export async function recordIncome(
       `💰 Entrada anotada: ${brl(i.amount)} · *${i.source}*${i.method ? ` · ${i.method}` : ''}`,
       ...(i.description !== i.source ? [`_${i.description}_`] : []),
       '',
-      ...balanceLines(expenses, incomes, now),
+      ...balanceLines(expenses, incomes, now, deps.disponivel?.(expenses, incomes, now)),
       '',
       'Errou? Mande *apagar entrada*.',
     ].join('\n');
@@ -324,15 +322,15 @@ export async function handleText(
         if (!ok && i === 0) return null;
         if (ok) lines.push(`• ${brl(it.amount)} ${categoryEmoji(it.category)} *${it.category}* — ${it.description}${it.method ? ` · ${it.method}` : ''}`);
       }
-      const monthRows = await deps.listExpensesSince(msg.phone, startOfMonthBRT(now));
+      const [monthRows, incomes] = await Promise.all([deps.listExpensesSince(msg.phone, startOfMonthBRT(now)), deps.listIncomesSince?.(msg.phone, startOfMonthBRT(now)).catch(() => [] as Income[]) ?? Promise.resolve(undefined)]);
       const todayStart = startOfDayBRT(now).getTime();
-      const incomes = await deps.listIncomesSince?.(msg.phone, startOfMonthBRT(now)).catch(() => [] as Income[]);
+      const painel = deps.disponivel?.(monthRows, incomes ?? [], now) ?? null;
       return [
         `✅ Anotei ${lines.length} gastos${cmd.daysAgo ? ` (${cmd.daysAgo === 1 ? 'ontem' : 'anteontem'})` : ''}:`,
         ...lines,
         '',
         `Hoje: ${brl(sum(monthRows.filter((r) => new Date(r.created_at).getTime() >= todayStart)))} · Mês: ${brl(sum(monthRows))}`,
-        ...(incomes?.length ? balanceLines(monthRows, incomes, now).slice(2) : []),
+        ...(painel ? [painel] : incomes?.length ? balanceLines(monthRows, incomes, now).slice(2) : []),
       ].join('\n');
     }
 
@@ -442,7 +440,7 @@ export async function handleText(
         return [
           '⚖️ *Saldo do mês*',
           '',
-          ...balanceLines(expenses, incomes, now),
+          ...balanceLines(expenses, incomes, now, deps.disponivel?.(expenses, incomes, now)),
           ...(incomes.length === 0 ? ['', '_Ainda não anotou nenhuma entrada. Mande por exemplo *recebi 200 de freela* pra conta ficar completa._'] : []),
         ].join('\n');
       } catch (err) {

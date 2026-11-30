@@ -30,7 +30,7 @@ const TOOLS: Record<SiteKey, { title: string; path: string; why: string }> = {
 
 export const siteLink = (key: SiteKey) => `${SITE_URL}${TOOLS[key].path}`;
 
-const DAY_TO_DAY = 'Aqui no WhatsApp eu cuido só do que entra e do que sai: é só me mandar (ex.: *mercado 80 no pix*).';
+const DAY_TO_DAY = 'Aqui no WhatsApp você anota gastos e entradas, pergunta *quanto posso gastar hoje* e vê as *contas* e as *dívidas*. Tudo junto com o seu painel.';
 
 function toolOut(key: SiteKey): Outgoing[] {
   const t = TOOLS[key];
@@ -140,17 +140,14 @@ export function welcomeOut(name: string | null, hasDiagnosis: boolean, gastosNoM
  */
 export function siteNoticeText(link: string, name?: string | null): string {
   return [
-    `📣 *${name ? `${name}, temos` : 'Temos'} novidade na Grana Séria!*`,
+    `📣 *${name ? `${name}, o` : 'O'} WhatsApp e o app agora são uma coisa só!*`,
     '',
-    'Pra ficar mais simples, separamos as coisas:',
+    'O que você anota aqui aparece no seu painel na hora. E o que você faz no app vale aqui.',
     '',
-    '💬 *Aqui no WhatsApp:* só o que entra e o que sai. Mande *mercado 80 no pix*, *recebi 3000 salário* ou a foto do cupom, e eu mostro o saldo e quanto ainda dá pra gastar.',
+    '💬 *Aqui:* *mercado 80 no pix*, *quanto posso gastar hoje*, *contas*, *paguei o aluguel*, *mês*.',
+    '📲 *No app:* o painel completo, as ferramentas e o seu plano.',
     '',
-    '📲 *No site:* o diagnóstico com o seu plano de ação, as ferramentas (dívidas, metas, 13º, seus direitos…) e o seu painel, tudo salvo na sua conta.',
-    '',
-    '👉 *Toque aqui pra entrar* (já com a sua conta, sem senha):',
+    '👉 *Toque para abrir* (já na sua conta, sem senha):',
     link,
-    '',
-    'O que você anota aqui aparece no seu painel na hora. 🪙',
-  ].join('\n');
+].join('\n');
 }

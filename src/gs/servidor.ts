@@ -30,7 +30,9 @@ export function useImportarServidor() {
     rodar();
     const aoVoltar = () => document.visibilityState === 'visible' && rodar();
     document.addEventListener('visibilitychange', aoVoltar);
-    return () => document.removeEventListener('visibilitychange', aoVoltar);
+    // com o painel aberto, o que chega pelo WhatsApp aparece sozinho (só o mês atual, só com a tela visível)
+    const vivo = window.setInterval(() => { if (painelToken() && document.visibilityState === 'visible') void buscarMes(mesAtual()); }, 20_000);
+    return () => { document.removeEventListener('visibilitychange', aoVoltar); window.clearInterval(vivo); };
   }, []);
 }
 
