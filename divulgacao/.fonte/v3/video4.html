@@ -1,0 +1,221 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Outfit;src:url(file:///home/user/granaseria01/public/fonts/outfit-variavel.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(file:///home/user/granaseria01/public/fonts/inter-variavel.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:Inter,sans-serif}
+#c{position:relative;width:540px;height:960px;overflow:hidden;background:#09080A}
+.fundo{position:absolute;inset:0;opacity:0}
+#fEsc{background:radial-gradient(120% 80% at 50% 30%,#1a1714,#070607 70%)}
+#fClaro{background:radial-gradient(120% 90% at 50% 25%,#FFFDF7,#EFE4CC 75%)}
+.luz{position:absolute;border-radius:50%;filter:blur(70px)}
+#grao{position:absolute;inset:-60px;background:url(grao.png);opacity:.06;mix-blend-mode:overlay;z-index:50}
+#vin{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45) 100%);z-index:49}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60}
+/* títulos: só na metade de cima (a de baixo fica para a legenda) */
+.tit{position:absolute;left:34px;right:34px;top:112px;text-align:center;z-index:30}
+.tit .l{display:block;overflow:hidden;white-space:nowrap;padding-bottom:.06em}
+.tit .l>span{display:inline-block;transform:translateY(110%);font:600 44px/1.08 Outfit;letter-spacing:-1.2px;color:#F5F0E6}
+.tit.esc .l>span{color:#17120A}
+.tit .o{color:#E9C46F}.tit.esc .o{color:#B07E22}.tit .v{color:#FF6B5E}
+.tit small{display:block;margin-top:12px;font:500 15px Inter;color:rgba(245,240,230,.55);opacity:0}
+body.limpo .tit{display:none}
+/* palco 3D */
+#palco{position:absolute;left:0;right:0;top:0;bottom:0;perspective:1500px;z-index:10}
+.fone{position:absolute;left:50%;top:50%;width:300px;height:634px;margin:-317px 0 0 -150px;border-radius:50px;padding:8px;background:linear-gradient(145deg,#3b3329,#121009 45%,#2b251c);box-shadow:inset 0 0 0 1.5px rgba(255,235,190,.22),0 70px 110px -30px rgba(0,0,0,.55),0 30px 50px -25px rgba(0,0,0,.5);transform-style:preserve-3d}
+.tela{position:relative;width:284px;height:618px;border-radius:42px;overflow:hidden;background:#F6F0E3}
+.ilha{position:absolute;left:50%;top:10px;margin-left:-46px;width:92px;height:27px;border-radius:15px;background:#000;z-index:20}
+.reflexo{position:absolute;inset:0;border-radius:42px;background:linear-gradient(112deg,rgba(255,255,255,.2),transparent 32%);z-index:21;pointer-events:none}
+.sb{position:absolute;left:0;right:0;top:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0 32px;font:650 13.5px Inter;z-index:19}
+.vw{position:absolute;inset:0;opacity:0}
+/* bloqueio */
+#vBloq{background:linear-gradient(170deg,#2a2f45,#3b2a34 50%,#1b1a22);color:#fff}
+#vBloq .data{position:absolute;top:64px;width:100%;text-align:center;font:500 15px Inter;opacity:.85}
+#vBloq .hora{position:absolute;top:82px;width:100%;text-align:center;font:300 76px/1 Outfit;letter-spacing:-2px}
+.nt{position:absolute;left:10px;right:10px;border-radius:20px;background:rgba(245,245,250,.82);backdrop-filter:blur(18px);padding:10px 12px;display:flex;gap:10px;align-items:center;color:#111;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.nt i{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font:700 15px Inter;color:#fff;font-style:normal}
+.nt b{display:block;font:650 13px/1.2 Inter}.nt span{display:block;font:450 13px/1.25 Inter;color:#333}
+.nt em{position:absolute;right:12px;top:9px;font:450 11px Inter;color:#777;font-style:normal}
+/* banco genérico */
+#vBanco{background:#F4F5F7;color:#15161a}
+#vBanco .topo{height:150px;background:linear-gradient(160deg,#2b2f3a,#16181e);color:#fff;padding:56px 18px 0}
+#vBanco .topo small{font:500 12.5px Inter;opacity:.7}#vBanco .topo b{display:block;font:600 34px Outfit;letter-spacing:-1px;margin-top:4px}
+.bl{margin:12px 12px 0;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 14px -8px rgba(0,0,0,.25)}
+.bl .r{display:flex;justify-content:space-between;font:500 13px Inter;padding:7px 0;border-bottom:1px solid #eee}.bl .r:last-child{border:0}
+.verm{color:#D8322A}
+/* app real */
+.scr{position:absolute;left:0;top:38px;width:284px}
+.nav{position:absolute;left:7px;bottom:8px;width:270px;z-index:18}
+#escurecer{position:absolute;inset:0;background:rgba(20,15,5,.38);opacity:0;z-index:16;border-radius:42px}
+/* cartões que saltam da tela */
+.pula{position:absolute;z-index:25;border-radius:20px;background-repeat:no-repeat;box-shadow:0 40px 70px -20px rgba(70,45,5,.55),0 0 0 1px rgba(180,140,60,.25);opacity:0}
+/* whatsapp */
+.zt{position:absolute;left:0;right:0;top:0;height:92px;background:#075E54;padding:48px 14px 0;display:flex;align-items:center;gap:9px;color:#fff;z-index:2}
+.zt img{width:32px;height:32px;border-radius:50%}.zt b{font:650 14.5px Inter}.zt small{display:block;font:400 11px Inter;opacity:.85}
+.zc{position:absolute;left:0;right:0;top:92px;bottom:0;background:#ECE5DD;padding:14px 10px;display:flex;flex-direction:column;gap:8px}
+.zm{max-width:86%;padding:8px 11px 6px;border-radius:12px;font:450 14.5px/1.33 Inter;color:#111;opacity:0;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.zm.eu{align-self:flex-end;background:#DCF8C6;border-top-right-radius:3px}.zm.bot{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.zm small{display:block;text-align:right;font:400 10px Inter;color:#8a8a8a}.zm b{font-weight:650}
+.bolha{position:absolute;z-index:26;border-radius:18px;padding:14px 18px 10px;font:450 21px/1.35 Inter;color:#111;opacity:0;box-shadow:0 30px 60px -20px rgba(40,30,10,.5)}
+.bolha small{display:block;text-align:right;font:400 13px Inter;color:#8a8a8a}
+/* gráfico */
+#graf{position:absolute;left:40px;right:40px;top:330px;height:300px;opacity:0;z-index:12}
+/* final */
+.fim{position:absolute;left:0;right:0;text-align:center;opacity:0;z-index:30}
+.btn{display:inline-block;padding:18px 40px;border-radius:99px;background:linear-gradient(180deg,#F3D98F,#D3A447);color:#1E1604;font:700 26px Outfit;box-shadow:0 20px 50px -14px rgba(214,169,79,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+</style></head><body><div id="c">
+<div class="fundo" id="fEsc"><div class="luz" id="lz1" style="left:-60px;top:80px;width:380px;height:380px;background:rgba(255,90,70,.10)"></div></div>
+<div class="fundo" id="fClaro"><div class="luz" id="lz2" style="left:90px;top:260px;width:380px;height:380px;background:rgba(226,176,74,.35)"></div></div>
+
+<!-- títulos -->
+<div class="tit" id="t1"><span class="l"><span>Dia 20.</span></span><span class="l"><span>E o dinheiro <b class="o">já acabou.</b></span></span></div>
+<div class="tit" id="t2"><span class="l"><span>As contas</span></span><span class="l"><span class="v">não param de chegar.</span></span></div>
+<div class="tit" id="t3"><span class="l"><span>Pagar o mínimo</span></span><span class="l"><span>parece alívio. <b class="v">Não é.</b></span></span><small>Exemplo: R$ 1.000 no rotativo a 12% ao mês, sem pagar nada.</small></div>
+<div class="tit" id="t4" style="top:330px"><span class="l"><span>Não é falta de esforço.</span></span><span class="l"><span class="o">É falta de clareza.</span></span></div>
+<div class="tit esc" id="t6"><span class="l"><span>Quanto você pode gastar</span></span><span class="l"><span class="o">hoje. Em um número.</span></span></div>
+<div class="tit esc" id="t7"><span class="l"><span>Anote pelo WhatsApp.</span></span><span class="l"><span class="o">Do seu jeito.</span></span></div>
+<div class="tit esc" id="t8"><span class="l"><span>Saiba o dia em que você</span></span><span class="l"><span class="o">sai das dívidas.</span></span></div>
+
+<svg id="graf" viewBox="0 0 460 300"><defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B5E" stop-opacity=".35"/><stop offset="1" stop-color="#FF6B5E" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="rgba(255,255,255,.07)"><line x1="0" y1="80" x2="460" y2="80"/><line x1="0" y1="160" x2="460" y2="160"/><line x1="0" y1="240" x2="460" y2="240"/></g>
+  <path id="gA" fill="url(#gv)"/><path id="gL" fill="none" stroke="#FF6B5E" stroke-width="3.5" stroke-linecap="round"/><circle id="gP" r="7" fill="#FF6B5E"/>
+  <text id="gV" x="460" y="30" text-anchor="end" fill="#F5F0E6" font-family="Outfit" font-weight="600" font-size="40">R$ 1.000</text>
+  <text id="gM" x="460" y="58" text-anchor="end" fill="rgba(245,240,230,.5)" font-family="Inter" font-size="15">mês 0</text>
+</svg>
+
+<div id="logoBloco" class="fim" style="top:300px"><img id="logo" src="logo-icone.png" style="width:120px;height:120px;border-radius:30px;box-shadow:0 30px 60px -20px rgba(120,80,10,.55)"><div id="marca" style="font:600 56px/1 Outfit;letter-spacing:-2px;color:#17120A;margin-top:22px">Grana <span style="color:#B07E22">Séria</span></div></div>
+
+<div id="palco"><div class="fone" id="fone"><div class="tela">
+  <div class="ilha"></div><div class="sb" id="sb"><span>20:47</span><span>●●● ▮</span></div>
+  <div class="vw" id="vBloq"><div class="data">sexta-feira, 20 de novembro</div><div class="hora">20:47</div>
+    <div class="nt" id="n1" style="top:200px"><i style="background:#5b5fc7">💳</i><div><b>Fatura do cartão</b><span>Vence hoje: R$ 1.397,40</span></div><em>agora</em></div>
+    <div class="nt" id="n2" style="top:270px"><i style="background:#c2412f">$</i><div><b>Pix não realizado</b><span>Saldo insuficiente</span></div><em>agora</em></div>
+    <div class="nt" id="n3" style="top:340px"><i style="background:#d99a00">⚡</i><div><b>Conta de luz</b><span>Em atraso há 5 dias</span></div><em>2 min</em></div>
+    <div class="nt" id="n4" style="top:410px"><i style="background:#3a3a3a">!</i><div><b>Compra recusada</b><span>Limite excedido no débito</span></div><em>5 min</em></div>
+  </div>
+  <div class="vw" id="vBanco"><div class="topo"><small>Saldo disponível</small><b id="sal">R$ 12,40</b></div>
+    <div class="bl"><div class="r"><span>Cheque especial usado</span><b class="verm">R$ 1.850,00</b></div><div class="r"><span>Juros do cheque especial</span><b class="verm">8% ao mês</b></div></div>
+    <div class="bl"><div class="r"><span>Pix: conta de luz</span><b class="verm">recusado</b></div><div class="r"><span>Mercado</span><b>− R$ 212,40</b></div><div class="r"><span>Delivery</span><b>− R$ 58,00</b></div><div class="r"><span>Uber</span><b>− R$ 23,90</b></div><div class="r"><span>Farmácia</span><b>− R$ 42,00</b></div></div>
+  </div>
+  <div class="vw" id="vApp" style="background:#F6F0E3"><img class="scr" src="inicio-full.jpg"><img class="nav" src="nav.png"></div>
+  <div class="vw" id="vZap"><div class="zt"><span style="font-size:18px">‹</span><img src="logo-icone.png"><div><b>Grana Séria</b><small>online</small></div></div>
+    <div class="zc"><div class="zm eu" id="z1">mercado 35<small>10:31 ✓✓</small></div>
+      <div class="zm bot" id="z2">✅ <b>Anotado:</b> Mercado, R$ 35,00<br>Hoje ainda dá para gastar <b>R$ 86</b>.<small>10:31</small></div>
+      <div class="zm eu" id="z3">uber 18,50 no pix<small>10:42 ✓✓</small></div>
+      <div class="zm bot" id="z4">✅ <b>Anotado:</b> Transporte, R$ 18,50<br>Sobra <b>R$ 67,50</b> para hoje.<small>10:42</small></div></div></div>
+  <div class="vw" id="vDiv" style="background:#F6F0E3"><img class="scr" id="scrD" src="dividas-full.jpg" style="top:-110px"><img class="nav" src="nav.png"></div>
+  <div id="escurecer"></div>
+  <div class="reflexo"></div>
+</div></div></div>
+
+<!-- cartões reais que saltam (recortes da própria tela) -->
+<div class="pula" id="pHoje" style="background-image:url(inicio-full.jpg)"></div>
+<div class="pula" id="pDiv" style="background-image:url(dividas-full.jpg)"></div>
+<div class="bolha" id="b1" style="background:#DCF8C6">mercado 35<small>10:31 ✓✓</small></div>
+<div class="bolha" id="b2" style="background:#fff">✅ <b>Anotado:</b> Mercado, R$ 35,00<br>Hoje ainda dá para gastar <b>R$ 86</b>.<small>10:31</small></div>
+
+<!-- final -->
+<div class="fim" id="e1" style="top:150px"><img src="logo-icone.png" style="width:84px;height:84px;border-radius:22px;box-shadow:0 20px 40px -14px rgba(226,176,74,.6)"></div>
+<div class="fim" id="e2" style="top:258px;font:600 50px/1 Outfit;letter-spacing:-1.8px;color:#F5F0E6">Grana <span style="color:#E9C46F">Séria</span></div>
+<div class="fim" id="e3" style="top:330px;font:500 24px/1.3 Inter;color:rgba(245,240,230,.75)">Menos de <b style="color:#E9C46F">R$ 1 por dia.</b> 7 dias de garantia.</div>
+<div class="fim" id="e4" style="top:400px"><span class="btn">Assine agora</span></div>
+<div class="fim" id="e5" style="top:494px;font:600 22px Outfit;letter-spacing:.5px;color:rgba(245,240,230,.8)">granaseria.com.br</div>
+
+<div id="grao"></div><div id="vin"></div><div id="flash"></div>
+</div>
+<script>
+if(location.hash==='#limpo')document.body.classList.add('limpo');
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-x,4), eio=x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2, es=x=>x*x*(3-2*x);
+const eb=x=>{const c=1.3;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d)=>cl((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const vis=(t,a,b,f=.3)=>Math.min(p(t,a,f),1-p(t,b-f,f));
+// título: linhas sobem, saem subindo e somem
+function titulo(id,t,a,b){const el=$(id);const o=vis(t,a,b,.2);el.style.opacity=o;
+  [...el.querySelectorAll('.l>span')].forEach((s,i)=>{const k=eo(p(t,a+.12*i,.7));const s2=eio(p(t,b-.45,.4));s.style.transform=`translateY(${(1-k)*110-s2*30}%)`;});
+  const sm=el.querySelector('small');if(sm)sm.style.opacity=p(t,a+.6,.4)*(1-p(t,b-.3,.3));}
+function render(t){
+  // ---------- fundos
+  const claro=p(t,11.3,.5)*(1-p(t,25.2,.5));
+  $('fEsc').style.opacity=1-claro;$('fClaro').style.opacity=claro;
+  $('lz1').style.transform=`translate(${Math.sin(t*.4)*40}px,${Math.cos(t*.3)*30}px)`;
+  $('lz2').style.transform=`translate(${Math.sin(t*.5)*40}px,${Math.cos(t*.4)*30}px)`;
+  // ---------- títulos
+  titulo('t1',t,.6,3.3);titulo('t2',t,3.6,5.5);titulo('t3',t,6.6,9.3);titulo('t4',t,9.5,11.3);
+  titulo('t6',t,13.6,17.7);titulo('t7',t,17.9,21.7);titulo('t8',t,21.9,25.2);
+  // ---------- celular
+  const fone=$('fone');
+  let x=0,y=0,s=.86,rx=0,ry=0,rz=0,op=1;
+  if(t<6.3){ // bloqueio → banco: entra de baixo, gira devagar
+    const k=eo(p(t,0,1.6));y=lerp(620,95,k);ry=lerp(-24,-10,k)+Math.sin(t*.6)*2;rx=lerp(14,6,k);rz=lerp(6,0,k);s=lerp(.98,1.03,p(t,0,6.3));
+    if(t>5.4){const k2=eio(p(t,5.4,.9));s=lerp(1.03,3.6,k2);y=lerp(95,260,k2);ry=lerp(ry,0,k2);rx=lerp(rx,0,k2);op=1-p(t,5.95,.35);}
+  } else if(t<13.2||t>=25.3){op=0;}
+  else if(t<25.3){ // produto
+    const k=eo(p(t,13.2,1.3));y=lerp(760,100,k);ry=lerp(28,-14,k);rx=lerp(16,6,k);rz=lerp(-6,0,k);
+    ry+=Math.sin(t*.55)*3;
+    // trocas de tela com giro
+    const g1=Math.sin(Math.PI*p(t,17.4,1.0)),g2=Math.sin(Math.PI*p(t,21.4,1.0));
+    ry+=g1*24+g2*-24;
+    // o celular dá passo para trás quando o cartão salta
+    const rec=vis(t,15.2,17.2,.5)+vis(t,19.2,21.2,.5)+vis(t,23.0,25.2,.5);
+    s=1.0-.06*rec;x=0;
+    if(t>24.7){const kk=eio(p(t,24.7,.6));y=lerp(y,760,kk);}
+  }
+  fone.style.opacity=op;
+  fone.style.transform=`translate(${x}px,${y}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`;
+  // telas
+  const sb=$('sb');
+  const bloq=t<4.1?1:0, banco=(t>=3.4&&t<6.3)?p(t,3.4,.7):0;
+  $('vBloq').style.opacity=1;$('vBloq').style.transform=`translateY(${-eio(p(t,3.4,.7))*640}px)`;$('vBloq').style.display=t<4.2?'block':'none';
+  $('vBanco').style.opacity=t<6.3?(t>=3.4?1:0):0;
+  sb.style.color=(t<3.8||(t>3.8&&t<6.3))?'#fff':'#111';
+  $('sal').textContent='R$ '+(12.4).toFixed(2).replace('.',',');
+  [['n1',1.1],['n2',1.6],['n3',2.1],['n4',2.6]].forEach(([id,a])=>{const k=eb(p(t,a,.45));const el=$(id);el.style.opacity=p(t,a,.1);el.style.transform=`translateY(${(1-k)*-30}px) scale(${.92+.08*cl(k)})`;});
+  // app, zap, dívidas
+  const vApp=t>=13.2&&t<25.3?(1-p(t,17.65,.2)):0;
+  const vZap=t>=17.65&&t<25.3?(1-p(t,21.65,.2)):0;
+  const vDiv=t>=21.65&&t<25.3?1:0;
+  $('vApp').style.opacity=vApp;$('vZap').style.opacity=vZap;$('vDiv').style.opacity=vDiv;
+  if(t>=13.2)sb.style.color='#111';
+  if(t>=17.65&&t<21.65)sb.style.color='#fff';
+  sb.textContent='';sb.innerHTML=t<13?'<span>20:47</span><span>●●● ▮</span>':'<span>10:30</span><span>●●● ▮</span>';
+  // conversas
+  const zm=(id,a)=>{const k=eb(p(t,a,.35));const el=$(id);el.style.opacity=p(t,a,.1);el.style.transform=`translateY(${(1-cl(k))*12}px) scale(${.94+.06*cl(k)})`;};
+  zm('z1',18.3);zm('z2',18.9);zm('z3',20.3);zm('z4',20.8);
+  // escurece a tela quando um cartão salta
+  $('escurecer').style.opacity=.9*(vis(t,15.3,17.2,.4)+vis(t,23.1,25.2,.4));
+  // ---------- cartões que saltam (recortes reais)
+  const box=(el,bx,by,bw,bh,img_w)=>{el.style.width=bw+'px';el.style.height=bh+'px';el.style.backgroundSize=img_w+'px auto';el.style.backgroundPosition=`-${bx}px -${by}px`;};
+  {const el=$('pHoje');const k=eb(p(t,15.2,.7)),o=vis(t,15.2,17.3,.25);
+   // hero no screenshot (largura 600): x 37..770 de 1170 → em 600: 19..395 ; y 744..1500/1170*600 → 382..770
+   const sc=.735; box(el,28*sc,380*sc,544*sc,389*sc,600*sc);
+   el.style.left='70px';el.style.top='380px';el.style.opacity=o;
+   el.style.transform=`translateY(${(1-cl(k))*60}px) scale(${.8+.2*k}) rotateX(${(1-cl(k))*20}deg)`;}
+  {const el=$('pDiv');const k=eb(p(t,23.0,.7)),o=vis(t,23.0,25.25,.25);
+   // caixa "A RESPOSTA": em 1170: x 100..1125, y 1330..2110 → em 600: 51..577, 682..1082
+   const sc=.838; box(el,52*sc,677*sc,525*sc,400*sc,600*sc);
+   el.style.left=(270-262.5*sc)+'px';el.style.top='380px';el.style.opacity=o;
+   el.style.transform=`translateY(${(1-cl(k))*60}px) scale(${.8+.2*k}) rotateX(${(1-cl(k))*20}deg)`;}
+  // bolhas grandes do WhatsApp
+  [['b1',19.2,21.3,60,420],['b2',19.6,21.3,40,500]].forEach(([id,a,b,lx,ty])=>{const el=$(id);const k=eb(p(t,a,.55));el.style.opacity=vis(t,a,b,.25);el.style.left=lx+'px';el.style.top=ty+'px';if(id==='b1'){el.style.left='auto';el.style.right='50px';}el.style.maxWidth='440px';el.style.transform=`translateY(${(1-cl(k))*40}px) scale(${.85+.15*k})`;});
+  // ---------- gráfico da dívida
+  {const k=eio(p(t,6.9,2.0));const o=vis(t,6.4,9.4,.35);$('graf').style.opacity=o;
+   const n=60,pts=[];for(let i=0;i<=Math.floor(n*k);i++){const xx=i/n;const v=Math.pow(1.12,xx*12);pts.push([4+xx*452,290-(v-1)/(Math.pow(1.12,12)-1)*220]);}
+   if(pts.length>1){const d='M'+pts.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' L');$('gL').setAttribute('d',d);$('gA').setAttribute('d',d+` L${pts[pts.length-1][0]},300 L4,300 Z`);const l=pts[pts.length-1];$('gP').setAttribute('cx',l[0]);$('gP').setAttribute('cy',l[1]);}
+   const mes=Math.round(12*k);$('gV').textContent='R$ '+Math.round(1000*Math.pow(1.12,12*k)).toLocaleString('pt-BR');$('gM').textContent=mes===0?'hoje':`em ${mes} ${mes===1?'mês':'meses'}`;
+   $('graf').style.transform=`scale(${1+.04*p(t,6.4,3)})`;}
+  // ---------- marca
+  {const o=vis(t,11.35,13.3,.25);const k=eb(p(t,11.45,.8));$('logoBloco').style.opacity=o;
+   $('logo').style.transform=`scale(${.4+.6*k}) rotate(${(1-cl(k))*-20}deg)`;$('marca').style.opacity=p(t,11.9,.4);$('marca').style.transform=`translateY(${(1-eo(p(t,11.9,.6)))*20}px)`;}
+  // ---------- final
+  [['e1',25.6],['e2',25.85],['e3',26.3],['e4',26.8],['e5',27.3]].forEach(([id,a])=>{const k=eb(p(t,a,.6));const el=$(id);el.style.opacity=p(t,a,.2);el.style.transform=`translateY(${(1-cl(k))*24}px) scale(${.92+.08*cl(k)})`;});
+  if(t>28)$('e4').style.transform+=` scale(${1+Math.sin((t-28)*4.5)*.025})`;
+  // flashes nas viradas
+  const fl=(a,d,m)=>(t>=a&&t<a+d)?m*(1-(t-a)/d):0;
+  $('flash').style.opacity=Math.max(fl(11.3,.6,.85),fl(25.3,.4,.2));
+  // grão
+  const f=Math.floor(t*24);$('grao').style.transform=`translate(${(f*37)%60-30}px,${(f*53)%60-30}px)`;
+}
+render(0);
+</script></body></html>

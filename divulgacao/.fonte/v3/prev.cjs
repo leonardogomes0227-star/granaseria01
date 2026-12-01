@@ -1,7 +1,7 @@
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:540,height:960}});
 const er=[];p.on('pageerror',e=>er.push(e.message));
-await p.goto('file://'+__dirname+'/video.html');await p.waitForTimeout(800);
+await p.goto('file://'+__dirname+'/'+(process.env.VID||'video.html'));await p.waitForTimeout(800);
 const ts=process.argv.slice(2).map(Number);
 for(const t of ts){await p.evaluate(t=>render(t),t);await p.screenshot({path:`/tmp/claude-0/fr/p${t}.png`});}
 console.log(er);await b.close();
