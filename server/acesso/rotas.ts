@@ -77,6 +77,8 @@ export async function rotaFilaPost(request: Request): Promise<Response> {
       return jsonFila({ chamados: chamados.map((c) => { const conv = assinarConvite(c.codigo); return { nome: c.nome, whatsapp: c.whatsapp, codigo: c.codigo, ate: c.convite_ate, link: conv ? `https://www.granaseria.com.br/?convite=${conv}` : null }; }), total: chamados.length });
     }
 
+    // a venda é direta: o cadastro público na fila fica fechado, a não ser que o dono ligue FILA_ABERTA=true
+    if (process.env.FILA_ABERTA !== 'true') return jsonFila({ error: 'A fila está fechada. Os planos estão em https://www.granaseria.com.br/planos' }, 410);
     const ip = ipDoCliente(request);
     if (excedeuLimite(`fila:${ip}`, 8, 60 * 60 * 1000)) return jsonFila({ error: 'Muitas tentativas. Espere um pouco.' }, 429);
     contarLimite(`fila:${ip}`, 60 * 60 * 1000);

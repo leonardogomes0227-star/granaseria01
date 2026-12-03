@@ -124,7 +124,7 @@ export async function POST(request: Request): Promise<Response> {
     let response: Anthropic.Message | null = null;
     for (let rodada = 0; rodada < MAX_RODADAS; rodada++) {
       response = await client.messages.create({
-        model: process.env.CONSELHEIRO_AI_MODEL || 'claude-opus-5-5',
+        model: process.env.CONSELHEIRO_AI_MODEL || 'claude-sonnet-5-5',
         max_tokens: 1200,
         output_config: { effort: 'low' },
         system,
