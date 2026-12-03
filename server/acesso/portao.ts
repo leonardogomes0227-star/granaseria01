@@ -3,7 +3,7 @@
 // LIGADO POR PADRÃO. Só desliga com ACESSO_MODO=aberto. Ligado, é fechado: erro no banco = não libera.
 
 import { accountsConfigured, findUserByPhone } from '../account/db.js';
-import { rest } from '../whatsapp/db.js';
+import { rest, supabaseKeyHeaders } from '../whatsapp/db.js';
 import { personHash } from '../whatsapp/hubdb.js';
 import { acessoDe, normalizarFone } from './db.js';
 import { decidirAcesso, type Decisao } from './decisao.js';
@@ -28,7 +28,7 @@ export async function emailDoUsuario(userId: string): Promise<string | null> {
   const url = process.env.SUPABASE_URL?.replace(/\/$/, '');
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !chave || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) return null;
-  const res = await fetch(`${url}/auth/v1/admin/users/${userId}`, { headers: { apikey: chave, Authorization: `Bearer ${chave}` } });
+  const res = await fetch(`${url}/auth/v1/admin/users/${userId}`, { headers: supabaseKeyHeaders(chave) });
   if (!res.ok) return null;
   return ((await res.json()) as { email?: string | null }).email ?? null;
 }

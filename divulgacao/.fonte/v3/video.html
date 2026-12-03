@@ -1,0 +1,258 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Outfit;src:url(file:///home/user/granaseria01/public/fonts/outfit-variavel.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(file:///home/user/granaseria01/public/fonts/inter-variavel.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:Inter,sans-serif}
+#c{position:relative;width:540px;height:960px;overflow:hidden;background:#07060A}
+.cena{position:absolute;inset:0;opacity:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:50% 50%}
+#grao{position:absolute;inset:-60px;background:url(grao.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+#vin{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%);z-index:49;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60}
+#barras{position:absolute;inset:0;z-index:61;pointer-events:none}
+/* tipografia */
+.m{display:block;overflow:hidden;padding-bottom:.08em;white-space:nowrap}
+.m>span{display:inline-block;transform:translateY(110%)}
+.t-xl{font:700 150px/.92 Outfit;letter-spacing:-6px;color:#F4EFE6}
+.t-l{font:700 70px/1 Outfit;letter-spacing:-2.5px;color:#F4EFE6}
+.t-m{font:600 50px/1.06 Outfit;letter-spacing:-1.5px;color:#F4EFE6}
+.t-s{font:500 26px/1.3 Inter;color:rgba(244,239,230,.7)}
+.verm{color:#FF5A4E}.ouro{color:#F0CF7E}.esc{color:#17120A}
+.lbl{font:600 15px Inter;letter-spacing:3px;text-transform:uppercase;color:rgba(244,239,230,.55)}
+.blk{position:absolute;left:44px;right:44px}
+/* notificações */
+.nt{position:absolute;left:26px;right:26px;border-radius:24px;background:rgba(38,36,44,.88);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);padding:15px 16px;display:flex;gap:13px;align-items:center;box-shadow:0 30px 60px -20px #000}
+.nt i{flex:none;width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font:700 22px Outfit;color:#fff;font-style:normal}
+.nt b{display:block;font:650 19px/1.2 Inter;color:#fff}.nt span{display:block;font:450 19px/1.25 Inter;color:rgba(255,255,255,.78)}
+.nt em{position:absolute;right:16px;top:14px;font:500 14px Inter;color:rgba(255,255,255,.4);font-style:normal}
+/* gráfico */
+#graf{position:absolute;left:44px;right:44px;top:470px;height:300px}
+/* luz */
+.luz{position:absolute;border-radius:50%;filter:blur(60px)}
+/* celular */
+.fone{position:absolute;left:50%;top:50%;width:316px;height:668px;margin:-334px 0 0 -158px;border-radius:52px;padding:8px;background:linear-gradient(145deg,#3a3227,#14110c 40%,#2a241b);box-shadow:inset 0 0 0 1.5px rgba(255,235,190,.25),0 60px 100px -30px rgba(40,25,5,.7),0 25px 40px -20px rgba(40,25,5,.5)}
+.tela{position:relative;width:300px;height:652px;border-radius:44px;overflow:hidden;background:#F6F0E3}
+.ilha{position:absolute;left:50%;top:10px;margin-left:-48px;width:96px;height:28px;border-radius:15px;background:#000;z-index:20}
+.sb{position:absolute;left:0;right:0;top:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 34px;font:650 14px Inter;color:#111;z-index:19;background:linear-gradient(#F6F0E3 70%,rgba(246,240,227,0))}
+.sb i{font-style:normal;letter-spacing:1px;font-size:12px}
+.scr{position:absolute;left:0;top:40px;width:300px}
+.nav{position:absolute;left:7px;bottom:8px;width:286px;z-index:18}
+.brilho{position:absolute;inset:0;border-radius:44px;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 35%);z-index:21;pointer-events:none}
+.anel{position:absolute;border:3px solid #E2B04A;border-radius:22px;box-shadow:0 0 0 6px rgba(226,176,74,.25);z-index:17;opacity:0}
+.toque{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(30,20,0,.25);border:2px solid rgba(30,20,0,.45);z-index:22;opacity:0}
+.selo{position:absolute;z-index:17;border-radius:11px;background:#2E9E5B;color:#fff;font:700 13px Inter;display:grid;place-items:center;opacity:0}
+.cap{position:absolute;left:20px;right:20px;top:64px;text-align:center;z-index:5}
+.cap .t-m{color:#17120A}
+/* whatsapp */
+.zt{position:absolute;left:0;right:0;top:0;height:96px;background:#075E54;padding:50px 14px 0;display:flex;align-items:center;gap:10px;color:#fff;z-index:2}
+.zt img{width:34px;height:34px;border-radius:50%}
+.zt b{font:650 15px Inter}.zt small{display:block;font:400 11.5px Inter;opacity:.85}
+.zc{position:absolute;left:0;right:0;top:96px;bottom:0;background:#ECE5DD;padding:14px 11px;display:flex;flex-direction:column;gap:8px}
+.zm{max-width:86%;padding:8px 11px 6px;border-radius:12px;font:450 15px/1.33 Inter;color:#111;opacity:0;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.zm.eu{align-self:flex-end;background:#DCF8C6;border-top-right-radius:3px}.zm.bot{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.zm small{display:block;text-align:right;font:400 10.5px Inter;color:#8a8a8a;margin-top:1px}
+.zm b{font-weight:650}
+.zin{position:absolute;left:8px;right:8px;bottom:10px;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;padding:0 16px;font:450 15px Inter;color:#111;z-index:3}
+.zin .cur{display:inline-block;width:1.5px;height:18px;background:#128C7E;margin-left:1px}
+/* oferta */
+.pill{position:absolute;left:60px;right:60px;padding:15px 18px;border-radius:18px;background:rgba(240,207,126,.1);border:1.5px solid rgba(240,207,126,.45);font:550 23px/1.25 Inter;color:#F4EFE6;text-align:center}
+.btn{position:absolute;left:50%;width:420px;margin-left:-210px;text-align:center;padding:24px 0;border-radius:99px;background:linear-gradient(180deg,#F3D98F,#D3A447);color:#1E1604;font:700 34px Outfit;box-shadow:0 24px 60px -14px rgba(214,169,79,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+</style></head><body><div id="c">
+
+<!-- 1. dia 20 -->
+<div class="cena" id="s1"><div class="cam" id="s1c">
+  <div class="luz" style="left:-80px;top:-60px;width:400px;height:400px;background:rgba(255,80,60,.13)"></div>
+  <div class="blk" style="top:170px"><span class="m"><span class="t-xl" id="s1a" style="font-size:136px">Dia 20.</span></span></div>
+  <div class="blk" style="top:330px"><span class="m"><span class="t-m" id="s1b">E o salário</span></span><span class="m"><span class="t-m verm" id="s1b2">já acabou.</span></span></div>
+  <div class="blk" style="top:540px"><div class="lbl" id="s1l">Saldo disponível</div><div id="saldo" style="font:700 84px/1 Outfit;letter-spacing:-3px;color:#F4EFE6;font-variant-numeric:tabular-nums;margin-top:10px">R$ 2.340,00</div></div>
+</div></div>
+
+<!-- 2. notificações -->
+<div class="cena" id="s2"><div class="cam" id="s2c">
+  <div class="blk" style="top:110px"><span class="m"><span class="t-l" id="s2a">E as contas</span></span><span class="m"><span class="t-l verm" id="s2b">não param.</span></span></div>
+  <div class="nt" id="n1" style="top:380px"><i style="background:#820AD1">nu</i><div><b>Fatura do cartão</b><span>Vence hoje: R$ 1.397,40</span></div><em>agora</em></div>
+  <div class="nt" id="n2" style="top:494px"><i style="background:#CC092F">$</i><div><b>Saldo insuficiente</b><span>Pix de R$ 186,00 não realizado</span></div><em>agora</em></div>
+  <div class="nt" id="n3" style="top:608px"><i style="background:#E8A100">⚡</i><div><b>Conta de luz em atraso</b><span>Multa e juros já estão contando</span></div><em>agora</em></div>
+  <div class="nt" id="n4" style="top:722px"><i style="background:#333">!</i><div><b>Limite excedido</b><span>Compra recusada no débito</span></div><em>agora</em></div>
+</div></div>
+
+<!-- 3. mínimo do cartão -->
+<div class="cena" id="s3"><div class="cam" id="s3c">
+  <div class="blk" style="top:120px"><span class="m"><span class="t-m" id="s3a">Você paga o mínimo</span></span><span class="m"><span class="t-m" id="s3a2">do cartão…</span></span></div>
+  <div class="blk" style="top:270px"><span class="m"><span class="t-l verm" id="s3b">e a dívida</span></span><span class="m"><span class="t-l verm" id="s3b2">só cresce.</span></span></div>
+  <svg id="graf" viewBox="0 0 452 300"><defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A4E" stop-opacity=".45"/><stop offset="1" stop-color="#FF5A4E" stop-opacity="0"/></linearGradient></defs>
+    <g stroke="rgba(255,255,255,.08)"><line x1="0" y1="75" x2="452" y2="75"/><line x1="0" y1="150" x2="452" y2="150"/><line x1="0" y1="225" x2="452" y2="225"/></g>
+    <path id="gArea" fill="url(#gv)"/><path id="gLinha" fill="none" stroke="#FF5A4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="gPt" r="9" fill="#FF5A4E"/></svg>
+  <div id="gVal" style="position:absolute;right:44px;top:440px;font:700 40px Outfit;color:#FF5A4E;font-variant-numeric:tabular-nums">R$ 1.000</div>
+</div></div>
+
+<!-- 4. emocional -->
+<div class="cena" id="s4"><div class="cam" id="s4c">
+  <div class="blk" style="top:320px;text-align:center"><span class="m"><span class="t-l" style="font-size:58px" id="s4a">Briga em casa.</span></span></div>
+  <div class="blk" style="top:410px;text-align:center"><span class="m"><span class="t-l" style="font-size:58px" id="s4b">Noite sem dormir.</span></span></div>
+  <div class="blk" style="top:500px;text-align:center"><span class="m"><span class="t-l verm" style="font-size:58px" id="s4c2">Vergonha de pedir.</span></span></div>
+</div></div>
+
+<!-- 5. trabalhar pra pagar juros -->
+<div class="cena" id="s5"><div class="cam" id="s5c">
+  <div class="blk" style="top:250px"><span class="m"><span class="t-m" id="s5a">Você trabalha</span></span><span class="m"><span class="t-m" id="s5a2">o mês inteiro…</span></span></div>
+  <div class="blk" style="top:410px"><span class="m"><span class="t-xl verm" id="s5b" style="font-size:112px">pra pagar</span></span><span class="m"><span class="t-xl verm" id="s5b2" style="font-size:112px">juros.</span></span></div>
+</div></div>
+
+<!-- 6. chega -->
+<div class="cena" id="s6"><div class="cam" id="s6c">
+  <div class="blk" style="top:380px;text-align:center"><span class="m"><span class="t-xl ouro" id="s6a" style="font-size:150px">Chega.</span></span></div>
+</div></div>
+
+<!-- 7. marca -->
+<div class="cena" id="s7" style="background:radial-gradient(circle at 50% 40%,#FFF8EA,#EFE3CB 75%)"><div class="cam" id="s7c">
+  <div class="luz" style="left:120px;top:160px;width:300px;height:300px;background:rgba(226,176,74,.35)"></div>
+  <img id="logo" src="logo-icone.png" style="position:absolute;left:190px;top:250px;width:160px;height:160px;border-radius:38px;box-shadow:0 30px 60px -20px rgba(120,80,10,.55)">
+  <div class="blk" style="top:448px;text-align:center"><span class="m"><span id="marca" style="font:700 72px/1 Outfit;letter-spacing:-2.5px;color:#17120A">Grana <span style="color:#B8862B">Séria</span></span></span></div>
+  <div class="blk" style="top:548px;text-align:center"><span class="m"><span id="slogan" style="font:500 27px/1.3 Inter;color:#5b5140">Seu dinheiro sob controle.</span></span></div>
+</div></div>
+
+<!-- 8-11. produto -->
+<div class="cena" id="sp" style="background:radial-gradient(circle at 50% 35%,#FFF8EA,#EADBBD 80%)">
+  <div class="luz" id="pluz" style="left:100px;top:300px;width:360px;height:360px;background:rgba(226,176,74,.35)"></div>
+  <div class="cap" id="cp1"><span class="m"><span class="t-m" id="cp1a">Saiba <span style="color:#B8862B">quanto pode</span></span></span><span class="m"><span class="t-m" id="cp1b"><span style="color:#B8862B">gastar hoje.</span> Todo dia.</span></span></div>
+  <div class="cap" id="cp2"><span class="m"><span class="t-m" id="cp2a">Contas lembradas</span></span><span class="m"><span class="t-m" id="cp2b"><span style="color:#B8862B">antes de vencer.</span></span></span></div>
+  <div class="cap" id="cp3"><span class="m"><span class="t-m" id="cp3a">Anote pelo WhatsApp.</span></span><span class="m"><span class="t-m" id="cp3b"><span style="color:#B8862B">Do seu jeito.</span></span></span></div>
+  <div class="cap" id="cp4"><span class="m"><span class="t-m" id="cp4a">E a data em que você</span></span><span class="m"><span class="t-m" id="cp4b"><span style="color:#B8862B">sai das dívidas.</span></span></span></div>
+  <div id="palco" style="position:absolute;left:0;right:0;top:270px;height:700px;perspective:1400px;z-index:2">
+   <div class="fone" id="fone" style="top:350px"><div class="tela">
+    <div class="ilha"></div><div class="sb"><span>10:30</span><i>●●● ▮</i></div>
+    <div id="vApp" style="position:absolute;inset:0"><img class="scr" id="scrA" src="inicio-full.jpg"><img class="nav" src="nav.png">
+      <div class="anel" id="anel1" style="left:12px;top:228px;width:276px;height:200px"></div>
+      <div class="selo" id="selo1" style="width:58px;height:30px"><span>✓ Paga</span></div>
+    </div>
+    <div id="vDiv" style="position:absolute;inset:0;opacity:0;background:#F6F0E3"><img class="scr" id="scrD" src="dividas-full.jpg"><img class="nav" src="nav.png">
+      <div class="anel" id="anel2"></div></div>
+    <div id="vZap" style="position:absolute;inset:0;opacity:0">
+      <div class="zt"><span style="font-size:18px">‹</span><img src="logo-icone.png"><div><b>Grana Séria</b><small>online</small></div></div>
+      <div class="zc">
+        <div class="zm eu" id="z1">mercado 35<small>10:31 ✓✓</small></div>
+        <div class="zm bot" id="z2">✅ <b>Anotado:</b> Mercado, R$ 35,00<br>Hoje ainda dá para gastar <b>R$ 86</b>.<small>10:31</small></div>
+        <div class="zm eu" id="z3">uber 18,50 no pix<small>10:42 ✓✓</small></div>
+        <div class="zm bot" id="z4">✅ <b>Anotado:</b> Transporte, R$ 18,50<br>Sobra <b>R$ 67,50</b> para hoje.<small>10:42</small></div>
+        <div class="zm bot" id="z5">🔔 <b>Internet vence em 2 dias</b> (R$ 120).<small>10:43</small></div>
+      </div>
+      <div class="zin"><span id="zdig"></span><span class="cur" id="zcur"></span></div>
+    </div>
+    <div class="toque" id="toque"></div>
+    <div class="brilho"></div>
+   </div></div>
+  </div>
+</div>
+
+<!-- 12. oferta -->
+<div class="cena" id="s12"><div class="cam" id="s12c">
+  <div class="luz" style="left:70px;top:120px;width:400px;height:360px;background:rgba(226,176,74,.22)"></div>
+  <div class="blk" style="top:110px;text-align:center"><span class="m"><span class="t-m" id="o1" style="font-size:44px">Tudo isso por menos de</span></span></div>
+  <div class="blk" style="top:196px;text-align:center"><span class="m"><span id="o2" style="font:700 150px/1 Outfit;letter-spacing:-6px;color:#F0CF7E">R$ 1</span></span></div>
+  <div class="blk" style="top:352px;text-align:center"><span class="m"><span class="t-m" id="o3">por dia.</span></span></div>
+  <div class="pill" id="o4" style="top:470px">🛡️ <b>7 dias de garantia.</b> Não gostou, o dinheiro volta.</div>
+  <div class="pill" id="o5" style="top:566px">📲 Acesso na hora, no app e no WhatsApp.</div>
+  <div class="btn" id="o6" style="top:690px">Quero assinar agora</div>
+  <div class="blk" id="o7" style="top:800px;text-align:center;font:600 28px Outfit;color:rgba(244,239,230,.85);letter-spacing:.5px">granaseria.com.br</div>
+</div></div>
+
+<div id="grao"></div><div id="vin"></div><div id="flash"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-x,4), eio=x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2;
+const eb=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const p=(t,a,d)=>cl((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const brl=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+// cenas: [id, início, fim]
+const C={s1:[0,2.1],s2:[2.1,4.3],s3:[4.3,6.5],s4:[6.5,8.6],s5:[8.6,10.4],s6:[10.4,11.6],s7:[11.6,13.4],sp:[13.4,29.0],s12:[29.0,36]};
+function sobe(id,t,a,d=.55){const el=$(id);const k=eo(p(t,a,d));el.style.transform=`translateY(${(1-k)*110}%)`;}
+function sai(id,t,a,d=.35){const k=eio(p(t,a,d));return k;}
+function render(t){
+  for(const [id,[a,b]] of Object.entries(C)){ $(id).style.opacity=(t>=a&&t<b)?1:0; }
+  // câmera lenta em cada cena (empurra)
+  for(const id of ['s1','s2','s3','s4','s5','s6','s7','s12']){const [a,b]=C[id];const k=p(t,a,b-a);$(id+'c').style.transform=`scale(${1+.06*k})`;}
+  // 1
+  sobe('s1a',t,.1);sobe('s1b',t,.5);sobe('s1b2',t,.65);
+  $('s1l').style.opacity=p(t,.9,.3);$('saldo').style.opacity=p(t,.9,.3);
+  const v=2340*(1-eio(p(t,1.0,1.0)));$('saldo').textContent='R$ '+brl(v);$('saldo').style.color=v<1?'#FF5A4E':'#F4EFE6';
+  // 2
+  sobe('s2a',t,2.15);sobe('s2b',t,2.3);
+  [['n1',2.55],['n2',2.95],['n3',3.35],['n4',3.75]].forEach(([id,a])=>{const k=eb(p(t,a,.4));const el=$(id);el.style.opacity=p(t,a,.08);const sh=(t>a&&t<a+.35)?Math.sin((t-a)*80)*6*(1-(t-a)/.35):0;el.style.transform=`translate(${sh}px,${(1-k)*-50}px) scale(${.9+.1*k})`;});
+  const sh2=[2.55,2.95,3.35,3.75].reduce((s,a)=>s+((t>a&&t<a+.3)?Math.sin((t-a)*70)*4*(1-(t-a)/.3):0),0);
+  if(t>=2.1&&t<4.3)$('s2c').style.transform+=` translate(${sh2}px,0)`;
+  // 3
+  sobe('s3a',t,4.35);sobe('s3a2',t,4.45);sobe('s3b',t,5.0);sobe('s3b2',t,5.1);
+  {const k=eio(p(t,4.7,1.6));const pts=[];const n=40;for(let i=0;i<=n*k;i++){const x=i/n;const y=1-(Math.pow(1.13,x*12)-1)/(Math.pow(1.13,12)-1);pts.push([x*440+6,20+y*260]);}
+   if(pts.length>1){const d='M'+pts.map(q=>q.join(',')).join(' L');$('gLinha').setAttribute('d',d);$('gArea').setAttribute('d',d+` L${pts[pts.length-1][0]},300 L6,300 Z`);const l=pts[pts.length-1];$('gPt').setAttribute('cx',l[0]);$('gPt').setAttribute('cy',l[1]);}
+   $('graf').style.opacity=p(t,4.6,.2);$('gVal').style.opacity=p(t,4.8,.2);$('gVal').textContent='R$ '+Math.round(1000*Math.pow(1.13,12*k)).toLocaleString('pt-BR');}
+  // 4
+  sobe('s4a',t,6.6);sobe('s4b',t,7.25);sobe('s4c2',t,7.9);
+  // 5
+  sobe('s5a',t,8.65);sobe('s5a2',t,8.75);sobe('s5b',t,9.2,.5);sobe('s5b2',t,9.32,.5);
+  // 6
+  {const k=eb(p(t,10.55,.45));$('s6a').style.transform=`translateY(${(1-cl(k))*110}%) scale(${1.4-.4*k})`;}
+  // flash e cortes
+  const fl=(a,d,m)=>(t>=a&&t<a+d)?m*(1-(t-a)/d):0;
+  $('flash').style.opacity=Math.max(fl(10.4,.18,.35),fl(11.6,.5,.9),fl(29.0,.35,.25));
+  // 7
+  {const k=eb(p(t,11.75,.7));$('logo').style.transform=`scale(${.3+.7*k}) rotate(${(1-k)*-25}deg)`;$('logo').style.opacity=p(t,11.75,.15);}
+  sobe('marca',t,12.15);sobe('slogan',t,12.5);
+  // ---- produto
+  const T=t;
+  const fK=eo(p(T,13.4,1.0));
+  const fone=$('fone');
+  let ry=lerp(-28,-12,fK),rx=lerp(18,6,fK),ty=lerp(400,0,fK),sc=1;
+  // fases da câmera
+  const z1=eio(p(T,15.0,.9))*(1-eio(p(T,16.9,.6))); // zoom no "pode gastar"
+  const z2=eio(p(T,19.2,.6))*(1-eio(p(T,20.9,.5))); // zoom no "Paguei"
+  const z4=eio(p(T,26.3,.8));                      // zoom na data das dívidas
+  sc=1+.38*z1+.42*z2+.34*z4;
+  ty+=z1*110+z2*60+z4*60;
+  let tx=z2*-55;
+  ry=lerp(ry,0,Math.max(z1,z2,z4));rx=lerp(rx,0,Math.max(z1,z2,z4));
+  // balanço entre fases
+  const giro=Math.sin(T*.8)*3;
+  ry+= (T>17.5&&T<19.2)? -10*Math.sin(p(T,17.5,1.7)*Math.PI):0;
+  ry+= (T>21.4&&T<22.4)? 14*Math.sin(p(T,21.4,1.0)*Math.PI):0;
+  ry+= (T>25.2&&T<26.2)? -14*Math.sin(p(T,25.2,1.0)*Math.PI):0;
+  fone.style.transform=`translate(${tx}px,${ty}px) rotateY(${ry+giro*.3}deg) rotateX(${rx}deg) scale(${sc})`;
+  $('pluz').style.transform=`translate(${Math.sin(T*.5)*40}px,${Math.cos(T*.4)*30}px)`;
+  // telas
+  const scrollA=eio(p(T,17.6,1.2))*820;
+  $('scrA').style.transform=`translateY(${-scrollA}px)`;
+  $('anel1').style.opacity=vis(T,15.6,17.0,.25);
+  $('anel1').style.transform=`translateY(${-scrollA}px)`;
+  // toque no Paguei (Internet: css 316,1218 → .769)
+  const bx=243,by=937-scrollA+40;
+  const tq=$('toque');tq.style.left=bx+'px';tq.style.top=by+'px';tq.style.opacity=(T>19.9&&T<20.6)?(1-p(T,19.9,.7)):0;tq.style.transform=`scale(${.5+.8*p(T,19.9,.5)})`;
+  const s1=$('selo1');s1.style.left=(bx-29)+'px';s1.style.top=(by-15)+'px';{const k=eb(p(T,20.1,.35));s1.style.opacity=p(T,20.1,.1);s1.style.transform=`scale(${k})`;}
+  // whatsapp
+  const zO=p(T,21.6,.35)*(1-p(T,25.4,.35));$('vZap').style.opacity=zO;$('vApp').style.opacity=1-p(T,21.6,.35);
+  const digitar=(txt,a,d)=>{const n=Math.floor(txt.length*p(T,a,d));return T>=a?txt.slice(0,n):'';};
+  let dg='';if(T<22.9)dg=digitar('mercado 35',22.0,.7);else if(T>23.6&&T<24.5)dg=digitar('uber 18,50 no pix',23.6,.7);
+  $('zdig').textContent=dg;$('zcur').style.opacity=Math.floor(T*3)%2;
+  const zm=(id,a)=>{const k=eb(p(T,a,.35));const el=$(id);el.style.opacity=p(T,a,.1);el.style.transform=`translateY(${(1-k)*14}px) scale(${.94+.06*cl(k)})`;};
+  zm('z1',22.85);zm('z2',23.25);zm('z3',24.55);zm('z4',24.9);zm('z5',25.2);
+  // dívidas
+  $('vDiv').style.opacity=p(T,25.4,.35);$('scrD').style.transform=`translateY(${-150-eio(p(T,25.6,.8))*40}px)`;
+  const a2=$('anel2');a2.style.left='14px';a2.style.top='166px';a2.style.width='272px';a2.style.height='212px';a2.style.opacity=vis(T,26.9,29,.3);
+  // legendas
+  [['cp1',13.7,17.5],['cp2',17.6,21.5],['cp3',21.6,25.3],['cp4',25.4,29.1]].forEach(([id,a,b])=>{$(id).style.opacity=1-p(T,b-.25,.25);sobe(id+'a',T,a);sobe(id+'b',T,a+.15);});
+  // 12
+  sobe('o1',t,29.15);
+  {const k=eb(p(t,29.45,.6));$('o2').style.transform=`translateY(${(1-cl(k))*110}%) scale(${.7+.3*k})`;}
+  sobe('o3',t,29.8);
+  [['o4',30.4],['o5',30.8]].forEach(([id,a])=>{const k=eo(p(t,a,.5));$(id).style.opacity=k;$(id).style.transform=`translateY(${(1-k)*30}px)`;});
+  {const k=eb(p(t,31.4,.55));const b=$('o6');b.style.opacity=p(t,31.4,.1);b.style.transform=`scale(${(.6+.4*k)*(1+(t>32.2?Math.sin((t-32.2)*5)*.03:0))})`;}
+  {const k=eo(p(t,31.9,.5));$('o7').style.opacity=k;}
+  // grão animado
+  const f=Math.floor(t*24);$('grao').style.transform=`translate(${(f*37)%60-30}px,${(f*53)%60-30}px)`;
+}
+function vis(t,a,b,f=.25){return Math.min(p(t,a,f),1-p(t,b-f,f));}
+render(0);
+</script></body></html>
