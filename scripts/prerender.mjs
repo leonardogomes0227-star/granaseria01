@@ -102,8 +102,8 @@ await writeFile(
   page(template, {
     path: '/',
     title: 'Descubra para onde o seu dinheiro vai',
-    description: 'Descubra para onde o seu dinheiro vai: quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha e sem senha de banco. Acesso por convite.',
-    body: `<h1>Seu dinheiro some todo mês. Descubra para onde.</h1><p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p><p>As vagas abrem em ondas, por convite. Entre na fila de espera e a gente chama você pelo WhatsApp.</p>`,
+    description: 'Descubra para onde o seu dinheiro vai: quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha e sem senha de banco. Assine por R$ 30 por mês, com garantia de 7 dias.',
+    body: `<h1>Seu dinheiro some todo mês. Descubra para onde.</h1><p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p><p>Assinatura de R$ 30 por mês ou R$ 300 por ano, com garantia de 7 dias. Depois de assinar, você recebe o acesso no WhatsApp.</p>`,
   })
 );
 
@@ -132,8 +132,8 @@ await writePage(
   page(template, {
     path: '/planos',
     title: 'Planos',
-    description: 'Acesso completo ao Grana Séria: R$ 30 por mês ou R$ 300 por ano. As vagas abrem por convite, em ondas.',
-    body: `<h1>Planos</h1><p>Acesso completo ao Grana Séria: R$ 30 por mês ou R$ 300 por ano (R$ 25 por mês). As vagas abrem por convite, em ondas: entre na fila de espera na página inicial e o convite chega pelo WhatsApp.</p><ul><li>Painel do mês: entrou, saiu, o que dá para segurar e quanto pode gastar hoje.</li><li>Contas com aviso antes de vencer, o que pagar primeiro e a opção de adiantar a do mês que vem.</li><li>Caminho para sair das dívidas, com a data em que você fica livre.</li><li>Anote pelo WhatsApp: “mercado 35”.</li></ul><p>Garantia de 7 dias e cancelamento quando quiser.</p>`,
+    description: 'Acesso completo ao Grana Séria: R$ 30 por mês ou R$ 300 por ano, com garantia de 7 dias.',
+    body: `<h1>Planos</h1><p>Acesso completo ao Grana Séria: R$ 30 por mês ou R$ 300 por ano (R$ 25 por mês). Depois de assinar, o acesso chega no seu WhatsApp.</p><ul><li>Painel do mês: entrou, saiu, o que dá para segurar e quanto pode gastar hoje.</li><li>Contas com aviso antes de vencer, o que pagar primeiro e a opção de adiantar a do mês que vem.</li><li>Caminho para sair das dívidas, com a data em que você fica livre.</li><li>Anote pelo WhatsApp: “mercado 35”.</li></ul><p>Garantia de 7 dias e cancelamento quando quiser.</p>`,
   })
 );
 
