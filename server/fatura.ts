@@ -96,7 +96,7 @@ export async function analyzeFatura(mediaType: MediaType, base64: string): Promi
   let response: Anthropic.Beta.BetaMessage;
   try {
     response = await client.beta.messages.create({
-      model: 'claude-opus-5-5',
+      model: process.env.FATURA_AI_MODEL || 'claude-sonnet-5-5',
       max_tokens: 16000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
