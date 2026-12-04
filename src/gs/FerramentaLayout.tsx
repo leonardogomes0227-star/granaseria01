@@ -27,7 +27,7 @@ export function FerramentaLayout({ children }: { children: ReactNode }) {
   const comAbas = painelDaTela(pathname, search);
   if (!atual || (irmas.length < 2 && !comAbas)) return <>{children}</>;
   return (
-    <div className="rv-ferr">
+    <div className={`rv-ferr${comAbas ? ' sem-lista' : ''}`}>
       {!comAbas && <aside className="pv-p pv-metas rv-ferr-lista rv-card" style={{ ['--i' as string]: 0 }} aria-label={`Ferramentas de ${NOME_AREA[atual.area]}`}>
         <span className="pv-lab">{NOME_AREA[atual.area]} · ferramentas</span>
         {irmas.map((f, i) => {

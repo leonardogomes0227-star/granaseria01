@@ -81,3 +81,9 @@
 .ab-painel-lista a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 700 14px 'Inter', sans-serif; color: #5b5346; text-decoration: none; white-space: nowrap; }
 .ab-painel-lista a.on { background: linear-gradient(180deg, #E8C770, #C9963E); color: #1B1408; }
 .ab-painel-lista a:not(.on):hover { background: rgba(185, 138, 45, .12); }
+
+/* Computador: com as abas no topo, a ferramenta ocupa a largura toda e a faixa quebra em linhas em vez de rolar */
+@media (min-width: 900px) {
+  html.gs-app .rv-ferr.sem-lista { grid-template-columns: minmax(0, 1fr); }
+  .ab-painel-lista { flex-wrap: wrap; overflow: visible; border-radius: 26px; }
+}
