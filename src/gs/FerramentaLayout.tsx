@@ -15,7 +15,7 @@ export function FerramentaLayout({ children }: { children: ReactNode }) {
   const e = useEstado();
   const hoje = useHoje();
   const atual = useMemo<Ferramenta | undefined>(() => (
-    [...AREAS_COM_LISTA].some((p) => pathname.startsWith(p)) ? FERRAMENTAS.find((f) => semAncora(f.rota) === pathname) : undefined
+    [...AREAS_COM_LISTA].some((p) => pathname.startsWith(p)) ? (FERRAMENTAS.find((f) => semAncora(f.rota) === pathname && !f.rota.includes('#')) ?? FERRAMENTAS.find((f) => semAncora(f.rota) === pathname)) : undefined
   ), [pathname]);
   const irmas = useMemo(() => {
     if (!atual) return [];
