@@ -16,6 +16,16 @@ export interface PainelComAbas {
 
 export const PAINEIS_COM_ABAS: PainelComAbas[] = [
   {
+    id: 'contas',
+    titulo: 'Contas',
+    abas: [
+      { id: 'resumo', rotulo: 'Resumo', rota: '/pagar' },
+      { id: 'contas', rotulo: 'Contas', rota: '/lancamentos?aba=contas', tambem: ['/mes?aba=contas', '/meu-mes?aba=contas'] },
+      { id: 'calendario', rotulo: 'Calendário', rota: '/plano/calendario' },
+      { id: 'cartao', rotulo: 'Cartão e fatura', rota: '/plano/cartao' },
+    ],
+  },
+  {
     id: 'dividas',
     titulo: 'Dívidas',
     abas: [
@@ -26,14 +36,70 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
       { id: 'recuperacao', rotulo: 'Recuperação', rota: '/recuperacao' },
     ],
   },
+  {
+    id: 'gastos',
+    titulo: 'Gastos',
+    abas: [
+      { id: 'resumo', rotulo: 'Resumo', rota: '/gastos' },
+      { id: 'lancamentos', rotulo: 'Lançamentos', rota: '/lancamentos' },
+      { id: 'orcamento', rotulo: 'Orçamento', rota: '/plano/orcamento' },
+      { id: 'cortar', rotulo: 'Onde cortar', rota: '/plano/cortar' },
+      { id: 'escondidos', rotulo: 'Gastos escondidos', rota: '/plano/assinaturas' },
+      { id: 'comprar', rotulo: 'Posso comprar?', rota: '/plano/comprar' },
+      { id: 'parcelado', rotulo: 'À vista ou parcelado', rota: '/plano/parcelado' },
+      { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios', tambem: ['/evolucao'] },
+      { id: 'checkin', rotulo: 'Check-in do mês', rota: '/ferramentas/check-in-mensal' },
+    ],
+  },
+  {
+    id: 'guardar',
+    titulo: 'Guardar',
+    abas: [
+      { id: 'resumo', rotulo: 'Reserva e metas', rota: '/guardar' },
+      { id: 'reserva', rotulo: 'Reserva', rota: '/plano/reserva' },
+      { id: 'extras', rotulo: 'Dinheiro extra', rota: '/plano/extras' },
+      { id: 'investir', rotulo: 'Investir', rota: '/investir' },
+      { id: 'renda', rotulo: 'Viver de renda', rota: '/plano/renda' },
+      { id: 'simulador', rotulo: 'Simulador', rota: '/ferramentas/simulador-longo-prazo' },
+      { id: 'placar', rotulo: 'Placar', rota: '/ferramentas/placar-pai-rico' },
+    ],
+  },
+  {
+    id: 'coach',
+    titulo: 'Coach',
+    abas: [
+      { id: 'conversar', rotulo: 'Conversar', rota: '/coach' },
+      { id: 'caminho', rotulo: 'Meu caminho', rota: '/caminho' },
+      { id: 'plano', rotulo: 'Meu plano', rota: '/ferramentas/meu-plano' },
+      { id: 'selos', rotulo: 'Conquistas', rota: '/ferramentas/meus-selos' },
+      { id: 'frase', rotulo: 'Frase do dia', rota: '/ferramentas/frase-do-dia' },
+    ],
+  },
+  {
+    id: 'perfil',
+    titulo: 'Perfil',
+    abas: [
+      { id: 'perfil', rotulo: 'Perfil', rota: '/perfil' },
+      { id: 'dados', rotulo: 'Meus dados', rota: '/dados' },
+      { id: 'lembretes', rotulo: 'Lembretes e WhatsApp', rota: '/assistentes' },
+    ],
+  },
 ];
 
 const semAncora = (r: string) => r.split(/[?#]/)[0];
 
+const casa = (rota: string, pathname: string, search: string) => {
+  const [caminho, consulta] = rota.split('#')[0].split('?');
+  if (caminho !== pathname) return false;
+  if (consulta) { const q = new URLSearchParams(consulta); const atual = new URLSearchParams(search); return [...q].every(([k, v]) => atual.get(k) === v); }
+  return true;
+};
 /** O painel (e a aba acesa) de um endereço, ou null quando a tela não tem abas de painel. */
-export function painelDaTela(pathname: string): { painel: PainelComAbas; ativa: string } | null {
+export function painelDaTela(pathname: string, search = ''): { painel: PainelComAbas; ativa: string } | null {
   for (const painel of PAINEIS_COM_ABAS) {
-    const aba = painel.abas.find((a) => semAncora(a.rota) === pathname || a.tambem?.includes(pathname));
+    // a rota com "?aba=…" vale mais que a mesma sem ela (Contas × Lançamentos usam o mesmo caminho)
+    const aba = painel.abas.filter((a) => [a.rota, ...(a.tambem ?? [])].some((r) => casa(r, pathname, search)))
+      .sort((a, b) => Number(b.rota.includes('?')) - Number(a.rota.includes('?')))[0];
     if (aba) return { painel, ativa: aba.id };
   }
   return null;

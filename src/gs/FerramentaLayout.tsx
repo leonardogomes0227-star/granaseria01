@@ -23,7 +23,8 @@ export function FerramentaLayout({ children }: { children: ReactNode }) {
     const vistas = new Set<string>();
     return FERRAMENTAS_VISIVEIS.filter((f) => f.area === atual.area && semAncora(f.rota).startsWith('/') && (semAncora(f.rota).startsWith('/plano/') || semAncora(f.rota) === '/investir') && !vistas.has(semAncora(f.rota)) && vistas.add(semAncora(f.rota)));
   }, [atual]);
-  const comAbas = painelDaTela(pathname);
+  const { search } = useLocation();
+  const comAbas = painelDaTela(pathname, search);
   if (!atual || (irmas.length < 2 && !comAbas)) return <>{children}</>;
   return (
     <div className="rv-ferr">
