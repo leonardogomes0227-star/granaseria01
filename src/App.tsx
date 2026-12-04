@@ -1,4 +1,5 @@
 import { FerramentaLayout } from './gs/FerramentaLayout';
+import { AbasDoPainel } from './gs/AbasDoPainel';
 import { useState, useEffect, lazy, Suspense, ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { useAdiantarTelas } from './gs/adiantar';
@@ -296,7 +297,7 @@ function App() {
         <Route path="/mes" element={<Pagina titulo="Meu mês" o="o seu mês"><MeuMes /></Pagina>} />
         <Route path="/meu-mes" element={<Pagina titulo="Meu mês" o="o seu mês"><MeuMes /></Pagina>} />
         <Route path="/plano" element={<PlanoRedirect />} />
-        <Route path="/plano/dividas" element={<Pagina titulo="Quitar dívidas" o="as suas dívidas"><Dividas /></Pagina>} />
+        <Route path="/plano/dividas" element={<Pagina titulo="Dívidas" o="as suas dívidas"><Dividas /></Pagina>} />
         <Route path="/plano/atrasos" element={<Pagina titulo="Sair do atraso" o="as contas atrasadas"><Atrasos /></Pagina>} />
         <Route path="/plano/comprar" element={<Pagina titulo="Posso comprar isso?" o="a ferramenta"><PossoComprar /></Pagina>} />
         <Route path="/plano/assinaturas" element={<Pagina titulo="Gastos escondidos" o="as suas assinaturas"><Assinaturas /></Pagina>} />
@@ -430,7 +431,7 @@ function Pagina({ titulo, o, children, aberto = false }: { titulo: string; o: st
         ) : (
           <LoginGate what={o}>
             <ErroGlobal>
-              <Porteiro><div className="rv-moldura"><FerramentaLayout><Suspense fallback={<EsqueletoTela />}>{children}</Suspense></FerramentaLayout></div></Porteiro>
+              <Porteiro><div className="rv-moldura"><AbasDoPainel /><FerramentaLayout><Suspense fallback={<EsqueletoTela />}>{children}</Suspense></FerramentaLayout></div></Porteiro>
             </ErroGlobal>
           </LoginGate>
         )}
@@ -498,6 +499,7 @@ function ToolRoute({
       <LoginGate what={tool.title.charAt(0).toLowerCase() + tool.title.slice(1)}>
       <SoAssinante>
       <ToolOpened id={tool.id} />
+      <div style={{ paddingTop: 8 }}><AbasDoPainel /></div>
       {/* ferramenta antiga: no topo, a resposta com os números que a pessoa já cadastrou no app */}
       {slug && RESPOSTA_DO_SLUG[slug] && <div className="gs-principal" style={{ paddingBottom: 0 }}><RespostaFerramenta id={RESPOSTA_DO_SLUG[slug]} /></div>}
       {/* key: trocar de ferramenta zera os campos da anterior */}

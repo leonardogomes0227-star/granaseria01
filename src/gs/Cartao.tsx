@@ -121,7 +121,7 @@ export function CartaoTela() {
       </MaisAjuda>
 
       <Folha aberta={rotativo} onFechar={() => setRotativo(false)} titulo="O que ficou sem pagar">
-        <p className="gs-sub" style={{ marginTop: 0 }}>Quando a fatura não é paga inteira, o que sobra vira rotativo e cresce rápido. Eu cadastro em Quitar dívidas e monto o caminho pra zerar.</p>
+        <p className="gs-sub" style={{ marginTop: 0 }}>Quando a fatura não é paga inteira, o que sobra vira rotativo e cresce rápido. Eu cadastro em Dívidas e monto o caminho pra zerar.</p>
         <CampoDinheiro rotulo="Quanto ficou sem pagar?" valor={ficou} onChange={setFicou} grande />
         <CampoNumero rotulo="Juros do rotativo" sufixo="% ao mês" valor={jurosRot} onChange={setJurosRot} min={0} max={30} placeholder="Ex.: 12" />
         <div className="gs-acoes">
@@ -132,7 +132,7 @@ export function CartaoTela() {
             disabled={!(ficou > 0) || typeof jurosRot !== 'number'}
             onClick={() => {
               if (salvarDivida({ nome: 'Cartão (rotativo)', saldo: ficou, jurosMensal: typeof jurosRot === 'number' ? jurosRot : 12, parcelaMinima: Math.max(50, Math.round((ficou * 0.15) / 10) * 10), venceDia: c.venceDia, tipo: 'rotativa' })) {
-                toast('Cadastrado em Quitar dívidas', { acao: { rotulo: 'Ver', onClick: () => ir('/plano/dividas') } });
+                toast('Cadastrado em Dívidas', { acao: { rotulo: 'Ver', onClick: () => ir('/plano/dividas') } });
                 setRotativo(false);
                 setFicou(0);
               }

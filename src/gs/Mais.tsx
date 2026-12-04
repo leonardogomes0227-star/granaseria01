@@ -7,6 +7,7 @@ import { FERRAMENTAS_VISIVEIS, type Ferramenta, type StatusFerramenta } from './
 import { ICONES } from './base';
 import { abrirResolver } from './Resolver';
 import { getName } from '../painel';
+import { PAINEIS } from '../components/AppShell';
 import { brl0 } from './datas';
 
 /* ---------- Mais: todas as ferramentas do app, agrupadas por o que a pessoa quer fazer ---------- */
@@ -83,6 +84,13 @@ export function Mais() {
     <div className="ms-luxo">
       <h1 className="gs-titulo">Mais</h1>
       <p className="gs-sub">O nome é a ferramenta. Embaixo, a pergunta que ela responde e como você está agora.</p>
+
+      <nav className="ms-paineis" aria-label="Painéis do app">
+        {PAINEIS.filter(([to]) => !['/', '/pagar', '/plano/dividas'].includes(to)).map(([to, nome, Icon, funcao]) => (
+          <Link key={to} to={to} className="ms-painel"><i aria-hidden="true"><Icon size={20} strokeWidth={1.8} /></i><b>{nome}</b><small>{funcao}</small></Link>
+        ))}
+        <Link to="/perfil" className="ms-painel"><i aria-hidden="true"><UserRound size={20} strokeWidth={1.8} /></i><b>Perfil</b><small>Meus dados, lembretes e WhatsApp</small></Link>
+      </nav>
 
       <Link to="/dados" className="ms-perfil">
         <i aria-hidden="true"><UserRound size={22} strokeWidth={1.9} /></i>

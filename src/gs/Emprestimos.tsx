@@ -142,7 +142,7 @@ function QuantoCusta({ onComparar }: { onComparar: () => void }) {
           )}
 
           <div className="gs-acoes">
-            <button type="button" className="gs-btn" onClick={() => { if (salvarDivida(ofertaComoDivida(c, 'Empréstimo'))) toast('Anotado em Quitar dívidas. Cadastre o dia do vencimento lá pra eu te avisar.'); }}>Vou contratar</button>
+            <button type="button" className="gs-btn" onClick={() => { if (salvarDivida(ofertaComoDivida(c, 'Empréstimo'))) toast('Anotado em Dívidas. Cadastre o dia do vencimento lá pra eu te avisar.'); }}>Vou contratar</button>
             <button type="button" className="gs-btn sec" onClick={() => { configurarAssistente('emprestimos', { ofertas: JSON.stringify([{ valor: c.valor, parcelas: c.parcelas, parcela: c.parcela }, { ...VAZIA }]) }); onComparar(); }}>Comparar com outra oferta</button>
           </div>
         </>
@@ -179,7 +179,7 @@ function Comparar() {
   const contratar = (k: number) => {
     const c = r.custos[k];
     const n = validas[k].i + 1;
-    if (salvarDivida(ofertaComoDivida(c, `Empréstimo (oferta ${n})`))) toast('Anotado em Quitar dívidas. Cadastre o dia do vencimento lá pra eu te avisar.');
+    if (salvarDivida(ofertaComoDivida(c, `Empréstimo (oferta ${n})`))) toast('Anotado em Dívidas. Cadastre o dia do vencimento lá pra eu te avisar.');
   };
   return (
     <>

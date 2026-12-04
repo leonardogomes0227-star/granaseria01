@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Bell, House, Landmark, Menu, Plus, Receipt, Search, UserRound, type LucideIcon } from 'lucide-react';
+import { Bell, ChartPie, House, Landmark, Menu, PiggyBank, Plus, Receipt, Search, Sparkles, UserRound, type LucideIcon } from 'lucide-react';
 import { AdicionarMov } from '../gs/AdicionarMov';
 import { MenuAdicionar, abrirMenuAdicionar } from '../gs/MenuAdicionar';
 import { Resolver } from '../gs/Resolver';
@@ -18,19 +18,39 @@ import { FERRAMENTAS, urgentesDaArea, type Area } from '../gs/registroFerramenta
 /* ---------- A casca do app: 4 áreas e o "+" no centro (celular), lateral com as mesmas áreas (PC) ---------- */
 // Início · Contas · (+) · Dívidas · Mais. O (+) abre as ações mais comuns; "Mais" guarda todas as outras ferramentas, em grupos.
 
+/** Os painéis do app, cada um com uma função só: é o menu do computador (e a página "Mais" no celular). */
+export const PAINEIS: [string, string, LucideIcon, string][] = [
+  ['/', 'Início', House, 'Quanto posso gastar hoje'],
+  ['/pagar', 'Contas', Receipt, 'O que vence e o que pagar primeiro'],
+  ['/plano/dividas', 'Dívidas', Landmark, 'A data em que eu saio do vermelho'],
+  ['/gastos', 'Gastos', ChartPie, 'Para onde foi meu dinheiro'],
+  ['/guardar', 'Guardar', PiggyBank, 'Reserva, metas e investir'],
+  ['/coach', 'Coach', Sparkles, 'Conversar e decidir com ajuda'],
+];
+/** A barra de baixo do celular cabe 4: os outros painéis ficam na página "Mais", em destaque. */
 export const NAV: [string, string, LucideIcon, Area][] = [
   ['/', 'Início', House, 'caminho'],
   ['/pagar', 'Contas', Receipt, 'pagar'],
   ['/plano/dividas', 'Dívidas', Landmark, 'pagar'],
   ['/mais', 'Mais', Menu, 'gastos'],
 ];
-/** Qual aba fica acesa: Início, Contas, Dívidas ou, para todo o resto, Mais. */
-function abaDaRota(pathname: string, search: string): string {
+/** Em qual painel o endereço está: acende o item certo do menu. */
+export function painelDaRota(pathname: string, search: string): string {
   if (pathname === '/' || pathname === '/inicio') return '/';
-  if (pathname.startsWith('/plano/dividas')) return '/plano/dividas';
-  if (['/plano/calendario', '/plano/atrasos', '/plano/cartao'].some((r) => pathname.startsWith(r))) return '/pagar';
-  if (pathname === '/pagar' || ((pathname === '/lancamentos' || pathname === '/mes' || pathname === '/meu-mes') && new URLSearchParams(search).get('aba') === 'contas')) return '/pagar';
+  if (['/plano/dividas', '/plano/atrasos', '/plano/emprestimos', '/recuperacao', '/ferramentas/seus-direitos'].some((r) => pathname.startsWith(r))) return '/plano/dividas';
+  if (pathname === '/pagar' || pathname.startsWith('/plano/calendario') || pathname.startsWith('/plano/cartao') || ((pathname === '/lancamentos' || pathname === '/mes' || pathname === '/meu-mes') && new URLSearchParams(search).get('aba') === 'contas')) return '/pagar';
+  if (['/coach', '/caminho', '/diagnostico', '/guias', '/ferramentas/meus-selos', '/ferramentas/meu-plano', '/ferramentas/frase-do-dia'].some((r) => pathname.startsWith(r))) return '/coach';
+  if (pathname === '/mais' || pathname === '/ferramentas') return '/mais';
+  const area = areaDaRota(pathname, search);
+  if (area === 'gastos') return '/gastos';
+  if (area === 'guardar') return '/guardar';
+  if (area === 'perfil') return '/perfil';
   return '/mais';
+}
+/** Na barra do celular: o painel, ou "Mais" quando ele não tem lugar na barra. */
+function abaDaRota(pathname: string, search: string): string {
+  const p = painelDaRota(pathname, search);
+  return NAV.some(([to]) => to === p) ? p : '/mais';
 }
 
 /** A área (aba acesa) de qualquer endereço do app: vem do registro de ferramentas, para as rotas antigas continuarem no lugar certo. */
@@ -55,6 +75,7 @@ function Casca({ children }: { children: ReactNode }) {
   const hoje = useHoje();
   const { pathname, search } = useLocation();
   const aba = abaDaRota(pathname, search);
+  const painel = painelDaRota(pathname, search);
   const nome = e.config.nome || getName() || '';
   const urgentes = useMemo(() => urgentesDaArea('pagar', e, hoje).length, [e, hoje]);
   const atrasada = urgentes > 0;
@@ -88,19 +109,19 @@ function Casca({ children }: { children: ReactNode }) {
     const t = el.offsetTop;
     setPilula({ t, b: box.offsetHeight - (t + el.offsetHeight), desce: t >= antesTopo.current });
     antesTopo.current = t;
-  }, [pathname, pronto]);
+  }, [pathname, pronto, painel]);
   return (
     <div className={`gs-casca gs-app2 cm-casca${pronto ? '' : ' cm-sem-menu'}`}>
       <a className="gs-pular" href="#conteudo">Pular para o conteúdo</a>
       <aside className="cm-lateral" aria-label="Menu principal" ref={lateral}>
         {pilula && <i className="cm-pill" aria-hidden="true" style={{ top: pilula.t, bottom: pilula.b, transition: pilula.desce ? `top .55s cubic-bezier(.65, 0, .35, 1), bottom .36s cubic-bezier(.215, .61, .355, 1)` : `top .36s cubic-bezier(.215, .61, .355, 1), bottom .55s cubic-bezier(.65, 0, .35, 1)` }} />}
         <Link to="/" className="cm-marca" aria-label="Grana Séria, início"><Moeda tamanho={34} girar={false} /><span className="nome-marca">Grana <em>Séria</em></span></Link>
-        {NAV.map(([to, label, Icon]) => (
-          <Link key={to} to={to} className={`cm-item${aba === to ? ' on' : ''}`} aria-current={aba === to ? 'page' : undefined}><Icon size={20} strokeWidth={1.75} aria-hidden="true" /><span>{label}</span></Link>
+        {PAINEIS.map(([to, label, Icon]) => (
+          <Link key={to} to={to} className={`cm-item${painel === to ? ' on' : ''}`} aria-current={painel === to ? 'page' : undefined}><Icon size={20} strokeWidth={1.75} aria-hidden="true" /><span>{label}</span></Link>
         ))}
         {pronto && <button type="button" className="gs-btn" onClick={() => abrirMenuAdicionar()}><Plus size={18} aria-hidden="true" /><span>Adicionar</span></button>}
         <hr />
-        <Link to="/perfil" className={`cm-item${pathname === '/perfil' ? ' on' : ''}`}><UserRound size={20} strokeWidth={1.75} aria-hidden="true" /><span>Perfil</span></Link>
+        <Link to="/perfil" className={`cm-item${painel === '/perfil' ? ' on' : ''}`}><UserRound size={20} strokeWidth={1.75} aria-hidden="true" /><span>Perfil</span></Link>
       </aside>
       <div className="gs-coluna">
         <header className="cm-topo">

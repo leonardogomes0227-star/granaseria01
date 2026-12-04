@@ -26,7 +26,7 @@ const DORES: string[] = [
 const MUDANCAS: { t: string; d: string; prova: string }[] = [
   { t: 'Abrir a fatura sem susto', d: 'Você passa a saber, antes de a conta chegar, quanto sobra e o que vence primeiro. A surpresa ruim vira um número conhecido.', prova: 'Calendário de contas e aviso antes de vencer' },
   { t: 'Parar de brigar com o dinheiro', d: 'Cada real tem um destino combinado por você. Menos culpa, menos discussão em casa, mais conversa com números na mão.', prova: 'Orçamento por categoria e o painel do mês' },
-  { t: 'Ter uma data para sair das dívidas', d: 'Em vez de “um dia eu saio”, você vê o mês exato em que fica livre e quanto pagar a cada mês para chegar lá.', prova: 'Quitar dívidas, com o plano mês a mês' },
+  { t: 'Ter uma data para sair das dívidas', d: 'Em vez de “um dia eu saio”, você vê o mês exato em que fica livre e quanto pagar a cada mês para chegar lá.', prova: 'Dívidas, com o plano mês a mês' },
   { t: 'Finalmente guardar', d: 'A reserva deixa de ser sonho: quanto guardar, em quantos meses você fica protegido e o que fazer quando entra um dinheiro extra.', prova: 'Reserva de emergência, metas e dinheiro extra' },
 ];
 
