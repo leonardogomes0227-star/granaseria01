@@ -35,8 +35,8 @@ export const TOOLS: ToolInfo[] = [
   {
     id: 'richdad',
     slug: 'placar-pai-rico',
-    title: 'Viver de renda',
-    short: 'Viver de renda',
+    title: 'Placar: o que rende × o que custa',
+    short: 'Placar',
     description: 'Quanto tempo você viveria sem trabalhar e quanto falta pro seu dinheiro pagar suas contas sozinho.',
     icon: Landmark,
     tone: 'lapis',

@@ -112,7 +112,7 @@ function Painel({ onNova, onEditar, onQuitou }: { onNova: () => void; onEditar: 
 
   return (
     <>
-      <div className="gs-seg" role="tablist" aria-label="Quitar dívidas" style={{ marginBottom: 14 }}>
+      <div className="gs-seg" role="tablist" aria-label="Dívidas" style={{ marginBottom: 14 }}>
         {([['hoje', 'Hoje'], ['caminho', 'Caminho'], ['negociar', 'Negociar']] as const).map(([id, nome]) => (
           <button key={id} type="button" role="tab" aria-selected={aba === id} className={aba === id ? 'on' : ''} onClick={() => setAba(id)}>{nome}</button>
         ))}

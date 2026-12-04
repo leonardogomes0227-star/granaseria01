@@ -44,7 +44,7 @@ html.gs-app body .rv-hoje-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
 html.gs-app body .rv-hoje-acoes > * { min-height: 44px; }
 
 /* Midas recolhido no celular: menor e meio transparente, para não cobrir o conteúdo */
-@media (max-width: 700px) { html.gs-app body .as-mascote.min { transform-origin: bottom right; scale: .72; opacity: .9; } }
+@media (max-width: 700px) { html.gs-app body .as-mascote.min { opacity: .9; } html.gs-app body .as-mascote.min .as-figura { transform-origin: bottom right; scale: .72; } }
 
 /* "O que você quer fazer?" */
 html.gs-app body .rv-precisa { padding: 18px; margin: 0 2px 14px; }

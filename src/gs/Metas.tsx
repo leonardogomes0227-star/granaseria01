@@ -10,7 +10,7 @@ import { apagarComDesfazer, toast } from '../components/ui/Toast';
 import { useUmaVez } from './umaVez';
 import type { Meta } from './tipos';
 
-const MODELOS: [string, LucideIcon][] = [['Reserva de emergência', PiggyBank], ['Comprar um carro', Car], ['Fazer uma viagem', Plane], ['Quitar dívidas', Landmark], ['Comprar um imóvel', Home], ['Outra meta', Target]];
+const MODELOS: [string, LucideIcon][] = [['Reserva de emergência', PiggyBank], ['Comprar um carro', Car], ['Fazer uma viagem', Plane], ['Dívidas', Landmark], ['Comprar um imóvel', Home], ['Outra meta', Target]];
 
 /** Metas financeiras: "Você já guardou R$ 600 de R$ 2.000". Criar, guardar um valor, excluir com desfazer. */
 export function Metas({ compacto = false }: { compacto?: boolean }) {

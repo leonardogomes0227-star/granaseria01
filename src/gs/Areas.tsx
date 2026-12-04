@@ -269,7 +269,7 @@ export function AreaGastos() {
       {aba === 'resumo' && (<>
       <section className="cm-topo-area" aria-label="Quanto dá para gastar">
         <Eyebrow>{disp.modo === 'incompleto' ? 'Gasto anotado no mês' : 'Dá para gastar hoje'}</Eyebrow>
-        <span className="cm-num">{disp.modo === 'incompleto' ? m(brl(total)) : m(brl(disp.porDia))}</span>
+        <span className="cm-num">{disp.modo === 'incompleto' ? m(brl(total)) : m(brl0(disp.porDia))}</span>
         <p>{disp.modo === 'incompleto' ? 'Informe sua renda no Caminho para eu calcular o limite do dia.' : disp.livre < 0 ? `O mês passou ${m(brl0(-disp.livre))} do que entra. Veja onde cortar primeiro.` : `Você já anotou ${m(brl0(total))} neste mês e sobram ${m(brl0(disp.livre))} para ${disp.diasRestantes} ${disp.diasRestantes === 1 ? 'dia' : 'dias'}.`}</p>
         <div className="gs-acoes">
           {disp.modo !== 'incompleto' && disp.livre < 0 ? <Link to="/plano/cortar" className="gs-btn">Ver onde cortar</Link> : <button type="button" className="gs-btn" onClick={() => abrirAdicionar()}>Anotar gasto</button>}
@@ -279,7 +279,7 @@ export function AreaGastos() {
       </section>
 
       <FaixaKpis mascara={m} itens={[
-        { rotulo: 'Pode gastar hoje', valor: disp.modo === 'incompleto' ? '—' : Math.max(0, disp.porDia), icone: Wallet, tom: disp.livre < 0 ? 'perigo' : 'ok', nota: disp.modo === 'incompleto' ? 'informe sua renda' : disp.livre < 0 ? 'o mês já passou do limite' : 'sem apertar o mês' },
+        { rotulo: 'Sobra no mês', valor: disp.modo === 'incompleto' ? '—' : Math.max(0, disp.livre), icone: Wallet, tom: disp.livre < 0 ? 'perigo' : 'ok', nota: disp.modo === 'incompleto' ? 'informe sua renda' : disp.livre < 0 ? 'o mês já passou do limite' : `para ${disp.diasRestantes} ${disp.diasRestantes === 1 ? 'dia' : 'dias'}` },
         { rotulo: 'Gasto no mês', valor: total, icone: TrendingDown, serie: meses6.map((x) => x.variaveis), bom: 'desce', nota: `${ultimos.length ? 'em ' : ''}${e.lancamentos.filter((l) => mesDe(l.data) === mes).length} lançamentos` },
         { rotulo: 'Média por dia', valor: Math.round(total / Math.max(1, Number(hoje.slice(8, 10)))), icone: Gauge, nota: 'desde o dia 1' },
         { rotulo: 'Maior categoria', valor: cats[0] ? cats[0].categoria : '—', icone: Flame, tom: cats[0] ? 'aviso' : '', nota: cats[0] ? m(brl0(cats[0].valor)) : 'ainda sem gastos' },

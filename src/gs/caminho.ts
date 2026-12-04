@@ -148,7 +148,7 @@ export function calcularCaminho(e: Estado, hoje: string, ajuste: Ajuste = {}): M
     const idsCaras = new Set(e.dividas.filter((d) => d.jurosMensal >= JURO_CARO).map((d) => d.id));
     const carasAbertas = abertas.filter((d) => idsCaras.has(d.id));
     const totalAberto = arred(abertas.filter((d) => d.id !== '~compra').reduce((t, d) => t + d.saldo, 0));
-    const premissas = [`se você pagar ${brl0(pagamento)} por mês nas dívidas${sugerido ? ' (valor sugerido: ajuste em Quitar dívidas)' : ''}`, 'sem fazer novas dívidas', estrategia === 'bola-de-neve' ? 'pagando primeiro a menor (bola de neve)' : 'pagando primeiro a de maior juro'];
+    const premissas = [`se você pagar ${brl0(pagamento)} por mês nas dívidas${sugerido ? ' (valor sugerido: ajuste em Dívidas)' : ''}`, 'sem fazer novas dívidas', estrategia === 'bola-de-neve' ? 'pagando primeiro a menor (bola de neve)' : 'pagando primeiro a de maior juro'];
     const pendencia = sim.insuficiente || !sim.quita ? `Com ${brl0(pagamento)} por mês os juros ganham. Precisa de pelo menos ${brl0(sim.minimoNecessario)}.` : undefined;
     const prog = original > 0 ? Math.min(100, Math.max(0, ((original - totalAberto) / original) * 100)) : 100;
 
