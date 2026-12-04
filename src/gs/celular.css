@@ -72,3 +72,12 @@
   html.gs-app .cm-lateral .gs-btn span { position: static; transform: none; padding: 0; background: none; color: inherit; font: 700 14.5px var(--cm-sans); opacity: 1; pointer-events: auto; }
   html.gs-app .cm-lateral .gs-btn { width: auto; min-height: 46px; padding: 0 14px; gap: 10px; border-radius: 999px; justify-content: center; }
 }
+
+/* Abas do painel (ex.: Dívidas: Quitar · Atrasos · Empréstimo · Direitos · Recuperação) */
+.ab-painel { margin: 0 0 14px; }
+.ab-painel-nome { display: block; margin: 0 2px 8px; font: 800 12px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8A6418; }
+.ab-painel-lista { display: flex; gap: 6px; overflow-x: auto; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .85); border: 1px solid rgba(28, 25, 20, .08); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ab-painel-lista::-webkit-scrollbar { display: none; }
+.ab-painel-lista a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 700 14px 'Inter', sans-serif; color: #5b5346; text-decoration: none; white-space: nowrap; }
+.ab-painel-lista a.on { background: linear-gradient(180deg, #E8C770, #C9963E); color: #1B1408; }
+.ab-painel-lista a:not(.on):hover { background: rgba(185, 138, 45, .12); }

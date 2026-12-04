@@ -6,6 +6,7 @@ import { FERRAMENTAS, FERRAMENTAS_VISIVEIS, NOME_AREA, type Ferramenta } from '.
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
 import { tocar } from './sons';
+import { painelDaTela } from './abasDoPainel';
 
 const semAncora = (r: string) => r.split(/[?#]/)[0];
 const AREAS_COM_LISTA = new Set(['/plano/', '/investir']);
@@ -22,10 +23,11 @@ export function FerramentaLayout({ children }: { children: ReactNode }) {
     const vistas = new Set<string>();
     return FERRAMENTAS_VISIVEIS.filter((f) => f.area === atual.area && semAncora(f.rota).startsWith('/') && (semAncora(f.rota).startsWith('/plano/') || semAncora(f.rota) === '/investir') && !vistas.has(semAncora(f.rota)) && vistas.add(semAncora(f.rota)));
   }, [atual]);
-  if (!atual || irmas.length < 2) return <>{children}</>;
+  const comAbas = painelDaTela(pathname);
+  if (!atual || (irmas.length < 2 && !comAbas)) return <>{children}</>;
   return (
     <div className="rv-ferr">
-      <aside className="pv-p pv-metas rv-ferr-lista rv-card" style={{ ['--i' as string]: 0 }} aria-label={`Ferramentas de ${NOME_AREA[atual.area]}`}>
+      {!comAbas && <aside className="pv-p pv-metas rv-ferr-lista rv-card" style={{ ['--i' as string]: 0 }} aria-label={`Ferramentas de ${NOME_AREA[atual.area]}`}>
         <span className="pv-lab">{NOME_AREA[atual.area]} · ferramentas</span>
         {irmas.map((f, i) => {
           const st = f.status(e, hoje);
@@ -37,14 +39,14 @@ export function FerramentaLayout({ children }: { children: ReactNode }) {
             </Link>
           );
         })}
-      </aside>
+      </aside>}
       <section className="pv-p rv-ferr-painel rv-card" style={{ ['--i' as string]: 1 }}>
         <nav className="gs-migalhas" aria-label="Você está em">
           <Link to="/">Início</Link>
           <span aria-hidden="true"> / </span>
-          <Link to="/ferramentas">{NOME_AREA[atual.area]}</Link>
-          <span aria-hidden="true"> / </span>
-          <span aria-current="page">{atual.titulo}</span>
+          <Link to={comAbas ? comAbas.painel.abas[0].rota : '/ferramentas'}>{comAbas ? comAbas.painel.titulo : NOME_AREA[atual.area]}</Link>
+          {!(comAbas && comAbas.painel.titulo === atual.titulo) && <><span aria-hidden="true"> / </span>
+          <span aria-current="page">{atual.titulo}</span></>}
         </nav>
         {children}
       </section>

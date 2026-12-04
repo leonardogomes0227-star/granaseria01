@@ -37,7 +37,7 @@ export const NAV: [string, string, LucideIcon, Area][] = [
 /** Em qual painel o endereço está: acende o item certo do menu. */
 export function painelDaRota(pathname: string, search: string): string {
   if (pathname === '/' || pathname === '/inicio') return '/';
-  if (['/plano/dividas', '/plano/atrasos', '/plano/emprestimos', '/recuperacao'].some((r) => pathname.startsWith(r))) return '/plano/dividas';
+  if (['/plano/dividas', '/plano/atrasos', '/plano/emprestimos', '/recuperacao', '/ferramentas/seus-direitos'].some((r) => pathname.startsWith(r))) return '/plano/dividas';
   if (pathname === '/pagar' || pathname.startsWith('/plano/calendario') || pathname.startsWith('/plano/cartao') || ((pathname === '/lancamentos' || pathname === '/mes' || pathname === '/meu-mes') && new URLSearchParams(search).get('aba') === 'contas')) return '/pagar';
   if (['/coach', '/caminho', '/diagnostico', '/ferramentas/meus-selos', '/ferramentas/meu-plano'].some((r) => pathname.startsWith(r))) return '/coach';
   if (pathname === '/mais' || pathname === '/ferramentas') return '/mais';
