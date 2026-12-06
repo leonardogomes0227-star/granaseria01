@@ -38,7 +38,7 @@ export function JanelaArea<T extends string>({ titulo, sub, abas, acoes, childre
         </div>
         {acoes && <div className="pv-acoes">{acoes}</div>}
       </div>
-      {abas.length > 1 && <Abas<T> itens={abas} valor={aba} onMudar={setAba} />}
+      {abas.length > 1 && <Abas<T> itens={abas} valor={aba} onMudar={setAba} pequeno />}
       <div className="rv-pagina" key={aba}>{children(aba)}</div>
     </div>
   );
