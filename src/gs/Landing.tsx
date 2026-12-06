@@ -202,10 +202,11 @@ function Sanfona({ itens }: { itens: [string, string][] }) {
   );
 }
 
-export function Landing({ resume, onStart, onResume }: { resume: number | null; onStart: () => void; onResume: () => void }) {
+export function AppPorDentro({ resume, onStart, onResume }: { resume: number | null; onStart: () => void; onResume: () => void }) {
   const ir = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <div className="lx">
+      <nav className="lx-volta"><Link to="/">← Voltar para a página inicial</Link></nav>
       {/* ===== abertura: o que muda, dito em uma frase ===== */}
       <section className="lx-hero" id="topo-lx">
         <div className="lx-hero-in">
@@ -420,6 +421,110 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           <div className="lx-acoes centro">
             <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar agora <ArrowRight size={18} aria-hidden="true" /></button>
             <Link to="/entrar" className="lx-btn claro">Já sou membro</Link>
+          </div>
+          {resume !== null && <button type="button" className="lx-link" onClick={onResume}>Continuar meu diagnóstico ({resume} de 7)</button>}
+          {resume === null && <button type="button" className="lx-link" onClick={onStart}>Fazer o diagnóstico financeiro</button>}
+          <small>Conteúdo educativo, não é consultoria financeira.</small>
+        </Revela>
+      </section>
+
+      <BarraFixa aoClicar={() => ir('acesso')} />
+    </div>
+  );
+}
+
+const FAQ_CURTO: [string, string][] = [
+  FAQ[1],
+  ['Posso cancelar quando quiser?', 'Sim. Você tem 7 dias de garantia para pedir o reembolso, e depois pode cancelar a assinatura quando quiser, sem perder o que registrou.'],
+  FAQ[4],
+  FAQ[2],
+];
+
+/** Página inicial curta: promessa, como funciona em 3 blocos, preço, garantia e dúvidas. O resto está em /conheca-o-app. */
+export function Landing({ resume, onStart, onResume }: { resume: number | null; onStart: () => void; onResume: () => void }) {
+  const ir = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  return (
+    <div className="lx lx-claro">
+      <section className="lx-hero" id="topo-lx">
+        <div className="lx-hero-in">
+          <div className="lx-hero-txt">
+            <span className="lx-selo"><MessageCircle size={14} aria-hidden="true" />Controle financeiro pelo WhatsApp</span>
+            <h1>Mande seus gastos pelo WhatsApp. <em>Saiba o dia em que sai do vermelho.</em></h1>
+            <p>Sem planilha e sem senha de banco. Você manda “mercado 35” e o Grana Séria mostra quanto pode gastar hoje e quando termina suas dívidas.</p>
+            <div className="lx-preco-hero"><b>{brl0(PRECO_MENSAL)}</b><span>por mês · garantia de 7 dias</span></div>
+            <div className="lx-acoes">
+              <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar <ArrowRight size={18} aria-hidden="true" /></button>
+            </div>
+            <p className="lx-mini"><button type="button" onClick={() => ir('teste-hoje')}>Ver quanto posso gastar hoje (teste grátis)</button> · <Link to="/entrar">Já sou membro</Link></p>
+          </div>
+          <div className="lx-hero-vis">
+            <div className="lx-chat lx-zap lx-zap-hero">
+              <div className="lx-chat-in" role="img" aria-label="Exemplo de conversa com o Grana Séria no WhatsApp">
+                <div className="lx-zap-topo"><Moeda tamanho={26} /><b>Grana Séria</b><span>online</span></div>
+                <div className="b voce">gastei 35 no mercado no pix</div>
+                <div className="b bot">✅ Anotado: <b>Mercado R$ 35</b> no Pix.<br />Hoje ainda dá para gastar <b>R$ 82</b>.</div>
+                <div className="b voce">quando saio das dívidas?</div>
+                <div className="b bot">🎯 No ritmo de hoje: <b>jan/2027</b>.</div>
+                <small>Exemplo ilustrativo</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="lx-sec lx-tres" id="como-funciona">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Como funciona</span><h2>Três coisas. <em>Só isso.</em></h2></Revela>
+        <div className="lx-tres-grade">
+          {[
+            { n: '1', t: 'Anote pelo WhatsApp', d: 'Mande uma mensagem ou áudio, do jeito que você fala. Leva 3 segundos.', img: 'contas' },
+            { n: '2', t: 'Veja quanto pode gastar hoje', d: 'Um número por dia, já descontando contas e parcelas.', img: 'funil' },
+            { n: '3', t: 'Tenha uma data para sair das dívidas', d: 'O app mostra o que pagar primeiro e quando termina.', img: 'mapa' },
+          ].map((b, i) => (
+            <Revela key={b.n} atraso={i * 80} className="lx-bloco">
+              <div className="lx-fone lx-fone-claro"><img src={`/telas/${b.img}.webp`} width={600} height={1298} alt={`Tela do app: ${b.t}`} loading="lazy" decoding="async" /></div>
+              <b><i>{b.n}</i>{b.t}</b><span>{b.d}</span>
+            </Revela>
+          ))}
+        </div>
+        <p className="lx-mais"><Link to="/conheca-o-app">Conheça o app por dentro <ArrowRight size={15} aria-hidden="true" /></Link></p>
+      </section>
+
+      <section className="lx-sec lx-teste" id="teste-hoje">
+        <div className="lx-duo">
+          <Revela className="lx-duo-txt">
+            <span className="lx-eyebrow">Teste grátis</span>
+            <h2>Quanto você pode gastar <em>hoje</em>?</h2>
+            <p>Coloque três números e veja. Nada é enviado nem guardado.</p>
+          </Revela>
+          <Revela atraso={80}><TestePodeGastar aoClicar={() => ir('acesso')} /></Revela>
+        </div>
+      </section>
+
+      <section className="lx-sec lx-planos-sec" id="acesso">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Planos</span><h2>Menos de <em>R$ 1 por dia</em></h2>
+          <p className="lx-sub">Escolha o plano, pague e o acesso chega no seu WhatsApp.</p></Revela>
+        <Revela atraso={100} className="lx-planos"><CartoesPlanos semNota /></Revela>
+        <Revela atraso={120} className="lx-garantia-forte">
+          <ShieldCheck size={36} aria-hidden="true" />
+          <div>
+            <b>Garantia de 7 dias: ou faz sentido para você, ou o dinheiro volta</b>
+            <p>Se em 7 dias não for para você, peça o reembolso pela Cakto e receba 100% de volta. Cancele quando quiser.</p>
+          </div>
+        </Revela>
+        <ul className="lx-conf lx-conf-claro"><li><Lock size={15} aria-hidden="true" />Sem senha de banco</li><li><ShieldCheck size={15} aria-hidden="true" />Seus dados são só seus</li><li><Smartphone size={15} aria-hidden="true" />Funciona no celular</li></ul>
+      </section>
+
+      <section className="lx-sec estreita">
+        <Revela><span className="lx-eyebrow">Dúvidas</span><h2>O que perguntam <em>antes</em></h2></Revela>
+        <Revela atraso={60}><Sanfona itens={FAQ_CURTO} /></Revela>
+        <p className="lx-mais"><Link to="/faq">Ver todas as perguntas</Link></p>
+      </section>
+
+      <section className="lx-fim">
+        <Revela>
+          <h2>O próximo mês pode ser <em>diferente</em></h2>
+          <div className="lx-acoes centro">
+            <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar <ArrowRight size={18} aria-hidden="true" /></button>
           </div>
           {resume !== null && <button type="button" className="lx-link" onClick={onResume}>Continuar meu diagnóstico ({resume} de 7)</button>}
           {resume === null && <button type="button" className="lx-link" onClick={onStart}>Fazer o diagnóstico financeiro</button>}

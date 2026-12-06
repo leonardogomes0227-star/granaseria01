@@ -4,6 +4,7 @@ import { lazy, Suspense } from 'react';
 import { importarComRetry } from '../gs/importar';
 // a tela de quem está logado vem num pacote separado: a página de entrada abre mais rápido
 const Caderno = lazy(() => importarComRetry(() => import('../gs/Caderno')).then((m) => ({ default: m.Caderno })));
+export const AppPorDentro = lazy(() => importarComRetry(() => import('../gs/Landing')).then((m) => ({ default: m.AppPorDentro })));
 const Landing = lazy(() => importarComRetry(() => import('../gs/Landing')).then((m) => ({ default: m.Landing })));
 import { Porteiro } from '../gs/Porteiro';
 import { useAdiantarTelas } from '../gs/adiantar';
