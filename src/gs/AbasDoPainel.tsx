@@ -16,7 +16,8 @@ export function AbasDoPainel() {
     if (el && box) box.scrollTo({ left: Math.max(0, el.offsetLeft - 16), behavior: 'auto' });
   }, [pathname, ativaId]);
   if (!achou) return null;
-  const { painel, ativa } = achou;
+  const { painel, ativa, sub } = achou;
+  const abaAtual = painel.abas.find((a) => a.id === ativa);
   return (
     <nav className="ab-painel" aria-label={`Partes de ${painel.titulo}`}>
       <span className="ab-painel-nome">{painel.titulo}</span>
@@ -25,6 +26,13 @@ export function AbasDoPainel() {
           <Link key={a.id} to={a.rota} className={a.id === ativa ? 'on' : ''} aria-current={a.id === ativa ? 'page' : undefined} onClick={() => tocar('tique')}>{a.rotulo}</Link>
         ))}
       </div>
+      {abaAtual?.sub && (
+        <div className="ab-painel-sub" role="group" aria-label={`Ferramentas de ${abaAtual.rotulo}`}>
+          {abaAtual.sub.map((x) => (
+            <Link key={x.id} to={x.rota} className={x.id === sub ? 'on' : ''} aria-current={x.id === sub ? 'page' : undefined} onClick={() => tocar('tique')}>{x.rotulo}</Link>
+          ))}
+        </div>
+      )}
     </nav>
   );
 }

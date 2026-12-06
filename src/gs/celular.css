@@ -87,3 +87,9 @@
   html.gs-app .rv-ferr.sem-lista { grid-template-columns: minmax(0, 1fr); }
   .ab-painel-lista { flex-wrap: wrap; overflow: visible; border-radius: 26px; }
 }
+
+/* Segunda fileira: ferramentas do mesmo fim juntas numa aba (ex.: Antes de comprar: Posso comprar? · À vista ou parcelado) */
+.ab-painel-sub { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 2px 0; }
+.ab-painel-sub a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(28, 25, 20, .14); background: transparent; font: 600 13.5px 'Inter', sans-serif; color: #5b5346; text-decoration: none; }
+.ab-painel-sub a.on { border-color: #B98A2D; background: rgba(185, 138, 45, .14); color: #1B1408; }
+.ab-painel-sub a:not(.on):hover { background: rgba(185, 138, 45, .08); }

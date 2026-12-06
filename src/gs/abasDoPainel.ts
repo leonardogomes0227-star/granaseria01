@@ -1,10 +1,17 @@
 // As abas de cada painel do menu: as ferramentas do mesmo assunto ficam juntas, uma ao lado da outra.
 // Cada aba continua sendo o mesmo endereço de antes (links antigos seguem valendo); só a navegação ficou reunida.
 
+export interface SubAba {
+  id: string;
+  rotulo: string;
+  rota: string;
+}
 export interface AbaDoPainel {
   id: string;
   rotulo: string;
   rota: string;
+  /** Ferramentas do mesmo fim juntas numa aba só: aparecem numa segunda fileira, menor, logo abaixo. */
+  sub?: SubAba[];
   /** Endereços que acendem esta aba (além da própria rota). */
   tambem?: string[];
 }
@@ -45,10 +52,14 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
       { id: 'orcamento', rotulo: 'Orçamento', rota: '/plano/orcamento' },
       { id: 'cortar', rotulo: 'Onde cortar', rota: '/plano/cortar' },
       { id: 'escondidos', rotulo: 'Gastos escondidos', rota: '/plano/assinaturas' },
-      { id: 'comprar', rotulo: 'Posso comprar?', rota: '/plano/comprar' },
-      { id: 'parcelado', rotulo: 'À vista ou parcelado', rota: '/plano/parcelado' },
-      { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios', tambem: ['/evolucao'] },
-      { id: 'checkin', rotulo: 'Check-in do mês', rota: '/ferramentas/check-in-mensal' },
+      { id: 'antes', rotulo: 'Antes de comprar', rota: '/plano/comprar', sub: [
+        { id: 'comprar', rotulo: 'Posso comprar?', rota: '/plano/comprar' },
+        { id: 'parcelado', rotulo: 'À vista ou parcelado', rota: '/plano/parcelado' },
+      ] },
+      { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios', tambem: ['/evolucao'], sub: [
+        { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios' },
+        { id: 'checkin', rotulo: 'Check-in do mês', rota: '/ferramentas/check-in-mensal' },
+      ] },
     ],
   },
   {
@@ -59,9 +70,11 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
       { id: 'reserva', rotulo: 'Reserva', rota: '/plano/reserva' },
       { id: 'extras', rotulo: 'Dinheiro extra', rota: '/plano/extras' },
       { id: 'investir', rotulo: 'Investir', rota: '/investir' },
-      { id: 'renda', rotulo: 'Viver de renda', rota: '/plano/renda' },
-      { id: 'simulador', rotulo: 'Simulador', rota: '/ferramentas/simulador-longo-prazo' },
-      { id: 'placar', rotulo: 'Placar', rota: '/ferramentas/placar-pai-rico' },
+      { id: 'renda', rotulo: 'Viver de renda', rota: '/plano/renda', sub: [
+        { id: 'renda', rotulo: 'Viver de renda', rota: '/plano/renda' },
+        { id: 'simulador', rotulo: 'Simulador de longo prazo', rota: '/ferramentas/simulador-longo-prazo' },
+        { id: 'placar', rotulo: 'Placar: o que rende × o que custa', rota: '/ferramentas/placar-pai-rico' },
+      ] },
     ],
   },
   {
@@ -95,12 +108,13 @@ const casa = (rota: string, pathname: string, search: string) => {
   return true;
 };
 /** O painel (e a aba acesa) de um endereço, ou null quando a tela não tem abas de painel. */
-export function painelDaTela(pathname: string, search = ''): { painel: PainelComAbas; ativa: string } | null {
+export function painelDaTela(pathname: string, search = ''): { painel: PainelComAbas; ativa: string; sub?: string } | null {
   for (const painel of PAINEIS_COM_ABAS) {
     // a rota com "?aba=…" vale mais que a mesma sem ela (Contas × Lançamentos usam o mesmo caminho)
-    const aba = painel.abas.filter((a) => [a.rota, ...(a.tambem ?? [])].some((r) => casa(r, pathname, search)))
+    const rotasDe = (a: AbaDoPainel) => [a.rota, ...(a.tambem ?? []), ...(a.sub ?? []).map((x) => x.rota)];
+    const aba = painel.abas.filter((a) => rotasDe(a).some((r) => casa(r, pathname, search)))
       .sort((a, b) => Number(b.rota.includes('?')) - Number(a.rota.includes('?')))[0];
-    if (aba) return { painel, ativa: aba.id };
+    if (aba) return { painel, ativa: aba.id, sub: aba.sub?.find((x) => casa(x.rota, pathname, search))?.id };
   }
   return null;
 }
