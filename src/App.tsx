@@ -10,7 +10,7 @@ const PrivacyPage = lazy(() => importarComRetry(() => import('./components/Pages
 const TermsPage = lazy(() => importarComRetry(() => import('./components/Pages')).then((m) => ({ default: m.TermsPage })));
 const NotFoundPage = lazy(() => importarComRetry(() => import('./components/Pages')).then((m) => ({ default: m.NotFoundPage })));
 const FaqPage = lazy(() => importarComRetry(() => import('./gs/Faq')).then((m) => ({ default: m.Faq })));
-import { HomePage } from './components/HomePage';
+import { HomePage, AppPorDentro } from './components/HomePage';
 import { AppShell } from './components/AppShell';
 import { Toaster } from './components/ui/Toast';
 import { Assistente } from './gs/Assistente';
@@ -236,6 +236,16 @@ function App() {
             <Titled title={null}>
               <AppShell>
                 <HomePage savedProgress={savedProgress} onStart={startWizard} onResume={resumeWizard} onOpenTool={openTool} />
+              </AppShell>
+            </Titled>
+          }
+        />
+        <Route
+          path="/conheca-o-app"
+          element={
+            <Titled title="Conheça o app por dentro">
+              <AppShell>
+                <Suspense fallback={null}><AppPorDentro resume={savedProgress && savedProgress.step > 0 && savedProgress.step < 7 ? savedProgress.step : null} onStart={startWizard} onResume={resumeWizard} /></Suspense>
               </AppShell>
             </Titled>
           }
