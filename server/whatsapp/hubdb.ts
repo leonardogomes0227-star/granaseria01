@@ -286,7 +286,8 @@ export async function trackEvent(phone: string, event: string, note?: string): P
   }
 }
 
-/** "Apagar meus dados" (LGPD): gastos, perfil, conversa em andamento, contadores e métricas deste número. */
+/** "Apagar meus dados" (LGPD): gastos, perfil, conversa em andamento, preferências e métricas deste número.
+ *  Os contadores que protegem o custo (IA, fatura, cupom, vínculo) ficam: apagar não zera o limite. */
 /** "Limpar tudo": apaga os dados do número (gastos, entradas, plano, conversa do bot, coach) mas MANTÉM o link de acesso ao
  *  painel e o contador de uso. O perfil volta vazio (não é apagado), então a pessoa segue conectada e recomeça do zero. */
 export async function clearWhatsAppData(phone: string): Promise<void> {
@@ -300,7 +301,7 @@ export async function clearWhatsAppData(phone: string): Promise<void> {
 }
 
 export async function eraseWhatsAppData(phone: string): Promise<void> {
-  const targets = [`expenses?phone=eq.${phone}`, `incomes?phone=eq.${phone}`, `wa_profiles?phone=eq.${phone}`, `wa_sessions?phone=eq.${phone}`, `wa_usage?phone=eq.${phone}`, `wa_events?person=eq.${personHash(phone)}`];
+  const targets = [`expenses?phone=eq.${phone}`, `incomes?phone=eq.${phone}`, `wa_profiles?phone=eq.${phone}`, `wa_sessions?phone=eq.${phone}`, `wa_usage?phone=eq.${phone}&and=(period.not.like.ai:*,period.not.like.fatura:*,period.not.like.cupom:*,period.not.like.vinculo:*,period.not.like.semacesso:*)`, `wa_events?person=eq.${personHash(phone)}`];
   // o coach (supabase/coach.sql) também é dado da pessoa; se as tabelas não existirem, segue
   const optional = ['coach_perfil', 'coach_chat', 'coach_plano', 'coach_aportes'].map((t) => `${t}?phone=eq.${phone}`);
   await deleteWebLinks(phone).catch(() => undefined); // links do painel no site

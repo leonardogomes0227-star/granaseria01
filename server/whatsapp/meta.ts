@@ -236,6 +236,10 @@ export async function downloadMedia(mediaId: string, maxBytes: number): Promise<
   if (!info.ok) throw new Error(`WhatsApp media ${info.status}: ${await info.text()}`);
   const { url, mime_type: mime, file_size: size } = (await info.json()) as { url: string; mime_type: string; file_size?: number };
   if (size && size > maxBytes) throw new MediaTooBigError();
+  // o token só vai para endereços da Meta: nunca para um host qualquer
+  let host = '';
+  try { const u = new URL(url); host = u.protocol === 'https:' ? u.hostname : ''; } catch { host = ''; }
+  if (!/(^|\.)(facebook\.com|fbcdn\.net|fbsbx\.com|whatsapp\.net|whatsapp\.com)$/.test(host)) throw new Error('WhatsApp media: endereço de download inesperado');
   const file = await fetch(url, { headers: auth });
   if (!file.ok) throw new Error(`WhatsApp download ${file.status}`);
   const bytes = Buffer.from(await file.arrayBuffer());

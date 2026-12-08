@@ -1,5 +1,5 @@
 // Código que liga o WhatsApp à conta, e a validade do link de entrada do painel.
-// O código antigo (6 dígitos, gerado no navegador) continua valendo até expirar.
+// Só o código de 10 caracteres, gerado no servidor, é aceito (o antigo de 6 dígitos era fácil de adivinhar).
 // O código novo tem 10 caracteres, sem 0/O/1/I, e só o servidor o grava.
 
 import { randomInt } from 'node:crypto';
@@ -12,9 +12,9 @@ export function novoCodigoVinculo(): string {
   return Array.from({ length: 10 }, () => ALFABETO_VINCULO[randomInt(ALFABETO_VINCULO.length)]).join('');
 }
 
-/** 6 dígitos (links já emitidos) ou 10 caracteres do alfabeto novo. */
+/** Só os 10 caracteres do alfabeto novo. */
 export function codigoVinculoAceito(code: string): boolean {
-  return /^\d{6}$/.test(code) || new RegExp(`^[${ALFABETO_VINCULO}]{10}$`).test(code);
+  return new RegExp(`^[${ALFABETO_VINCULO}]{10}$`).test(code);
 }
 
 /**

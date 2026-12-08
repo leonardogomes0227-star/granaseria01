@@ -12,8 +12,8 @@ import { RESPOSTA_SEGURA, respostaVazouSegredo, textoParaModelo } from '../promp
 
 const METHOD_NAMES = ['Pix', 'Débito', 'Crédito', 'Dinheiro', 'Boleto', 'Vale', 'Cartão'];
 
-// Modelo configurável: WHATSAPP_AI_MODEL=claude-haiku-5-5 deixa cada resposta bem mais barata.
-const MODEL = process.env.WHATSAPP_AI_MODEL?.trim() || 'claude-opus-5-5';
+// Padrão: Haiku (barato e rápido, de sobra para anotar gastos). Para um modelo maior: WHATSAPP_AI_MODEL=claude-sonnet-5-5.
+const MODEL = process.env.WHATSAPP_AI_MODEL?.trim() || 'claude-haiku-5-5';
 const CATEGORY_NAMES = [...CATEGORIES.map((c) => c.name), OTHER_CATEGORY.name];
 const MAX_TEXT = 500;
 const MAX_EXPENSES = 10;
