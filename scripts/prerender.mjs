@@ -62,7 +62,7 @@ const template = await readFile(join(dist, 'index.html'), 'utf8');
 const { GUIDES } = await load('src/guides.ts');
 const { TOOLS } = await load('src/tools.ts');
 
-const urls = ['/', '/conheca-o-app', '/guias', '/planos', '/faq', '/obrigado', '/politica-de-privacidade', '/termos-de-uso'];
+const urls = ['/', '/conheca-o-app', '/guias', '/planos', '/faq', '/politica-de-privacidade', '/termos-de-uso'];
 
 await writePage(
   '/guias',
