@@ -21,88 +21,115 @@ function PageShell({
 export function PrivacyPage() {
   return (
     <PageShell title="Política de privacidade" kicker="Legal">
+      <p><small>Última atualização: 8 de dezembro de 2026.</small></p>
       <p>
-        A Grana Séria coleta as informações que você preenche no diagnóstico (renda, gastos, dívidas e reserva
-        de emergência) apenas para calcular o seu resultado e o seu plano de ação. Não vendemos nem
-        compartilhamos esses dados com terceiros para fins de publicidade.
+        Esta página explica, sem juridiquês, quais dados o Grana Séria guarda, para quê, com quem passam e como você
+        apaga tudo. Seguimos a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Não vendemos seus dados e não
+        os usamos para publicidade de terceiros.
       </p>
+      <h3>Quem é o responsável</h3>
+      <p>
+        O Grana Séria é operado por 69.557.683 Leonardo Gomes Baloque, CNPJ 69.557.683/0001-89, responsável pelo
+        tratamento dos seus dados (controlador, na LGPD). O canal para qualquer pedido sobre dados está no fim desta página.
+      </p>
+      <h3>Quais dados guardamos</h3>
+      <ul>
+        <li><b>Do diagnóstico e do caderno:</b> renda, gastos, contas, dívidas, metas, reserva e o nome que você informar.</li>
+        <li><b>De acesso:</b> seu e-mail (para o link de entrada, sem senha) e/ou seu número de WhatsApp.</li>
+        <li><b>Do WhatsApp:</b> o número, os gastos que você registra (valor, descrição e categoria), suas preferências de lembrete e as respostas das ferramentas que você usa por lá.</li>
+        <li><b>Da assinatura:</b> se o plano está ativo, renovado ou cancelado. Dados de cartão e Pix <b>não</b> passam por nós: ficam no checkout da Cakto.</li>
+        <li><b>De uso:</b> contagens de uso das telas, sem valores em reais e sem identificar você.</li>
+      </ul>
+      <p>Não pedimos senha de banco, não conectamos contas bancárias e não pedimos dados sensíveis (saúde, religião, etc.).</p>
+      <h3>Para que usamos e em qual base legal</h3>
+      <ul>
+        <li>Calcular seu plano, mostrar seus números e lembrar suas contas: <b>execução do contrato</b> do serviço que você pediu.</li>
+        <li>Liberar e manter seu acesso depois do pagamento: <b>execução do contrato</b>.</li>
+        <li>Medir o que funciona para melhorar o app: <b>legítimo interesse</b>, com métricas sem identificação.</li>
+        <li>Guardar registros de pagamento e atender a pedidos legais: <b>cumprimento de obrigação legal</b>.</li>
+        <li>Envio de mensagens opcionais, como o lembrete mensal: <b>seu consentimento</b>, que você desliga quando quiser.</li>
+      </ul>
       <h3>Onde seus dados ficam</h3>
       <p>
-        Sem conta, tudo o que você preenche fica salvo apenas no seu próprio navegador. É isso que permite
-        continuar o diagnóstico de onde parou e acompanhar o plano mês a mês. Para apagar, basta limpar os dados
-        de navegação deste site.
+        Sem conta, tudo fica apenas no seu navegador. Para apagar, use "Apagar tudo" em Meus dados ou limpe os dados do site.
       </p>
       <p>
-        Se você criar uma conta (login pelo e-mail), seu diagnóstico, seu plano e os vazamentos marcados passam a
-        ser guardados também no nosso banco de dados (Supabase), para você acessar de qualquer aparelho. O e-mail
-        fica guardado só para enviar o link de acesso. Só você, logado, consegue ler esses dados.
+        Se você entra com e-mail ou pelo link do WhatsApp, uma cópia do seu caderno (plano, gastos, dívidas, nome e o
+        restante) é guardada no nosso banco de dados (Supabase), ligada à sua conta ou ao seu número, para o site e o
+        WhatsApp mostrarem a mesma coisa em qualquer aparelho. Só você, autenticado, acessa essa cópia. O link de acesso
+        é pessoal: não compartilhe.
+      </p>
+      <h3>Com quem os dados passam</h3>
+      <p>Usamos prestadores para o serviço funcionar. Cada um recebe só o necessário:</p>
+      <ul>
+        <li><b>Supabase</b>: banco de dados e login.</li>
+        <li><b>Vercel</b>: hospedagem do site e dos serviços do servidor.</li>
+        <li><b>Meta (WhatsApp)</b>: entrega as mensagens trocadas com o bot.</li>
+        <li><b>Cakto</b>: pagamento e confirmação da assinatura.</li>
+        <li><b>Anthropic (Claude)</b>: leitura de fatura e entendimento de mensagens complexas, detalhado abaixo.</li>
+        <li><b>Plausible</b>: métricas de uso sem cookies. O Pixel da Meta, se estiver ligado, recebe só o nome das páginas e ações, nunca seus números.</li>
+      </ul>
+      <p>Também podemos informar dados a autoridades quando a lei exigir.</p>
+      <h3>Inteligência artificial</h3>
+      <p>
+        <b>Leitor de fatura:</b> o PDF ou a foto é enviado à Anthropic só para ler e devolver o resultado. Não guardamos o
+        arquivo. Evite enviar documentos com dados que você não quer compartilhar.
       </p>
       <p>
-        Se você entra pelo link do WhatsApp, uma cópia do que está no aparelho (plano, gastos, dívidas, nome e o
-        restante do caderno) também fica no banco, ligada ao seu número, para o site e o WhatsApp mostrarem a mesma
-        coisa. O link é pessoal: não compartilhe.
+        <b>Assistente no WhatsApp:</b> mensagens simples ("gastei 35 no mercado") são entendidas pelo nosso próprio
+        sistema. Quando a frase é mais complexa (pergunta, vários gastos, correção), o texto e um resumo dos seus gastos
+        do mês vão para a Anthropic apenas para entender e responder. Seu número de telefone, nome e e-mail não são enviados.
       </p>
       <p>
-        Para apagar essa cópia, use o botão "Apagar tudo" em Meus dados, dentro do app: ele remove os dados do aparelho
-        e da sua conta. Se não conseguir apagar a cópia, o app avisa e não finge que apagou.
+        <b>Coach e chat de investimentos:</b> quando a conversa com IA está ligada, enviamos sua pergunta e um resumo dos
+        números, sem nome, telefone ou e-mail. <b>Áudios</b>, quando a transcrição está ligada, seguem para o serviço de
+        transcrição configurado e não ficam gravados por nós.
       </p>
-      <h3>WhatsApp</h3>
+      <h3>Transferência para outros países</h3>
       <p>
-        Se você vincular seu WhatsApp, guardamos o número para responder suas mensagens e mandar o lembrete mensal
-        do plano no dia que você escolher. Os gastos que você registra por lá (valor, descrição e categoria) ficam
-        salvos para montar seus resumos. As mensagens passam pela Meta, que opera o WhatsApp. Você pode desligar os
-        lembretes ou desvincular o número a qualquer momento.
+        Alguns prestadores acima (como Supabase, Vercel, Meta e Anthropic) podem processar dados fora do Brasil. Nesses
+        casos, o envio acontece para cumprir o serviço que você pediu e com prestadores que adotam medidas de segurança
+        e contratos de proteção de dados, conforme a LGPD.
       </p>
-      <h3>Leitor de fatura</h3>
+      <h3>Como protegemos</h3>
+      <ul>
+        <li>Conexão criptografada (HTTPS) em todo o site e nas APIs.</li>
+        <li>Banco com acesso por regras: cada pessoa só alcança os próprios dados.</li>
+        <li>Status de assinatura gravado só no servidor, conferido por segredo. O navegador não consegue se declarar assinante.</li>
+        <li>Chaves e segredos ficam no servidor, nunca no código do site. Nos registros técnicos, o número de WhatsApp aparece só pelos 4 últimos dígitos e o texto das mensagens não é registrado.</li>
+        <li>Painel interno protegido por senha própria.</li>
+      </ul>
       <p>
-        Quando você usa o leitor de fatura (no site ou mandando o PDF/foto pelo WhatsApp), o arquivo é enviado para a API da Anthropic (Claude), que faz a
-        leitura e devolve o resultado. Não guardamos o arquivo. Evite enviar documentos com dados que você não
-        quer compartilhar.
+        Nenhum sistema é 100% seguro. Se houver um incidente que possa causar risco relevante a você, avisaremos você e
+        a Autoridade Nacional de Proteção de Dados (ANPD), como a lei determina.
       </p>
-      <h3>Assistente no WhatsApp</h3>
+      <h3>Por quanto tempo guardamos</h3>
       <p>
-        Contamos quantas pessoas usam cada etapa do assistente e guardamos o feedback que você escrever, sem o seu número de telefone. Mensagens simples, como "gastei 35 no mercado", são entendidas pelo nosso sistema. Quando a frase é mais
-        complexa (uma pergunta, vários gastos de uma vez, uma correção), o texto da mensagem e um resumo dos seus
-        gastos do mês são enviados para a API da Anthropic (Claude) só para entender e responder. Seu número de
-        telefone não é enviado.
-      </p>
-      <p>
-        Quando você usa as ferramentas pelo WhatsApp (diagnóstico, 13º, caça-vazamentos), as respostas que você
-        manda ficam guardadas junto do seu número de telefone, só para montar seu plano e continuar a conversa de
-        onde parou. Para apagar tudo, é só mandar "apagar meus dados" no WhatsApp, ou entrar em contato pelo e-mail abaixo.
-      </p>
-      <p>
-        O coach dentro do app, quando a conversa com IA está ligada, envia a sua pergunta e um resumo dos números
-        (sem nome, telefone ou e-mail) para a Anthropic. O chat de investimentos, quando está ligado, faz o mesmo
-        com renda, reserva, dívidas e perfil. Um áudio enviado no WhatsApp, quando a transcrição está ligada, segue
-        para o serviço de transcrição configurado no servidor e não fica gravado por nós.
-      </p>
-      <h3>Métricas de uso</h3>
-      <p>
-        Usamos métricas sem cookies (Plausible) para saber quantas pessoas usam cada parte do site e melhorar o
-        que não funciona. Elas nunca incluem valores em reais nem dados que identifiquem você. Se o Pixel da Meta
-        estiver ligado, ele recebe só o nome das páginas e ações, nunca seus números.
-      </p>
-      <h3>Pagamento</h3>
-      <p>
-        O status da assinatura fica só no servidor, gravado quando o gateway de pagamento (Cakto) avisa que a compra
-        foi aprovada, renovada ou cancelada. O aviso é conferido por um segredo que só o servidor conhece. O navegador
-        não consegue se declarar assinante. Dados do cartão não passam por este site: eles ficam no checkout da Cakto.
-      </p>
-      <h3>Base legal e retenção</h3>
-      <p>
-        Tratamos os dados para executar o serviço que você pediu e para cumprir obrigação legal (Lei 13.709/2018, a LGPD).
-        A cópia da conta permanece enquanto a conta existir. Depois do pedido de exclusão, o prazo de atendimento é de até 15 dias.
-        Cópias de segurança do banco seguem o prazo do provedor e não são usadas para outra finalidade.
+        Enquanto sua conta existir. Pedindo a exclusão, apagamos a cópia da conta, o vínculo do WhatsApp e os gastos
+        registrados em até 15 dias. Registros de pagamento podem ser mantidos pelo prazo exigido em lei. Cópias de segurança
+        do banco seguem o prazo do provedor e não são usadas para outra finalidade.
       </p>
       <h3>Seus direitos</h3>
       <p>
-        Você pode apagar seus dados a qualquer momento em Minha conta → Apagar meus dados, ou pedir a exclusão
-        completa (inclusive do login e dos gastos registrados pelo WhatsApp) pelo canal de suporte indicado no
-        rodapé do site. O pedido é atendido em até 15 dias.
+        Pela LGPD você pode: confirmar que tratamos seus dados, acessá-los, corrigi-los, exportá-los, apagá-los, pedir
+        informação sobre com quem compartilhamos, revogar um consentimento e se opor a um tratamento. Em Meus dados, dentro do
+        app, você exporta tudo e usa "Apagar tudo". Pelo WhatsApp, é só mandar <b>"apagar meus dados"</b>. Outros pedidos,
+        pelo canal abaixo. Respondemos em até 15 dias. Você também pode reclamar à ANPD (gov.br/anpd).
       </p>
+      <h3>Crianças e adolescentes</h3>
+      <p>O Grana Séria é voltado a maiores de 18 anos. Não coletamos dados de menores de propósito; se soubermos, apagamos.</p>
+      <h3>Armazenamento no seu aparelho</h3>
+      <p>
+        Usamos o armazenamento local do navegador (não cookies de publicidade) para guardar seu caderno, sua preferência de
+        tema e para o app funcionar offline. Você apaga isso limpando os dados do site.
+      </p>
+      <h3>Mudanças nesta política</h3>
+      <p>Se mudarmos algo importante, atualizamos a data no topo e avisamos no app.</p>
       <h3>Contato</h3>
-      <p>Dúvidas sobre esta política podem ser enviadas pelo mesmo canal de suporte.</p>
+      <p>
+        Para exercer seus direitos ou tirar dúvidas, fale com o Grana Séria pelo WhatsApp oficial do serviço (o mesmo do
+        bot) ou use o canal de suporte indicado ao assinar. Para apagar rapidamente, mande "apagar meus dados".
+      </p>
     </PageShell>
   );
 }
