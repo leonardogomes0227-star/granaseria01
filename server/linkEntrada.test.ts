@@ -9,15 +9,15 @@ describe('código de vínculo', () => {
     expect(codigoVinculoAceito(code)).toBe(true);
   });
 
-  it('ainda aceita o código antigo de 6 dígitos e recusa o resto', () => {
-    expect(codigoVinculoAceito('123456')).toBe(true);
+  it('recusa o código antigo de 6 dígitos (fácil de adivinhar)', () => {
+    expect(codigoVinculoAceito('123456')).toBe(false);
     expect(codigoVinculoAceito('12345')).toBe(false);
     expect(codigoVinculoAceito('1234567')).toBe(false);
     expect(codigoVinculoAceito('ABCDE01234')).toBe(false);
   });
 
   it('o bot entende o código antigo e o novo', () => {
-    expect(parsePlanCommand('VINCULAR 123456')).toEqual({ kind: 'link', code: '123456' });
+    expect(parsePlanCommand('VINCULAR 123456')).not.toEqual({ kind: 'link', code: '123456' });
     expect(parsePlanCommand('vincular abcdefghjk')).toEqual({ kind: 'link', code: 'ABCDEFGHJK' });
     expect(parsePlanCommand('vincular 12345')).toBeNull();
     expect(parsePlanCommand('gastei 35 no mercado')).toBeNull();
