@@ -99,8 +99,6 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
   },
 ];
 
-const semAncora = (r: string) => r.split(/[?#]/)[0];
-
 const casa = (rota: string, pathname: string, search: string) => {
   const [caminho, consulta] = rota.split('#')[0].split('?');
   if (caminho !== pathname) return false;
