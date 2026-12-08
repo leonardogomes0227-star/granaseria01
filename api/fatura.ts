@@ -14,7 +14,7 @@ import { analyzeReceipt } from '../server/receipt.js';
 import { todaySP } from '../src/coachChat/months.js';
 import { conteudoConfere } from '../server/arquivo.js';
 import { exigirPlano } from '../server/acesso/exigir.js';
-import { contarLimite, excedeuLimite, ipDoCliente, recusarOrigem } from '../server/rede.js';
+import { contarLimiteDb, excedeuLimiteDb, ipDoCliente, recusarOrigem } from '../server/rede.js';
 import { alertaUso } from '../server/logSeguro.js';
 
 const MONTHLY_LIMIT = Number(process.env.FATURA_MONTHLY_LIMIT || 5);
@@ -48,11 +48,11 @@ async function comprovante(request: Request, body: { mediaType?: string; data?: 
   const plano = await exigirPlano(request);
   if (plano) return plano;
   const ip = ipDoCliente(request);
-  if (excedeuLimite(`foto:${ip}`, 30, 60 * 60 * 1000)) {
+  if (await excedeuLimiteDb(`foto:${ip}`, 30, 60 * 60 * 1000)) {
     alertaUso('foto');
     return json({ error: 'Muitas fotos agora. Espere um pouco.' }, 429);
   }
-  contarLimite(`foto:${ip}`, 60 * 60 * 1000);
+  await contarLimiteDb(`foto:${ip}`, 60 * 60 * 1000);
   const chave = await quem(request);
   if (!chave) return json({ error: 'Entre na sua conta para ler a foto.' }, 401);
   const mediaType = body.mediaType as MediaType;
@@ -81,11 +81,11 @@ export async function POST(request: Request): Promise<Response> {
   const plano = await exigirPlano(request);
   if (plano) return plano;
   const ip = ipDoCliente(request);
-  if (excedeuLimite(`fatura:${ip}`, 15, 60 * 60 * 1000)) {
+  if (await excedeuLimiteDb(`fatura:${ip}`, 15, 60 * 60 * 1000)) {
     alertaUso('fatura');
     return json({ error: 'Muitas leituras agora. Espere um pouco.' }, 429);
   }
-  contarLimite(`fatura:${ip}`, 60 * 60 * 1000);
+  await contarLimiteDb(`fatura:${ip}`, 60 * 60 * 1000);
 
   const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
   const userId = token ? await userIdFromToken(token) : null;

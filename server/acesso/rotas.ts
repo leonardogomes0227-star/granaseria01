@@ -14,7 +14,7 @@ import { SITE_URL } from '../whatsapp/site.js';
 import { caktoAutorizado, eventoRepetido, idDoEvento, tabelaDeEventoAusente } from './webhook.js';
 import { accountsConfigured } from '../account/db.js';
 import { mesmoSegredo } from '../segredo.js';
-import { contarLimite, excedeuLimite, ipDoCliente } from '../rede.js';
+import { contarLimiteDb, excedeuLimiteDb, ipDoCliente } from '../rede.js';
 import { rest } from '../whatsapp/db.js';
 import { resumoErro } from '../logSeguro.js';
 import { valorFiltro } from '../postgrestFiltro.js';
@@ -38,8 +38,8 @@ export async function rotaFilaGet(request: Request): Promise<Response> {
     if (consulta) {
       // consultar códigos um a um para descobrir os que valem: no máximo 60 por hora por pessoa
       const ip = ipDoCliente(request);
-      if (excedeuLimite(`filaget:${ip}`, 60, 60 * 60 * 1000)) return jsonFila({ error: 'Muitas consultas. Espere um pouco.' }, 429);
-      contarLimite(`filaget:${ip}`, 60 * 60 * 1000);
+      if (await excedeuLimiteDb(`filaget:${ip}`, 60, 60 * 60 * 1000)) return jsonFila({ error: 'Muitas consultas. Espere um pouco.' }, 429);
+      await contarLimiteDb(`filaget:${ip}`, 60 * 60 * 1000);
     }
     const codigo = (q.get('codigo') ?? '').toUpperCase();
     if (codigo) {
@@ -80,8 +80,8 @@ export async function rotaFilaPost(request: Request): Promise<Response> {
     // a venda é direta: o cadastro público na fila fica fechado, a não ser que o dono ligue FILA_ABERTA=true
     if (process.env.FILA_ABERTA !== 'true') return jsonFila({ error: 'A fila está fechada. Os planos estão em https://www.granaseria.com.br/planos' }, 410);
     const ip = ipDoCliente(request);
-    if (excedeuLimite(`fila:${ip}`, 8, 60 * 60 * 1000)) return jsonFila({ error: 'Muitas tentativas. Espere um pouco.' }, 429);
-    contarLimite(`fila:${ip}`, 60 * 60 * 1000);
+    if (await excedeuLimiteDb(`fila:${ip}`, 8, 60 * 60 * 1000)) return jsonFila({ error: 'Muitas tentativas. Espere um pouco.' }, 429);
+    await contarLimiteDb(`fila:${ip}`, 60 * 60 * 1000);
     const nome = (body.nome ?? '').trim().replace(/\s+/g, ' ').slice(0, 60);
     const fone = normalizarFone(body.whatsapp ?? '');
     if (nome.length < 2) return jsonFila({ error: 'Diga seu nome.' }, 400);
@@ -105,8 +105,8 @@ export async function rotaCakto(request: Request): Promise<Response> {
   if (!process.env.CAKTO_WEBHOOK_SECRET) return Response.json({ error: 'Webhook não configurado.' }, { status: 503 });
   if (!accountsConfigured()) return Response.json({ error: 'Contas não configuradas.' }, { status: 503 });
   const ip = ipDoCliente(request);
-  if (excedeuLimite(`cakto:${ip}`, 120, 60 * 60 * 1000)) return Response.json({ error: 'Muitas chamadas.' }, { status: 429 });
-  contarLimite(`cakto:${ip}`, 60 * 60 * 1000);
+  if (await excedeuLimiteDb(`cakto:${ip}`, 120, 60 * 60 * 1000)) return Response.json({ error: 'Muitas chamadas.' }, { status: 429 });
+  await contarLimiteDb(`cakto:${ip}`, 60 * 60 * 1000);
 
   const raw = await request.text();
   if (raw.length > 200_000) return Response.json({ error: 'Grande demais.' }, { status: 413 });

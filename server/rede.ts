@@ -2,6 +2,8 @@
 // A Vercel coloca o IP real em x-real-ip. O primeiro valor de x-forwarded-for pode ter sido
 // escrito por quem chamou, então ele não serve de chave de limite.
 
+import { supabaseKeyHeaders } from './whatsapp/db.js';
+
 const baldes = new Map<string, { n: number; ate: number }>();
 
 export function ipDoCliente(request: Request): string {
@@ -83,4 +85,38 @@ export function origemConfiavel(request: Request): boolean {
 export function recusarOrigem(request: Request): Response | null {
   if (origemConfiavel(request)) return null;
   return Response.json({ error: 'Não consegui aceitar este pedido.' }, { status: 403, headers: { 'Cache-Control': 'no-store' } });
+}
+
+/* ---- Limite que vale entre servidores (guardado no Supabase, supabase/limites.sql) ----
+   O contador em memória acima é por instância da Vercel e não segura quem tenta muitas vezes.
+   Estas duas funções somam o contador do banco ao da memória. Se o banco não responder (ou a
+   tabela ainda não existir), cai para a memória: o app nunca fica fora do ar por causa do limite. */
+async function rpc(nome: string, corpo: Record<string, unknown>): Promise<number | null> {
+  const url = process.env.SUPABASE_URL?.replace(/\/$/, '');
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url || !chave) return null;
+  try {
+    const res = await fetch(`${url}/rest/v1/rpc/${nome}`, {
+      method: 'POST',
+      headers: { ...supabaseKeyHeaders(chave), 'Content-Type': 'application/json' },
+      body: JSON.stringify(corpo),
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!res.ok) return null;
+    const n = Number(await res.json());
+    return Number.isFinite(n) ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function excedeuLimiteDb(chave: string, limite: number, janelaMs: number): Promise<boolean> {
+  if (excedeuLimite(chave, limite, janelaMs)) return true;
+  const n = await rpc('limite_ver', { p_chave: chave });
+  return n !== null && n >= limite;
+}
+
+export async function contarLimiteDb(chave: string, janelaMs: number): Promise<void> {
+  contarLimite(chave, janelaMs);
+  await rpc('limite_contar', { p_chave: chave, p_janela_s: Math.ceil(janelaMs / 1000) });
 }
