@@ -12,7 +12,7 @@ import { accountsConfigured, listUsers, saveState } from '../server/account/db.j
 import { auditarDados, restaurarMaiorCopia, type ContaGuardada } from '../server/admin/dados.js';
 import { mesmoSegredo } from '../server/segredo.js';
 import { resumoErro } from '../server/logSeguro.js';
-import { contarLimite, excedeuLimite, ipDoCliente } from '../server/rede.js';
+import { contarLimiteDb, excedeuLimiteDb, ipDoCliente } from '../server/rede.js';
 import { rotaAcesso, rotaCakto, rotaFilaGet, rotaFilaPost } from '../server/acesso/rotas.js';
 
 const PAGE = 1000;
@@ -32,12 +32,12 @@ async function loadEvents(): Promise<EventRow[]> {
   return rows;
 }
 
-function acesso(request: Request): number {
+async function acesso(request: Request): Promise<number> {
   const ip = ipDoCliente(request);
-  if (excedeuLimite(`admin:${ip}`, 20, 60 * 60 * 1000)) return 429;
+  if (await excedeuLimiteDb(`admin:${ip}`, 20, 60 * 60 * 1000)) return 429;
   const sent = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ?? '';
   if (!mesmoSegredo(sent, process.env.ADMIN_SECRET)) {
-    contarLimite(`admin:${ip}`, 60 * 60 * 1000);
+    await contarLimiteDb(`admin:${ip}`, 60 * 60 * 1000);
     return 401;
   }
   return 200;
@@ -93,7 +93,7 @@ export async function GET(request: Request): Promise<Response> {
   const rotaPublica = new URL(request.url).searchParams.get('rota');
   if (rotaPublica === 'fila') return rotaFilaGet(request);
   if (rotaPublica === 'acesso') return rotaAcesso(request);
-  const status = acesso(request);
+  const status = await acesso(request);
   if (status !== 200) {
     return new Response(status === 429 ? 'Muitas tentativas' : 'Unauthorized', { status, headers: { 'Cache-Control': 'no-store' } });
   }
@@ -125,7 +125,7 @@ export async function POST(request: Request): Promise<Response> {
   const rotaPublica = new URL(request.url).searchParams.get('rota');
   if (rotaPublica === 'fila') return rotaFilaPost(request);
   if (rotaPublica === 'cakto') return rotaCakto(request);
-  const status = acesso(request);
+  const status = await acesso(request);
   if (status !== 200) return new Response(status === 429 ? 'Muitas tentativas' : 'Unauthorized', { status });
   // ?acao=restaurar: devolve a maior cópia para quem perdeu dados (todas, ou só os ids do corpo). O estado de agora vira cópia.
   if (new URL(request.url).searchParams.get('acao') === 'restaurar') {

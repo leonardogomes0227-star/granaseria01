@@ -16,7 +16,7 @@ import { todaySP } from '../src/coachChat/months.js';
 import { migrar } from '../src/gs/migracao.js';
 import { TOOLS, executarTool, type Coleta } from '../server/coachTools.js';
 import { exigirPlano } from '../server/acesso/exigir.js';
-import { contarLimite, excedeuLimite, ipDoCliente, recusarOrigem } from '../server/rede.js';
+import { contarLimiteDb, excedeuLimiteDb, ipDoCliente, recusarOrigem } from '../server/rede.js';
 import { alertaUso } from '../server/logSeguro.js';
 import { respostaVazouSegredo, RESPOSTA_SEGURA, textoParaModelo } from '../server/promptGuard.js';
 
@@ -68,11 +68,11 @@ export async function POST(request: Request): Promise<Response> {
   const plano = await exigirPlano(request);
   if (plano) return plano;
   const ip = ipDoCliente(request);
-  if (excedeuLimite(`coach:${ip}`, 40, 60 * 60 * 1000)) {
+  if (await excedeuLimiteDb(`coach:${ip}`, 40, 60 * 60 * 1000)) {
     alertaUso('coach');
     return json({ error: 'Muitas mensagens agora. Espere um pouco e tente de novo.' }, 429);
   }
-  contarLimite(`coach:${ip}`, 60 * 60 * 1000);
+  await contarLimiteDb(`coach:${ip}`, 60 * 60 * 1000);
   const quem = await pessoa(request);
   if (!quem) return json({ error: 'Entre na sua conta (ou pelo link do WhatsApp) para conversar com o coach.' }, 401);
 

@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { contarLimite, excedeuLimite, ipDoCliente, zerarLimites } from './rede';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { contarLimite, contarLimiteDb, excedeuLimite, excedeuLimiteDb, ipDoCliente, zerarLimites } from './rede';
 import { mesmoSegredo } from './segredo';
 
 describe('limite e segredo', () => {
@@ -20,5 +20,33 @@ describe('limite e segredo', () => {
     expect(mesmoSegredo('certo', 'certo')).toBe(true);
     expect(mesmoSegredo('certo', 'certo-demais')).toBe(false);
     expect(mesmoSegredo('certo', undefined)).toBe(false);
+  });
+});
+
+describe('limite guardado no banco', () => {
+  const env = { SUPABASE_URL: 'https://x.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'k' };
+  afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); zerarLimites(); });
+
+  it('barra quando o banco diz que já passou, mesmo com a memória zerada (outro servidor)', async () => {
+    Object.entries(env).forEach(([k, v]) => vi.stubEnv(k, v));
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('20')));
+    expect(await excedeuLimiteDb('admin:1.1.1.1', 20, 3600_000)).toBe(true);
+    expect(await excedeuLimiteDb('admin:1.1.1.1', 21, 3600_000)).toBe(false);
+  });
+
+  it('se o banco falhar, segue pela memória e não derruba o app', async () => {
+    Object.entries(env).forEach(([k, v]) => vi.stubEnv(k, v));
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('rede'); }));
+    expect(await excedeuLimiteDb('a', 2, 3600_000)).toBe(false);
+    await contarLimiteDb('a', 3600_000);
+    await contarLimiteDb('a', 3600_000);
+    expect(await excedeuLimiteDb('a', 2, 3600_000)).toBe(true);
+  });
+
+  it('sem Supabase configurado, não chama a rede', async () => {
+    const f = vi.fn();
+    vi.stubGlobal('fetch', f);
+    expect(await excedeuLimiteDb('b', 5, 1000)).toBe(false);
+    expect(f).not.toHaveBeenCalled();
   });
 });

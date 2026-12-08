@@ -9,7 +9,7 @@ import { listExpensesSince, listIncomesSince } from '../server/whatsapp/db.js';
 import { startOfMonthBRT } from '../server/whatsapp/bot.js';
 import { accountsConfigured, definirCodigoDeVinculo, findUserByPhone, saveState, userIdFromToken, type StateSnapshot } from '../server/account/db.js';
 import { novoCodigoVinculo } from '../server/linkEntrada.js';
-import { contarLimite, excedeuLimite, ipDoCliente } from '../server/rede.js';
+import { contarLimiteDb, excedeuLimiteDb, ipDoCliente } from '../server/rede.js';
 import { PLAN_KEYS, RESET_ID, RESET_KEY, resetIfOld } from '../src/reset.js';
 import { limparMesesFuturos } from '../src/lib/mesesFuturos.js';
 import { foiMantido, listarCopias, protegerEstado } from '../server/protegerEstado.js';
@@ -47,10 +47,10 @@ async function criarVinculo(request: Request): Promise<Response> {
   if (!accountsConfigured()) return json({ error: 'Conta indisponível.' }, 503);
   const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim() ?? '';
   const ip = ipDoCliente(request);
-  if (excedeuLimite(`vinculo-ip:${ip}`, 30, 60 * 60 * 1000)) return json({ error: 'Muitas tentativas. Espere um pouco.' }, 429);
+  if (await excedeuLimiteDb(`vinculo-ip:${ip}`, 30, 60 * 60 * 1000)) return json({ error: 'Muitas tentativas. Espere um pouco.' }, 429);
   const userId = token ? await userIdFromToken(token).catch(() => null) : null;
   if (!userId) {
-    contarLimite(`vinculo-ip:${ip}`, 60 * 60 * 1000);
+    await contarLimiteDb(`vinculo-ip:${ip}`, 60 * 60 * 1000);
     return json({ error: 'Entre na sua conta para vincular o WhatsApp.' }, 401);
   }
   try {
