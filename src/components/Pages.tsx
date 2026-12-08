@@ -30,7 +30,7 @@ export function PrivacyPage() {
       <h3>Quem é o responsável</h3>
       <p>
         O Grana Séria é operado por 69.557.683 Leonardo Gomes Baloque, CNPJ 69.557.683/0001-89, responsável pelo
-        tratamento dos seus dados (controlador, na LGPD). O canal para qualquer pedido sobre dados está no fim desta página.
+        tratamento dos seus dados (controlador, na LGPD). Para qualquer pedido sobre dados, escreva para granaseria@gmail.com.
       </p>
       <h3>Quais dados guardamos</h3>
       <ul>
@@ -127,8 +127,8 @@ export function PrivacyPage() {
       <p>Se mudarmos algo importante, atualizamos a data no topo e avisamos no app.</p>
       <h3>Contato</h3>
       <p>
-        Para exercer seus direitos ou tirar dúvidas, fale com o Grana Séria pelo WhatsApp oficial do serviço (o mesmo do
-        bot) ou use o canal de suporte indicado ao assinar. Para apagar rapidamente, mande "apagar meus dados".
+        Para exercer seus direitos ou tirar dúvidas, escreva para <b>granaseria@gmail.com</b> ou fale pelo WhatsApp
+        oficial do serviço (o mesmo do bot). Para apagar rapidamente, mande "apagar meus dados" no WhatsApp.
       </p>
     </PageShell>
   );
