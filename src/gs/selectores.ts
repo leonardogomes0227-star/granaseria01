@@ -159,7 +159,7 @@ export function detalheDisponivel(e: Estado, mes: string, hojeISO: string = hoje
   sai('reserva', 'Reserva combinada (pague-se primeiro)', guardar, 'estimado');
   sai('atraso', 'Contas atrasadas (plano)', atrasoNoMes(e, mes), 'estimado');
   sai('gastos', 'Gastos do dia a dia já anotados', totalVariaveis(e, mes), 'confirmado');
-  if (!recebida) avisos.push('Estou usando a renda que você informou. Registre o salário quando cair e, se quiser, informe seu saldo atual para um número mais firme.');
+  if (!recebida) avisos.push(e.config.rendaVariavel ? 'Estou usando o que você ganha num mês fraco. Anote cada ganho (corrida, entrega, bico) assim que entrar e eu somo; informe seu saldo atual para um número mais firme.' : 'Estou usando a renda que você informou. Registre o salário quando cair e, se quiser, informe seu saldo atual para um número mais firme.');
   if (!e.lancamentos.some((l) => mesDe(l.data) === mes)) avisos.push('Você ainda não anotou gastos do dia a dia neste mês, então o valor pode estar otimista.');
   const livre = arred(soma(linhas.map((l) => (l.sinal === '+' ? l.valor : -l.valor))));
   return { modo: 'renda', livre, porDia: arred(Math.max(0, livre) / dias), diasRestantes: dias, linhas, avisos, temEstimativa: !recebida || linhas.some((l) => l.confianca === 'estimado'), previstoNaoRecebido };
