@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Award, Banknote, BookOpen, CalendarClock, CalendarDays, ChartColumn, ChartLine, ChartPie, Check, CheckCheck, ChevronRight, Compass, CreditCard, Crown, Delete, FileText, Flag, Gift, Info, Landmark, LifeBuoy, Map, MessageCircle, PiggyBank, Plus, Quote, Receipt, ArrowRightLeft, Scale, Scissors, Search, Shield, Smartphone, Sparkles, Sprout, Sun, Target, Timer, UserRound, Bell, Swords, Wallet, type LucideIcon } from 'lucide-react';
+import { ShoppingBag, ArrowLeft, Award, Banknote, BookOpen, CalendarClock, CalendarDays, ChartColumn, ChartLine, ChartPie, Check, CheckCheck, ChevronRight, Compass, CreditCard, Crown, Delete, FileText, Flag, Gift, Info, Landmark, LifeBuoy, Map, MessageCircle, PiggyBank, Plus, Quote, Receipt, ArrowRightLeft, Scale, Scissors, Search, Shield, Smartphone, Sparkles, Sprout, Sun, Target, Timer, UserRound, Bell, Swords, Wallet, type LucideIcon } from 'lucide-react';
 import { Moeda } from '../components/ui/Moeda';
 import { Folha } from './ui';
 import type { TomStatus } from './registroFerramentas';
@@ -89,7 +89,7 @@ export const ICONES: Record<string, LucideIcon> = {
   alvo: Target, arquivo: FileText, aspas: Quote, balanca: Scale, banco: Landmark, bandeira: Flag, boia: LifeBuoy, brilho: Sparkles, broto: Sprout, bussola: Compass,
   calendario: CalendarDays, cartao: CreditCard, carteira: Wallet, celular: Smartphone, check: CheckCheck, cofre: PiggyBank, conversa: MessageCircle, coroa: Crown,
   cronometro: Timer, duelo: Swords, escudo: Shield, grafico: ChartColumn, info: Info, linha: ChartLine, livro: BookOpen, lupa: Search, mais: Plus, mapa: Map,
-  medalha: Award, pessoa: UserRound, pizza: ChartPie, presente: Gift, recibo: Receipt, relogio: CalendarClock, sino: Bell, sol: Sun, tesoura: Scissors, troca: ArrowRightLeft, dinheiro: Banknote,
+  medalha: Award, pessoa: UserRound, pizza: ChartPie, presente: Gift, recibo: Receipt, sacola: ShoppingBag, relogio: CalendarClock, sino: Bell, sol: Sun, tesoura: Scissors, troca: ArrowRightLeft, dinheiro: Banknote,
 };
 
 /** Uma ferramenta: cartão clicável com ícone, nome, a pergunta que ela resolve e o seu número de agora. */

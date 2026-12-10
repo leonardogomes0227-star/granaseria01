@@ -24,6 +24,7 @@ const ANOTAR = [
   '• ou mande um *áudio* falando',
   '',
   '📅 *Conta fixa nova?* Mande *nova conta aluguel 800 dia 5*.',
+  '🛒 *Compra online?* Escreva a loja (*shopee 80 no pix*) e depois pergunte *compras online* pra ver quanto você gasta.',
   '',
   'Errou? Mande *era 30* para corrigir ou *apagar* para desfazer.',
   '',

@@ -25,6 +25,9 @@ export interface PedidoAdicionar {
   editarGasto?: Lancamento;
   editarReceita?: Receita;
   editarTransferencia?: Transferencia;
+  /** já abre com a descrição e a categoria preenchidas (ex.: a loja de uma compra online) */
+  descricao?: string;
+  categoria?: string;
 }
 export const abrirAdicionar = (p: PedidoAdicionar = {}) => window.dispatchEvent(new CustomEvent<PedidoAdicionar>(EVENTO_ADICIONAR, { detail: p }));
 
@@ -81,8 +84,8 @@ export function AdicionarMov() {
       setPasso(1);
       setTipo(t ? 'transferencia' : r ? 'receita' : g ? 'despesa' : (p.tipo ?? 'despesa'));
       setValor(g?.valor ?? r?.valor ?? t?.valor ?? 0);
-      setDesc(g?.descricao ?? r?.descricao ?? t?.descricao ?? '');
-      setCat(g?.categoria ?? '');
+      setDesc(g?.descricao ?? r?.descricao ?? t?.descricao ?? p.descricao ?? '');
+      setCat(g?.categoria ?? p.categoria ?? '');
       setForma(g?.forma ?? '');
       setRTipo(r?.tipo ?? p.receitaTipo ?? 'extra');
       setConta(g?.contaId ?? r?.contaId ?? t?.de ?? (contasRef.current.some((c) => c.id === ultima) ? ultima : ''));
