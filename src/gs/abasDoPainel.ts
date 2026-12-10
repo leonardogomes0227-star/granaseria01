@@ -52,14 +52,8 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
       { id: 'orcamento', rotulo: 'Orçamento', rota: '/plano/orcamento' },
       { id: 'cortar', rotulo: 'Onde cortar', rota: '/plano/cortar' },
       { id: 'escondidos', rotulo: 'Gastos escondidos', rota: '/plano/assinaturas' },
-      { id: 'antes', rotulo: 'Antes de comprar', rota: '/plano/comprar', sub: [
-        { id: 'comprar', rotulo: 'Posso comprar?', rota: '/plano/comprar' },
-        { id: 'parcelado', rotulo: 'À vista ou parcelado', rota: '/plano/parcelado' },
-      ] },
-      { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios', tambem: ['/evolucao'], sub: [
-        { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios' },
-        { id: 'checkin', rotulo: 'Check-in do mês', rota: '/ferramentas/check-in-mensal' },
-      ] },
+      { id: 'antes', rotulo: 'Antes de comprar', rota: '/plano/comprar', tambem: ['/plano/parcelado'] },
+      { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios', tambem: ['/evolucao', '/ferramentas/check-in-mensal'] },
     ],
   },
   {

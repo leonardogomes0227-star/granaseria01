@@ -212,16 +212,16 @@ html.gs-app body .rv-dia { margin: 8px 0 0; padding: 10px 12px; border-radius: 1
 }
 
 /* Cores com significado: verde = bom/sobrou/pago · vermelho = atrasado/falta · amarelo = atenção · o resto fica neutro */
-html.gs-app body .pu-kpi.ok { background: linear-gradient(160deg, #F4FBF6, #E4F4EA) !important; border-color: rgba(31, 138, 91, .28) !important; }
-html.gs-app body .pu-kpi.ok b { color: #17724B !important; }
-html.gs-app body .pu-kpi.perigo { background: linear-gradient(160deg, #FFF4F1, #FADFD9) !important; border-color: rgba(194, 73, 58, .32) !important; }
-html.gs-app body .pu-kpi.perigo b { color: #B23A2E !important; }
-html.gs-app body .pu-kpi.aviso { background: linear-gradient(160deg, #FFF9EA, #FBEBC6) !important; border-color: rgba(201, 138, 42, .4) !important; }
-html.gs-app body .pu-kpi.aviso b { color: #A5640B !important; }
-html.gs-app body .pu-kpi:not(.ok):not(.perigo):not(.aviso) { background: #fff !important; }
-html.gs-app body .rv-hoje:not(.aperto) { background: linear-gradient(160deg, #F4FBF6, #DCF0E4) !important; border-color: rgba(31, 138, 91, .3) !important; }
-html.gs-app body .rv-hoje:not(.aperto) .rv-hoje-v { color: #17724B; }
-html.gs-app body .rv-hoje:not(.aperto) .rv-hoje-rot { color: #2c5e47; }
+html.gs-app:not([data-tema="escuro"]) body .pu-kpi.ok { background: linear-gradient(160deg, #F4FBF6, #E4F4EA) !important; border-color: rgba(31, 138, 91, .28) !important; }
+html.gs-app:not([data-tema="escuro"]) body .pu-kpi.ok b { color: #17724B !important; }
+html.gs-app:not([data-tema="escuro"]) body .pu-kpi.perigo { background: linear-gradient(160deg, #FFF4F1, #FADFD9) !important; border-color: rgba(194, 73, 58, .32) !important; }
+html.gs-app:not([data-tema="escuro"]) body .pu-kpi.perigo b { color: #B23A2E !important; }
+html.gs-app:not([data-tema="escuro"]) body .pu-kpi.aviso { background: linear-gradient(160deg, #FFF9EA, #FBEBC6) !important; border-color: rgba(201, 138, 42, .4) !important; }
+html.gs-app:not([data-tema="escuro"]) body .pu-kpi.aviso b { color: #A5640B !important; }
+html.gs-app:not([data-tema="escuro"]) body .pu-kpi:not(.ok):not(.perigo):not(.aviso) { background: #fff !important; }
+html.gs-app:not([data-tema="escuro"]) body .rv-hoje:not(.aperto) { background: linear-gradient(160deg, #F4FBF6, #DCF0E4) !important; border-color: rgba(31, 138, 91, .3) !important; }
+html.gs-app:not([data-tema="escuro"]) body .rv-hoje:not(.aperto) .rv-hoje-v { color: #17724B; }
+html.gs-app:not([data-tema="escuro"]) body .rv-hoje:not(.aperto) .rv-hoje-rot { color: #2c5e47; }
 
 /* Abas internas: nunca quebram a palavra no meio; se faltar espaço, a fileira rola de lado */
 html.gs-app body .rv-abas { overflow-x: auto; scrollbar-width: none; }

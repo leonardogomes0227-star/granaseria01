@@ -126,6 +126,7 @@ export function ParceladoTela() {
         />
       )}
 
+      <Link to="/plano/comprar" className="gs-btn sec cheio" style={{ margin: '4px 0 12px' }}>Posso comprar isso?</Link>
       <MaisAjuda titulo="Por que a parcela engana">
         <p className="gs-sub" style={{ margin: 0 }}>A parcela pequena cabe no mês, por isso o parcelado vende. O preço de verdade é o total. "Sem juros" muitas vezes tem o juro escondido no desconto à vista que você deixa de ganhar: por isso eu comparo com o preço com desconto. Se a loja dá o mesmo preço nos dois, parcele e deixe o dinheiro rendendo até cada parcela.</p>
       </MaisAjuda>

@@ -17,8 +17,6 @@ import { MontarPlano } from './MontarPlano';
 import { indicacoes, resumoDoPlano } from './planoPessoal';
 import { buscar, ferramenta } from './registroFerramentas';
 import { toast } from '../components/ui/Toast';
-import { Lightbulb, MessageCircleHeart, MessagesSquare, Wrench } from 'lucide-react';
-import { FaixaKpis } from './PainelUI';
 
 /* ---------- Coach: resolve um problema por vez, com os números da pessoa, e termina num passo no caminho ---------- */
 // Os 9 assuntos prontos funcionam por regras (coachFluxos.ts), sem IA. A conversa livre usa a IA quando está ativada
@@ -189,15 +187,6 @@ export function Coach() {
         <div><h1 className="gs-titulo">Coach</h1><p className="gs-sub" style={{ margin: 0 }}>Um problema por vez, com os seus números.</p></div>
       </div>
 
-      {e.caminho.plano && !params.get('plano') && (
-        <FaixaKpis itens={[
-          { rotulo: 'Para olhar agora', valor: recs.filter((r) => r.id !== 'tudo-certo').length, formato: 'int', icone: Lightbulb, tom: recs.some((r) => r.id !== 'tudo-certo') ? 'aviso' : 'ok', nota: 'o Coach separou pra você' },
-          { rotulo: 'Combinados', valor: lembretes.length, formato: 'int', icone: MessageCircleHeart, tom: lembretes.length ? 'aviso' : '', nota: lembretes.length ? 'esperando seu retorno' : 'nada pendente' },
-          { rotulo: 'Conversas', valor: conversas.length, formato: 'int', icone: MessagesSquare, nota: 'guardadas neste aparelho' },
-          { rotulo: 'Ferramentas indicadas', valor: indicacoes(e, hoje).length, formato: 'int', icone: Wrench, nota: 'pra liberar' },
-        ]} />
-      )}
-
       {lembretes.map((p) => (
         <section key={p.id} className="cm-volta">
           <Eyebrow>Combinamos de conversar</Eyebrow>
@@ -207,17 +196,11 @@ export function Coach() {
         </section>
       ))}
 
-      {(!e.caminho.plano || params.get('plano')) ? (
+      {(!e.caminho.plano || params.get('plano')) && (
         <MontarPlano onPronto={() => { setParams({}, { replace: true }); navigate('/'); }} />
-      ) : (
-        <section className="cm-card suave" aria-label="Seu plano">
-          <Eyebrow>Seu plano</Eyebrow>
-          <p style={{ margin: '6px 0 4px', font: '600 21px/1.25 var(--cm-serif)' }}>{resumoDoPlano(e.caminho.plano)}</p>
-          <button type="button" className="cm-link" onClick={() => setParams({ plano: '1' })}>Refazer meu plano</button>
-        </section>
       )}
 
-      {indicacoes(e, hoje).slice(0, 2).map((i) => { const f = ferramenta(i.ferramentaId); return f ? (
+      {indicacoes(e, hoje).slice(0, 1).map((i) => { const f = ferramenta(i.ferramentaId); return f ? (
         <div key={i.ferramentaId} className="cm-acao-card" style={{ marginBottom: 12 }}>
           <Eyebrow>O Coach indica</Eyebrow>
           <b style={{ marginTop: 4 }}>{f.titulo}</b>
@@ -270,6 +253,14 @@ export function Coach() {
         <button type="submit" className="gs-btn" disabled={busy || !q.trim()} aria-label="Enviar"><Send size={18} aria-hidden="true" /></button>
       </form>
       {ativo === false && <p className="gs-nota">Escreva com as suas palavras: eu entendo o assunto e respondo com os seus números. A conversa com inteligência artificial ainda não está ligada.</p>}
+
+      {e.caminho.plano && !params.get('plano') && (
+        <section className="cm-card suave" aria-label="Seu plano" style={{ marginTop: 20 }}>
+          <Eyebrow>Seu plano</Eyebrow>
+          <p style={{ margin: '6px 0 4px', font: '600 21px/1.25 var(--cm-serif)' }}>{resumoDoPlano(e.caminho.plano)}</p>
+          <button type="button" className="cm-link" onClick={() => setParams({ plano: '1' })}>Refazer meu plano</button>
+        </section>
+      )}
 
       {planos.length > 0 && (
         <>

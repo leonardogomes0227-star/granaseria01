@@ -39,9 +39,9 @@ export function Evolucao() {
     );
 
   return (
-    <JanelaArea titulo="Relatórios" sub="Como seu dinheiro está mudando, mês a mês" abas={[{ id: 'resumo', rotulo: 'Resumo' }, { id: 'periodo', rotulo: 'Mês a mês' }, { id: 'categorias', rotulo: 'Categorias' }, { id: 'patrimonio', rotulo: 'Dívidas e guardado' }]}>
+    <JanelaArea titulo="Relatórios" sub="Como seu dinheiro está mudando, mês a mês" abas={[{ id: 'resumo', rotulo: 'Resumo' }]}>
       {(aba) => (<>
-      {aba === 'resumo' && (<>
+      {aba && (<>
       {(() => {
         const atual = serie.find((x) => x.mes === mes);
         if (!atual) return null;
@@ -77,7 +77,7 @@ export function Evolucao() {
       )}
 
       </>)}
-      {aba === 'periodo' && (<>
+      {aba && (<><details className="ms-mais"><summary>Ver mês a mês</summary>
       <h2 className="gs-h2">Receitas e despesas</h2>
       <GraficoPeriodo hoje={hoje} />
       {comp && (
@@ -91,8 +91,8 @@ export function Evolucao() {
         </>
       )}
 
-      </>)}
-      {aba === 'categorias' && (<>
+      </details></>)}
+      {aba && (<><details className="ms-mais"><summary>Ver por categoria</summary>
       <h2 className="gs-h2">Gastos por categoria</h2>
       {cats.length > 0 ? (
         <div className="gs-card">
@@ -123,8 +123,8 @@ export function Evolucao() {
         <p className="gs-nota">Sem limites definidos. <Link to="/plano/orcamento">Definir limites</Link></p>
       )}
 
-      </>)}
-      {aba === 'patrimonio' && (<>
+      </details></>)}
+      {aba && (<><details className="ms-mais"><summary>Ver dívidas e guardado</summary>
       {dividas && (
         <>
           <h2 className="gs-h2">Dívidas</h2>
@@ -145,7 +145,8 @@ export function Evolucao() {
           <div className="gs-card"><Linha serie={patri.map((p) => p.valor)} fim={brl0(patri[patri.length - 1].valor)} rotulo="Valor guardado ao fim de cada mês" /></div>
         </>
       )}
-      </>)}
+      </details></>)}
+      <Link to="/ferramentas/check-in-mensal" className="gs-btn sec cheio" style={{ margin: '4px 0 12px' }}>Fazer o check-in do mês</Link>
       </>)}
     </JanelaArea>
   );

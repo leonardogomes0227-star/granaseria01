@@ -33,8 +33,8 @@ export function Assinaturas() {
     <>
       <Titulo titulo="Gastos escondidos" sub="O que você paga todo mês sem ver." />
       <RespostaFerramenta id="assinaturas" />
-      <Heroi pct={r.pctRevisado} anel={`${Math.round(r.pctRevisado)}%`} anelSub="revisado" rotulo="Você paga por mês" grande={brl0(r.total)} sub={`${brl0(r.anual)} por ano${r.cortado > 0 ? ` · já cortou ${brl0(r.cortado)}/mês` : ''}`} cor="var(--success)" />
-      <Agora tom={acao.tom} texto={acao.texto}>
+      {ativas.length > 0 && <Heroi pct={r.pctRevisado} anel={`${Math.round(r.pctRevisado)}%`} anelSub="revisado" rotulo="Você paga por mês" grande={brl0(r.total)} sub={`${brl0(r.anual)} por ano${r.cortado > 0 ? ` · já cortou ${brl0(r.cortado)}/mês` : ''}`} cor="var(--success)" />}
+      {acao.tipo !== 'vazio' && <Agora tom={acao.tom} texto={acao.texto}>
         {acao.alvo && acao.tipo === 'revisar' && (
           <div className="gs-chips" role="group" aria-label={`Você usou ${acao.alvo.nome}?`} style={{ marginTop: 12 }}>
             {USOS.map(([id, nome]) => <button key={id} type="button" className="gs-chip" onClick={() => marcarUsoAssinatura(acao.alvo!.id, id)}>{nome}</button>)}
@@ -46,17 +46,13 @@ export function Assinaturas() {
             <button type="button" className="gs-btn sec" onClick={() => marcarUsoAssinatura(acao.alvo!.id, 'pouco')}>Vou manter</button>
           </div>
         )}
-        {acao.tipo === 'vazio' && <button type="button" className="gs-btn" style={{ marginTop: 12 }} onClick={() => setNova(true)}>+ Adicionar assinatura</button>}
-      </Agora>
+      </Agora>}
       {acao.alvo && acao.tipo === 'cortar' && <ImpactoNoCaminho mudanca={{ tipo: 'corte', porMes: acao.alvo.valor }} passo={{ titulo: `Cancelar ${acao.alvo.nome}`, detalhe: `${brl0(acao.alvo.valor)} a menos por mês (${brl0(acao.alvo.valor * 12)} por ano).`, rota: '/plano/assinaturas', origem: 'assinaturas' }} />}
       {ativas.length > 0 && <FaixaKpis itens={[
         { rotulo: 'Por mês', valor: r.total, icone: Repeat, tom: r.total > 0 ? 'aviso' : '', nota: `${ativas.length} ${ativas.length === 1 ? 'assinatura' : 'assinaturas'}` },
-        { rotulo: 'Por ano', valor: r.anual, icone: CalendarClock, nota: 'se nada mudar' },
+        { rotulo: 'Por ano', valor: r.anual, icone: CalendarClock, tom: r.anual > 0 ? 'aviso' : '', nota: 'se nada mudar' },
         { rotulo: 'Já cortado', valor: r.cortado, icone: Scissors, tom: r.cortado > 0 ? 'ok' : '', nota: 'a menos por mês' },
-        { rotulo: 'Revisado', valor: Math.round(r.pctRevisado), formato: 'pct', icone: Percent, tom: r.pctRevisado >= 100 ? 'ok' : '', nota: 'você disse se usa' },
       ]} />}
-      {ativas.length > 0 && <GraficoBarras titulo="Quanto cada uma custa" sub="por mês" dados={ativas.map((a) => ({ rotulo: a.nome, valor: a.valor, tom: a.uso === 'nao' ? 'perigo' : a.uso === 'pouco' ? 'aviso' : '', legenda: `${a.nome}${a.uso === 'nao' ? ' · não usa' : a.uso === 'pouco' ? ' · usa pouco' : ''}` }) as const)} />}
-      <Conquistas lista={conquistasAssinaturas(e.assinaturas, mes)} />
 
       {ativas.length > 0 && (
         <section className="gs-card">
@@ -92,6 +88,8 @@ export function Assinaturas() {
       </details>
 
       <MaisAjuda>
+      {ativas.length > 0 && <GraficoBarras titulo="Quanto cada uma custa" sub="por mês" dados={ativas.map((a) => ({ rotulo: a.nome, valor: a.valor, tom: a.uso === 'nao' ? 'perigo' : a.uso === 'pouco' ? 'aviso' : '', legenda: `${a.nome}${a.uso === 'nao' ? ' · não usa' : a.uso === 'pouco' ? ' · usa pouco' : ''}` }) as const)} />}
+        <Conquistas lista={conquistasAssinaturas(e.assinaturas, mes)} />
         {r.total > 0 && (
           <>
             <span className="gs-rotulo">Quanto isso vira</span>
