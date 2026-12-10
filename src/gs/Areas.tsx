@@ -359,7 +359,7 @@ export function AreaGuardar() {
       <FaixaKpis mascara={m} itens={[
         { rotulo: 'Guardado', valor: guardado, icone: PiggyBank, tom: guardado > 0 ? 'ok' : '', nota: 'tudo que você separou', serie: patri, bom: 'sobe' },
         { rotulo: 'Meta da reserva', valor: meta, icone: Target, nota: meta > 0 ? `${Math.round(Math.min(100, (guardado / meta) * 100))}% completa` : 'defina pelo Coach' },
-        { rotulo: 'Guardado no mês', valor: guardadoNoMes(e, mes), icone: Landmark, nota: 'aportes deste mês' },
+        { rotulo: 'Guardado no mês', valor: guardadoNoMes(e, mes), icone: Landmark, nota: 'o que você guardou este mês' },
         { rotulo: 'Metas ativas', valor: e.metas.length, formato: 'int', icone: CalendarCheck, nota: e.metas.length ? 'em andamento' : 'crie a primeira' },
       ]} />
       </>)}

@@ -636,7 +636,7 @@ const GENERIC_ORDER = [
   '*A ordem que mais rende pra qualquer dinheiro extra:*',
   '',
   '1. *Dívidas com juros altos* — cartão, cheque especial e empréstimo pessoal cobram de 5% a 15% ao mês. Pagar essas primeiro rende mais do que qualquer investimento.',
-  '2. *Reserva de emergência* — guardar o equivalente a 6 meses dos seus gastos, num lugar seguro de onde você saca quando quiser (como o Tesouro Selic ou um CDB com liquidez diária).',
+  '2. *Reserva de emergência* — guardar o equivalente a 6 meses dos seus gastos, num lugar seguro de onde você saca quando quiser (como o Tesouro Selic ou um CDB que dá para sacar a qualquer dia).',
   '3. *Dívidas com juros menores* — financiamento e consignado. Pagar parcelas antes do prazo reduz os juros, e você tem direito a esse desconto.',
   '4. *Investir* — só depois dos passos acima, e aí vale estudar com calma, por exemplo o Tesouro IPCA+.',
   '',

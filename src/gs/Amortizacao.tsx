@@ -23,7 +23,7 @@ export function Amortizacao() {
   const virada = tab ? mesDaVirada(tab) : null;
   return (
     <section className="gs-card" style={{ marginTop: 12 }}>
-      <span className="gs-rotulo">Amortização</span>
+      <span className="gs-rotulo">Pagar a mais para acabar antes</span>
       <p style={{ margin: '6px 0 10px' }}>Da sua parcela, quanto é <b>juro</b> e quanto realmente <b>abate a dívida</b>.</p>
       {lista.length > 1 && (
         <div className="gs-chips" role="group" aria-label="Dívida" style={{ marginBottom: 8 }}>
@@ -54,7 +54,7 @@ export function Amortizacao() {
           </div>
 
           <div style={{ marginTop: 14 }}>
-            <CampoDinheiro rotulo="Se eu amortizar a mais, de uma vez" valor={extra} onChange={setExtra} placeholder="Ex.: R$ 5.000" />
+            <CampoDinheiro rotulo="Se eu pagar um valor extra de uma vez" valor={extra} onChange={setExtra} placeholder="Ex.: R$ 5.000" />
             {ex && (
               <div className="gs-dois">
                 <div className="gs-mini m">

@@ -57,7 +57,7 @@ export function calcMenu(): Outgoing[] {
       rows: [
         { id: 'calc:compra', title: '🛍️ Vale a pena comprar?', description: 'Quanto a compra custa em dias de trabalho' },
         { id: 'calc:meta', title: '🎯 Calculadora de meta', description: 'Quanto guardar por mês pra chegar lá' },
-        { id: 'calc:longo', title: '📈 Longo prazo', description: 'Quanto seu aporte vira com os anos' },
+        { id: 'calc:longo', title: '📈 Longo prazo', description: 'Quanto o que você guarda por mês vira com os anos' },
         { id: 'calc:emprestimo', title: '💳 Comparar empréstimos', description: 'Qual proposta sai mais barata' },
         { id: 'calc:dividas', title: '❄️ Qual dívida pagar 1º', description: 'Avalanche × bola de neve' },
       ],

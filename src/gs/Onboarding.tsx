@@ -93,7 +93,7 @@ export function Onboarding() {
         </>
       )}
       {passo === 1 && <PassoDespesas onFeito={proximo} />}
-      {passo === 2 && <PassoSimNao titulo="Você tem dívidas?" texto="Parcelas, empréstimos, cartão no rotativo. Sem julgamento: saber é o primeiro passo para resolver." valor={temDivida} onEscolher={(v) => { setTemDivida(v); proximo(); }} sim="Sim, tenho" nao="Não tenho" />}
+      {passo === 2 && <PassoSimNao titulo="Você tem dívidas?" texto="Parcelas, empréstimos, cartão que você não conseguiu pagar inteiro. Sem julgamento: saber é o primeiro passo para resolver." valor={temDivida} onEscolher={(v) => { setTemDivida(v); proximo(); }} sim="Sim, tenho" nao="Não tenho" />}
       {passo === 3 && <PassoSimNao titulo="Você usa cartão de crédito?" texto="Eu acompanho limite, fatura e parcelas para a fatura não te pegar de surpresa." valor={temCartao} onEscolher={(v) => { setTemCartao(v); proximo(); }} sim="Sim, uso" nao="Não uso" />}
       {passo === 4 && (
         <>
