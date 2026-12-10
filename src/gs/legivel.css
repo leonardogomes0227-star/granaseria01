@@ -135,3 +135,20 @@ html.gs-app body :is(.ms-estado, .ms-continua, .pn-fst, .rv-abas button) { overf
 /* O que sobrou: legenda e destaque sem classe também ficam com no mínimo 13,5px */
 html.gs-app body main :is(small, em, b) { font-size: max(13.5px, 1em) !important; }
 html.gs-app body .gs-abas a span { font-size: 12.5px !important; }
+
+/* Celular: alvos de toque de pelo menos 44px (dedo grande, sol na tela, uma mão só) */
+@media (max-width: 700px) {
+  html.gs-app :is(.rv-ouro, .rv-abas button, .pv-b2, .rv-olho, .pn-perguntas button, .as-sugestoes button, .gs-btn.pequeno) {
+    min-height: 44px;
+  }
+  html.gs-app .rv-olho { min-width: 44px; }
+  html.gs-app .ab-painel-sub a { min-height: 44px; display: inline-flex; align-items: center; }
+  html.gs-app .gs-migalhas a { display: inline-block; padding-block: 12px; }
+  html.gs-app :is(.rv-link, .as-agora a, .ob small a, .ob li a, .cm-mudo a, .account-page .field-hint a) {
+    display: inline-block;
+    padding-block: 12px;
+  }
+  /* o X pequeno do mascote ganha uma área de toque maior sem crescer na tela */
+  html.gs-app .as-recolher { position: relative; }
+  html.gs-app .as-recolher::after { content: ''; position: absolute; inset: -11px; }
+}
