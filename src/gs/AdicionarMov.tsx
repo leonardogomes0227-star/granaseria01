@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRightLeft, Camera, Check, Copy } from 'lucide-react';
 import { painelToken } from '../painel';
 import { useEstado } from './store';
-import { ehGastoDeTrabalho } from './lucro';
 import { atalhosFrequentes, sugerirCategoria, sugerirForma } from './sugestoes';
 import { comprarNoCartao, criarConta, removerLancamento, removerReceita, removerTransferencia, restaurarLancamento, restaurarReceita, restaurarTransferencia, salvarLancamento, salvarReceita, salvarTransferencia } from './acoes';
 import { CATEGORIAS_MOV, type Lancamento, type Receita, type Transferencia } from './tipos';
@@ -53,7 +52,6 @@ export function AdicionarMov() {
   const [desc, setDesc] = useState('');
   const [cat, setCat] = useState('');
   const [forma, setForma] = useState('');
-  const [trabalho, setTrabalho] = useState<boolean | null>(null); // null = o app adivinha pelo nome
   const [rTipo, setRTipo] = useState<'salario' | 'extra'>('extra');
   const [conta, setConta] = useState('');
   const [destino, setDestino] = useState('');
@@ -88,7 +86,7 @@ export function AdicionarMov() {
       setValor(g?.valor ?? r?.valor ?? t?.valor ?? 0);
       setDesc(g?.descricao ?? r?.descricao ?? t?.descricao ?? p.descricao ?? '');
       setCat(g?.categoria ?? p.categoria ?? '');
-      setForma(g?.forma ?? ''); setTrabalho(g?.trabalho ?? null);
+      setForma(g?.forma ?? '');
       setRTipo(r?.tipo ?? p.receitaTipo ?? 'extra');
       setConta(g?.contaId ?? r?.contaId ?? t?.de ?? (contasRef.current.some((c) => c.id === ultima) ? ultima : ''));
       setDestino(t?.para ?? '');
@@ -174,7 +172,7 @@ export function AdicionarMov() {
         return true;
       }
       if (tipo === 'despesa') {
-        if (!salvarLancamento({ id: editId ?? undefined, descricao: desc, valor, data, categoria: cat || 'Outros', forma: forma || undefined, contaId: conta || undefined, ...(trabalho !== null ? { trabalho } : {}), serverId: (original as Lancamento | null)?.serverId })) { setErro('Confira os dados e tente de novo.'); return false; }
+        if (!salvarLancamento({ id: editId ?? undefined, descricao: desc, valor, data, categoria: cat || 'Outros', forma: forma || undefined, contaId: conta || undefined, serverId: (original as Lancamento | null)?.serverId })) { setErro('Confira os dados e tente de novo.'); return false; }
         toast(`${editId ? 'Gasto atualizado' : 'Gasto anotado'}: ${brl(valor)} em ${cat || 'Outros'}`);
       } else if (tipo === 'receita') {
         if (!salvarReceita({ id: editId ?? undefined, descricao: desc, valor, data, tipo: rTipo, contaId: conta || undefined, serverId: (original as Receita | null)?.serverId })) { setErro('Confira os dados e tente de novo.'); return false; }
@@ -304,17 +302,6 @@ export function AdicionarMov() {
               <button type="button" className={`gs-chip ${outraData ? 'on' : ''}`} onClick={() => setOutraData(true)}>Outro dia</button>
             </div>
             {outraData && <Campo rotulo="Data" valor={data} onChange={setData} tipo="date" />}
-            {tipo === 'despesa' && e.config.rendaVariavel && (
-              <>
-                <span className="gs-rotulo">Foi um custo para ganhar dinheiro?</span>
-                <div className="gs-chips" role="group" aria-label="Custo do trabalho">
-                  {(() => { const sim = trabalho ?? ehGastoDeTrabalho({ descricao: desc, categoria: cat }); return (<>
-                    <button type="button" className={`gs-chip ${sim ? 'on' : ''}`} aria-pressed={sim} onClick={() => setTrabalho(true)}>Sim (transporte, material, ferramenta)</button>
-                    <button type="button" className={`gs-chip ${!sim ? 'on' : ''}`} aria-pressed={!sim} onClick={() => setTrabalho(false)}>Não</button>
-                  </>); })()}
-                </div>
-              </>
-            )}
             {tipo === 'despesa' && e.cartao && (
               <>
                 <span className="gs-rotulo">Como pagou?</span>

@@ -49,7 +49,6 @@ export interface Lancamento {
   forma?: string; // pix, débito, dinheiro, cartão...
   contaId?: string;
   serverId?: number; // veio do WhatsApp (api/lancamentos)
-  trabalho?: boolean; // custo do trabalho (gasolina, manutenção...): true/false escolhido pela pessoa; sem isso o app adivinha pelo nome
 }
 /** Receita registrada. 'salario' confirma a renda do mês; 'extra' soma ao que a pessoa tem. */
 export interface Receita {

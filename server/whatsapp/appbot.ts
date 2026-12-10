@@ -11,12 +11,11 @@ import { ordenar, paraSim, saldoAtual, simular } from '../../src/gs/dividas.js';
 import type { Estado, GastoFixo } from '../../src/gs/tipos.js';
 import { detalheDisponivel } from '../../src/gs/selectores.js';
 import { mesclarDoServidor, type EntradaServidor } from '../../src/gs/mesclar.js';
-import { lucroDaSemana, lucroDoDia } from '../../src/gs/lucro.js';
 import { LOJAS, classificar, resumoOnline, usoDoLimite } from '../../src/gs/comprasOnline.js';
 
 export const APP_KEY = 'grana-seria:v1';
 
-export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string } | { kind: 'limiteOnline'; valor: number | null } | { kind: 'lucro' };
+export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string } | { kind: 'limiteOnline'; valor: number | null };
 
 const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[!?.,]+$/g, '').replace(/\s+/g, ' ').trim();
 const FILLER = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'o', 'a', 'os', 'as', 'meu', 'minha', 'r$', 'reais', 'real', 'pro', 'pra', 'para', 'um', 'uma']);
@@ -77,8 +76,6 @@ export function comandoApp(texto: string): ComandoApp | null {
   const t = sem(texto);
   const nc = novaContaDe(texto);
   if (nc) return nc;
-  // "lucro", "meu lucro de hoje", "quanto lucrei", "quanto sobrou hoje do trabalho"
-  if (/^(?:ver |qual (?:foi |e |eh )?(?:o )?)?(?:meu |o )?lucro(?: (?:de |do |da |dessa |desta |na )?(?:hoje|dia|semana|ultimos 7 dias|7 dias))?$/.test(t) || /^quanto (?:eu )?(?:ja )?lucrei(?: (?:hoje|na semana|essa semana|nesta semana))?$/.test(t)) return { kind: 'lucro' };
   // "limite online 300", "meu limite de compras online é 300"
   const lim = t.match(/^(?:meu |definir |colocar |mudar |novo )?(?:limite|teto) (?:de |para |das |nas )?(?:compras )?online(?: (?:de|em|para|e|eh|ser|fica|ficar))? ?(.*)$/);
   if (lim) return { kind: 'limiteOnline', valor: achaValor(lim[1])?.valor ?? null };
@@ -204,7 +201,7 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
   if (!e) return cmd.kind === 'contas' ? { reply: listaContas(migrar(null), agora) } : null;
   if (cmd.kind === 'contas') return { reply: listaContas(e, agora) };
   if (cmd.kind === 'dividas') return { reply: listaDividas(e) };
-  if (cmd.kind === 'pode' || cmd.kind === 'comprar' || cmd.kind === 'online' || cmd.kind === 'lucro') return null; // respondidos em api/whatsapp.ts (precisam dos lançamentos do banco)
+  if (cmd.kind === 'pode' || cmd.kind === 'comprar' || cmd.kind === 'online') return null; // respondidos em api/whatsapp.ts (precisam dos lançamentos do banco)
 
   const alvo = sem(cmd.alvo);
   const hoje = hojeBRT(agora);
@@ -275,23 +272,6 @@ export function comprasOnlineTexto(perfil: StateSnapshot, entradas: EntradaServi
   } else if (!loja && r.qtd > 0) linhas.push('🎯 Quer um limite? Mande *limite online 300*.');
   linhas.push('', r.qtd > 0 ? `Vai comprar mais? Pergunte antes: *posso comprar 150?*` : `Mande *${nome === 'compras online' ? 'shopee 80 no pix' : `${loja!.toLowerCase()} 80 no pix`}* quando comprar e eu somo.`);
   return linhas.join('\n');
-}
-
-/** "Lucro": o que entrou menos o custo para ganhar (transporte, material...), hoje e nos últimos 7 dias. A MESMA conta do painel. */
-export function lucroTexto(perfil: StateSnapshot, entradas: EntradaServidor[], agora: Date): string {
-  const hoje = hojeBRT(agora);
-  const e = mesclarDoServidor(estadoDoPerfil(perfil), entradas);
-  const d = lucroDoDia(e, hoje);
-  const s = lucroDaSemana(e, hoje);
-  if (s.ganhos <= 0 && s.custos <= 0) return '💰 Ainda não tem ganho anotado nos últimos 7 dias. Mande, por exemplo, *recebi 120 de freela* e, se teve custo, *gasolina 50*. Aí eu mostro o seu lucro.';
-  const sinal = (v: number) => (v < 0 ? `−${brl(-v)}` : brl(v));
-  return [
-    '💰 *Seu lucro*',
-    `*Hoje:* entrou ${brl(d.ganhos)} · custos ${brl(d.custos)} → *${sinal(d.lucro)}*`,
-    `*7 dias:* entrou ${brl(s.ganhos)} · custos ${brl(s.custos)} → *${sinal(s.lucro)}*`,
-    '',
-    'Custos = o que você gasta para conseguir ganhar (transporte, material, ferramenta, taxas). Ex.: *gasolina 50*.',
-  ].join('\n');
 }
 
 /** "Quanto posso gastar hoje?": a MESMA conta do painel (renda, contas fixas, dívidas, reserva),
