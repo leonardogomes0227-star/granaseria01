@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Mail, MessageCircle, LogOut, Trash2, Check, Bell } from 'lucide-react';
+import { Mail, MessageCircle, LogOut, Trash2, Check, Bell, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import { supabase, accountsEnabled, WHATSAPP_NUMBER } from '../supabase';
 import { clearLocalData, stopSync } from '../sync';
@@ -178,6 +179,10 @@ function LoggedIn({ session }: { session: Session }) {
       <div className="insight insight-good" style={{ marginBottom: 18 }}>
         <Check size={16} style={{ verticalAlign: '-3px' }} /> Conectado como <b>{session.user.email}</b>. Seu diagnóstico, seu plano e os vazamentos achados estão salvos na conta.
       </div>
+
+      <Link to="/inicio" className="btn-primary" style={{ marginBottom: 18, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', textDecoration: 'none' }}>
+        Abrir meu painel <ArrowRight size={16} aria-hidden="true" />
+      </Link>
 
       <div className="stat-card account-card">
         <p className="diag-label" style={{ marginBottom: 6 }}><MessageCircle size={14} style={{ verticalAlign: '-2px' }} /> Lembretes no WhatsApp</p>
