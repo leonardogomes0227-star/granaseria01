@@ -51,7 +51,7 @@ export function Evolucao() {
           <FaixaKpis itens={[
             { rotulo: 'Receitas', valor: atual.receitas, icone: ArrowUpRight, tom: 'ok', nota: atual.receitaEstimada ? 'estimada pela renda' : 'no mês', serie: ult.map((x) => x.receitas), bom: 'sobe' },
             { rotulo: 'Despesas', valor: atual.despesas, icone: ArrowDownRight, nota: 'dia a dia + contas pagas', serie: ult.map((x) => x.despesas), bom: 'desce' },
-            { rotulo: 'Sobra', valor: sobra, icone: Scale, tom: sobra < 0 ? 'perigo' : 'ok', nota: sobra < 0 ? 'gastou mais do que entrou' : 'receitas menos despesas', serie: ult.map((x) => x.receitas - x.despesas), bom: 'sobe' },
+            { rotulo: 'Sobrou até agora', valor: sobra, icone: Scale, tom: sobra < 0 ? 'perigo' : 'ok', nota: sobra < 0 ? 'gastou mais do que entrou' : 'entrou menos o que já saiu', serie: ult.map((x) => x.receitas - x.despesas), bom: 'sobe' },
             { rotulo: 'Guardado', valor: atual.guardado, icone: PiggyBank, nota: 'no mês', serie: ult.map((x) => x.guardado), bom: 'sobe' },
           ]} />
         );

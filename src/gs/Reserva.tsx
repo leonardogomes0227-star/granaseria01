@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { CalendarDays, Check, Flame, Lock, Medal, Trophy } from 'lucide-react';
 import { useEstado } from './store';
 import { guardar, removerAporte, salvarConfig, usarReserva } from './acoes';
-import { gastoMensalMedio, guardadoNoMes, livreParaGastar, patrimonioGuardado, reservaMeta } from './selectores';
+import { folgaMensal, gastoMensalMedio, guardadoNoMes, livreParaGastar, patrimonioGuardado, reservaMeta } from './selectores';
 import { Barra, CampoDinheiro, Deslizante, Dica, Folha, Titulo } from './ui';
 import { brl, brl0, diaCurto, mesCurto, mesDe, somaMes } from './datas';
 import { toast } from '../components/ui/Toast';
@@ -12,7 +12,6 @@ import { useHoje } from './useHoje';
 import { acaoReserva, conquistasReserva, jogoDaReserva, mesesGuardando, mesesParaMeta, mesesProtegido, MESES_RESERVA, planoMensalReserva } from './reservaLogica';
 import { confete, vibrar } from '../lib/celebrar';
 import { getEstado } from './store';
-import { capacidadeDePagamento } from './painelDividas';
 import { situacaoAtrasos } from './atrasosLogica';
 import { PiggyBank, ShieldCheck, Target } from 'lucide-react';
 import { FaixaKpis, GraficoBarras } from './PainelUI';
@@ -40,7 +39,7 @@ export function Reserva() {
   const completa = meta > 0 && falta <= 0;
   const prontos = mesesParaMeta(falta, plano);
   const acao = acaoReserva(e, mes, hoje);
-  const cap = capacidadeDePagamento(e.config.renda, gasto);
+  const cap = Math.max(0, folgaMensal(e, mes).folga); // a mesma folga do Coach e do Sair do atraso
   const recentes = [...e.aportes].sort((a, b) => b.data.localeCompare(a.data)).slice(0, 8);
   const jogo = jogoDaReserva(e, mes);
   const sequencia = mesesGuardando(e, mes);
@@ -177,8 +176,8 @@ export function Reserva() {
             {completa && <p className="gs-sub" style={{ margin: '8px 0 0' }}>O que passar da meta pode render na aba <Link to="/investir">Investir</Link>. Se os seus gastos subirem, a meta sobe junto e eu aviso.</p>}
           </section>
 
-          <section className="gs-card">
-            <span className="gs-rotulo">Conquistas · {conquistas.filter((c) => c.feita).length} de {conquistas.length}</span>
+          <details className="gs-card" style={{ padding: '4px 20px' }}>
+            <summary style={{ minHeight: 52, display: 'flex', alignItems: 'center', cursor: 'pointer', fontWeight: 600 }}>Conquistas · {conquistas.filter((c) => c.feita).length} de {conquistas.length}</summary>
             <div className="gs-medalhas">
               {conquistas.map((c) => (
                 <div key={c.id} className={`gs-medalha ${c.feita ? 'on' : ''}`} title={c.nome}>
@@ -187,7 +186,7 @@ export function Reserva() {
                 </div>
               ))}
             </div>
-          </section>
+          </details>
         </>
       )}
 

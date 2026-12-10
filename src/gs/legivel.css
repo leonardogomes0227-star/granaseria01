@@ -222,3 +222,8 @@ html.gs-app body .pu-kpi:not(.ok):not(.perigo):not(.aviso) { background: #fff !i
 html.gs-app body .rv-hoje:not(.aperto) { background: linear-gradient(160deg, #F4FBF6, #DCF0E4) !important; border-color: rgba(31, 138, 91, .3) !important; }
 html.gs-app body .rv-hoje:not(.aperto) .rv-hoje-v { color: #17724B; }
 html.gs-app body .rv-hoje:not(.aperto) .rv-hoje-rot { color: #2c5e47; }
+
+/* Abas internas: nunca quebram a palavra no meio; se faltar espaço, a fileira rola de lado */
+html.gs-app body .rv-abas { overflow-x: auto; scrollbar-width: none; }
+html.gs-app body .rv-abas::-webkit-scrollbar { display: none; }
+html.gs-app body .rv-abas button { white-space: nowrap; flex: none; hyphens: none; word-break: normal; overflow-wrap: normal; }
