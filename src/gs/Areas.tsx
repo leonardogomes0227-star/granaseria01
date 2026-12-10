@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { suporteLink } from '../config';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Blocks, Flag, HeartPulse, NotebookPen, CalendarCheck, CalendarClock, CalendarDays, ChevronRight, FileText, Flame, Landmark, LifeBuoy, PiggyBank, Plus, Receipt, Search, Target, TriangleAlert, Wallet, Gauge, TrendingDown } from 'lucide-react';
+import { ArrowRight, ShoppingBag, Blocks, Flag, HeartPulse, NotebookPen, CalendarCheck, CalendarClock, CalendarDays, ChevronRight, FileText, Flame, Landmark, LifeBuoy, PiggyBank, Plus, Receipt, Search, Target, TriangleAlert, Wallet, Gauge, TrendingDown } from 'lucide-react';
 import { FaixaKpis, FunilVidro, GraficoBarras, Heatmap, Rosca } from './PainelUI';
 import { ConectarWhatsApp } from './ConectarWhatsApp';
 import { painelVidro } from './painelVidro';
@@ -279,6 +279,8 @@ export function AreaGastos() {
         <AtalhoFerramentas area="gastos" />
       </section>
 
+      <Link to="/plano/online" className="gs-atalho-online"><ShoppingBag size={18} aria-hidden="true" /><span><b>Compras online</b><small>Veja quanto vai para Shopee, Amazon e outras lojas</small></span><ArrowRight size={16} aria-hidden="true" /></Link>
+
       <FaixaKpis mascara={m} itens={[
         { rotulo: 'Sobra no mês', valor: disp.modo === 'incompleto' ? '—' : Math.max(0, disp.livre), icone: Wallet, tom: disp.livre < 0 ? 'perigo' : 'ok', nota: disp.modo === 'incompleto' ? 'informe sua renda' : disp.livre < 0 ? 'o mês já passou do limite' : `para ${disp.diasRestantes} ${disp.diasRestantes === 1 ? 'dia' : 'dias'}` },
         { rotulo: 'Gasto no mês', valor: total, icone: TrendingDown, serie: meses6.map((x) => x.variaveis), bom: 'desce', nota: `${ultimos.length ? 'em ' : ''}${e.lancamentos.filter((l) => mesDe(l.data) === mes).length} lançamentos` },
@@ -509,6 +511,7 @@ export function Perfil() {
       <h2 className="cm-h2">Mais</h2>
       <Lista>
         <ListItem titulo="Guias" sub="Explicações curtas, sem jargão" rota="/guias" />
+        <ListItem titulo="Compras online" sub="Quanto você gasta em lojas da internet" rota="/plano/online" />
         <ListItem titulo="Todas as ferramentas" sub="Tudo o que o app faz, num lugar só" rota="/ferramentas" />
         <ListItem titulo="Planos" sub="Mensal, anual e preço de fundador" rota="/planos" />
         <ListItem titulo="Perguntas frequentes" sub="Respostas curtas, em linguagem simples" rota="/faq" />

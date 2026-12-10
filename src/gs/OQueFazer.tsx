@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CreditCard, Landmark, MapPinned, PiggyBank, PieChart, Plus, Wrench, type LucideIcon } from 'lucide-react';
+import { CreditCard, Landmark, MapPinned, PiggyBank, ShoppingBag, ArrowRight, PieChart, Plus, Wrench, type LucideIcon } from 'lucide-react';
 import { abrirAdicionar } from './AdicionarMov';
 import { tocar } from './sons';
 
@@ -30,6 +30,7 @@ export function OQueFazer() {
             : <button key={t} type="button" onClick={() => { tocar('tique'); acao?.(); }}>{dentro}</button>;
         })}
       </div>
+      <Link to="/plano/online" className="rv-precisa-online" onClick={() => tocar('tique')}><i aria-hidden="true"><ShoppingBag size={20} /></i><span><b>Compras online</b><small>Quanto você gasta na Shopee, Amazon e outras lojas</small></span><ArrowRight size={18} aria-hidden="true" /></Link>
       <button type="button" className="rv-precisa-guia" onClick={() => { tocar('tique'); pedirVisitaGuiada(); }}><MapPinned size={16} aria-hidden="true" />Me mostra onde fica cada coisa</button>
     </section>
   );
