@@ -64,11 +64,23 @@ export function useAcesso(): { acesso: EstadoAcesso | null; deNovo: () => void }
         try { localStorage.setItem(CHAVE, JSON.stringify({ t: Date.now(), v, quem: marca(t) })); } catch { /* sem storage */ }
         if (vivo) setA(v);
       } catch {
-        if (vivo) setA(c && c.quem === marca(t) && pagoGuardado(c.v) && Date.now() - c.t < OFFLINE ? c.v : { estado: 'erro' });
+        // numa conferência automática (rodada > 0) uma falha de rede não derruba quem já estava dentro
+        if (vivo) setA((atual) => (rodada > 0 && atual && podeUsar(atual) ? atual : c && c.quem === marca(t) && pagoGuardado(c.v) && Date.now() - c.t < OFFLINE ? c.v : { estado: 'erro' }));
       } finally { clearTimeout(limite); }
     })();
     return () => { vivo = false; clearTimeout(limite); ctl.abort(); };
   }, [rodada]);
+  // com o app aberto, confere o acesso de novo a cada 10 minutos e quando a pessoa volta para a aba:
+  // quem pediu reembolso perde o painel sem precisar sair
+  useEffect(() => {
+    if (import.meta.env.DEV) return;
+    let ultimo = Date.now();
+    const conferir = () => { ultimo = Date.now(); setRodada((r) => r + 1); };
+    const timer = setInterval(() => { if (document.visibilityState === 'visible') conferir(); }, FRESCO);
+    const volta = () => { if (document.visibilityState === 'visible' && Date.now() - ultimo >= FRESCO) conferir(); };
+    document.addEventListener('visibilitychange', volta);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', volta); };
+  }, []);
   return { acesso: a, deNovo: () => { setA(null); setRodada((r) => r + 1); } };
 }
 
