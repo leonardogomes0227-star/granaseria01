@@ -218,3 +218,26 @@ describe('compras online pelo WhatsApp', () => {
     expect(comprasOnlineTexto({}, [], AGORA, 'Shein')).toContain('Não achei compras na *Shein*');
   });
 });
+
+describe('limite de compras online pelo WhatsApp', () => {
+  it('define o limite e guarda no perfil', () => {
+    expect(comandoApp('limite online 300')).toEqual({ kind: 'limiteOnline', valor: 300 });
+    expect(comandoApp('Meu limite de compras online é 450,50')).toEqual({ kind: 'limiteOnline', valor: 450.5 });
+    const r = rodarApp({ kind: 'limiteOnline', valor: 300 }, perfil(), AGORA)!;
+    expect(r.reply).toContain('R$ 300,00');
+    expect(estadoDe(r.perfil).config.limiteOnline).toBe(300);
+  });
+  it('sem valor, explica como definir', () => {
+    const r = rodarApp(comandoApp('limite online')!, perfil(), AGORA)!;
+    expect(r.perfil).toBeUndefined();
+    expect(r.reply).toContain('limite online 300');
+  });
+  it('o resumo mostra quanto do limite já foi, e avisa quando passa', () => {
+    const g = (id: number, amount: number, description: string) => ({ id, kind: 'out' as const, amount, category: 'Compras', description, created_at: '2026-10-05T12:00:00Z' });
+    const com = (lim: number) => { const e = base(); e.config = { ...e.config, limiteOnline: lim }; return perfil(e); };
+    expect(comprasOnlineTexto(com(400), [g(1, 300, 'Shopee')], AGORA)).toContain('usou 75%');
+    expect(comprasOnlineTexto(com(400), [g(1, 340, 'Shopee')], AGORA)).toContain('Está perto');
+    expect(comprasOnlineTexto(com(200), [g(1, 300, 'Shopee')], AGORA)).toContain('passou R$ 100,00');
+    expect(comprasOnlineTexto({}, [g(1, 300, 'Shopee')], AGORA)).toContain('limite online 300');
+  });
+});

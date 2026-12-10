@@ -71,3 +71,20 @@ describe('resumoOnline', () => {
     expect(r.parcelas).toEqual({ porMes: 150, aindaFalta: 900, qtd: 1 });
   });
 });
+
+import { usoDoLimite } from './comprasOnline';
+import { migrar } from './migracao';
+describe('limite mensal de compras online', () => {
+  it('diz quanto já foi e quando está perto ou passou', () => {
+    expect(usoDoLimite(100, 400)).toEqual({ pct: 25, restante: 300, estado: 'ok' });
+    expect(usoDoLimite(330, 400)).toEqual({ pct: 83, restante: 70, estado: 'perto' });
+    expect(usoDoLimite(450, 400)).toEqual({ pct: 113, restante: -50, estado: 'passou' });
+    expect(usoDoLimite(400, 400).estado).toBe('perto');
+  });
+  it('o limite sobrevive ao salvar e carregar, e lixo é ignorado', () => {
+    const e = { ...ESTADO_INICIAL(), config: { ...ESTADO_INICIAL().config, limiteOnline: 300 } };
+    expect(migrar(JSON.parse(JSON.stringify(e))).config.limiteOnline).toBe(300);
+    expect(migrar({ ...e, config: { ...e.config, limiteOnline: -5 } }).config.limiteOnline).toBeUndefined();
+    expect(migrar({ ...e, config: { ...e.config, limiteOnline: 'abc' } }).config.limiteOnline).toBeUndefined();
+  });
+});

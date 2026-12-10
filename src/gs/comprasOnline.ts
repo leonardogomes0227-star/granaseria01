@@ -123,3 +123,10 @@ export function frase(r: ResumoOnline): string {
   const quanto = r.variacao === null ? '' : r.variacao > 0 ? ` Isso é ${r.variacao}% a mais que no mês passado.` : r.variacao < 0 ? ` Isso é ${Math.abs(r.variacao)}% a menos que no mês passado.` : ' Igual ao mês passado.';
   return `${r.qtd} ${r.qtd === 1 ? 'compra' : 'compras'}, a maior parte em ${topo.loja}.${quanto}`;
 }
+
+export interface UsoLimite { pct: number; restante: number; estado: 'ok' | 'perto' | 'passou' }
+/** Quanto do limite já foi: "perto" a partir de 80%, "passou" quando ultrapassa. */
+export function usoDoLimite(total: number, limite: number): UsoLimite {
+  const pct = limite > 0 ? Math.round((total / limite) * 100) : 0;
+  return { pct, restante: arred(limite - total), estado: total > limite ? 'passou' : pct >= 80 ? 'perto' : 'ok' };
+}

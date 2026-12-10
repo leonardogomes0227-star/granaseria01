@@ -12,6 +12,7 @@ export interface Config {
   renda: number;
   horasMes: number;
   diaSalario?: number;
+  limiteOnline?: number; // quanto a pessoa aceita gastar por mês em compras online (a tela Compras online avisa perto dele)
   rendaVariavel?: boolean; // ganha valores diferentes a cada mês (entregador, autônomo, bicos): "renda" vira o mês fraco
   avisos: { antecedenciaDias: number; horario: string };
   onboardingFeito: boolean;

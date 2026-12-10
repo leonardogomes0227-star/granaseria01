@@ -11,11 +11,11 @@ import { ordenar, paraSim, saldoAtual, simular } from '../../src/gs/dividas.js';
 import type { Estado, GastoFixo } from '../../src/gs/tipos.js';
 import { detalheDisponivel } from '../../src/gs/selectores.js';
 import { mesclarDoServidor, type EntradaServidor } from '../../src/gs/mesclar.js';
-import { LOJAS, classificar, resumoOnline } from '../../src/gs/comprasOnline.js';
+import { LOJAS, classificar, resumoOnline, usoDoLimite } from '../../src/gs/comprasOnline.js';
 
 export const APP_KEY = 'grana-seria:v1';
 
-export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string };
+export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string } | { kind: 'limiteOnline'; valor: number | null };
 
 const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[!?.,]+$/g, '').replace(/\s+/g, ' ').trim();
 const FILLER = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'o', 'a', 'os', 'as', 'meu', 'minha', 'r$', 'reais', 'real', 'pro', 'pra', 'para', 'um', 'uma']);
@@ -76,6 +76,9 @@ export function comandoApp(texto: string): ComandoApp | null {
   const t = sem(texto);
   const nc = novaContaDe(texto);
   if (nc) return nc;
+  // "limite online 300", "meu limite de compras online é 300"
+  const lim = t.match(/^(?:meu |definir |colocar |mudar |novo )?(?:limite|teto) (?:de |para |das |nas )?(?:compras )?online(?: (?:de|em|para|e|eh|ser|fica|ficar))? ?(.*)$/);
+  if (lim) return { kind: 'limiteOnline', valor: achaValor(lim[1])?.valor ?? null };
   // "compras online", "quanto gastei online", "quanto gastei na shopee"
   if (/^(?:minhas |meus |ver |resumo (?:das |de |dos )?|total (?:das |de |dos )?)?(?:compras|gastos) (?:online|na internet|em lojas online|de internet)$/.test(t) || /^quanto (?:eu )?(?:ja )?(?:gastei|gasto|gastamos) (?:(?:em|com|nas?|nos?) )?(?:compras |gastos )?(?:online|internet|lojas online|na internet)$/.test(t)) return { kind: 'online' };
   const qLoja = t.match(/^quanto (?:eu )?(?:ja )?(?:gastei|gasto|gastamos) (?:em|com|nas?|nos?|la nas?|la nos?) (.+?)(?: este mes| esse mes| no mes)?$/);
@@ -188,6 +191,12 @@ function criarConta(cmd: Extract<ComandoApp, { kind: 'novaConta' }>, perfil: Sta
 /** null = não é comigo (a mensagem segue o caminho de sempre, ex.: "paguei 35 no mercado" é um gasto). */
 export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): RespostaApp | null {
   if (cmd.kind === 'novaConta') return criarConta(cmd, perfil, agora);
+  if (cmd.kind === 'limiteOnline') {
+    if (cmd.valor === null || cmd.valor > 1_000_000) return { reply: '🎯 Pra definir o seu limite mensal de compras online, mande por exemplo:\n• *limite online 300*\nEu aviso quando você chegar perto. Pra ver como está, mande *compras online*.' };
+    const e = estadoDoPerfil(perfil);
+    const novo: Estado = { ...e, config: { ...e.config, limiteOnline: Math.round(cmd.valor) } };
+    return { reply: `🎯 Limite de compras online definido: *${brl(Math.round(cmd.valor))}* por mês.\nMande *compras online* a qualquer hora pra ver quanto já usou.`, perfil: guardar(perfil, novo) };
+  }
   const e = lerApp(perfil);
   if (!e) return cmd.kind === 'contas' ? { reply: listaContas(migrar(null), agora) } : null;
   if (cmd.kind === 'contas') return { reply: listaContas(e, agora) };
@@ -256,6 +265,11 @@ export function comprasOnlineTexto(perfil: StateSnapshot, entradas: EntradaServi
   if (!loja && r.pctDoGasto !== null && r.qtd > 0) linhas.push(`💸 Isso é ${r.pctDoGasto}% de tudo o que você gastou no mês.`);
   if (!loja && r.parcelas.qtd > 0) linhas.push(`📦 Ainda vêm ${brl(r.parcelas.aindaFalta)} em parcelas de lojas online (${brl(r.parcelas.porMes)} por mês).`);
   if (!loja && r.delivery.qtd > 0) linhas.push(`🍔 Delivery à parte: ${brl(r.delivery.total)} em ${r.delivery.qtd} ${r.delivery.qtd === 1 ? 'pedido' : 'pedidos'}.`);
+  const limite = e.config.limiteOnline;
+  if (!loja && limite) {
+    const u = usoDoLimite(r.total, limite);
+    linhas.push(u.estado === 'passou' ? `🔴 Você passou ${brl(-u.restante)} do seu limite de ${brl(limite)}.` : `🎯 Limite de ${brl(limite)}: você usou ${u.pct}%, faltam ${brl(u.restante)}.${u.estado === 'perto' ? ' Está perto!' : ''}`);
+  } else if (!loja && r.qtd > 0) linhas.push('🎯 Quer um limite? Mande *limite online 300*.');
   linhas.push('', r.qtd > 0 ? `Vai comprar mais? Pergunte antes: *posso comprar 150?*` : `Mande *${nome === 'compras online' ? 'shopee 80 no pix' : `${loja!.toLowerCase()} 80 no pix`}* quando comprar e eu somo.`);
   return linhas.join('\n');
 }
