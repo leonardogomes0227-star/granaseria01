@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { travarRolagem } from './travaRolagem';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUp, ChevronRight, Search, Sparkles, X } from 'lucide-react';
 import { useSession } from '../account';
@@ -746,10 +747,11 @@ function AssistenteNoApp() {
   useEffect(() => { fim.current?.scrollIntoView({ block: 'end' }); }, [msgs, pensando]);
   useEffect(() => {
     if (!aberto) return;
+    const destravar = travarRolagem();
     campo.current?.focus();
     const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setAberto(false); };
     window.addEventListener('keydown', tecla);
-    return () => window.removeEventListener('keydown', tecla);
+    return () => { window.removeEventListener('keydown', tecla); destravar(); };
   }, [aberto]);
   // trocar de tela (tocou num atalho da resposta) fecha o painel no celular
   useEffect(() => { setAberto(false); }, [pathname]);
