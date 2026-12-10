@@ -263,6 +263,12 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
                   const sq = diasSeguidos(e, hoje);
                   return <p className={`rv-seq${sq.anotouHoje ? ' ok' : ''}`}>{sq.anotouHoje ? `${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'} anotando gastos.` : sq.dias > 0 ? `${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'} anotando. Anote algo hoje para manter.` : null}</p>;
                 })()}
+                {e.config.rendaVariavel && (() => {
+                  const entrou = e.receitas.filter((r) => r.data === hoje).reduce((t, r) => t + r.valor, 0);
+                  const saiu = e.lancamentos.filter((l) => l.data === hoje).reduce((t, l) => t + l.valor, 0);
+                  if (entrou <= 0 && saiu <= 0) return null;
+                  return <p className="rv-dia">Seu dia: entrou <b>{m(brl0(entrou))}</b> · saiu <b>{m(brl0(saiu))}</b> · ficou <b>{m(brl0(entrou - saiu))}</b></p>;
+                })()}
                 {e.config.rendaVariavel && <p className="rv-seq">Usei o seu <b>mês fraco</b> ({m(brl0(e.config.renda))}) como renda. Entrou dinheiro? Toque em <b>Anotar ganho</b>.</p>}
                 <div className="rv-hoje-acoes">
                   <button type="button" className="rv-ouro" onClick={() => { tocar('tique'); abrirAdicionar(); }}><Plus size={15} aria-hidden="true" />Anotar gasto</button>
