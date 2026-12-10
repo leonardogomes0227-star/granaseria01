@@ -2,10 +2,10 @@
 // Quem decide é o servidor (/api/acesso). Sem resposta e sem uma resposta boa recente, o app não abre.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, X } from 'lucide-react';
+import { ArrowRight, Download, MessageCircle, X } from 'lucide-react';
 import { painelToken } from '../painel';
 import { supabase } from '../supabase';
-import { CHECKOUT_ANUAL, CHECKOUT_FUNDADOR_ANUAL, CHECKOUT_FUNDADOR_MENSAL, CHECKOUT_MENSAL, PRECO_ANUAL, PRECO_FUNDADOR_ANUAL, PRECO_FUNDADOR_MENSAL, PRECO_MENSAL } from '../config';
+import { suporteLink, CHECKOUT_ANUAL, CHECKOUT_FUNDADOR_ANUAL, CHECKOUT_FUNDADOR_MENSAL, CHECKOUT_MENSAL, PRECO_ANUAL, PRECO_FUNDADOR_ANUAL, PRECO_FUNDADOR_MENSAL, PRECO_MENSAL } from '../config';
 import { Moeda } from '../components/ui/Moeda';
 import { brl0 } from './datas';
 
@@ -159,6 +159,7 @@ export function TelaAcesso({ novo = false, motivo = 'bloqueado', deNovo }: { nov
       )}
       <div className="ac-links">
         <Link to="/dados"><Download size={15} aria-hidden="true" /> Baixar os meus dados</Link>
+        <a href={suporteLink('Oi! Paguei mas não consegui entrar no Grana Séria.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> Paguei e não abriu? Falar com o suporte</a>
       </div>
     </section>
   );

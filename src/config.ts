@@ -82,3 +82,7 @@ export function addCheckin(entry: CheckinEntry): void {
     // segue sem persistir
   }
 }
+
+/** Suporte por WhatsApp (pessoa de verdade, não o robô). Quebra-galho até existir um canal próprio. */
+export const SUPORTE_WHATSAPP = '5567996388108';
+export const suporteLink = (msg = 'Oi! Preciso de ajuda com o Grana Séria.') => `https://wa.me/${SUPORTE_WHATSAPP}?text=${encodeURIComponent(msg)}`;

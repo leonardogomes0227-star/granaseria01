@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { suporteLink } from '../config';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Blocks, Flag, HeartPulse, NotebookPen, CalendarCheck, CalendarClock, CalendarDays, ChevronRight, FileText, Flame, Landmark, LifeBuoy, PiggyBank, Plus, Receipt, Search, Target, TriangleAlert, Wallet, Gauge, TrendingDown } from 'lucide-react';
 import { FaixaKpis, FunilVidro, GraficoBarras, Heatmap, Rosca } from './PainelUI';
@@ -515,6 +516,7 @@ export function Perfil() {
         <ListItem titulo="Meus dados" sub="Baixar, recuperar ou limpar" rota="/dados" />
         <ListItem titulo="Privacidade e termos" sub="O que guardamos e os seus direitos" rota="/politica-de-privacidade" />
       </Lista>
+      <p className="cm-mudo" style={{ marginTop: 14 }}>Travou em algo? <a href={suporteLink()} target="_blank" rel="noopener noreferrer"><b>Falar com o suporte no WhatsApp</b></a>.</p>
     </>
   );
 }

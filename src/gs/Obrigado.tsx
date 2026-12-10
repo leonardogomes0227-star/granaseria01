@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { Moeda } from '../components/ui/Moeda';
 import { waLink } from '../whatsapp';
+import { suporteLink } from '../config';
 import { esquecerAcesso } from './acesso';
 
 /* ---------- Depois do pagamento na Cakto: confirma e mostra o próximo passo ---------- */
@@ -24,7 +25,7 @@ export function Obrigado() {
         <Link to="/conta" className="gs-btn cheio">Entrar com o e-mail da compra <ArrowRight size={18} aria-hidden="true" /></Link>
         <a href={waLink('entrar')} target="_blank" rel="noopener noreferrer" className="gs-btn sec"><MessageCircle size={18} aria-hidden="true" /> Receber o link no WhatsApp</a>
       </div>
-      <small>Se o app disser que ainda não tem acesso, espere uns minutos e tente de novo: é a confirmação do pagamento. Pagou com outro e-mail ou número? Fale com a gente pelo WhatsApp, com o comprovante.</small>
+      <small>Se o app disser que ainda não tem acesso, espere uns minutos e tente de novo: é a confirmação do pagamento. Pagou com outro e-mail ou número? <a href={suporteLink('Oi! Acabei de pagar e preciso de ajuda para entrar.')} target="_blank" rel="noopener noreferrer">Fale com o suporte pelo WhatsApp</a>, com o comprovante.</small>
     </section>
   );
 }
