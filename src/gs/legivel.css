@@ -227,3 +227,22 @@ html.gs-app:not([data-tema="escuro"]) body .rv-hoje:not(.aperto) .rv-hoje-rot { 
 html.gs-app body .rv-abas { overflow-x: auto; scrollbar-width: none; }
 html.gs-app body .rv-abas::-webkit-scrollbar { display: none; }
 html.gs-app body .rv-abas button { white-space: nowrap; flex: none; hyphens: none; word-break: normal; overflow-wrap: normal; }
+
+/* ---- rolagem: trava o fundo quando uma janela está aberta e tira o desfoque que pesa no celular ---- */
+html.gs-travado, html.gs-travado body { overflow: hidden !important; overscroll-behavior: none; }
+.gs-fundo, .as-fundo { touch-action: none; overscroll-behavior: contain; }
+.gs-folha, .as-painel { overscroll-behavior: contain; }
+.as-painel, .as-painel * { -webkit-overflow-scrolling: touch; }
+@media (max-width: 899px) {
+  html.gs-app body .cm-topo { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(250, 247, 240, .97) !important; }
+  html.gs-app body .cm-abas { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(255, 253, 248, .97) !important; }
+  html.gs-app body .gs-folha { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #FBF8F2 !important; }
+  html.gs-app body :is(.as-fundo, .gs-fundo) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.gs-app body .gs-principal { contain: layout style; }
+  html.gs-app body :is(.gs-card, .pu-kpi, .cm-card) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+@media (max-width: 899px) {
+  /* o Midas parado não precisa respirar e piscar o tempo todo: isso gasta bateria e trava a rolagem */
+  html.gs-app body .midas-svg :is(.corpo, .braco-e, .braco-d, .olho) { animation: none !important; }
+  html.gs-app body .as-mascote:not(.andando) .as-orbe, html.gs-app body .as-mascote .as-orbe i { animation: none !important; }
+}

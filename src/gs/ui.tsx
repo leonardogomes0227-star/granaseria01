@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { travarRolagem } from './travaRolagem';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { assistentePorId } from './assistentes';
@@ -76,15 +77,14 @@ export function Folha({ aberta, onFechar, titulo, children }: { aberta: boolean;
   useEffect(() => {
     if (!aberta) return;
     ativo.current = document.activeElement;
-    const antes = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const destravar = travarRolagem();
     const tecla = (e: KeyboardEvent) => e.key === 'Escape' && fecharRef.current();
     window.addEventListener('keydown', tecla);
     // o foco inicial vai para o primeiro campo de digitação (abre o teclado já no valor); só sem campo é que vai para um botão
     (ref.current?.querySelector<HTMLElement>('input:not([type=hidden]),textarea,select') ?? ref.current?.querySelector<HTMLElement>('button'))?.focus();
     return () => {
       window.removeEventListener('keydown', tecla);
-      document.body.style.overflow = antes;
+      destravar();
       (ativo.current as HTMLElement | null)?.focus?.();
     };
   }, [aberta]);
