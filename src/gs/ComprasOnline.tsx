@@ -70,7 +70,7 @@ export function ComprasOnline() {
       <Titulo titulo="Compras online" sub="Quanto você gasta em lojas da internet e onde mais gasta." />
       <RespostaFerramenta id="online" />
       <Agora tom={tom} texto={r.qtd === 0 && !temHistorico ? 'Anote suas compras online e eu mostro quanto você gasta, em qual loja e se está aumentando.' : frase(r)}>
-        <div className="gs-chips" role="group" aria-label="Anotar uma compra online" style={{ marginTop: 12 }}>
+        <div className="on-lojas" role="group" aria-label="Anotar uma compra online">
           {LOJAS_RAPIDAS.map((l) => (
             <button key={l} type="button" className="gs-chip" onClick={() => abrirAdicionar({ descricao: l, categoria: 'Compras' })}>+ {l}</button>
           ))}
@@ -78,16 +78,16 @@ export function ComprasOnline() {
         </div>
       </Agora>
 
+      <Limite total={r.total} limite={limite} mesPassado={Math.round(r.anterior.total)} />
+
       {(r.qtd > 0 || temHistorico) && (
-        <FaixaKpis itens={[
+        <div className="on-kpis"><FaixaKpis itens={[
           { rotulo: `Em ${mesCurto(mes)}`, valor: r.total, icone: ShoppingBag, tom: r.variacao !== null && r.variacao > 20 ? 'aviso' : '', nota: `${r.qtd} ${r.qtd === 1 ? 'compra' : 'compras'}` },
           { rotulo: 'Média por compra', valor: r.media, icone: Package, nota: r.maior ? `maior: ${brl0(r.maior.valor)}` : 'ainda sem compras' },
           { rotulo: 'Do que você gasta', valor: r.pctDoGasto ?? 0, formato: 'pct', icone: Percent, tom: (r.pctDoGasto ?? 0) >= 30 ? 'aviso' : '', nota: 'vai para compras online' },
           { rotulo: 'Mês passado', valor: r.anterior.total, icone: TrendingUp, tom: r.variacao !== null && r.variacao > 0 ? 'aviso' : r.variacao !== null && r.variacao < 0 ? 'ok' : '', nota: r.variacao === null ? 'sem compras' : r.variacao === 0 ? 'igual' : `este mês ${r.variacao > 0 ? '+' : ''}${r.variacao}%` },
-        ]} />
+        ]} /></div>
       )}
-
-      <Limite total={r.total} limite={limite} mesPassado={Math.round(r.anterior.total)} />
 
       {r.porLoja.length > 0 && (
         <GraficoBarras titulo="Onde você mais compra" sub={`em ${mesCurto(mes)}`} dados={r.porLoja.slice(0, 6).map((x, i) => ({ rotulo: x.loja, valor: x.total, tom: i === 0 ? 'aviso' : '', legenda: `${x.qtd} ${x.qtd === 1 ? 'compra' : 'compras'}` }))} />
