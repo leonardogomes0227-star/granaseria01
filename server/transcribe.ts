@@ -19,7 +19,7 @@ export async function transcribe(base64: string, mime: string): Promise<string> 
   form.append('language', 'pt');
   form.append('response_format', 'json');
   // ajuda o modelo com o jeito de falar de quem anota gasto
-  form.append('prompt', 'Gastei 35 reais no mercado no pix. Recebi 3000 de salário. Uber 18,50 no débito.');
+  form.append('prompt', 'Gastei 35 reais no mercado no pix. Recebi 3000 de salário. Uber 18,50 no débito. Nova conta aluguel 800 reais, dia 5.');
   const res = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${key}` }, body: form });
   if (!res.ok) throw new Error(`transcrição ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = (await res.json()) as { text?: string };

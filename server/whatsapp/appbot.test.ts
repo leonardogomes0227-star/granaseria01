@@ -163,3 +163,19 @@ describe('nova conta fixa pelo WhatsApp', () => {
     expect(rodarApp({ kind: 'novaConta', nome: 'Gás', valor: 0, dia: 10 }, perfil(), AGORA)!.perfil).toBeUndefined();
   });
 });
+
+describe('nova conta falada por áudio (números por extenso)', () => {
+  it('entende "oitocentos reais, dia cinco"', () => {
+    expect(comandoApp('Nova conta aluguel oitocentos reais, dia cinco.')).toEqual({ kind: 'novaConta', nome: 'Aluguel', valor: 800, dia: 5 });
+    expect(comandoApp('nova conta internet cem reais dia quinze')).toEqual({ kind: 'novaConta', nome: 'Internet', valor: 100, dia: 15 });
+    expect(comandoApp('cadastrar conta de luz cento e cinquenta reais vence dia dez')).toEqual({ kind: 'novaConta', nome: 'Luz', valor: 150, dia: 10 });
+    expect(comandoApp('nova conta financiamento mil e duzentos reais dia vinte e cinco')).toEqual({ kind: 'novaConta', nome: 'Financiamento', valor: 1200, dia: 25 });
+    expect(comandoApp('nova conta condomínio 350 dia primeiro')).toEqual({ kind: 'novaConta', nome: 'Condomínio', valor: 350, dia: 1 });
+  });
+  it('"nova conta" sozinha explica como fazer, inclusive por áudio', () => {
+    const r = rodarApp(comandoApp('nova conta')!, perfil(), AGORA)!;
+    expect(r.perfil).toBeUndefined();
+    expect(r.reply).toContain('nova conta aluguel 800 dia 5');
+    expect(r.reply).toContain('áudio');
+  });
+});

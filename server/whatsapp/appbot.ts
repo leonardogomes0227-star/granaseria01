@@ -28,6 +28,28 @@ function achaValor(t: string): { valor: number; resto: string } | null {
   return { valor, resto: (t.slice(0, m.index) + ' ' + t.slice((m.index ?? 0) + m[0].length)).replace(/\s+/g, ' ').trim() };
 }
 
+const UNID: Record<string, number> = { zero: 0, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, trezentos: 300, quatrocentos: 400, quinhentos: 500, seiscentos: 600, setecentos: 700, oitocentos: 800, novecentos: 900 };
+/** Áudio: "oitocentos reais, dia cinco" vira "800 reais, dia 5" (o texto já vem sem acento e em minúsculas). */
+function numerosPorExtenso(t: string): string {
+  const w = t.split(' ');
+  const out: string[] = [];
+  for (let i = 0; i < w.length; i++) {
+    if (!(w[i] in UNID) && w[i] !== 'mil' && w[i] !== 'primeiro') { out.push(w[i]); continue; }
+    if (w[i] === 'primeiro') { out.push('1'); continue; }
+    let total = 0; let atual = 0; let j = i;
+    for (; j < w.length; j++) {
+      const x = w[j];
+      if (x in UNID) atual += UNID[x];
+      else if (x === 'mil') { total += (atual || 1) * 1000; atual = 0; }
+      else if (x === 'e' && j + 1 < w.length && (w[j + 1] in UNID || w[j + 1] === 'mil')) continue;
+      else break;
+    }
+    out.push(String(total + atual));
+    i = j - 1;
+  }
+  return out.join(' ');
+}
+
 const PALAVRAS_CONTA = new Set(['vence', 'vencimento', 'vencendo', 'todo', 'todos', 'mes', 'mensal', 'por', 'fixa', 'conta', 'despesa', 'nova', 'cadastrar', 'adicionar', 'criar', 'incluir', 'registrar', 'valor']);
 
 /** "nova conta aluguel 800 dia 5", "cadastrar conta de luz 150 vence dia 10", "conta da academia 99 dia 8".
@@ -37,7 +59,7 @@ function novaContaDe(texto: string): ComandoApp | null {
   const m = t.match(/^(?:(?:nova|cadastrar|cadastra|adicionar|adiciona|incluir|inclui|criar|cria|registrar|registra) (?:uma |a |minha )?(?:conta fixa|conta|despesa fixa)|conta fixa|conta (?:de|do|da))\s*(.*)$/);
   if (!m) return null;
   const explicito = !/^conta (de|do|da)\b/.test(t);
-  let resto = m[1];
+  let resto = numerosPorExtenso(m[1].replace(/[;:!?]+/g, ' ').replace(/[,.](?!\d)/g, ' ').replace(/\s+/g, ' ').trim());
   let dia: number | null = null;
   const d = resto.match(/(?:\b(?:vence|vencimento|vencendo|todo|todos os|no)\s+)?\bdia\s+(\d{1,2})\b/);
   if (d) { dia = Number(d[1]); resto = resto.replace(d[0], ' '); }
@@ -108,7 +130,7 @@ function listaContas(e: Estado, agora: Date): string {
   if (cs.length === 0) return '📅 Você ainda não cadastrou contas fixas. Mande, por exemplo, *nova conta aluguel 800 dia 5* e eu cadastro. Eu passo a te avisar por aqui.';
   const linhas = cs.map((c) => `${ICONE[c.estado]} *${c.gasto.nome}* · ${brl(c.valor)} · ${c.estado === 'paga' ? 'paga' : c.estado === 'atrasada' ? `venceu dia ${dia(c.vencimento)}` : `vence dia ${dia(c.vencimento)}`}`);
   const falta = faltaPagar(e, mes);
-  return [`📅 *Contas de ${mesCurto(mes)}*`, ...linhas, '', falta > 0 ? `Falta pagar *${brl(falta)}* de ${brl(totalFixos(e, mes))}.` : '🎉 Tudo pago este mês.', falta > 0 ? 'Pagou uma? Mande, por exemplo, *paguei o aluguel*.' : ''].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n').trim();
+  return [`📅 *Contas de ${mesCurto(mes)}*`, ...linhas, '', falta > 0 ? `Falta pagar *${brl(falta)}* de ${brl(totalFixos(e, mes))}.` : '🎉 Tudo pago este mês.', falta > 0 ? 'Pagou uma? Mande, por exemplo, *paguei o aluguel*.' : '', 'Cadastrar outra? Mande *nova conta luz 150 dia 10* (pode ser por áudio).'].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n').trim();
 }
 
 function listaDividas(e: Estado): string {
@@ -134,7 +156,7 @@ function comPagamentoDeDivida(e: Estado, id: string, valor: number, data: string
 }
 const guardar = (perfil: StateSnapshot, e: Estado): StateSnapshot => ({ ...perfil, [APP_KEY]: JSON.stringify(e) });
 
-const AJUDA_NOVA_CONTA = 'Pra cadastrar uma conta fixa, mande assim:\n• *nova conta aluguel 800 dia 5*\n• *nova conta internet 100 dia 15*\nÉ o nome, o valor e o dia do vencimento.';
+const AJUDA_NOVA_CONTA = 'Pra cadastrar uma conta fixa, mande assim:\n• *nova conta aluguel 800 dia 5*\n• *nova conta internet 100 dia 15*\nÉ o nome, o valor e o dia do vencimento. Se preferir, grave um *áudio* falando isso.';
 const CATEGORIA_DA_CONTA: [RegExp, GastoFixo['categoria']][] = [[/alug/, 'Aluguel'], [/luz|energia|eletric/, 'Luz'], [/agua|saneamento/, 'Água'], [/internet|wifi|wi-fi|fibra/, 'Internet'], [/carro|moto|ipva|seguro auto/, 'Carro'], [/financ/, 'Financiamento'], [/cartao|fatura/, 'Cartão']];
 
 function criarConta(cmd: Extract<ComandoApp, { kind: 'novaConta' }>, perfil: StateSnapshot, agora: Date): RespostaApp {
