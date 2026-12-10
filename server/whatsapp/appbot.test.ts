@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_KEY, comandoApp, lerApp, rodarApp } from './appbot.js';
+import { APP_KEY, comandoApp, comprasOnlineTexto, lerApp, rodarApp } from './appbot.js';
 import { ESTADO_INICIAL } from '../../src/gs/tipos.js';
 import type { Estado } from '../../src/gs/tipos.js';
 
@@ -177,5 +177,44 @@ describe('nova conta falada por áudio (números por extenso)', () => {
     expect(r.perfil).toBeUndefined();
     expect(r.reply).toContain('nova conta aluguel 800 dia 5');
     expect(r.reply).toContain('áudio');
+  });
+});
+
+describe('compras online pelo WhatsApp', () => {
+  const g = (id: number, amount: number, description: string, created_at: string) => ({ id, kind: 'out' as const, amount, category: 'Compras', description, created_at });
+  const entradas = [
+    g(1, 80, 'Shopee fone', '2026-10-03T12:00:00Z'),
+    g(2, 30, 'Shopee capinha', '2026-10-10T12:00:00Z'),
+    g(3, 90, 'Amazon livro', '2026-10-11T12:00:00Z'),
+    g(4, 40, 'iFood', '2026-10-11T13:00:00Z'),
+    g(5, 100, 'Shopee', '2026-09-05T12:00:00Z'),
+  ];
+  it('entende os jeitos de perguntar', () => {
+    expect(comandoApp('compras online')).toEqual({ kind: 'online' });
+    expect(comandoApp('Quanto gastei online?')).toEqual({ kind: 'online' });
+    expect(comandoApp('minhas compras online')).toEqual({ kind: 'online' });
+    expect(comandoApp('quanto gastei na shopee')).toEqual({ kind: 'online', loja: 'Shopee' });
+    expect(comandoApp('quanto gastei no mercado livre este mês')).toEqual({ kind: 'online', loja: 'Mercado Livre' });
+    expect(comandoApp('quanto gastei no mercado')).toBeNull();
+    expect(comandoApp('quanto gastei hoje')).toBeNull();
+  });
+  it('mostra total, média, comparação, lojas e delivery', () => {
+    const r = comprasOnlineTexto({}, entradas, AGORA);
+    expect(r).toContain('Compras online em');
+    expect(r).toContain('R$ 200,00');
+    expect(r).toContain('3 compras');
+    expect(r).toContain('Shopee R$ 110,00');
+    expect(r).toContain('Delivery à parte');
+    expect(r).toContain('mês passado (R$ 100,00)');
+  });
+  it('filtra por uma loja', () => {
+    const r = comprasOnlineTexto({}, entradas, AGORA, 'Shopee');
+    expect(r).toContain('Shopee em');
+    expect(r).toContain('R$ 110,00');
+    expect(r).not.toContain('Amazon');
+  });
+  it('sem nada anotado, explica como começar', () => {
+    expect(comprasOnlineTexto({}, [], AGORA)).toContain('shopee 80 no pix');
+    expect(comprasOnlineTexto({}, [], AGORA, 'Shein')).toContain('Não achei compras na *Shein*');
   });
 });

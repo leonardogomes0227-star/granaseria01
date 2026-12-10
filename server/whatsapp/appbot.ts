@@ -11,10 +11,11 @@ import { ordenar, paraSim, saldoAtual, simular } from '../../src/gs/dividas.js';
 import type { Estado, GastoFixo } from '../../src/gs/tipos.js';
 import { detalheDisponivel } from '../../src/gs/selectores.js';
 import { mesclarDoServidor, type EntradaServidor } from '../../src/gs/mesclar.js';
+import { LOJAS, classificar, resumoOnline } from '../../src/gs/comprasOnline.js';
 
 export const APP_KEY = 'grana-seria:v1';
 
-export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null };
+export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string };
 
 const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[!?.,]+$/g, '').replace(/\s+/g, ' ').trim();
 const FILLER = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'o', 'a', 'os', 'as', 'meu', 'minha', 'r$', 'reais', 'real', 'pro', 'pra', 'para', 'um', 'uma']);
@@ -75,6 +76,10 @@ export function comandoApp(texto: string): ComandoApp | null {
   const t = sem(texto);
   const nc = novaContaDe(texto);
   if (nc) return nc;
+  // "compras online", "quanto gastei online", "quanto gastei na shopee"
+  if (/^(?:minhas |meus |ver |resumo (?:das |de |dos )?|total (?:das |de |dos )?)?(?:compras|gastos) (?:online|na internet|em lojas online|de internet)$/.test(t) || /^quanto (?:eu )?(?:ja )?(?:gastei|gasto|gastamos) (?:(?:em|com|nas?|nos?) )?(?:compras |gastos )?(?:online|internet|lojas online|na internet)$/.test(t)) return { kind: 'online' };
+  const qLoja = t.match(/^quanto (?:eu )?(?:ja )?(?:gastei|gasto|gastamos) (?:em|com|nas?|nos?|la nas?|la nos?) (.+?)(?: este mes| esse mes| no mes)?$/);
+  if (qLoja) { const achada = LOJAS.find(([, re]) => re.test(qLoja[1])); if (achada) return { kind: 'online', loja: achada[0] }; }
   if (/^(contas|minhas contas|contas fixas|contas do mes|o que vence|o que vence essa semana|o que vence hoje|o que falta pagar|calendario|calendario de contas|o que (eu )?pago primeiro|o que pagar primeiro|quais contas faltam|quais contas vencem|contas a vencer|contas que vencem|que contas faltam|o que (eu )?tenho (que|pra) pagar|contas a pagar|contas atrasadas|o que ta atrasado|o que esta atrasado|proximas contas|proximos vencimentos|tenho (alguma )?contas? atrasadas?|tem (alguma )?conta (pra|para) pagar( hoje)?|vence (algo|alguma coisa|alguma conta) hoje|o que vence hoje|minhas contas do mes|boletos|meus boletos)$/.test(t)) return { kind: 'contas' };
   if (/^(quanto (eu )?(ainda )?posso gastar( hoje| por dia| esse mes| este mes| nesse mes| ate o fim do mes)?|(eu )?posso gastar quanto( hoje)?|quanto (ainda )?(da|dá) pra gastar( hoje)?|quanto (ainda )?sobra( pra gastar)?( hoje)?|quanto (ainda )?(tenho|resta) (pra|para) gastar( hoje)?|pode gastar|posso gastar|quanto posso|limite (de )?hoje|meu limite|orcamento|meu orcamento|quanto ainda posso gastar neste mes|(to|tou|estou|eu to|eu estou) (sem dinheiro|sem grana|duro|dura|liso|lisa|quebrado|quebrada|apertado|apertada|no vermelho)|da pra gastar( hoje)?|tenho quanto pra gastar( hoje)?)$/.test(t)) return { kind: 'pode' };
   const compra = t.match(/^(?:sera que )?(?:eu )?(?:posso|da pra|consigo|devo|vale a pena|cabe) (?:comprar|gastar|pegar|parcelar)? ?(.*)$/);
@@ -187,7 +192,7 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
   if (!e) return cmd.kind === 'contas' ? { reply: listaContas(migrar(null), agora) } : null;
   if (cmd.kind === 'contas') return { reply: listaContas(e, agora) };
   if (cmd.kind === 'dividas') return { reply: listaDividas(e) };
-  if (cmd.kind === 'pode' || cmd.kind === 'comprar') return null; // respondidos em api/whatsapp.ts (precisam dos lançamentos do banco)
+  if (cmd.kind === 'pode' || cmd.kind === 'comprar' || cmd.kind === 'online') return null; // respondidos em api/whatsapp.ts (precisam dos lançamentos do banco)
 
   const alvo = sem(cmd.alvo);
   const hoje = hojeBRT(agora);
@@ -229,6 +234,30 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
 export function estadoDoPerfil(perfil: StateSnapshot): Estado {
   const bruto = perfil[APP_KEY];
   try { return migrar(typeof bruto === 'string' ? JSON.parse(bruto) : null); } catch { return migrar(null); }
+}
+
+/** "Compras online": a MESMA conta da tela do app, com tudo o que foi anotado no WhatsApp e no site. */
+export function comprasOnlineTexto(perfil: StateSnapshot, entradas: EntradaServidor[], agora: Date, loja?: string): string {
+  const mes = mesDe(hojeBRT(agora));
+  const e = mesclarDoServidor(estadoDoPerfil(perfil), entradas);
+  const base = loja ? { ...e, lancamentos: e.lancamentos.filter((l) => { const c = classificar(l); return c?.tipo === 'loja' && c.loja === loja; }) } : e;
+  const r = resumoOnline(base, mes);
+  const nome = loja ?? 'compras online';
+  if (r.qtd === 0 && r.anterior.qtd === 0) {
+    return loja
+      ? `🛒 Não achei compras na *${loja}* em ${mesCurto(mes)} nem no mês passado. Quando comprar, mande por exemplo *${loja.toLowerCase()} 80 no pix* e eu somo.`
+      : '🛒 Ainda não tem compra online anotada. Mande, por exemplo, *shopee 80 no pix* ou *compra online 120* e eu somo. Depois é só perguntar *compras online*.';
+  }
+  const linhas = [`🛒 *${loja ? loja : 'Compras online'} em ${mesCurto(mes)}*`];
+  linhas.push(r.qtd === 0 ? 'Nada este mês até agora.' : `Você gastou *${brl(r.total)}* em ${r.qtd} ${r.qtd === 1 ? 'compra' : 'compras'} (média de ${brl(r.media)}).`);
+  if (r.variacao !== null && r.qtd > 0) linhas.push(`${r.variacao > 0 ? '📈' : r.variacao < 0 ? '📉' : '➖'} ${r.variacao === 0 ? 'Igual ao' : `${r.variacao > 0 ? '+' : ''}${r.variacao}% em relação ao`} mês passado (${brl(r.anterior.total)}).`);
+  else if (r.anterior.total > 0 && r.qtd === 0) linhas.push(`No mês passado foram ${brl(r.anterior.total)}.`);
+  if (!loja && r.porLoja.length > 0) linhas.push(`🏬 Onde mais gasta: ${r.porLoja.slice(0, 3).map((x) => `${x.loja} ${brl(x.total)}`).join(' · ')}`);
+  if (!loja && r.pctDoGasto !== null && r.qtd > 0) linhas.push(`💸 Isso é ${r.pctDoGasto}% de tudo o que você gastou no mês.`);
+  if (!loja && r.parcelas.qtd > 0) linhas.push(`📦 Ainda vêm ${brl(r.parcelas.aindaFalta)} em parcelas de lojas online (${brl(r.parcelas.porMes)} por mês).`);
+  if (!loja && r.delivery.qtd > 0) linhas.push(`🍔 Delivery à parte: ${brl(r.delivery.total)} em ${r.delivery.qtd} ${r.delivery.qtd === 1 ? 'pedido' : 'pedidos'}.`);
+  linhas.push('', r.qtd > 0 ? `Vai comprar mais? Pergunte antes: *posso comprar 150?*` : `Mande *${nome === 'compras online' ? 'shopee 80 no pix' : `${loja!.toLowerCase()} 80 no pix`}* quando comprar e eu somo.`);
+  return linhas.join('\n');
 }
 
 /** "Quanto posso gastar hoje?": a MESMA conta do painel (renda, contas fixas, dívidas, reserva),

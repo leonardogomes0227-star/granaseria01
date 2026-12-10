@@ -28,6 +28,7 @@ const MeuMes = lazy(() => importarComRetry(() => import('./gs/MeuMes')).then((m)
 const Dividas = lazy(() => importarComRetry(() => import('./gs/Dividas')).then((m) => ({ default: m.Dividas })));
 const Atrasos = lazy(() => importarComRetry(() => import('./gs/Atrasos')).then((m) => ({ default: m.Atrasos })));
 const PossoComprar = lazy(() => importarComRetry(() => import('./gs/PossoComprar')).then((m) => ({ default: m.PossoComprar })));
+const ComprasOnline = lazy(() => importarComRetry(() => import('./gs/ComprasOnline')).then((m) => ({ default: m.ComprasOnline })));
 const Assinaturas = lazy(() => importarComRetry(() => import('./gs/Assinaturas')).then((m) => ({ default: m.Assinaturas })));
 const Obrigado = lazy(() => importarComRetry(() => import('./gs/Obrigado')).then((m) => ({ default: m.Obrigado })));
 const Reserva = lazy(() => importarComRetry(() => import('./gs/Reserva')).then((m) => ({ default: m.Reserva })));
@@ -310,6 +311,7 @@ function App() {
         <Route path="/plano/dividas" element={<Pagina titulo="Dívidas" o="as suas dívidas"><Dividas /></Pagina>} />
         <Route path="/plano/atrasos" element={<Pagina titulo="Sair do atraso" o="as contas atrasadas"><Atrasos /></Pagina>} />
         <Route path="/plano/comprar" element={<Pagina titulo="Posso comprar isso?" o="a ferramenta"><PossoComprar /></Pagina>} />
+        <Route path="/plano/online" element={<Pagina titulo="Compras online" o="as suas compras online"><ComprasOnline /></Pagina>} />
         <Route path="/plano/assinaturas" element={<Pagina titulo="Gastos escondidos" o="as suas assinaturas"><Assinaturas /></Pagina>} />
         <Route path="/plano/reserva" element={<Pagina titulo="Reserva" o="a sua reserva"><Reserva /></Pagina>} />
         <Route path="/plano/renda" element={<Pagina titulo="Liberdade de renda" o="a ferramenta"><Renda /></Pagina>} />
