@@ -162,7 +162,7 @@ export function AreaPagar() {
   const vazio = linhas.length === 0 && antigas.length === 0;
   const TOM_LINHA = { paga: 'ok', atrasada: 'perigo', 'vence-logo': 'aviso', 'em-dia': '' } as const;
   return (
-    <JanelaArea titulo="Contas" sub={<>{m(brl0(falta))} para pagar em {nomeMes(mes).split(' ')[0]}{atrasadas.length ? ` · ${atrasadas.length} ${atrasadas.length === 1 ? 'atrasada' : 'atrasadas'}` : ''}</>} abas={[{ id: 'resumo', rotulo: 'Resumo' }, { id: 'contas', rotulo: 'Contas', n: abertasMes.length }, { id: 'atalhos', rotulo: 'Atalhos' }]} acoes={<button type="button" className="rv-ouro" onClick={() => setNova(true)}><Plus size={15} aria-hidden="true" />Nova conta</button>}>
+    <JanelaArea titulo="Contas" sub={<>{m(brl0(falta))} para pagar em {nomeMes(mes).split(' ')[0]}{atrasadas.length ? ` · ${atrasadas.length} ${atrasadas.length === 1 ? 'atrasada' : 'atrasadas'}` : ''}</>} abas={[{ id: 'resumo', rotulo: 'Resumo' }]} acoes={<button type="button" className="rv-ouro" onClick={() => setNova(true)}><Plus size={15} aria-hidden="true" />Nova conta</button>}>
       {(aba) => (<>
       {aba === 'resumo' && (<>
       <section className="ini-destaque" aria-label="O que falta pagar">
@@ -184,11 +184,12 @@ export function AreaPagar() {
       {!vazio && (
         <>
           <FaixaKpis mascara={m} itens={[
-            { rotulo: 'Já pago', valor: Math.max(0, total - falta), icone: CalendarCheck, tom: 'ok', nota: total > 0 ? `${Math.round(pagoPct)}% das contas do mês` : undefined },
+            { rotulo: 'Já pago', valor: Math.max(0, total - falta), icone: CalendarCheck, tom: total - falta > 0 ? 'ok' : '', nota: total > 0 ? `${Math.round(pagoPct)}% das contas do mês` : undefined },
             { rotulo: 'Em aberto', valor: abertasMes.length, formato: 'int', icone: Receipt, nota: abertasMes.length === 1 ? 'conta para pagar' : 'contas para pagar' },
             { rotulo: 'Atrasadas', valor: atrasadas.length, formato: 'int', icone: TriangleAlert, tom: atrasadas.length ? 'perigo' : 'ok', nota: atrasadas.length ? 'resolva essas primeiro' : 'tudo em dia' },
-            { rotulo: 'Próxima a vencer', valor: (() => { const p = abertasMes.find((l) => l.estado !== 'atrasada'); return p ? diaCurto(p.data) : 'Nenhuma'; })(), icone: CalendarClock, nota: abertasMes.find((l) => l.estado !== 'atrasada')?.titulo ?? 'nada mais vence este mês' },
+            { rotulo: 'Próxima a vencer', valor: (() => { const p = abertasMes.find((l) => l.estado !== 'atrasada'); return p ? diaCurto(p.data) : 'Nenhuma'; })(), icone: CalendarClock, tom: abertasMes.find((l) => l.estado === 'vence-logo') ? 'aviso' : '', nota: abertasMes.find((l) => l.estado !== 'atrasada')?.titulo ?? 'nada mais vence este mês' },
           ]} />
+          <details className="ms-mais"><summary>Ver os vencimentos dia a dia</summary>
           <GraficoBarras
             titulo="Vencimentos do mês" sub={nomeMes(mes).split(' ')[0]} mascara={m}
             dados={Array.from({ length: diasNoMes(mes) }, (_, i) => {
@@ -200,11 +201,13 @@ export function AreaPagar() {
             })}
             vazio="Nenhuma conta com vencimento neste mês."
           />
+          </details>
         </>
       )}
 
       </>)}
-      {aba === 'contas' && (<>
+      {aba && (<>
+      <h2 className="cm-h2">Todas as contas do mês</h2>
       {vazio ? (
         <section className="cm-card" aria-label="Como começar">
           <h2 className="cm-h2" style={{ margin: '0 0 8px' }}>Comece pela conta maior</h2>
@@ -228,7 +231,7 @@ export function AreaPagar() {
       )}
 
       </>)}
-      {aba === 'atalhos' && (<>
+      {aba && (<>
       <h2 className="cm-h2">Atalhos de contas</h2>
       <div className="ini-cards compacto">
         <Link to="/plano/calendario"><i><CalendarDays size={22} aria-hidden="true" /></i><b>Calendário</b><small>O que vence antes do salário</small></Link>
@@ -265,7 +268,7 @@ export function AreaGastos() {
   const mapa = useMemo(() => matrizCategorias(e, meses6.map((x) => x.mes)), [e, meses6]);
   const ultimos = useMemo(() => [...e.lancamentos].filter((l) => mesDe(l.data) === mes).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 5), [e.lancamentos, mes]);
   return (
-    <JanelaArea titulo="Gastos" sub={<>{m(brl0(total))} no mês · {e.lancamentos.filter((l) => mesDe(l.data) === mes).length} lançamentos</>} abas={[{ id: 'resumo', rotulo: 'Resumo' }, { id: 'categorias', rotulo: 'Categorias' }, { id: 'lancamentos', rotulo: 'Lançamentos' }, { id: 'ferramentas', rotulo: 'Ferramentas' }]} acoes={<button type="button" className="rv-ouro" onClick={() => abrirAdicionar()}><Plus size={15} aria-hidden="true" />Anotar gasto</button>}>
+    <JanelaArea titulo="Gastos" sub={<>{m(brl0(total))} no mês · {e.lancamentos.filter((l) => mesDe(l.data) === mes).length} lançamentos</>} abas={[{ id: 'resumo', rotulo: 'Resumo' }]}>
       {(aba) => (<>
       {aba === 'resumo' && (<>
       <section className="cm-topo-area" aria-label="Quanto dá para gastar">
@@ -279,7 +282,6 @@ export function AreaGastos() {
         <AtalhoFerramentas area="gastos" />
       </section>
 
-      <Link to="/plano/online" className="gs-atalho-online"><ShoppingBag size={18} aria-hidden="true" /><span><b>Compras online</b><small>Veja quanto vai para Shopee, Amazon e outras lojas</small></span><ArrowRight size={16} aria-hidden="true" /></Link>
 
       <FaixaKpis mascara={m} itens={[
         { rotulo: 'Sobra no mês', valor: disp.modo === 'incompleto' ? '—' : Math.max(0, disp.livre), icone: Wallet, tom: disp.livre < 0 ? 'perigo' : 'ok', nota: disp.modo === 'incompleto' ? 'informe sua renda' : disp.livre < 0 ? 'o mês já passou do limite' : `para ${disp.diasRestantes} ${disp.diasRestantes === 1 ? 'dia' : 'dias'}` },
@@ -288,8 +290,21 @@ export function AreaGastos() {
         { rotulo: 'Maior categoria', valor: cats[0] ? cats[0].categoria : '—', icone: Flame, tom: cats[0] ? 'aviso' : '', nota: cats[0] ? m(brl0(cats[0].valor)) : 'ainda sem gastos' },
       ]} />
       {funil && <FunilVidro titulo="Da renda até o que sobrou" sub={nomeMes(mes).split(' ')[0]} mascara={m} passos={funil.passos} segue={funil.segue} />}
+      <Link to="/plano/online" className="gs-atalho-online"><ShoppingBag size={18} aria-hidden="true" /><span><b>Compras online</b><small>Veja quanto vai para Shopee, Amazon e outras lojas</small></span><ArrowRight size={16} aria-hidden="true" /></Link>
       </>)}
-      {aba === 'categorias' && (<>
+      {aba && (<>
+      {ultimos.length === 0 && <p className="cm-mudo">Nenhum lançamento neste mês. Toque em “Anotar gasto”: leva 5 segundos.</p>}
+      {ultimos.length > 0 && (
+        <>
+          <h2 className="cm-h2">Últimos lançamentos<Link to="/lancamentos">Ver todos</Link></h2>
+          <Lista rotulo="Últimos lançamentos">
+            {ultimos.map((l) => <ListItem key={l.id} faixa={diaCurto(l.data)} titulo={<>{l.descricao || l.categoria} {l.serverId !== undefined && <span className="cm-selo-wa">via WhatsApp</span>}</>} sub={l.categoria} valor={m(brl(l.valor))} />)}
+          </Lista>
+        </>
+      )}
+      </>)}
+      {aba && (<details className="ms-mais">
+      <summary>Ver gastos por categoria e mês a mês</summary>
       <Rosca titulo="Para onde foi" sub={nomeMes(mes).split(' ')[0]} mascara={m}
         fatias={cats.slice(0, 6).map((c) => ({ nome: c.categoria, valor: c.valor, cor: corDe(c.categoria) }))}
         centro={<>{m(brl0(total))}<small>no mês</small></>} />
@@ -306,19 +321,7 @@ export function AreaGastos() {
         </Card>
       )}
 
-      </>)}
-      {aba === 'lancamentos' && (<>
-      {ultimos.length === 0 && <p className="cm-mudo">Nenhum lançamento neste mês. Toque em “Anotar gasto”: leva 5 segundos.</p>}
-      {ultimos.length > 0 && (
-        <>
-          <h2 className="cm-h2">Últimos lançamentos<Link to="/lancamentos">Ver todos</Link></h2>
-          <Lista rotulo="Últimos lançamentos">
-            {ultimos.map((l) => <ListItem key={l.id} faixa={diaCurto(l.data)} titulo={<>{l.descricao || l.categoria} {l.serverId !== undefined && <span className="cm-selo-wa">via WhatsApp</span>}</>} sub={l.categoria} valor={m(brl(l.valor))} />)}
-          </Lista>
-        </>
-      )}
-      </>)}
-      {aba === 'ferramentas' && <GradeFerramentas area="gastos" />}
+      </details>)}
       <ComoCalculei aberta={calc} onFechar={() => setCalc(false)} d={disp} />
       </>)}
     </JanelaArea>
@@ -342,7 +345,7 @@ export function AreaGuardar() {
   const marco = useMemo(() => calcularCaminho(e, hoje).find((x) => x.id === 'reserva'), [e, hoje]);
   const f = marco ? fraseDoMarco(marco) : null;
   return (
-    <JanelaArea titulo="Guardar" sub={<>{m(brl0(guardado))} guardados{meta > 0 ? <> · {Math.round(Math.min(100, (guardado / meta) * 100))}% da reserva</> : null}</>} abas={[{ id: 'reserva', rotulo: 'Reserva' }, { id: 'metas', rotulo: 'Metas', n: e.metas.length }, { id: 'ferramentas', rotulo: 'Ferramentas' }]}>
+    <JanelaArea titulo="Guardar" sub={<>{m(brl0(guardado))} guardados{meta > 0 ? <> · {Math.round(Math.min(100, (guardado / meta) * 100))}% da reserva</> : null}</>} abas={[{ id: 'reserva', rotulo: 'Reserva' }]}>
       {(aba) => (<>
       {aba === 'reserva' && (<>
       <section className="cm-topo-area" aria-label="Sua reserva" style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -366,7 +369,7 @@ export function AreaGuardar() {
         { rotulo: 'Metas ativas', valor: e.metas.length, formato: 'int', icone: CalendarCheck, nota: e.metas.length ? 'em andamento' : 'crie a primeira' },
       ]} />
       </>)}
-      {aba === 'metas' && (<>
+      {aba && (<>
       {e.metas.length > 0 && (
         <GraficoBarras titulo="Metas: quanto falta" sub="% do caminho" mascara={m}
           dados={e.metas.map((mt) => { const g = mt.guardados.reduce((t, x) => t + x.valor, 0); return { rotulo: mt.nome, valor: g, tom: g >= mt.alvo ? 'ok' : '', legenda: `${mt.nome} · ${mt.alvo > 0 ? Math.round((g / mt.alvo) * 100) : 0}% de ${brl0(mt.alvo)}` } as const; })} />
@@ -374,7 +377,7 @@ export function AreaGuardar() {
       <h2 className="cm-h2" id="metas">Suas metas</h2>
       <Metas />
       </>)}
-      {aba === 'ferramentas' && <GradeFerramentas area="guardar" />}
+      <details className="ms-mais"><summary>Todas as ferramentas de Guardar</summary><GradeFerramentas area="guardar" /></details>
       {folhas}
       </>)}
     </JanelaArea>

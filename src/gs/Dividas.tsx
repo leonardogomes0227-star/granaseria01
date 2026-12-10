@@ -120,14 +120,6 @@ function Painel({ onNova, onEditar, onQuitou }: { onNova: () => void; onEditar: 
 
       {aba === 'hoje' && (
         <>
-          <FaixaKpis itens={[
-            { rotulo: 'Você deve', valor: totalAtual, icone: Wallet, tom: 'perigo', nota: `${abertas.length} ${abertas.length === 1 ? 'dívida' : 'dívidas'} em aberto` },
-            { rotulo: 'Já pago', valor: Math.round(progresso), formato: 'pct', icone: Percent, tom: progresso > 0 ? 'ok' : '', nota: `de ${brl0(totalOriginal)} no total` },
-            { rotulo: 'Juros por mês', valor: jurosDoMes(sim), icone: Flame, tom: 'aviso', nota: 'o que a dívida cobra' },
-            { rotulo: 'Plano mensal', valor: plano.pagamentoMensal, icone: HandCoins, serie: evolucaoDividas(e, hoje)?.porMes.map((x) => x.pago), bom: 'sobe', nota: `pago neste mês: ${brl0(pagoMes)}` },
-          ]} />
-          <GraficoBarras titulo="Quanto falta em cada dívida" sub="saldo em aberto"
-            dados={abertas.map((d) => ({ rotulo: d.nome, valor: saldoAtual(d), tom: d.jurosMensal >= 8 ? 'perigo' : d.jurosMensal >= 3 ? 'aviso' : '', legenda: `${d.nome} · ${d.jurosMensal}% ao mês` }) as const)} />
           <section className="gs-card destaque dv-hero" style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
             {progresso >= 1 && <div style={{ flex: 'none', width: 104 }}><Anel pct={progresso} grande={`${Math.round(progresso)}%`} sub="já pago" tamanho={104} cor="var(--success)" /></div>}
             <div>
@@ -135,8 +127,7 @@ function Painel({ onNova, onEditar, onQuitou }: { onNova: () => void; onEditar: 
                 <>
                   <span className="gs-rotulo">Você fica livre em</span>
                   <p className="gs-grande" style={{ margin: '2px 0' }}>{dias > 365 ? meses(resultado.meses) : `${dias} ${dias === 1 ? 'dia' : 'dias'}`}</p>
-                  <p className="gs-sub" style={{ margin: 0 }}>{mesCurto(fim!)} · você deve {brl0(totalAtual)}</p>
-                  <p className="gs-sub" style={{ margin: '4px 0 0' }}>Juros: {brl0(jurosDoMes(sim))} por mês</p>
+                  <p className="gs-sub" style={{ margin: 0 }}>{mesCurto(fim!)}</p>
                 </>
               ) : resultado.insuficiente ? (
                 <>
@@ -179,6 +170,14 @@ function Painel({ onNova, onEditar, onQuitou }: { onNova: () => void; onEditar: 
             <p className="gs-mudo" style={{ margin: '6px 0 0', fontSize: 13 }}>{brl0(pagoMes)} de {brl0(plano.pagamentoMensal)} neste mês</p>
           </section>
 
+          <FaixaKpis itens={[
+            { rotulo: 'Você deve', valor: totalAtual, icone: Wallet, tom: 'perigo', nota: `${abertas.length} ${abertas.length === 1 ? 'dívida' : 'dívidas'} em aberto` },
+            { rotulo: 'Juros por mês', valor: jurosDoMes(sim), icone: Flame, tom: 'aviso', nota: 'o que a dívida cobra' },
+          ]} />
+          {abertas.length > 1 && (
+          <GraficoBarras titulo="Quanto falta em cada dívida" sub="saldo em aberto"
+            dados={abertas.map((d) => ({ rotulo: d.nome, valor: saldoAtual(d), tom: d.jurosMensal >= 8 ? 'perigo' : d.jurosMensal >= 3 ? 'aviso' : '', legenda: `${d.nome} · ${d.jurosMensal}% ao mês` }) as const)} />
+          )}
           <h2 className="cm-h2">{abertas.length > 1 ? `Suas ${abertas.length} dívidas` : 'Sua dívida'}</h2>
           <div className="dv-lista">
             {[...abertas].sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id)).map((d) => {
