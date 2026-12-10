@@ -3,6 +3,7 @@ import { Mail, MessageCircle, LogOut, Trash2, Check, Bell, ArrowRight } from 'lu
 import { Link } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import { supabase, accountsEnabled, WHATSAPP_NUMBER } from '../supabase';
+import { suporteLink } from '../config';
 import { clearLocalData, stopSync } from '../sync';
 import { track } from '../analytics';
 
@@ -71,6 +72,9 @@ function Login() {
           </button>
         </form>
       )}
+      <p className="field-hint" style={{ marginTop: 14 }}>
+        Pagou e não consegue entrar? <a href={suporteLink('Oi! Paguei e não consigo entrar no Grana Séria.')} target="_blank" rel="noopener noreferrer">Fale com o suporte</a>.
+      </p>
       <p className="field-hint" style={{ marginTop: 14 }}>
         Os números que você já preencheu neste aparelho vão junto pra sua conta.
       </p>
@@ -237,6 +241,10 @@ function LoggedIn({ session }: { session: Session }) {
           </>
         )}
       </div>
+
+      <p className="field-hint" style={{ marginBottom: 14 }}>
+        Precisa de ajuda? <a href={suporteLink()} target="_blank" rel="noopener noreferrer">Falar com o suporte no WhatsApp</a>.
+      </p>
 
       <div className="account-actions">
         <button type="button" className="btn-outline" onClick={signOut}>
