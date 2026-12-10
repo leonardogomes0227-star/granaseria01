@@ -21,7 +21,7 @@ const ANOTAR = [
   '• *gastei 35 no mercado no pix*',
   '• *uber 18,50*',
   '• *farmácia 42 no débito*',
-  '• ou mande um *áudio* falando, ou a *foto do cupom*',
+  '• ou mande um *áudio* falando',
   '',
   'Errou? Mande *era 30* para corrigir ou *apagar* para desfazer.',
   '',

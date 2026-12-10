@@ -120,7 +120,7 @@ export function welcomeOut(name: string | null, hasDiagnosis: boolean, gastosNoM
         '👉 *Mande seu primeiro gasto agora*, por exemplo:',
         '*mercado 35*',
         '',
-        'Depois é só ir mandando: *recebi 3000 salário*, a foto do cupom, *saldo*, *quanto posso gastar*.',
+        'Depois é só ir mandando: *recebi 3000 salário*, *saldo*, *quanto posso gastar*.',
         'Errou? Mande *era 30* pra corrigir ou *apagar* pra desfazer.',
         '',
         hasDiagnosis ? '📲 Seu painel e o seu plano ficam no app:' : '📲 Contas, dívidas e metas ficam no app:',

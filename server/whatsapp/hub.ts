@@ -42,7 +42,7 @@ export function simpleMenu(name?: string | null): Outgoing[] {
         { id: 'gastos:saldo', title: '⚖️ Saldo do mês', description: 'O que entrou menos o que saiu' },
         { id: 'gastos:ultimos', title: '🕘 Últimos anotados', description: 'Os 10 mais recentes' },
         { id: 'gastos:entradas', title: '📥 Entradas do mês', description: 'O dinheiro que entrou' },
-        { id: 'job:anotar', title: '✍️ Como anotar', description: 'Gastos, entradas, áudio e foto' },
+        { id: 'job:anotar', title: '✍️ Como anotar', description: 'Gastos, entradas e áudio' },
         { id: 'site:painel', title: '📲 Abrir o app', description: 'Já na sua conta, sem senha' },
       ],
     },

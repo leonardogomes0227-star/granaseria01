@@ -634,8 +634,8 @@ export async function POST(request: Request): Promise<Response> {
       await sendText(
         msg.from,
         msg.type === 'audio'
-          ? '🎧 Ainda não consigo ouvir áudio. Me manda por escrito (ex.: *gastei 35 no mercado no pix*) ou a *foto do cupom* que eu anoto.'
-          : 'Por enquanto eu entendo texto e foto. ✍️ Ex.: *gastei 35 no mercado no pix*, ou mande a foto do cupom.'
+          ? '🎧 Ainda não consigo ouvir áudio. Me manda por escrito (ex.: *gastei 35 no mercado no pix*) que eu anoto.'
+          : 'Por enquanto eu entendo texto. ✍️ Ex.: *gastei 35 no mercado no pix*.'
       );
     } catch (err) {
       console.error('Erro ao responder mensagem não-texto', msg.id, err);
