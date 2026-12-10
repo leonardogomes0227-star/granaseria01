@@ -126,7 +126,7 @@ export function TelaCaminho() {
       <Eyebrow>Hoje você pode gastar</Eyebrow>
       <span className="cm-num cm-ouro-folha">{oculto ? 'R$ ••••' : brl(porDia)}</span>
       <p>{disp.livre < 0 ? `Seus compromissos passam ${m(brl0(-disp.livre))} do que entra neste mês.` : `${m(brl0(disp.livre))} de sobra prevista até o fim de ${nomeMes(mes).split(' ')[0]} · ${disp.temEstimativa ? 'estimado' : 'confirmado'}`}</p>
-      <span className="cm-link">Como calculei <ChevronRight size={16} aria-hidden="true" /></span>
+      <span className="cm-link">Ver como foi calculado <ChevronRight size={16} aria-hidden="true" /></span>
     </button>
   );
 

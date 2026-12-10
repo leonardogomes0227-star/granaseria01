@@ -273,7 +273,7 @@ export function AreaGastos() {
         <p>{disp.modo === 'incompleto' ? 'Informe sua renda no Caminho para eu calcular o limite do dia.' : disp.livre < 0 ? `O mês passou ${m(brl0(-disp.livre))} do que entra. Veja onde cortar primeiro.` : `Você já anotou ${m(brl0(total))} neste mês e sobram ${m(brl0(disp.livre))} para ${disp.diasRestantes} ${disp.diasRestantes === 1 ? 'dia' : 'dias'}.`}</p>
         <div className="gs-acoes">
           {disp.modo !== 'incompleto' && disp.livre < 0 ? <Link to="/plano/cortar" className="gs-btn">Ver onde cortar</Link> : <button type="button" className="gs-btn" onClick={() => abrirAdicionar()}>Anotar gasto</button>}
-          {disp.modo !== 'incompleto' && <button type="button" className="gs-btn link" onClick={() => setCalc(true)}>Como calculei</button>}
+          {disp.modo !== 'incompleto' && <button type="button" className="gs-btn link" onClick={() => setCalc(true)}>Ver como foi calculado</button>}
         </div>
         <AtalhoFerramentas area="gastos" />
       </section>
@@ -389,6 +389,15 @@ export function TodasFerramentas() {
     <>
       <h1 className="gs-titulo">Ferramentas</h1>
       <p className="gs-sub">Tudo o que o app faz. Toque na que resolve o que você precisa.</p>
+      <section className="gs-card" aria-label="Comece por aqui" style={{ marginBottom: 14 }}>
+        <span className="gs-rotulo">Primeira vez? Comece por aqui</span>
+        <p className="gs-sub" style={{ margin: '6px 0 10px' }}>Três passos simples. Depois, o resto você usa quando precisar.</p>
+        <div className="gs-acoes" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+          <button type="button" className="gs-btn cheio" onClick={() => abrirAdicionar()}>1. Anotar um gasto</button>
+          <Link className="gs-btn" to="/pagar?nova=1">2. Cadastrar uma conta fixa (luz, aluguel, internet)</Link>
+          <Link className="gs-btn" to="/inicio">3. Ver quanto posso gastar hoje</Link>
+        </div>
+      </section>
       <FaixaKpis itens={[
         { rotulo: 'Ferramentas', valor: FERRAMENTAS_VISIVEIS.length, formato: 'int', icone: Blocks, nota: 'no app inteiro' },
         { rotulo: 'Liberadas pra você', valor: FERRAMENTAS_VISIVEIS.filter((f) => lib.has(f.id)).length, formato: 'int', icone: Flag, tom: 'ok', nota: 'pelo seu plano' },

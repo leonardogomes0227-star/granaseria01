@@ -30,7 +30,7 @@ export function Recuperacao() {
 function Acolhimento() {
   return (
     <>
-      <Titulo titulo="Sair do aperto" />
+      <Titulo titulo="Sair do aperto" sub="Um passo de cada vez para o mês voltar a fechar. Leva uns 5 minutos." />
       <section className="gs-card">
         <b style={{ fontSize: 'var(--t-secao)' }}>Está difícil fechar o mês?</b>
         <p className="gs-sub" style={{ marginTop: 6 }}>Isso é mais comum do que parece, e tem saída. Eu te ajudo a ver o que deve, o que pagar primeiro e quando fica em dia. Sem julgamento.</p>

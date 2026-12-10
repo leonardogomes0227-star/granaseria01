@@ -266,7 +266,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
                 <div className="rv-hoje-acoes">
                   <button type="button" className="rv-ouro" onClick={() => { tocar('tique'); abrirAdicionar(); }}><Plus size={15} aria-hidden="true" />Anotar gasto</button>
                   {e.config.rendaVariavel && <button type="button" className="pv-b2" onClick={() => { tocar('tique'); abrirAdicionar({ tipo: 'receita', receitaTipo: 'extra' }); }}>Anotar ganho</button>}
-                  <button type="button" className="pv-b2" onClick={() => { tocar('tique'); onSaldo(); }}>Como calculei</button>
+                  <button type="button" className="pv-b2" onClick={() => { tocar('tique'); onSaldo(); }}>Ver como foi calculado</button>
                 </div>
               </section>
             )}

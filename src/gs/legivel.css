@@ -122,3 +122,16 @@ html.gs-grande body .rv-lista b, html.gs-grande body .rv-lista em { font-size: 1
 html.gs-grande body .rv-lista small { font-size: 15px; }
 html.gs-grande body button, html.gs-grande body a { min-height: 48px; }
 html.gs-grande body .rv-hoje-v { font-size: 52px; }
+
+/* Letra maior para todo mundo (v2): texto que se lê tem no mínimo 14px; rótulos pequenos, 13px.
+   Só o tamanho muda: cores, ordem e funções ficam como estão. */
+html.gs-app body :is(.cm-mudo, .gs-sub, .gs-nota, .rv-link, .ms-estado, .ms-continua, .pv-b2, .pn-fst, .rv-chave, .rv-ola, .cm-citacao footer, .gs-aprende summary, .rv-abas button, .rv-abas em, .as-sugestoes button, .as-sugestoes span, .pn-perguntas button, .gs-linha button.gs-btn, .rv-hoje-acoes .pv-b2) { font-size: 14px !important; line-height: 1.4; }
+html.gs-app body :is(a.cm-acao-card, a.ms-painel, a.pn-card, .gs-corpo, .cm-passo, .cm-chip, .corpo, .as-agora, .rv-moldura, .gs-card, .pv-p, .cm-card, .ms-luxo) small { font-size: 14px !important; line-height: 1.4; }
+html.gs-app body :is(.cm-eyebrow, .gs-rotulo, .pv-lab) { font-size: 13px !important; }
+html.gs-app body :is(.pu-eixo, .pu-y) { font-size: 12px !important; }
+html.gs-app body .pv-col :is(em, small), html.gs-app body button.ok em { font-size: 13px !important; }
+/* Telas pequenas: texto longo quebra em vez de sair da tela */
+html.gs-app body :is(.ms-estado, .ms-continua, .pn-fst, .rv-abas button) { overflow-wrap: anywhere; white-space: normal; }
+/* O que sobrou: legenda e destaque sem classe também ficam com no mínimo 13,5px */
+html.gs-app body main :is(small, em, b) { font-size: max(13.5px, 1em) !important; }
+html.gs-app body .gs-abas a span { font-size: 12.5px !important; }
