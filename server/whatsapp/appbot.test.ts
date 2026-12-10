@@ -121,3 +121,61 @@ describe('rodarApp', () => {
     expect(rodarApp({ kind: 'pagou', alvo: 'mercado', valor: 35 }, perfil(), AGORA)).toBeNull();
   });
 });
+
+describe('nova conta fixa pelo WhatsApp', () => {
+  it('entende nome, valor e dia (com ou sem acento e jeitos diferentes de escrever)', () => {
+    expect(comandoApp('nova conta aluguel 800 dia 5')).toEqual({ kind: 'novaConta', nome: 'Aluguel', valor: 800, dia: 5 });
+    expect(comandoApp('Cadastrar conta de luz 150,50 vence dia 10')).toEqual({ kind: 'novaConta', nome: 'Luz', valor: 150.5, dia: 10 });
+    expect(comandoApp('adicionar conta fixa academia R$ 99 todo dia 8')).toEqual({ kind: 'novaConta', nome: 'Academia', valor: 99, dia: 8 });
+    expect(comandoApp('conta da internet 100 dia 15')).toEqual({ kind: 'novaConta', nome: 'Internet', valor: 100, dia: 15 });
+    expect(comandoApp('nova conta Água 1.200 dia 20')).toEqual({ kind: 'novaConta', nome: 'Água', valor: 1200, dia: 20 });
+  });
+  it('sem o verbo, "conta de luz 150" continua sendo um gasto (só vale com o dia)', () => {
+    expect(comandoApp('conta de luz 150')).toBeNull();
+    expect(comandoApp('conta da farmácia 42')).toBeNull();
+    expect(comandoApp('contas')).toEqual({ kind: 'contas' });
+  });
+  it('cadastra, guarda no perfil e soma nas contas do mês', () => {
+    const r = rodarApp({ kind: 'novaConta', nome: 'Academia', valor: 99, dia: 8 }, perfil(), AGORA)!;
+    expect(r.reply).toContain('Conta cadastrada');
+    const e = estadoDe(r.perfil);
+    const nova = e.gastosFixos.find((g) => g.nome === 'Academia')!;
+    expect(nova).toMatchObject({ valor: 99, diaVencimento: 8, categoria: 'Outros', pagamentos: {} });
+    expect(nova.criadaEm).toBe('2026-10-12');
+    expect(e.gastosFixos).toHaveLength(4);
+    // a conta nova aparece no "contas" e no "paguei"
+    expect(rodarApp({ kind: 'contas' }, r.perfil!, AGORA)!.reply).toContain('Academia');
+    expect(rodarApp({ kind: 'pagou', alvo: 'academia', valor: null }, r.perfil!, AGORA)!.reply).toContain('marcada como paga');
+  });
+  it('funciona para quem ainda não tem nenhuma conta (perfil vazio)', () => {
+    const r = rodarApp({ kind: 'novaConta', nome: 'Aluguel', valor: 800, dia: 5 }, {}, AGORA)!;
+    expect(estadoDe(r.perfil).gastosFixos).toHaveLength(1);
+    expect(estadoDe(r.perfil).gastosFixos[0].categoria).toBe('Aluguel');
+  });
+  it('não duplica e explica o que faltou', () => {
+    const dup = rodarApp({ kind: 'novaConta', nome: 'aluguel', valor: 900, dia: 7 }, perfil(), AGORA)!;
+    expect(dup.perfil).toBeUndefined();
+    expect(dup.reply).toContain('já tem a conta');
+    const sem = rodarApp({ kind: 'novaConta', nome: 'Gás', valor: 90, dia: null }, perfil(), AGORA)!;
+    expect(sem.perfil).toBeUndefined();
+    expect(sem.reply).toContain('dia do vencimento');
+    expect(rodarApp({ kind: 'novaConta', nome: 'Gás', valor: 90, dia: 40 }, perfil(), AGORA)!.perfil).toBeUndefined();
+    expect(rodarApp({ kind: 'novaConta', nome: 'Gás', valor: 0, dia: 10 }, perfil(), AGORA)!.perfil).toBeUndefined();
+  });
+});
+
+describe('nova conta falada por áudio (números por extenso)', () => {
+  it('entende "oitocentos reais, dia cinco"', () => {
+    expect(comandoApp('Nova conta aluguel oitocentos reais, dia cinco.')).toEqual({ kind: 'novaConta', nome: 'Aluguel', valor: 800, dia: 5 });
+    expect(comandoApp('nova conta internet cem reais dia quinze')).toEqual({ kind: 'novaConta', nome: 'Internet', valor: 100, dia: 15 });
+    expect(comandoApp('cadastrar conta de luz cento e cinquenta reais vence dia dez')).toEqual({ kind: 'novaConta', nome: 'Luz', valor: 150, dia: 10 });
+    expect(comandoApp('nova conta financiamento mil e duzentos reais dia vinte e cinco')).toEqual({ kind: 'novaConta', nome: 'Financiamento', valor: 1200, dia: 25 });
+    expect(comandoApp('nova conta condomínio 350 dia primeiro')).toEqual({ kind: 'novaConta', nome: 'Condomínio', valor: 350, dia: 1 });
+  });
+  it('"nova conta" sozinha explica como fazer, inclusive por áudio', () => {
+    const r = rodarApp(comandoApp('nova conta')!, perfil(), AGORA)!;
+    expect(r.perfil).toBeUndefined();
+    expect(r.reply).toContain('nova conta aluguel 800 dia 5');
+    expect(r.reply).toContain('áudio');
+  });
+});

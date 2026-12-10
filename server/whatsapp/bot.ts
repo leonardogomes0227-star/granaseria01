@@ -166,7 +166,6 @@ export const HELP_TEXT = [
   '• _gastei 35 no mercado no pix_',
   '• _uber 18,50_ · _farmácia 42 no débito_',
   '• _recebi 2500 de salário_',
-  '• Foto do cupom ou da nota também vale',
   '',
   '🎯 *Saber*',
   '• *quanto posso gastar hoje*',
