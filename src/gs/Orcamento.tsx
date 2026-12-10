@@ -125,7 +125,7 @@ function MontarOrcamento({ plano, refazer, onFeito }: { plano: ReturnType<typeof
     <section className="gs-card">
       <span className="gs-rotulo">{refazer ? 'Refazer a divisão' : 'Monte seu orçamento em 1 toque'}</span>
       <p style={{ margin: '6px 0 4px' }}>
-        Este mês sobram <b>{brl0(plano.base.diaADia)}</b> pro dia a dia.{' '}
+        No mês inteiro, depois das contas, dívidas e reserva, cabem <b>{brl0(plano.base.diaADia)}</b> no dia a dia.{' '}
         {plano.fonte === 'historico'
           ? plano.costuma > plano.base.diaADia
             ? `Você costuma gastar ${brl0(plano.costuma)}: eu cortei um pouco de cada pra caber.`

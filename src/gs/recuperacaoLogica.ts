@@ -5,7 +5,8 @@ import { diasEntre, mesDe, somaDias } from './datas.js';
 import { situacaoAtrasos } from './atrasosLogica.js';
 import { paraSim, saldoAtual, simular } from './dividas.js';
 import { contasDoMes, detalheDisponivel, folgaMensal, valorDoMes } from './selectores.js';
-import type { Estado } from './tipos.js';
+import { ehGastoDeCorte } from './gastosDeCorte.js';
+import type { Estado, Lancamento } from './tipos.js';
 
 /** Contas fixas que não dá para cortar: moradia e básicas. */
 export const FIXAS_ESSENCIAIS = ['Aluguel', 'Luz', 'Água', 'Internet', 'Financiamento'];
@@ -162,7 +163,7 @@ export interface OndeCortar {
 }
 export function ondeCortar(e: Estado, mes: string): OndeCortar {
   const m = new Map<string, number>();
-  for (const l of e.lancamentos) if (mesDe(l.data) === mes && !DIA_ESSENCIAL.includes(l.categoria)) m.set(l.categoria, (m.get(l.categoria) ?? 0) + l.valor);
+  for (const l of e.lancamentos) if (mesDe(l.data) === mes && ehGastoDeCorte({ category: l.categoria, description: l.descricao })) m.set(l.categoria, (m.get(l.categoria) ?? 0) + l.valor);
   const categorias = [...m.entries()].map(([categoria, valor]) => ({ categoria, valor: Math.round(valor * 100) / 100 })).sort((a, b) => b.valor - a.valor).slice(0, 3);
   const ativas = (e.assinaturas ?? []).filter((a) => a.ativa);
   return { categorias, assinaturas: { total: Math.round(ativas.reduce((t, a) => t + a.valor, 0) * 100) / 100, n: ativas.length } };
@@ -183,4 +184,12 @@ export function marcosConquistados(e: Estado, hoje: string): Marco[] {
   // só comemora se a pessoa está anotando: sem nenhum gasto registrado, "7 dias sem supérfluo" não prova nada
   if (v.diasSemSuperfluo >= 7 && e.lancamentos.some((l) => l.data >= somaDias(hoje, -7))) m.push({ id: 'sete-dias', titulo: '7 dias sem gasto supérfluo', texto: 'Uma semana inteira só no essencial. Isso libera dinheiro para as dívidas.' });
   return m;
+}
+
+/** O que dá para reduzir no mês: uma regra só (site, WhatsApp e ferramentas). Gastos de lazer, compras, delivery etc. + assinaturas ativas. */
+export function reduzivelDoMes(e: Estado, mes: string): { lancamentos: Lancamento[]; gastos: number; assinaturas: number; total: number } {
+  const lancamentos = e.lancamentos.filter((l) => mesDe(l.data) === mes && ehGastoDeCorte({ category: l.categoria, description: l.descricao }));
+  const gastos = Math.round(lancamentos.reduce((t, l) => t + l.valor, 0) * 100) / 100;
+  const assinaturas = Math.round((e.assinaturas ?? []).filter((a) => a.ativa).reduce((t, a) => t + a.valor, 0) * 100) / 100;
+  return { lancamentos, gastos, assinaturas, total: Math.round((gastos + assinaturas) * 100) / 100 };
 }

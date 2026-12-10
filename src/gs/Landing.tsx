@@ -176,7 +176,7 @@ function TestePodeGastar({ aoClicar }: { aoClicar: () => void }) {
           livre > 0 ? (
             <><span>Hoje você pode gastar</span><b>{brl(Math.floor(porDia))}</b><span>Até o fim do mês sobram {brl(livre)} para {dias} {dias === 1 ? 'dia' : 'dias'}.</span></>
           ) : (
-            <><span>Hoje não sobra para gastar</span><b className="aperto">{brl(livre)}</b><span>O mês já passou do que cabe. O app mostra o que segurar e o que pagar primeiro.</span></>
+            <><span>Hoje o melhor é não gastar</span><b className="aperto">{brl(livre)}</b><span>Já saiu mais do que o mês comporta. O app mostra o que segurar e o que pagar primeiro.</span></>
           )
         ) : (
           <span>Digite quanto você ganha e veja o número que o Grana Séria te mostra todo dia.</span>

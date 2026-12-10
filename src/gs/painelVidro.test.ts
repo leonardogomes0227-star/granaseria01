@@ -60,10 +60,11 @@ describe('painel de vidro', () => {
     expect(p.categorias[0]).toMatchObject({ categoria: 'Mercado', pilula: 'estourou', lancamentos: 2, topo: 'Assaí' });
     expect(p.categorias.find((c) => c.categoria === 'Comida')).toMatchObject({ pilula: 'ok', topo: 'iFood', lancamentos: 1 });
 
-    expect(p.funil?.passos.map((x) => x.valor)).toEqual([5000, 100, 340, 4560]);
+    expect(p.funil?.passos.map((x) => x.valor)).toEqual([5000, 100, 340, 600, 3960]); // sobrou = livre do mês (renda − fixas − dia a dia − dívidas e reserva)
     expect(p.funil?.segue[0]).toBeCloseTo(98, 5);
     expect(p.funil?.segue[1]).toBeCloseTo((4560 / 4900) * 100, 5);
-    expect(p.funil?.segue[2]).toBeCloseTo((4560 / 5000) * 100, 5);
+    expect(p.funil?.segue[2]).toBeCloseTo((3960 / 4560) * 100, 5);
+    expect(p.funil?.segue[3]).toBeCloseTo((3960 / 5000) * 100, 5);
 
     const dia18 = p.calor.find((d) => d.dia === 18)!;
     expect(dia18.valor).toBe(60);

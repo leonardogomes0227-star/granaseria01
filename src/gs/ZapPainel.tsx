@@ -37,7 +37,7 @@ export function ZapPainel() {
         <span className="rv-zap-ic" aria-hidden="true"><MessageCircle size={20} /></span>
         <div>
           <h2>{ligado ? 'Seu WhatsApp está ligado ao painel' : 'Anote pelo WhatsApp'}</h2>
-          <p>Mande uma mensagem ou um áudio, como se falasse com alguém. Cai aqui no painel na hora, e o bot responde com o mesmo número que você vê aqui.</p>
+          <p>Mande uma mensagem ou um áudio. Aparece aqui no painel na hora.</p>
         </div>
         {!porEmail && (
           <button type="button" className="rv-ouro rv-zap-bt" onClick={conectar} disabled={abrindo}>
@@ -47,12 +47,22 @@ export function ZapPainel() {
       </div>
       {porEmail && <ConectarWhatsApp />}
       <div className="rv-zap-frases" role="list" aria-label="Frases prontas para mandar">
-        {FRASES.map((f) => (
+        {FRASES.slice(0, 4).map((f) => (
           <a key={f.rotulo} role="listitem" href={waLink(f.texto)} target="_blank" rel="noopener noreferrer" onClick={() => tocar('tique')}>
             <b>{f.rotulo}</b><span>“{f.texto}”</span>
           </a>
         ))}
       </div>
+      <details className="rv-zap-mais">
+        <summary>Mais frases para mandar</summary>
+        <div className="rv-zap-frases" role="list">
+          {FRASES.slice(4).map((f) => (
+            <a key={f.rotulo} role="listitem" href={waLink(f.texto)} target="_blank" rel="noopener noreferrer" onClick={() => tocar('tique')}>
+              <b>{f.rotulo}</b><span>“{f.texto}”</span>
+            </a>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }
