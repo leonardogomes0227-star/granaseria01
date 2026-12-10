@@ -89,6 +89,23 @@ export function ComprasOnline() {
         ]} /></div>
       )}
 
+      {r.ultimas.length > 0 && (
+        <section className="gs-card">
+          <p className="cm-eyebrow">Últimas compras online <span className="cm-mudo" style={{ textTransform: 'none' }}>· toque para editar</span></p>
+          <ul className="gs-lista">
+            {r.ultimas.map((l) => (
+              <li key={l.id}>
+                <button type="button" aria-label={`Editar ${l.descricao}`} onClick={() => abrirAdicionar({ editarGasto: l })} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, width: '100%', minHeight: 44, alignItems: 'center', background: 'none', border: 0, padding: '4px 0', font: 'inherit', color: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
+                  <span>{l.descricao}</span><b>{brl(l.valor)}</b>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {(r.porLoja.length > 0 || temHistorico || r.parcelas.qtd > 0 || r.delivery.qtd > 0) && (
+        <MaisAjuda titulo="Ver mais detalhes (lojas, meses, parcelas)">
       {r.porLoja.length > 0 && (
         <GraficoBarras titulo="Onde você mais compra" sub={`em ${mesCurto(mes)}`} dados={r.porLoja.slice(0, 6).map((x, i) => ({ rotulo: x.loja, valor: x.total, tom: i === 0 ? 'aviso' : '', legenda: `${x.qtd} ${x.qtd === 1 ? 'compra' : 'compras'}` }))} />
       )}
@@ -111,19 +128,7 @@ export function ComprasOnline() {
         </section>
       )}
 
-      {r.ultimas.length > 0 && (
-        <section className="gs-card">
-          <p className="cm-eyebrow">Últimas compras online <span className="cm-mudo" style={{ textTransform: 'none' }}>· toque para editar</span></p>
-          <ul className="gs-lista">
-            {r.ultimas.map((l) => (
-              <li key={l.id}>
-                <button type="button" aria-label={`Editar ${l.descricao}`} onClick={() => abrirAdicionar({ editarGasto: l })} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, width: '100%', minHeight: 44, alignItems: 'center', background: 'none', border: 0, padding: '4px 0', font: 'inherit', color: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
-                  <span>{l.descricao}</span><b>{brl(l.valor)}</b>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        </MaisAjuda>
       )}
 
       <MaisAjuda titulo="Como eu sei o que foi compra online?">
