@@ -45,3 +45,15 @@ Rotacione mesmo assim se alguma destas já passou por chat, print ou variável e
 - Alerta: o servidor escreve `alerta-uso` no log quando alguém estoura o limite de IA. Um dreno de log da Vercel pode avisar você. O log não leva nome, e-mail nem telefone.
 - Força bruta no login: o login é link mágico do Supabase (não há senha neste banco). Ative a proteção de senha vazada e o limite de taxa em Authentication, no painel do Supabase.
 - A trava de plano só corta quando `ACESSO_MODO=convite` e a decisão é `bloqueado`. Se o banco cair na hora da consulta, a rota segue, para um pisca não trancar todo mundo. Com o banco no ar e a pessoa bloqueada, a rota paga responde 402.
+
+## 5. Criptografia dos dados (só ligue com o backup da chave feito)
+
+Estado hoje: **desligada**. Ligar é uma decisão sua, e é no máximo 5 minutos.
+
+1. Gere uma chave nova (32 caracteres aleatórios) e **guarde uma cópia fora da Vercel** (gerenciador de senhas e papel num lugar seguro). Sem a chave, os dados cifrados não voltam. Nem eu nem o suporte da Vercel conseguem recuperar.
+2. Na Vercel, em Settings > Environment Variables, adicione a chave com o nome que está em `.env.example`, só em Production.
+3. Só depois, adicione `ENCRYPTION_AT_REST` com o valor exatamente `true` e faça um novo deploy.
+4. Teste: mande um gasto pelo WhatsApp e confira que ele aparece no painel.
+5. Para desfazer: remova `ENCRYPTION_AT_REST`. O que já foi cifrado continua legível enquanto a chave existir.
+
+Nunca cole a chave no chat. Ela só vai no campo da Vercel.

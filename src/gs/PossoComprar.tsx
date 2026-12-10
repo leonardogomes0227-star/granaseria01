@@ -58,6 +58,32 @@ export function PossoComprar() {
           { rotulo: 'Na espera', valor: espera.length, formato: 'int', icone: Hourglass, tom: espera.length ? 'aviso' : '', nota: 'ainda pensando' },
         ]} />
       )}
+      <h2 className="gs-h2">Em espera</h2>
+      {espera.length > 0 && (
+        <div className="gs-card">
+          {espera.map((d) => {
+            const ms = msRestantes(d.terminaEm, agora);
+            const pctPassou = 100 - (ms / (72 * 3600_000)) * 100;
+            return (
+              <div className="gs-linha" key={d.id}>
+                <div style={{ flex: 'none', width: 52 }}><Anel pct={Math.max(0, Math.min(100, pctPassou))} grande={ms > 0 ? `${Math.ceil(ms / 3600_000)}h` : 'ok'} sub="" tamanho={52} cor={ms > 0 ? 'var(--gold-strong)' : 'var(--success)'} /></div>
+                <div className="gs-corpo">
+                  <b>{d.item}</b>
+                  <small>{brl(d.valor)} · {ms > 0 ? `faltam ${contagem(ms)}` : 'o prazo acabou: decida'}</small>
+                </div>
+                {ms > 0 ? (
+                  <button type="button" className="gs-btn link" onClick={() => { decidirDesejo(d.id, 'desistiu'); toast(`Você economizou ${brl0(d.valor)}`); }}>Desisti</button>
+                ) : (
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button type="button" className="gs-btn pequeno sec" onClick={() => decidirDesejo(d.id, 'comprou')}>Ainda quero</button>
+                    <button type="button" className="gs-btn pequeno" onClick={() => { decidirDesejo(d.id, 'desistiu'); toast(`Você economizou ${brl0(d.valor)}`); }}>Desisti</button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
       <Conquistas lista={conquistasCompra(resumo)} />
       {e.config.renda <= 0 && (
         <div className="gs-card aviso">
@@ -127,38 +153,8 @@ export function PossoComprar() {
           </section>
         </>
       )}
-      <section className="gs-card" style={{ padding: '10px 20px' }}>
-        <p className="gs-nota">Horas por mês: {e.config.horasMes}. Dá pra mudar em Meus dados.</p>
-      </section>
 
-      <h2 className="gs-h2">Em espera</h2>
-      {espera.length === 0 ? (
-        <p className="gs-mudo">Nada esperando. Quando bater a vontade, use “Esperar 72h”.</p>
-      ) : (
-        <div className="gs-card">
-          {espera.map((d) => {
-            const ms = msRestantes(d.terminaEm, agora);
-            const pctPassou = 100 - (ms / (72 * 3600_000)) * 100;
-            return (
-              <div className="gs-linha" key={d.id}>
-                <div style={{ flex: 'none', width: 52 }}><Anel pct={Math.max(0, Math.min(100, pctPassou))} grande={ms > 0 ? `${Math.ceil(ms / 3600_000)}h` : 'ok'} sub="" tamanho={52} cor={ms > 0 ? 'var(--gold-strong)' : 'var(--success)'} /></div>
-                <div className="gs-corpo">
-                  <b>{d.item}</b>
-                  <small>{brl(d.valor)} · {ms > 0 ? `faltam ${contagem(ms)}` : 'o prazo acabou: decida'}</small>
-                </div>
-                {ms > 0 ? (
-                  <button type="button" className="gs-btn link" onClick={() => { decidirDesejo(d.id, 'desistiu'); toast(`Você economizou ${brl0(d.valor)}`); }}>Desisti</button>
-                ) : (
-                  <div style={{ display: 'flex', gap: 6 }}>
-                    <button type="button" className="gs-btn pequeno sec" onClick={() => decidirDesejo(d.id, 'comprou')}>Ainda quero</button>
-                    <button type="button" className="gs-btn pequeno" onClick={() => { decidirDesejo(d.id, 'desistiu'); toast(`Você economizou ${brl0(d.valor)}`); }}>Desisti</button>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      )}
+      {espera.length === 0 && <p className="gs-nota" style={{ margin: '4px 4px 12px' }}>Bateu a vontade? Use “Esperar 72h”: o que ficar esperando aparece aqui no topo.</p>}
       {historico.length > 0 && (
         <>
           <h2 className="gs-h2">Histórico</h2>
@@ -172,7 +168,9 @@ export function PossoComprar() {
           </div>
         </>
       )}
+      <Link to="/plano/parcelado" className="gs-btn sec cheio" style={{ marginBottom: 12 }}>Comparar à vista × parcelado</Link>
       <MaisAjuda>
+        <p className="gs-nota">Horas de trabalho por mês: {e.config.horasMes}. Dá pra mudar em Meus dados.</p>
         <Dica>Antes de comprar, pergunte: eu preciso ou eu quero? Eu usaria isso daqui a 3 meses? Vale as horas de trabalho que custa?</Dica>
         <p className="gs-sub" style={{ marginBottom: 0 }}>A vontade de comprar costuma passar em poucos dias. Esperar 72 horas tira a pressa e deixa você decidir de cabeça fria. Muita gente desiste e guarda o dinheiro.</p>
       </MaisAjuda>

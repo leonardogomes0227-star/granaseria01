@@ -91,17 +91,6 @@ export function MeusDados() {
         </div>
       </section>
 
-      <h2 className="gs-h2">Seus dados</h2>
-      <section className="gs-card">
-        <div className="gs-acoes" style={{ marginTop: 0 }}>
-          <button type="button" className="gs-btn sec" onClick={exportar}>Exportar (JSON)</button>
-          <button type="button" className="gs-btn sec" onClick={() => arquivo.current?.click()}>Importar</button>
-          <input ref={arquivo} type="file" accept="application/json,.json" hidden onChange={(ev) => void importar(ev.target.files?.[0])} />
-        </div>
-        <p className="gs-nota">O backup tem tudo: contas, gastos, dívidas, assistentes. Importar substitui o que está no app agora.</p>
-      </section>
-      <SecaoRecuperar />
-
       <section className="gs-card">
         <div className="gs-linha"><div className="gs-corpo"><b>Conta</b><small>{painelToken() ? 'Ligada ao seu WhatsApp' : 'Sem WhatsApp ligado'}</small></div>
           <Link to="/conta" className="gs-btn pequeno sec">Entrar com e-mail</Link></div>
@@ -112,6 +101,18 @@ export function MeusDados() {
         <div className="gs-linha"><div className="gs-corpo"><b>Sobre e avisos</b><small>Conteúdo educativo, privacidade e termos.</small></div>
           <Link to="/sobre" className="gs-btn pequeno sec">Abrir</Link></div>
       </section>
+
+      <details className="ms-mais">
+        <summary>Backup, limpar tudo e apagar conta</summary>
+      <section className="gs-card">
+        <div className="gs-acoes" style={{ marginTop: 0 }}>
+          <button type="button" className="gs-btn sec" onClick={exportar}>Exportar (JSON)</button>
+          <button type="button" className="gs-btn sec" onClick={() => arquivo.current?.click()}>Importar</button>
+          <input ref={arquivo} type="file" accept="application/json,.json" hidden onChange={(ev) => void importar(ev.target.files?.[0])} />
+        </div>
+        <p className="gs-nota">O backup tem tudo: contas, gastos, dívidas, assistentes. Importar substitui o que está no app agora.</p>
+      </section>
+      <SecaoRecuperar />
 
       <section className="gs-card perigo" id="limpar" aria-label="Limpar meus dados">
         <b>Limpar tudo e recomeçar</b>
@@ -129,6 +130,8 @@ export function MeusDados() {
         <p className="gs-sub" style={{ margin: '4px 0 12px' }}>Faz o mesmo que "Limpar tudo" e ainda apaga o acesso: o link do painel e a conta de e-mail. Para voltar, você precisa conectar o WhatsApp de novo.</p>
         <button type="button" className="gs-btn sec" onClick={() => setApagar(1)}>Apagar conta e desconectar</button>
       </section>
+
+      </details>
 
       <Confirmar aberta={limpar === 1} titulo="Limpar tudo?" texto="Você vai perder todos os dados do app e do WhatsApp. Sua conta e a conexão com o WhatsApp continuam." rotulo="Continuar" onCancelar={() => setLimpar(0)} onConfirmar={() => setLimpar(2)} />
       <Confirmar
