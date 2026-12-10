@@ -45,7 +45,7 @@ export function salvarLancamento(l: Omit<Lancamento, 'id'> & { id?: string }): b
   const antes = l.id ? getEstado().lancamentos.find((x) => x.id === l.id) : undefined;
   atualizar((e) => {
     // forma e conta entram sempre: na edição, tirar "Pix" ou "Sem conta" precisa apagar o que estava salvo
-    const dados = { descricao: cortar(l.descricao, 80) || l.categoria, valor: arred(l.valor), data: l.data, categoria: l.categoria, forma: l.forma ? cortar(l.forma, 20) : undefined, contaId: l.contaId };
+    const dados = { descricao: cortar(l.descricao, 80) || l.categoria, valor: arred(l.valor), data: l.data, categoria: l.categoria, forma: l.forma ? cortar(l.forma, 20) : undefined, contaId: l.contaId, ...(l.trabalho !== undefined ? { trabalho: l.trabalho } : {}) };
     return l.id ? { ...e, lancamentos: e.lancamentos.map((x) => (x.id === l.id ? { ...x, ...dados } : x)) } : { ...e, lancamentos: [...e.lancamentos, { id: novoLocal as string, ...dados }] };
   });
   // o mesmo gasto aparece no WhatsApp: novo vai para lá (e volta com o id de lá); editado corrige lá
