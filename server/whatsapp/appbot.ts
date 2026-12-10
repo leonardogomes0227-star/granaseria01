@@ -5,16 +5,16 @@
 
 import type { StateSnapshot } from '../account/db.js';
 import { migrar } from '../../src/gs/migracao.js';
-import { arred, brl, brl0, mesCurto, mesDe, somaMes, mesAtual } from '../../src/gs/datas.js';
+import { arred, brl, brl0, mesCurto, mesDe, somaMes, mesAtual, novoId } from '../../src/gs/datas.js';
 import { contasDoMes, faltaPagar, totalFixos } from '../../src/gs/selectores.js';
 import { ordenar, paraSim, saldoAtual, simular } from '../../src/gs/dividas.js';
-import type { Estado } from '../../src/gs/tipos.js';
+import type { Estado, GastoFixo } from '../../src/gs/tipos.js';
 import { detalheDisponivel } from '../../src/gs/selectores.js';
 import { mesclarDoServidor, type EntradaServidor } from '../../src/gs/mesclar.js';
 
 export const APP_KEY = 'grana-seria:v1';
 
-export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null };
+export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null };
 
 const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[!?.,]+$/g, '').replace(/\s+/g, ' ').trim();
 const FILLER = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'o', 'a', 'os', 'as', 'meu', 'minha', 'r$', 'reais', 'real', 'pro', 'pra', 'para', 'um', 'uma']);
@@ -28,8 +28,31 @@ function achaValor(t: string): { valor: number; resto: string } | null {
   return { valor, resto: (t.slice(0, m.index) + ' ' + t.slice((m.index ?? 0) + m[0].length)).replace(/\s+/g, ' ').trim() };
 }
 
+const PALAVRAS_CONTA = new Set(['vence', 'vencimento', 'vencendo', 'todo', 'todos', 'mes', 'mensal', 'por', 'fixa', 'conta', 'despesa', 'nova', 'cadastrar', 'adicionar', 'criar', 'incluir', 'registrar', 'valor']);
+
+/** "nova conta aluguel 800 dia 5", "cadastrar conta de luz 150 vence dia 10", "conta da academia 99 dia 8".
+    Sem o verbo ("conta de luz 150"), só vale se vier o dia: senão continua sendo um gasto comum. */
+function novaContaDe(texto: string): ComandoApp | null {
+  const t = sem(texto);
+  const m = t.match(/^(?:(?:nova|cadastrar|cadastra|adicionar|adiciona|incluir|inclui|criar|cria|registrar|registra) (?:uma |a |minha )?(?:conta fixa|conta|despesa fixa)|conta fixa|conta (?:de|do|da))\s*(.*)$/);
+  if (!m) return null;
+  const explicito = !/^conta (de|do|da)\b/.test(t);
+  let resto = m[1];
+  let dia: number | null = null;
+  const d = resto.match(/(?:\b(?:vence|vencimento|vencendo|todo|todos os|no)\s+)?\bdia\s+(\d{1,2})\b/);
+  if (d) { dia = Number(d[1]); resto = resto.replace(d[0], ' '); }
+  const v = achaValor(resto);
+  if (!explicito && (dia === null || !v)) return null;
+  const original = new Map(texto.split(/\s+/).map((w) => [sem(w), w.replace(/[!?.,]+$/g, '')] as const));
+  const nome = (v ? v.resto : resto).split(' ').filter((w) => w && !FILLER.has(w) && !PALAVRAS_CONTA.has(w)).map((w) => original.get(w) ?? w).join(' ').trim();
+  const bonito = nome ? nome.charAt(0).toUpperCase() + nome.slice(1) : '';
+  return { kind: 'novaConta', nome: bonito, valor: v?.valor ?? null, dia };
+}
+
 export function comandoApp(texto: string): ComandoApp | null {
   const t = sem(texto);
+  const nc = novaContaDe(texto);
+  if (nc) return nc;
   if (/^(contas|minhas contas|contas fixas|contas do mes|o que vence|o que vence essa semana|o que vence hoje|o que falta pagar|calendario|calendario de contas|o que (eu )?pago primeiro|o que pagar primeiro|quais contas faltam|quais contas vencem|contas a vencer|contas que vencem|que contas faltam|o que (eu )?tenho (que|pra) pagar|contas a pagar|contas atrasadas|o que ta atrasado|o que esta atrasado|proximas contas|proximos vencimentos|tenho (alguma )?contas? atrasadas?|tem (alguma )?conta (pra|para) pagar( hoje)?|vence (algo|alguma coisa|alguma conta) hoje|o que vence hoje|minhas contas do mes|boletos|meus boletos)$/.test(t)) return { kind: 'contas' };
   if (/^(quanto (eu )?(ainda )?posso gastar( hoje| por dia| esse mes| este mes| nesse mes| ate o fim do mes)?|(eu )?posso gastar quanto( hoje)?|quanto (ainda )?(da|dá) pra gastar( hoje)?|quanto (ainda )?sobra( pra gastar)?( hoje)?|quanto (ainda )?(tenho|resta) (pra|para) gastar( hoje)?|pode gastar|posso gastar|quanto posso|limite (de )?hoje|meu limite|orcamento|meu orcamento|quanto ainda posso gastar neste mes|(to|tou|estou|eu to|eu estou) (sem dinheiro|sem grana|duro|dura|liso|lisa|quebrado|quebrada|apertado|apertada|no vermelho)|da pra gastar( hoje)?|tenho quanto pra gastar( hoje)?)$/.test(t)) return { kind: 'pode' };
   const compra = t.match(/^(?:sera que )?(?:eu )?(?:posso|da pra|consigo|devo|vale a pena|cabe) (?:comprar|gastar|pegar|parcelar)? ?(.*)$/);
@@ -82,7 +105,7 @@ function listaContas(e: Estado, agora: Date): string {
   const hoje = hojeBRT(agora);
   const mes = mesDe(hoje);
   const cs = contasDoMes(e, mes, hoje);
-  if (cs.length === 0) return '📅 Você ainda não cadastrou contas fixas. Cadastre em *Meu mês* no site (mande *painel* pra abrir) e eu passo a te avisar por aqui.';
+  if (cs.length === 0) return '📅 Você ainda não cadastrou contas fixas. Mande, por exemplo, *nova conta aluguel 800 dia 5* e eu cadastro. Eu passo a te avisar por aqui.';
   const linhas = cs.map((c) => `${ICONE[c.estado]} *${c.gasto.nome}* · ${brl(c.valor)} · ${c.estado === 'paga' ? 'paga' : c.estado === 'atrasada' ? `venceu dia ${dia(c.vencimento)}` : `vence dia ${dia(c.vencimento)}`}`);
   const falta = faltaPagar(e, mes);
   return [`📅 *Contas de ${mesCurto(mes)}*`, ...linhas, '', falta > 0 ? `Falta pagar *${brl(falta)}* de ${brl(totalFixos(e, mes))}.` : '🎉 Tudo pago este mês.', falta > 0 ? 'Pagou uma? Mande, por exemplo, *paguei o aluguel*.' : ''].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n').trim();
@@ -111,8 +134,33 @@ function comPagamentoDeDivida(e: Estado, id: string, valor: number, data: string
 }
 const guardar = (perfil: StateSnapshot, e: Estado): StateSnapshot => ({ ...perfil, [APP_KEY]: JSON.stringify(e) });
 
+const AJUDA_NOVA_CONTA = 'Pra cadastrar uma conta fixa, mande assim:\n• *nova conta aluguel 800 dia 5*\n• *nova conta internet 100 dia 15*\nÉ o nome, o valor e o dia do vencimento.';
+const CATEGORIA_DA_CONTA: [RegExp, GastoFixo['categoria']][] = [[/alug/, 'Aluguel'], [/luz|energia|eletric/, 'Luz'], [/agua|saneamento/, 'Água'], [/internet|wifi|wi-fi|fibra/, 'Internet'], [/carro|moto|ipva|seguro auto/, 'Carro'], [/financ/, 'Financiamento'], [/cartao|fatura/, 'Cartão']];
+
+function criarConta(cmd: Extract<ComandoApp, { kind: 'novaConta' }>, perfil: StateSnapshot, agora: Date): RespostaApp {
+  const falta: string[] = [];
+  if (!cmd.nome) falta.push('o *nome* da conta');
+  if (cmd.valor === null) falta.push('o *valor*');
+  if (cmd.dia === null) falta.push('o *dia do vencimento*');
+  if (falta.length) return { reply: `Faltou ${falta.join(', ')}. 🙂\n\n${AJUDA_NOVA_CONTA}` };
+  const nome = cmd.nome.slice(0, 60);
+  const valor = arred(cmd.valor as number);
+  const dia = Math.round(cmd.dia as number);
+  if (!(valor > 0 && valor <= 1_000_000)) return { reply: `Esse valor não parece certo. 🤔\n\n${AJUDA_NOVA_CONTA}` };
+  if (!(dia >= 1 && dia <= 31)) return { reply: `O dia do vencimento tem que ser de 1 a 31. 🙂\n\n${AJUDA_NOVA_CONTA}` };
+  const e = estadoDoPerfil(perfil);
+  const igual = e.gastosFixos.find((g) => sem(g.nome) === sem(nome));
+  if (igual) return { reply: `Você já tem a conta *${igual.nome}* (${brl(igual.valor)}, vence dia ${igual.diaVencimento}). Pra mudar o valor ou o dia, edite no site em *Meu mês* (mande *painel* pra abrir).` };
+  if (e.gastosFixos.length >= 60) return { reply: 'Você já tem 60 contas fixas cadastradas, que é o limite. Apague alguma no site em *Meu mês* pra colocar outra.' };
+  const categoria = CATEGORIA_DA_CONTA.find(([re]) => re.test(sem(nome)))?.[1] ?? 'Outros';
+  const nova: GastoFixo = { id: novoId('gf'), nome, valor, diaVencimento: dia, categoria, pagamentos: {}, criadaEm: hojeBRT(agora) };
+  const novo: Estado = { ...e, gastosFixos: [...e.gastosFixos, nova] };
+  return { reply: `✅ Conta cadastrada: *${nome}* · ${brl(valor)} · vence todo dia ${dia}.\nSuas contas fixas somam ${brl(novo.gastosFixos.reduce((t, g) => t + g.valor, 0))} por mês.\nMande *contas* pra ver o que vence e quando.`, perfil: guardar(perfil, novo) };
+}
+
 /** null = não é comigo (a mensagem segue o caminho de sempre, ex.: "paguei 35 no mercado" é um gasto). */
 export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): RespostaApp | null {
+  if (cmd.kind === 'novaConta') return criarConta(cmd, perfil, agora);
   const e = lerApp(perfil);
   if (!e) return cmd.kind === 'contas' ? { reply: listaContas(migrar(null), agora) } : null;
   if (cmd.kind === 'contas') return { reply: listaContas(e, agora) };

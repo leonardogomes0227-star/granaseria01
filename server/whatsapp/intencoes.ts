@@ -23,6 +23,8 @@ const ANOTAR = [
   '• *farmácia 42 no débito*',
   '• ou mande um *áudio* falando',
   '',
+  '📅 *Conta fixa nova?* Mande *nova conta aluguel 800 dia 5*.',
+  '',
   'Errou? Mande *era 30* para corrigir ou *apagar* para desfazer.',
   '',
   'Manda o primeiro agora? 🙂',

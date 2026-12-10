@@ -335,7 +335,7 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
     if (r) {
       if (!(await markProcessed(msg.id))) return null; // reenvio da Meta: não paga duas vezes
       if (r.perfil) await (user ? saveState(user.user_id, r.perfil) : saveProfile(phone, r.perfil));
-      await trackEvent(phone, doApp.kind === 'pagou' ? 'tool:app-pagamento' : `tool:app-${doApp.kind}`);
+      await trackEvent(phone, doApp.kind === 'pagou' ? 'tool:app-pagamento' : doApp.kind === 'novaConta' ? 'tool:app-nova-conta' : `tool:app-${doApp.kind}`);
       return text(r.reply);
     }
   }
