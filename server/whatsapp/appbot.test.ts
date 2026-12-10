@@ -241,3 +241,10 @@ describe('limite de compras online pelo WhatsApp', () => {
     expect(comprasOnlineTexto({}, [g(1, 300, 'Shopee')], AGORA)).toContain('limite online 300');
   });
 });
+
+describe('lucro pelo WhatsApp', () => {
+  it('reconhece o pedido', () => {
+    for (const t of ['lucro', 'meu lucro', 'lucro de hoje', 'lucro da semana', 'quanto lucrei', 'quanto lucrei hoje']) expect(comandoApp(t)).toEqual({ kind: 'lucro' });
+    expect(comandoApp('gasolina 50')).toBeNull();
+  });
+});

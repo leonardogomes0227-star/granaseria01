@@ -27,7 +27,7 @@ import { parseMessage } from '../server/whatsapp/parse.js';
 import { intencao, semSaudacao } from '../server/whatsapp/intencoes.js';
 import { FLAG_BOMDIA } from '../server/bomDia.js';
 import { FLAG_SEM_AVISOS } from '../server/avisosPainel.js';
-import { comandoApp, comprasOnlineTexto, linhaPodeHoje, paraEntradas, podeComprar, podeGastar, rodarApp } from '../server/whatsapp/appbot.js';
+import { comandoApp, comprasOnlineTexto, lucroTexto, linhaPodeHoje, paraEntradas, podeComprar, podeGastar, rodarApp } from '../server/whatsapp/appbot.js';
 import { resetIfOld } from '../src/reset.js';
 import { limparMesesFuturos } from '../src/lib/mesesFuturos.js';
 import { transcribe, transcribeConfigured } from '../server/transcribe.js';
@@ -321,6 +321,14 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
   // contas fixas e dívidas do app novo: "contas", "dívidas", "paguei o aluguel", "paguei 450 no rotativo".
   // Só quando não há conversa em andamento; se o nome não bate com nada cadastrado, a mensagem segue como gasto.
   const doApp = hub && !hub.session ? comandoApp(incoming) : null;
+  if (doApp?.kind === 'lucro' && hub) {
+    if (!(await markProcessed(msg.id))) return null;
+    const agora = new Date();
+    const desde = new Date(startOfMonthBRT(agora).getTime() - 7 * 24 * 3600_000); // cobre os últimos 7 dias mesmo no começo do mês
+    const [gastos, entradas] = await Promise.all([listExpensesSince(phone, desde).catch(() => []), listIncomesSince(phone, desde).catch(() => [])]);
+    emSegundoPlano(trackEvent(phone, 'tool:app-lucro'));
+    return text(lucroTexto(hub.profile, paraEntradas(gastos, entradas), agora));
+  }
   if (doApp?.kind === 'online' && hub) {
     if (!(await markProcessed(msg.id))) return null;
     const agora = new Date();

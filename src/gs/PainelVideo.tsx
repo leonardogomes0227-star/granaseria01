@@ -4,6 +4,7 @@
 //  Mapa   = "Cohorts": quatro cartões e a tabela de calor com a linha destacada.
 // A pílula das abas estica e desliza como no vídeo; o título embaralha; o conteúdo entra com desfoque, cartão por cartão.
 import { reduzivelDoMes } from './recuperacaoLogica';
+import { lucroDaSemana, lucroDoDia } from './lucro';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowUpRight, Eye, EyeOff, Flame, PiggyBank, Plus, Receipt, Share2, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
@@ -264,10 +265,17 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
                   return <p className={`rv-seq${sq.anotouHoje ? ' ok' : ''}`}>{sq.anotouHoje ? `${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'} anotando gastos.` : sq.dias > 0 ? `${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'} anotando. Anote algo hoje para manter.` : null}</p>;
                 })()}
                 {e.config.rendaVariavel && (() => {
-                  const entrou = e.receitas.filter((r) => r.data === hoje).reduce((t, r) => t + r.valor, 0);
-                  const saiu = e.lancamentos.filter((l) => l.data === hoje).reduce((t, l) => t + l.valor, 0);
-                  if (entrou <= 0 && saiu <= 0) return null;
-                  return <p className="rv-dia">Seu dia: entrou <b>{m(brl0(entrou))}</b> · saiu <b>{m(brl0(saiu))}</b> · ficou <b>{m(brl0(entrou - saiu))}</b></p>;
+                  const hojeL = lucroDoDia(e, hoje); const sem = lucroDaSemana(e, hoje);
+                  if (hojeL.ganhos <= 0 && hojeL.custos <= 0 && sem.ganhos <= 0) return null;
+                  const linha = (rot: string, l: ReturnType<typeof lucroDoDia>) => (
+                    <li><span>{rot}</span><span>entrou <b>{m(brl0(l.ganhos))}</b> · custos <b>{m(brl0(l.custos))}</b></span><b className={l.lucro < 0 ? 'neg' : 'pos'}>{l.lucro < 0 ? '−' : ''}{m(brl0(Math.abs(l.lucro)))}</b></li>
+                  );
+                  return (
+                    <div className="rv-lucro" aria-label="Seu lucro">
+                      <h3>Seu lucro <small>(o que entrou menos o que custou para ganhar)</small></h3>
+                      <ul>{linha('Hoje', hojeL)}{linha('7 dias', sem)}</ul>
+                    </div>
+                  );
                 })()}
                 {e.config.rendaVariavel && <p className="rv-seq">Usei o seu <b>mês fraco</b> ({m(brl0(e.config.renda))}) como renda. Entrou dinheiro? Toque em <b>Anotar ganho</b>.</p>}
                 <div className="rv-hoje-acoes">

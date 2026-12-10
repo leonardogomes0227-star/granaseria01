@@ -194,14 +194,14 @@ export function stripOrdinals(text: string): string {
 
 const PAID_WORDS = /\b(gastei|paguei|comprei|pago|pagamento de)\b/;
 const INCOME_WORDS = /\b(recebi|recebido|ganhei|entrou|caiu|salario|renda extra|freela(?:nce|s)?|bico|vendi|me pagaram|me depositaram|depositaram|reembolso|reembolsaram)\b/;
-/** Quem trabalha por corrida/entrega (app, moto, frete) anota o ganho só com o nome do serviço: "corrida 35", "entregas 120 hoje", "diária 150". */
-const TRABALHO_NO_INICIO = /^\s*(corridas?|entregas?|diaria|diarias|fretes?|gorjetas?)\b/;
+/** Quem ganha por serviço anota só com o nome do que fez: "diária 150", "comissão 300", "corrida 35", "plantão 200". */
+const TRABALHO_NO_INICIO = /^\s*(corridas?|entregas?|diarias?|comissao|comissoes|gorjetas?|cache|plantao|plantoes)\b/;
 const INCOME_FILLER = new Set(['recebi', 'recebido', 'ganhei', 'entrou', 'caiu', 'me', 'pagaram', 'depositaram', 'reembolsaram', 'que', 'meu', 'minha', 'mais', 'um', 'uma', 'o', 'a', 'de', 'do', 'da', 'no', 'na', 'em', 'com', 'e', 'pra', 'para', 'r$', 'reais', 'real', 'conto', 'contos', 'pila', 'hoje', 'agora']);
 
 const INCOME_SOURCES: [string, RegExp][] = [
   ['Salário', /\bsalario\b/],
   ['Renda extra', /\b(decimo terceiro|bonus|ferias|plr|premio|participacao)\b/],
-  ['Renda extra', /\b(freela(nce|s)?|bico|extra|servico|trabalho|corridas?|entregas?|diarias?|fretes?|gorjetas?)\b/],
+  ['Renda extra', /\b(freela(nce|s)?|bico|extra|servico|trabalho|corridas?|entregas?|diarias?|comissao|comissoes|gorjetas?|cache|plantao|plantoes)\b/],
   ['Venda', /\b(vendi|venda|vendas)\b/],
   ['Reembolso', /\b(reembolso|reembolsaram|devolucao|restituicao)\b/],
   ['Presente', /\b(presente|mesada)\b/],

@@ -4,7 +4,7 @@ import { arred, diasNoMes, mesDe, somaMes } from './datas.js';
 import { saldoAtual } from './dividas.js';
 import { progressoMeta, serieMensal, type MesSerie } from './evolucaoLogica.js';
 import { linhasDeCategoria } from './orcamento.js';
-import { contasDoMes, detalheDisponivel, guardadoNoMes, receitasDoMes, totalFixos, totalVariaveis, type ContaDoMes } from './selectores.js';
+import { contasDoMes, detalheDisponivel, guardadoNoMes, receitasDoMes, rendaEfetiva, totalFixos, totalVariaveis, type ContaDoMes } from './selectores.js';
 import type { Estado, Lancamento } from './tipos.js';
 
 export type Sentido = 'sobe' | 'desce' | 'igual';
@@ -276,7 +276,8 @@ export function painelVidro(e: Estado, hoje: string): Painel {
 
   const fixos = totalFixos(e, mes);
   const variaveis = totalVariaveis(e, mes);
-  const receitaFunil = registrada > 0 ? registrada : rendaInformada ? e.config.renda : 0;
+  // mesma renda que o "quanto posso gastar" usa (a informada ou a recebida, a maior, mais os ganhos extras): o funil fecha no mesmo número
+  const receitaFunil = disp.modo === 'renda' ? rendaEfetiva(e, mes) : registrada > 0 ? registrada : rendaInformada ? e.config.renda : 0;
   const funil: Funil | null = receitaFunil <= 0 && fixos <= 0 && variaveis <= 0 ? null : (() => {
     // Com a renda como base, "sobrou" é exatamente o "livre no mês" do resto do app (mesma conta, sem número diferente em cada tela).
     const compromissos = disp.modo === 'renda' ? Math.max(0, arred(receitaFunil - fixos - variaveis - disp.livre)) : 0;
