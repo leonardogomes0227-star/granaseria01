@@ -12,6 +12,7 @@ export interface Config {
   renda: number;
   horasMes: number;
   diaSalario?: number;
+  rendaVariavel?: boolean; // ganha valores diferentes a cada mês (entregador, autônomo, bicos): "renda" vira o mês fraco
   avisos: { antecedenciaDias: number; horario: string };
   onboardingFeito: boolean;
   reservaPct: number; // quanto guardar quando o salário cai (padrão 10%)

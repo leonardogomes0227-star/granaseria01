@@ -32,7 +32,7 @@ export const abrirAdicionar = (p: PedidoAdicionar = {}) => window.dispatchEvent(
 let fotoLigada: Promise<boolean> | null = null;
 const leituraDeFotoLigada = () => (fotoLigada ??= fetch('/api/fatura').then((r) => (r.ok ? r.json() : {})).then((j: { comprovante?: boolean }) => j.comprovante === true).catch(() => false));
 
-const FONTES_EXTRA = ['Freelance / bico', 'Venda', '13º salário', 'Bônus / comissão', 'Reembolso', 'Aluguel recebido'];
+const FONTES_EXTRA = ['Corridas / entregas', 'Diária', 'Freelance / bico', 'Venda', '13º salário', 'Bônus / comissão', 'Reembolso', 'Aluguel recebido'];
 const FORMAS = ['Pix', 'Débito', 'Crédito', 'Dinheiro'];
 const CHAVE_CONTA = 'gs-ultima-conta';
 const lerConta = () => { try { return localStorage.getItem(CHAVE_CONTA) ?? ''; } catch { return ''; } };

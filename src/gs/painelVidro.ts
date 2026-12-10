@@ -216,7 +216,7 @@ export function painelVidro(e: Estado, hoje: string): Painel {
       id: 'receitas',
       rotulo: 'Receitas',
       valor: registrada > 0 ? registrada : rendaInformada ? e.config.renda : null,
-      nota: registrada > 0 ? 'registradas neste mês' : rendaInformada ? 'renda informada, ainda não registrada' : null,
+      nota: registrada > 0 ? 'registradas neste mês' : rendaInformada ? (e.config.rendaVariavel ? 'seu mês fraco: anote os ganhos para somar' : 'renda informada, ainda não registrada') : null,
       vazio: registrada > 0 || rendaInformada ? null : 'Nenhuma receita neste mês.',
       delta: registrada > 0 && registradaAntes !== null && registradaAntes > 0 ? deltaDe(registrada, registradaAntes) : null,
       deltaRotulo: 'vs. mês passado',

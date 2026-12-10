@@ -30,7 +30,7 @@ export function Recuperacao() {
 function Acolhimento() {
   return (
     <>
-      <Titulo titulo="Modo recuperação" />
+      <Titulo titulo="Sair do aperto" sub="Um passo de cada vez para o mês voltar a fechar. Leva uns 5 minutos." />
       <section className="gs-card">
         <b style={{ fontSize: 'var(--t-secao)' }}>Está difícil fechar o mês?</b>
         <p className="gs-sub" style={{ marginTop: 6 }}>Isso é mais comum do que parece, e tem saída. Eu te ajudo a ver o que deve, o que pagar primeiro e quando fica em dia. Sem julgamento.</p>
@@ -58,8 +58,8 @@ function RaioX() {
   const proximo = () => setPasso(Math.min(PASSOS.length - 1, passo + 1));
   return (
     <>
-      <Titulo titulo="Raio-X" sub={`Passo ${passo + 1} de ${PASSOS.length}: ${PASSOS[passo]}`} />
-      <Barra pct={((passo + 1) / PASSOS.length) * 100} rotulo="Progresso do raio-X" />
+      <Titulo titulo="Retrato da sua situação" sub={`Passo ${passo + 1} de ${PASSOS.length}: ${PASSOS[passo]}`} />
+      <Barra pct={((passo + 1) / PASSOS.length) * 100} rotulo="Progresso do retrato" />
       <div style={{ height: 14 }} />
       {passo === 0 && (
         <section className="gs-card">
@@ -109,7 +109,7 @@ function PassoDividas({ onFeito }: { onFeito: () => void }) {
   return (
     <section className="gs-card">
       <b>Você deve a banco, cartão ou loja?</b>
-      <p className="gs-mudo" style={{ margin: '2px 0 12px' }}>Cartão no rotativo, empréstimo, financiamento, crediário. Se não souber o valor, estime.</p>
+      <p className="gs-mudo" style={{ margin: '2px 0 12px' }}>Cartão que ficou sem pagar, empréstimo, financiamento, crediário. Se não souber o valor, estime.</p>
       {e.dividas.map((d) => (
         <div className="gs-linha" key={d.id}>
           <div className="gs-corpo"><b>{d.nome}{d.estimado && <span className="gs-tag-est">valor estimado</span>}</b><small>{brl(d.saldo)}{d.parcelaMinima ? ` · parcela ${brl(d.parcelaMinima)}` : ''}{d.parcelasRestantes ? ` · faltam ${d.parcelasRestantes}` : ''}</small></div>
@@ -272,10 +272,10 @@ function Painel() {
       </details>
 
       <div className="gs-acoes" style={{ marginTop: 20 }}>
-        <button type="button" className="gs-btn link" onClick={() => definirRecuperacao({ raioXFeito: false })}>Refazer o raio-X</button>
+        <button type="button" className="gs-btn link" onClick={() => definirRecuperacao({ raioXFeito: false })}>Refazer o retrato</button>
         <button type="button" className="gs-btn link" onClick={() => setSair(true)}>Sair do modo recuperação</button>
       </div>
-      <Confirmar aberta={sair} titulo="Sair do modo recuperação?" texto="Seus dados continuam salvos. Você pode voltar quando quiser." rotulo="Sair do modo" perigo={false} onCancelar={() => setSair(false)} onConfirmar={() => { definirRecuperacao({ ativo: false }); setSair(false); toast('Modo recuperação desligado'); }} />
+      <Confirmar aberta={sair} titulo="Sair do plano de saída?" texto="Seus dados continuam salvos. Você pode voltar quando quiser." rotulo="Sair do plano" perigo={false} onCancelar={() => setSair(false)} onConfirmar={() => { definirRecuperacao({ ativo: false }); setSair(false); toast('Modo recuperação desligado'); }} />
       <p className="gs-nota" style={{ marginTop: 8 }}>Mês de referência: {nomeMes(mes)}.</p>
     </>
   );

@@ -98,7 +98,7 @@ export function ParceladoTela() {
               <span className="gs-carimbo">{d.vencedor === 'empate' ? 'Mesmo preço' : 'Parcelado mais barato'}</span>
             )}
             <p style={{ margin: '12px 0 0', fontWeight: 700 }}>{d.motivo}</p>
-            {cdi === null && d.vencedor !== 'empate' && <p className="gs-nota">Comparei com o dinheiro rendendo {pct(RENDE_PADRAO, 1)} ao mês (uma estimativa, sem o CDI de hoje).</p>}
+            {cdi === null && d.vencedor !== 'empate' && <p className="gs-nota">Comparei com o dinheiro rendendo {pct(RENDE_PADRAO, 1)} ao mês (uma estimativa, sem a taxa de rendimento de hoje, o CDI).</p>}
           </section>
 
           <section className="gs-card">

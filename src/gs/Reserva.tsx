@@ -76,7 +76,7 @@ export function Reserva() {
             { rotulo: 'Meses seguidos', valor: sequencia, formato: 'int', icone: Flame, tom: sequencia >= 2 ? 'ok' : '', nota: 'guardando' },
           ]} />
           {recentes.length > 0 && (
-            <GraficoBarras titulo="Seus últimos aportes" sub="mais recente à direita"
+            <GraficoBarras titulo="Seus últimos depósitos na reserva" sub="mais recente à direita"
               dados={[...recentes].reverse().map((a) => ({ rotulo: diaCurto(a.data), valor: Math.max(0, a.valor), tom: a.valor < 0 ? 'perigo' : 'ok', legenda: `${diaCurto(a.data)}${a.valor < 0 ? ' · saque' : ''}` }) as const)} />
           )}
         </>
@@ -196,8 +196,8 @@ export function Reserva() {
         <div style={{ paddingBottom: 12 }}>
           <span className="gs-rotulo">Onde deixar</span>
           {[
-            ['✓', <><b>Liquidez diária:</b> você precisa do dinheiro rápido e sem susto.</>],
-            ['✓', <><b>Baixo risco:</b> poupança, Tesouro Selic ou CDB com liquidez diária. Confira as regras vigentes.</>],
+            ['✓', <><b>Dinheiro disponível na hora:</b> você precisa sacar rápido, sem susto.</>],
+            ['✓', <><b>Pouco risco de perder:</b> poupança, Tesouro Selic ou CDB que dá para sacar no mesmo dia (são investimentos seguros). Confira as regras vigentes.</>],
             ['✕', <><b>Nunca aqui:</b> ações, cripto e qualquer coisa que pode cair.</>],
           ].map(([i, t], k) => (
             <div key={k} style={{ display: 'flex', gap: 12, padding: '8px 0' }}><span className="gs-check" style={{ flex: 'none', background: i === '✕' ? 'var(--danger)' : 'var(--success)', color: '#fff' }}>{i}</span><span>{t}</span></div>

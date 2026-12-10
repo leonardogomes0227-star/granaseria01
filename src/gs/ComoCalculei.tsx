@@ -5,7 +5,7 @@ import type { Disponivel } from './selectores';
 /** "Como esse valor foi calculado": cada linha com o selo confirmado/estimado e o que falta para melhorar. */
 export function ComoCalculei({ aberta, onFechar, d }: { aberta: boolean; onFechar: () => void; d: Disponivel }) {
   return (
-    <Folha aberta={aberta} onFechar={onFechar} titulo="Como calculei">
+    <Folha aberta={aberta} onFechar={onFechar} titulo="Como foi calculado">
       {d.modo === 'incompleto' ? (
         <p>{d.avisos[0]}</p>
       ) : (

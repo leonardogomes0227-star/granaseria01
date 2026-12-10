@@ -90,6 +90,7 @@ export function migrar(bruto: unknown, legado?: Record<string, string | null>): 
       renda: Math.max(0, num(cfg.renda)),
       horasMes: num(cfg.horasMes, 220) > 0 ? num(cfg.horasMes, 220) : 220,
       diaSalario: num(cfg.diaSalario) >= 1 && num(cfg.diaSalario) <= 31 ? num(cfg.diaSalario) : undefined,
+      rendaVariavel: cfg.rendaVariavel === true ? true : undefined,
       avisos: { antecedenciaDias: num(av.antecedenciaDias, 2), horario: typeof av.horario === 'string' ? av.horario : '09:00' },
       onboardingFeito: Boolean(cfg.onboardingFeito),
       reservaPct: num(cfg.reservaPct, 10),
