@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
 import { gastosRecorrentes } from './coachExtras';
-import { DIA_ESSENCIAL, ondeCortar } from './recuperacaoLogica';
+import { ondeCortar, reduzivelDoMes } from './recuperacaoLogica';
 import { brl0, mesDe, mesCurto } from './datas';
 import { iconeDe } from './categorias';
 import { Titulo, Vazio } from './ui';
@@ -23,8 +23,9 @@ export function Cortar() {
   const [pct, setPct] = useState(30);
   const corte = useMemo(() => ondeCortar(e, mes), [e, mes]);
   const recorrentes = useMemo(() => gastosRecorrentes(e, hoje).slice(0, 5), [e, hoje]);
-  const maiores = useMemo(() => e.lancamentos.filter((l) => mesDe(l.data) === mes && !DIA_ESSENCIAL.includes(l.categoria)).sort((a, b) => b.valor - a.valor).slice(0, 5), [e, mes]);
-  const superfluos = useMemo(() => e.lancamentos.filter((l) => mesDe(l.data) === mes && !DIA_ESSENCIAL.includes(l.categoria)).reduce((t, l) => t + l.valor, 0), [e, mes]);
+  const red = useMemo(() => reduzivelDoMes(e, mes), [e, mes]);
+  const maiores = useMemo(() => [...red.lancamentos].sort((a, b) => b.valor - a.valor).slice(0, 5), [red]);
+  const superfluos = red.gastos;
   const base = superfluos + corte.assinaturas.total;
   const vazio = base === 0 && recorrentes.length === 0;
 

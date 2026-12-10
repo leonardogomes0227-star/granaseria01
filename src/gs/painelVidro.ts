@@ -44,9 +44,9 @@ export interface PassoFunil {
 }
 
 export interface Funil {
-  passos: [PassoFunil, PassoFunil, PassoFunil, PassoFunil];
+  passos: PassoFunil[]; // receita, contas fixas, dia a dia, (dívidas e reserva), sobrou
   /** % que segue de um passo para o próximo. null quando a base é zero ou negativa. */
-  segue: [number | null, number | null, number | null];
+  segue: (number | null)[];
 }
 
 export interface CardCategoria {
@@ -278,20 +278,26 @@ export function painelVidro(e: Estado, hoje: string): Painel {
   const variaveis = totalVariaveis(e, mes);
   const receitaFunil = registrada > 0 ? registrada : rendaInformada ? e.config.renda : 0;
   const funil: Funil | null = receitaFunil <= 0 && fixos <= 0 && variaveis <= 0 ? null : (() => {
+    // Com a renda como base, "sobrou" é exatamente o "livre no mês" do resto do app (mesma conta, sem número diferente em cada tela).
+    const compromissos = disp.modo === 'renda' ? Math.max(0, arred(receitaFunil - fixos - variaveis - disp.livre)) : 0;
     const depoisFixos = arred(receitaFunil - fixos);
-    const sobrou = arred(depoisFixos - variaveis);
+    const sobrou = arred(depoisFixos - variaveis - compromissos);
     const segue1 = receitaFunil > 0 ? (depoisFixos / receitaFunil) * 100 : null;
-    const segue2 = depoisFixos > 0 ? (sobrou / depoisFixos) * 100 : null;
+    const segue2 = depoisFixos > 0 ? ((depoisFixos - variaveis) / depoisFixos) * 100 : null;
     const segue3 = receitaFunil > 0 ? (sobrou / receitaFunil) * 100 : null;
-    return {
-      passos: [
-        { id: 'receita', rotulo: 'Receita', valor: receitaFunil, nota: rendaInformada && registrada <= 0 ? 'informada' : null },
-        { id: 'fixos', rotulo: 'Contas fixas', valor: fixos, nota: null },
-        { id: 'variaveis', rotulo: 'Variáveis', valor: variaveis, nota: null },
-        { id: 'sobrou', rotulo: sobrou < 0 ? 'Faltou' : 'Sobrou', valor: sobrou, nota: null },
-      ],
-      segue: [segue1, segue2, segue3],
-    };
+    const passos: Funil['passos'] = [
+      { id: 'receita', rotulo: 'Receita', valor: receitaFunil, nota: rendaInformada && registrada <= 0 ? 'informada' : null },
+      { id: 'fixos', rotulo: 'Contas fixas', valor: fixos, nota: null },
+      { id: 'variaveis', rotulo: 'Dia a dia', valor: variaveis, nota: null },
+    ];
+    const segue = [segue1, segue2];
+    if (compromissos > 0.5) {
+      passos.push({ id: 'compromissos', rotulo: 'Dívidas e reserva', valor: compromissos, nota: 'parcelas, fatura e o que você combinou guardar' });
+      segue.push(depoisFixos - variaveis > 0 ? (sobrou / (depoisFixos - variaveis)) * 100 : null);
+    }
+    passos.push({ id: 'sobrou', rotulo: sobrou < 0 ? 'Faltou' : 'Sobrou', valor: sobrou, nota: null });
+    segue.push(segue3);
+    return { passos, segue };
   })();
 
   const doDia = e.lancamentos.filter((l) => mesDe(l.data) === mes);

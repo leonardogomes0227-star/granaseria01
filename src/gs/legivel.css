@@ -170,3 +170,14 @@ html.gs-app body .on-lojas { display: flex; flex-wrap: wrap; gap: 8px; margin-to
 @media (max-width: 700px) {
   html.gs-app body .on-kpis .pu-kpis > :nth-child(n+3) { display: none; }
 }
+html.gs-app body .rv-zap-mais { margin-top: 8px; }
+html.gs-app body .rv-zap-mais summary { cursor: pointer; padding: 10px 2px; font-weight: 600; font-size: 13.5px; color: #8A6418; min-height: 44px; display: flex; align-items: center; }
+html.gs-app body .rv-conta-mes { display: none; }
+html.gs-app body .rv-conta-mes h2 { margin: 0 0 8px; }
+html.gs-app body .rv-conta-mes ul { list-style: none; margin: 0; padding: 0; }
+html.gs-app body .rv-conta-mes li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(28, 25, 20, .08); font-size: 15px; }
+html.gs-app body .rv-conta-mes li.fim { border-bottom: 0; font-weight: 700; font-size: 16px; }
+@media (max-width: 700px) {
+  html.gs-app body .rv-conta-mes { display: block; }
+  html.gs-app body .rv-funil-det { display: none; }
+}

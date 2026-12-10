@@ -77,13 +77,14 @@ export function Mais() {
     [e, hoje],
   );
   const urgentes = grupos.flatMap((g) => g.itens).filter((i) => i.st.tom === 'perigo' || i.st.tom === 'aviso').slice(0, 3);
-  const visiveis = filtro === 'tudo' ? grupos : grupos.filter((g) => g.id === filtro);
+  const ja = new Set(filtro === 'tudo' ? urgentes.map((u) => u.f.id) : []); // o que já está em "Precisa de você" não repete embaixo
+  const visiveis = (filtro === 'tudo' ? grupos : grupos.filter((g) => g.id === filtro)).map((g) => ({ ...g, itens: g.itens.filter((i) => !ja.has(i.f.id)) })).filter((g) => g.itens.length > 0 || g.id === 'configurar');
   // só no aparelho em que o dono já entrou no painel (a senha continua sendo pedida lá)
   const dono = (() => { try { return localStorage.getItem('gs-dono') === '1'; } catch { return false; } })();
   return (
     <div className="ms-luxo">
       <h1 className="gs-titulo">Mais</h1>
-      <p className="gs-sub">O nome é a ferramenta. Embaixo, a pergunta que ela responde e como você está agora.</p>
+      <p className="gs-sub">Tudo o que o app faz, separado por assunto.</p>
 
       <nav className="ms-paineis" aria-label="Painéis do app">
         {PAINEIS.filter(([to]) => !['/', '/pagar', '/plano/dividas'].includes(to)).map(([to, nome, Icon, funcao]) => (
@@ -142,11 +143,6 @@ export function Mais() {
                       <ChevronRight size={18} aria-hidden="true" />
                     </a>
                   )}
-                  <Link to="/perfil" role="listitem" className="ms-linha">
-                    <i aria-hidden="true"><UserRound size={20} strokeWidth={1.9} /></i>
-                    <span><b>Aparência, instalar e conta</b><small>Tema claro ou escuro, ícone na tela e login</small></span>
-                    <ChevronRight size={18} aria-hidden="true" />
-                  </Link>
                   <Link to="/ferramentas" role="listitem" className="ms-linha">
                     <i aria-hidden="true"><LayoutGrid size={20} strokeWidth={1.9} /></i>
                     <span><b>Ver todas por área</b><small>A lista completa, separada por assunto</small></span>
