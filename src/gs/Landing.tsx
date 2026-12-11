@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, Compass, Landmark, Lock, MessageCircle, ShieldCheck, Smartphone, Sparkles, Wallet } from 'lucide-react';
 import { CampoDinheiro } from './ui';
@@ -7,7 +7,7 @@ import { CartoesPlanos } from './Planos';
 import { PRECO_ANUAL, PRECO_MENSAL } from '../config';
 import { brl0 } from './datas';
 import { useContagem } from './base';
-import { FERRAMENTAS_VISIVEIS as FERRAMENTAS } from './registroFerramentas';
+import { FERRAMENTAS } from './registroFerramentas';
 import './landing.css';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
@@ -43,7 +43,7 @@ const TELAS: { img: string; t: string; d: string }[] = [
   { img: 'funil', t: 'Para onde foi cada real', d: 'Da renda ao que sobrou, mês a mês, em um painel só.' },
   { img: 'contas', t: 'O que vence e o que pagar primeiro', d: 'Atrasadas, as que vencem logo e as pagas, com um toque para pagar.' },
   { img: 'mapa', t: 'Os dias que mais pesam', d: 'Veja em quais dias e categorias o dinheiro escapa.' },
-  { img: 'ferramentas', t: '40 ferramentas ao alcance', d: 'Busca, filtro por área e o estado de cada uma na hora.' },
+  { img: 'ferramentas', t: 'Cada ferramenta no seu lugar', d: 'Busca, filtro por área e o estado de cada uma na hora.' },
   { img: 'midas', t: 'Conte o problema, ele acha a ferramenta', d: 'O Midas entende o que está acontecendo e aponta o caminho.' },
 ];
 
@@ -60,26 +60,10 @@ const FAQ: [string, string][] = [
   ['É consultoria financeira?', 'Não. É educação financeira, com as lições de O Homem Mais Rico da Babilônia e de Pai Rico, Pai Pobre. Os cálculos são estimativas para ajudar você a decidir.'],
 ];
 
-/* Um único observador para a página inteira (vários observadores pesam em celular fraco). Começa a mostrar um pouco antes de entrar na tela. */
-let observador: IntersectionObserver | null = null;
-const avisos = new WeakMap<Element, () => void>();
-function observar(el: Element, fn: () => void) {
-  if (typeof IntersectionObserver === 'undefined') { fn(); return () => undefined; }
-  observador ??= new IntersectionObserver((lista) => lista.forEach((en) => { if (en.isIntersecting) { avisos.get(en.target)?.(); avisos.delete(en.target); observador?.unobserve(en.target); } }), { rootMargin: '0px 0px 12% 0px', threshold: 0.01 });
-  avisos.set(el, fn); observador.observe(el);
-  return () => { avisos.delete(el); observador?.unobserve(el); };
-}
-
-/** Aparece suavemente quando está chegando na tela. */
-function Revela({ children, atraso = 0, className = '' }: { children: ReactNode; atraso?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [vis, setVis] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setVis(true); return; }
-    return observar(el, () => setVis(true));
-  }, []);
-  return <div ref={ref} className={`lx-rev${vis ? ' vis' : ''} ${className}`} style={atraso ? { transitionDelay: `${atraso}ms` } : undefined}>{children}</div>;
+/** Os blocos entram já visíveis. Animar na rolagem travava o toque em celular comum. */
+function Revela({ children, className = '', atraso: _atraso = 0 }: { children: ReactNode; atraso?: number; className?: string }) {
+  void _atraso;
+  return <div className={`lx-rev vis ${className}`}>{children}</div>;
 }
 
 function Numero({ v, prefixo = 'R$ ' }: { v: number; prefixo?: string }) {
@@ -433,103 +417,275 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
   );
 }
 
-const FAQ_CURTO: [string, string][] = [
-  FAQ[1],
-  ['Posso cancelar quando quiser?', 'Sim. Você tem 7 dias de garantia para pedir o reembolso, e depois pode cancelar a assinatura quando quiser, sem perder o que registrou.'],
-  FAQ[4],
-  FAQ[2],
+const AREAS_LISTA: { id: string; nome: string }[] = [
+  { id: 'pagar', nome: 'Pagar' },
+  { id: 'gastos', nome: 'Gastos' },
+  { id: 'guardar', nome: 'Guardar' },
+  { id: 'caminho', nome: 'Caminho' },
+  { id: 'perfil', nome: 'Sua conta' },
 ];
 
-/** Página inicial curta: promessa, como funciona em 3 blocos, preço, garantia e dúvidas. O resto está em /conheca-o-app. */
+function TelaReal({ img, alt, prioridade = false }: { img: string; alt: string; prioridade?: boolean }) {
+  return (
+    <div className="lx-fone">
+      <img
+        src={`/telas/${img}.webp`}
+        width={600}
+        height={1298}
+        alt={alt}
+        decoding="async"
+        loading={prioridade ? 'eager' : 'lazy'}
+        {...(prioridade ? { fetchPriority: 'high' as const } : {})}
+      />
+    </div>
+  );
+}
+
+/** Página de venda: o app inteiro, com as telas reais, o Midas, o preço e a compra na Cakto. */
 export function Landing({ resume, onStart, onResume }: { resume: number | null; onStart: () => void; onResume: () => void }) {
   const ir = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const porDia = (PRECO_ANUAL / 365).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   return (
     <div className="lx lx-claro">
       <section className="lx-hero" id="topo-lx">
         <div className="lx-hero-in">
           <div className="lx-hero-txt">
-            <span className="lx-selo"><MessageCircle size={14} aria-hidden="true" />Controle financeiro pelo WhatsApp</span>
-            <h1>Mande seus gastos pelo WhatsApp. <em>Saiba o dia em que sai do vermelho.</em></h1>
-            <p>Sem planilha e sem senha de banco. Você manda “mercado 35” e o Grana Séria mostra quanto pode gastar hoje e quando termina suas dívidas.</p>
-            <div className="lx-preco-hero"><b>{brl0(PRECO_MENSAL)}</b><span>por mês · garantia de 7 dias</span></div>
+            <span className="lx-selo"><Sparkles size={14} aria-hidden="true" />O app inteiro, no celular e no WhatsApp</span>
+            <h1>A sua vida financeira, inteira, no celular. <em>Do gasto de hoje até o dia de investir.</em></h1>
+            <p>O painel mostra quanto entra, quanto sai e quanto você pode gastar hoje. Você cuida das contas e das dívidas, guarda para uma meta e segue um caminho até investir. O Midas ajuda a decidir, dentro do app e no WhatsApp.</p>
+            <ul className="lx-ganhos-hero">
+              <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Um número por dia:</b> quanto ainda dá para gastar</span></li>
+              <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Uma data</b> para sair das dívidas</span></li>
+              <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Metas, reserva e investir</b> em passos, sem pular a base</span></li>
+            </ul>
+            <div className="lx-preco-hero"><b>{brl0(PRECO_MENSAL)}</b><span>por mês · ou {brl0(PRECO_ANUAL)} por ano ({porDia} por dia) · garantia de 7 dias</span></div>
             <div className="lx-acoes">
               <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar <ArrowRight size={18} aria-hidden="true" /></button>
+              <button type="button" className="lx-btn claro" onClick={() => ir('por-dentro')}>Ver o app por dentro</button>
             </div>
             <p className="lx-mini"><button type="button" onClick={() => ir('teste-hoje')}>Ver quanto posso gastar hoje (teste grátis)</button> · <Link to="/entrar">Já sou membro</Link></p>
           </div>
           <div className="lx-hero-vis">
-            <div className="lx-chat lx-zap lx-zap-hero">
-              <div className="lx-chat-in" role="img" aria-label="Exemplo de conversa com o Grana Séria no WhatsApp">
-                <div className="lx-zap-topo"><Moeda tamanho={26} /><b>Grana Séria</b><span>online</span></div>
-                <div className="b voce">gastei 35 no mercado no pix</div>
-                <div className="b bot">✅ Anotado: <b>Mercado R$ 35</b> no Pix.<br />Hoje ainda dá para gastar <b>R$ 82</b>.</div>
-                <div className="b voce">quando saio das dívidas?</div>
-                <div className="b bot">🎯 No ritmo de hoje: <b>jan/2027</b>.</div>
-                <small>Exemplo ilustrativo</small>
+            <div className="lx-hero-app">
+              <TelaReal img="funil" alt="Tela real do painel: funil do mês, com saldo, receitas, despesas e quanto dá para gastar hoje" prioridade />
+              <span className="lx-orbe" role="img" aria-label="Midas, a bolinha dourada com dois olhos"><i /><i /></span>
+            </div>
+            <small className="lx-ex-hero">Tela real do painel, com dados de exemplo</small>
+          </div>
+        </div>
+      </section>
+
+      <section className="lx-sec" id="o-que-faz">
+        <div className="lx-centro">
+          <span className="lx-eyebrow">O que o app faz</span>
+          <h2>Não é só anotar no WhatsApp. <em>É o mês inteiro.</em></h2>
+          <p className="lx-sub">O WhatsApp é um jeito rápido de anotar. O app é onde você vê, decide e acompanha.</p>
+        </div>
+        <ul className="lx-faz">
+          {[
+            ['Painel', 'O funil do mês: o que entrou, o que saiu, o que sobrou e quanto você pode gastar hoje.'],
+            ['Lançamentos', 'Cada gasto anotado no app ou por mensagem. Dá para buscar, corrigir e ver o mapa dos dias.'],
+            ['Contas e dívidas', 'O que vence, o que está atrasado, o cartão, o empréstimo e a data em que você fica livre.'],
+            ['Metas', 'Um nome, um valor e quanto já foi guardado. A reserva de emergência vem antes do sonho.'],
+            ['Investir', 'Um caminho em passos. Mercado com CDI, Selic e outros índices, com a fonte de cada número.'],
+            ['Midas', 'Você conta o problema. Ele aponta a ferramenta certa, no app (por texto) e no WhatsApp (texto ou áudio).'],
+          ].map(([t, d]) => (
+            <li key={t}><b>{t}</b><span>{d}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="lx-sec lx-por-dentro" id="por-dentro">
+        <div className="lx-centro">
+          <span className="lx-eyebrow">Por dentro</span>
+          <h2>As telas de verdade. <em>Uma função de cada vez.</em></h2>
+          <p className="lx-sub">Onde a imagem é uma captura do app, está escrito. Onde é um exemplo desenhado no formato da tela, também.</p>
+        </div>
+
+        <article className="lx-feat">
+          <div className="lx-feat-txt">
+            <span className="lx-eyebrow">Painel</span>
+            <h3>Para onde foi cada real</h3>
+            <p>O funil do mês junta saldo, receitas, despesas e o que foi guardado. No alto, o número do dia: quanto ainda dá para gastar. Dá para comparar com o mês passado.</p>
+          </div>
+          <TelaReal img="funil" alt="Painel Funil do mês, com saldo, receitas, despesas e guardado" />
+        </article>
+
+        <article className="lx-feat inv">
+          <div className="lx-feat-txt">
+            <span className="lx-eyebrow">Lançamentos</span>
+            <h3>Anote no app ou do jeito que você fala</h3>
+            <p>No celular, o botão de mais registra o gasto. No WhatsApp, uma frase basta: “mercado 35” ou “gastei 35 no mercado no pix”. O mapa do mês mostra a média por dia, o dia que mais pesa e os dias sem gastar.</p>
+          </div>
+          <TelaReal img="mapa" alt="Mapa do mês: média por dia, maior gasto e dias sem gastar" />
+        </article>
+
+        <article className="lx-feat">
+          <div className="lx-feat-txt">
+            <span className="lx-eyebrow">Contas, cartão e dívidas</span>
+            <h3>O que pagar primeiro, e quando isso acaba</h3>
+            <p>As contas atrasadas e as que vencem ficam juntas, com um toque para pagar. O calendário mostra se o dinheiro chega até o próximo salário. O cartão lê fatura em PDF, foto ou texto. Nas dívidas, você vê o plano mês a mês e a data em que fica livre. Também dá para comparar um empréstimo e ver o que o banco pode cobrar.</p>
+          </div>
+          <TelaReal img="contas" alt="Tela de contas: aluguel atrasado e o botão de pagar" />
+        </article>
+
+        <article className="lx-feat inv">
+          <div className="lx-feat-txt">
+            <span className="lx-eyebrow">Reserva e metas</span>
+            <h3>Guardar com nome e prazo</h3>
+            <p>Você cria a meta (viagem, carro, reserva), informa o valor e, se quiser, uma data. O app mostra quanto já guardou e cerca de quanto por mês para chegar a tempo. Um dinheiro extra, como o 13º, já chega com um rumo sugerido.</p>
+          </div>
+          <div className="lx-mock" role="img" aria-label="Exemplo no formato da tela de metas: viagem com parte já guardada">
+            <small>Metas · exemplo no formato da tela</small>
+            <b>Fazer uma viagem</b>
+            <p>Você já guardou R$ 600 de R$ 2.000</p>
+            <div className="lx-barra-meta" aria-hidden="true"><i style={{ width: '30%' }} /></div>
+            <span>Para chegar a tempo: cerca de R$ 200 por mês</span>
+            <p className="lx-mock-nota">A reserva de emergência é outra tela: quanto guardar e em quantos meses você fica protegido.</p>
+          </div>
+        </article>
+
+        <article className="lx-feat">
+          <div className="lx-feat-txt">
+            <span className="lx-eyebrow">Investir</span>
+            <h3>Primeiro a base. Depois o rendimento.</h3>
+            <p>O caminho não começa na bolsa. A ordem é colocar as contas em dia, quitar a dívida cara, montar a reserva, descobrir o seu perfil e só então investir todo mês. Nas abas: Caminho, Mercado, Perguntar e Treinar. No mercado aparecem CDI, Selic, poupança, dólar, Ibovespa e Bitcoin, cada um com a fonte do dado.</p>
+          </div>
+          <div className="lx-mock" role="img" aria-label="Exemplo do caminho de investir, com os cinco passos reais do app">
+            <small>Investir · Caminho</small>
+            <div className="lx-abas-mock" aria-hidden="true"><b>Caminho</b><span>Mercado</span><span>Perguntar</span><span>Treinar</span></div>
+            <ol>
+              <li>Pôr as contas em dia</li>
+              <li className="agora">Quitar a dívida cara</li>
+              <li>Montar a reserva de emergência</li>
+              <li>Descobrir o seu perfil</li>
+              <li>Investir todo mês</li>
+            </ol>
+            <p className="lx-mock-nota">Exemplo da ordem. O passo em destaque é o que o app marca como “agora”, conforme os seus números.</p>
+          </div>
+        </article>
+
+        <article className="lx-feat inv">
+          <div className="lx-feat-txt">
+            <span className="lx-eyebrow">Antes de decidir</span>
+            <h3>Orçamento, corte, compra e relatório</h3>
+            <p>O orçamento dá um limite por categoria. “Onde cortar” mostra o que dá para reduzir. “Posso comprar isso?” e “À vista ou parcelado?” respondem antes do impulso. Os relatórios comparam um mês com o outro. O check-in fecha o mês em poucos minutos.</p>
+          </div>
+          <TelaReal img="ferramentas" alt="Lista de ferramentas do app, com busca e filtro por área" />
+        </article>
+
+        <details className="lx-todas">
+          <summary>Ver as {FERRAMENTAS.length} ferramentas, nas 5 áreas</summary>
+          <div className="lx-lista-fer">
+            {AREAS_LISTA.map((area) => (
+              <div key={area.id}>
+                <b>{area.nome}</b>
+                <ul>
+                  {FERRAMENTAS.filter((f) => f.area === area.id).map((f) => (
+                    <li key={f.id}><span>{f.titulo}</span><small>{f.resolve}</small></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+        <p className="lx-mais"><Link to="/conheca-o-app">Conheça o app por dentro <ArrowRight size={15} aria-hidden="true" /></Link></p>
+      </section>
+
+      <section className="lx-sec" id="midas">
+        <div className="lx-duo">
+          <div className="lx-duo-txt">
+            <span className="lx-orbe lx-orbe-lg" aria-hidden="true"><i /><i /></span>
+            <span className="lx-eyebrow">Midas</span>
+            <h2>Conte o problema. <em>Ele acha o caminho.</em></h2>
+            <p>O Midas é a bolinha dourada com dois olhos. No app, você escreve. Ele entende a frase, aponta a ferramenta e também anota um gasto, como “mercado 35”. As dicas usam os seus números: conta atrasada, orçamento, dívida, meta e quanto ainda dá para gastar hoje.</p>
+            <ul className="lx-pontos">
+              <li><MessageCircle size={16} aria-hidden="true" />No app: texto. No WhatsApp: texto ou áudio.</li>
+              <li><Compass size={16} aria-hidden="true" />No áudio, ele repete o que entendeu antes de anotar. O áudio não fica gravado aqui.</li>
+              <li><Wallet size={16} aria-hidden="true" />Se não conseguir ouvir, pede para você escrever. Foto de cupom ou de comprovante de Pix entra quando a leitura está ligada.</li>
+            </ul>
+            <p className="lx-nota-calc">O Coach é outra conversa: um problema por vez, com os seus números, e um passo no caminho. Nove assuntos já funcionam por regras. A conversa livre usa inteligência artificial só quando ela está ligada no servidor.</p>
+          </div>
+          <div className="lx-midas-col">
+            <TelaReal img="midas" alt="Conversa real com o Midas: a pessoa diz que está com conta atrasada e ele aponta as ferramentas" />
+            <div className="lx-chat lx-zap">
+              <div className="lx-chat-in" role="img" aria-label="Exemplo de conversa no WhatsApp, por texto e por áudio">
+                <div className="lx-zap-topo"><span className="lx-orbe lx-orbe-sm" aria-hidden="true"><i /><i /></span><b>Midas no WhatsApp</b><span>texto e áudio</span></div>
+                <div className="b voce">🎤 gastei 35 no mercado no pix</div>
+                <div className="b bot">🎧 Entendi: “gastei 35 no mercado no pix”<br />✅ Anotado: <b>Mercado R$ 35</b> no Pix.</div>
+                <small>Exemplo ilustrativo, no formato da resposta</small>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="lx-sec lx-tres" id="como-funciona">
-        <Revela className="lx-centro"><span className="lx-eyebrow">Como funciona</span><h2>Três coisas. <em>Só isso.</em></h2></Revela>
-        <div className="lx-tres-grade">
-          {[
-            { n: '1', t: 'Anote pelo WhatsApp', d: 'Mande uma mensagem ou áudio, do jeito que você fala. Leva 3 segundos.', img: 'contas' },
-            { n: '2', t: 'Veja quanto pode gastar hoje', d: 'Um número por dia, já descontando contas e parcelas.', img: 'funil' },
-            { n: '3', t: 'Tenha uma data para sair das dívidas', d: 'O app mostra o que pagar primeiro e quando termina.', img: 'mapa' },
-          ].map((b, i) => (
-            <Revela key={b.n} atraso={i * 80} className="lx-bloco">
-              <div className="lx-fone lx-fone-claro"><img src={`/telas/${b.img}.webp`} width={600} height={1298} alt={`Tela do app: ${b.t}`} loading="lazy" decoding="async" /></div>
-              <b><i>{b.n}</i>{b.t}</b><span>{b.d}</span>
-            </Revela>
-          ))}
+      <section className="lx-seg" id="seguranca">
+        <div className="lx-centro" style={{ maxWidth: 760, margin: '0 auto 28px' }}>
+          <span className="lx-eyebrow">Segurança e privacidade</span>
+          <h2>Os seus números não viram anúncio. <em>E o banco fica de fora.</em></h2>
         </div>
-        <p className="lx-mais"><Link to="/conheca-o-app">Conheça o app por dentro <ArrowRight size={15} aria-hidden="true" /></Link></p>
+        <div className="lx-seg-in">
+          <div className="lx-seg-i"><i aria-hidden="true"><Lock size={20} /></i><b>Sem senha de banco</b><span>Nenhuma conta bancária é conectada. Você digita os valores ou manda por mensagem.</span></div>
+          <div className="lx-seg-i"><i aria-hidden="true"><ShieldCheck size={20} /></i><b>No aparelho, e na sua conta</b><span>Sem login, fica só neste navegador. Com e-mail ou WhatsApp, uma cópia fica na sua conta para abrir em outro aparelho. Só você, autenticado, acessa essa cópia.</span></div>
+          <div className="lx-seg-i"><i aria-hidden="true"><Smartphone size={20} /></i><b>Pagamento na Cakto</b><span>Cartão e Pix não passam por nós. O plano só libera quando o servidor confirma o pagamento. Uma opção salva no celular não abre o app pago.</span></div>
+          <div className="lx-seg-i"><i aria-hidden="true"><Wallet size={20} /></i><b>Exportar ou apagar</b><span>Em Meus dados você exporta um arquivo ou apaga o aparelho e a cópia. O pedido de exclusão da conta é atendido em até 15 dias.</span></div>
+        </div>
+        <p className="lx-sub" style={{ maxWidth: 760, margin: '22px auto 0' }}>Mensagens simples do WhatsApp, como “gastei 35 no mercado”, são entendidas aqui. A leitura da fatura e as frases mais complexas vão só para entender e responder: o arquivo da fatura não fica guardado, e o número, o nome e o e-mail não são enviados. O áudio, quando a escuta está ligada, segue para a transcrição e não fica gravado. Não vendemos os seus dados. <Link to="/politica-de-privacidade">Política de privacidade</Link>.</p>
       </section>
 
       <section className="lx-sec lx-teste" id="teste-hoje">
         <div className="lx-duo">
-          <Revela className="lx-duo-txt">
+          <div className="lx-duo-txt">
             <span className="lx-eyebrow">Teste grátis</span>
             <h2>Quanto você pode gastar <em>hoje</em>?</h2>
-            <p>Coloque três números e veja. Nada é enviado nem guardado.</p>
-          </Revela>
-          <Revela atraso={80}><TestePodeGastar aoClicar={() => ir('acesso')} /></Revela>
+            <p>É a pergunta que o painel responde todo dia. Coloque três números e veja uma conta simples. Nada é enviado nem guardado.</p>
+            <p className="lx-nota-calc">No app a conta é mais completa: desconta as contas que ainda vão vencer, as parcelas e a reserva, e se atualiza a cada gasto anotado.</p>
+          </div>
+          <TestePodeGastar aoClicar={() => ir('acesso')} />
         </div>
       </section>
 
       <section className="lx-sec lx-planos-sec" id="acesso">
-        <Revela className="lx-centro"><span className="lx-eyebrow">Planos</span><h2>Menos de <em>R$ 1 por dia</em></h2>
-          <p className="lx-sub">Escolha o plano, pague e o acesso chega no seu WhatsApp.</p></Revela>
-        <Revela atraso={100} className="lx-planos"><CartoesPlanos semNota /></Revela>
-        <Revela atraso={120} className="lx-garantia-forte">
+        <div className="lx-centro">
+          <span className="lx-eyebrow">Planos</span>
+          <h2>{brl0(PRECO_MENSAL)} por mês. <em>O ano sai a {porDia} por dia.</em></h2>
+          <p className="lx-sub">O mesmo acesso nos dois planos: painel, lançamentos, contas, dívidas, metas, investir, Midas e WhatsApp. Escolha e pague na Cakto. O acesso libera quando o pagamento é confirmado.</p>
+        </div>
+        <div className="lx-planos"><CartoesPlanos semNota /></div>
+        <div className="lx-garantia-forte">
           <ShieldCheck size={36} aria-hidden="true" />
           <div>
             <b>Garantia de 7 dias: ou faz sentido para você, ou o dinheiro volta</b>
-            <p>Se em 7 dias não for para você, peça o reembolso pela Cakto e receba 100% de volta. Cancele quando quiser.</p>
+            <p>Se em 7 dias não for para você, peça o reembolso pela Cakto e receba 100% de volta. Cancele quando quiser, sem perder o que registrou.</p>
           </div>
-        </Revela>
+        </div>
+        <ol className="lx-comeca lx-comeca-claro">
+          <li><b>1</b><span><strong>Escolha o plano e pague</strong>no Pix ou no cartão, na Cakto.</span></li>
+          <li><b>2</b><span><strong>Entre com o e-mail da compra</strong>e receba o link de acesso, sem senha. O link também pode chegar no WhatsApp do número da compra.</span></li>
+          <li><b>3</b><span><strong>Diga quanto você ganha</strong>e veja na hora quanto pode gastar hoje.</span></li>
+        </ol>
         <ul className="lx-conf lx-conf-claro"><li><Lock size={15} aria-hidden="true" />Sem senha de banco</li><li><ShieldCheck size={15} aria-hidden="true" />Seus dados são só seus</li><li><Smartphone size={15} aria-hidden="true" />Funciona no celular</li></ul>
       </section>
 
-      <section className="lx-sec estreita">
-        <Revela><span className="lx-eyebrow">Dúvidas</span><h2>O que perguntam <em>antes</em></h2></Revela>
-        <Revela atraso={60}><Sanfona itens={FAQ_CURTO} /></Revela>
-        <p className="lx-mais"><Link to="/faq">Ver todas as perguntas</Link></p>
+      <section className="lx-sec estreita" id="duvidas">
+        <div><span className="lx-eyebrow">Dúvidas</span><h2>O que perguntam <em>antes de assinar</em></h2></div>
+        <Sanfona itens={FAQ} />
+        <p className="lx-mais"><Link to="/faq">Ver a página de perguntas</Link></p>
       </section>
 
       <section className="lx-fim">
-        <Revela>
+        <div>
+          <span className="lx-orbe lx-orbe-lg" aria-hidden="true"><i /><i /></span>
           <h2>O próximo mês pode ser <em>diferente</em></h2>
+          <p>Quem vê o número decide melhor. Daqui a 30 dias você pode estar lendo o mês inteiro, ou se perguntando de novo para onde ele foi.</p>
           <div className="lx-acoes centro">
             <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar <ArrowRight size={18} aria-hidden="true" /></button>
           </div>
           {resume !== null && <button type="button" className="lx-link" onClick={onResume}>Continuar meu diagnóstico ({resume} de 7)</button>}
           {resume === null && <button type="button" className="lx-link" onClick={onStart}>Fazer o diagnóstico financeiro</button>}
           <small>Conteúdo educativo, não é consultoria financeira.</small>
-        </Revela>
+        </div>
       </section>
 
       <BarraFixa aoClicar={() => ir('acesso')} />
