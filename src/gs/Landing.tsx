@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronDown, Compass, Landmark, Lock, MessageCircle, ShieldCheck, Smartphone, Sparkles, Wallet } from 'lucide-react';
+import { ArrowRight, Bell, Bot, CalendarClock, Check, ChevronDown, Compass, CreditCard, Landmark, Lock, MessageCircle, Mic, Minus, PiggyBank, Play, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Target, TrendingUp, Wallet } from 'lucide-react';
 import { CampoDinheiro } from './ui';
 import { Moeda } from '../components/ui/Moeda';
 import { CartoesPlanos } from './Planos';
@@ -440,53 +440,192 @@ const FAQ_CURTO: [string, string][] = [
   FAQ[2],
 ];
 
-/** Página inicial curta: promessa, como funciona em 3 blocos, preço, garantia e dúvidas. O resto está em /conheca-o-app. */
+const VITRINE_TELAS: { id: string; aba: string; t: string; d: string; pontos: string[] }[] = [
+  { id: 'inicio', aba: 'Início', t: 'Seu mês num relance', d: 'Abriu o app, já sabe quanto dá para gastar hoje, o que vence primeiro e para onde o dinheiro está indo.', pontos: ['Quanto pode gastar hoje', 'Contas que vencem logo', 'Atalho para anotar um gasto'] },
+  { id: 'contas', aba: 'Contas', t: 'Contas sem susto', d: 'Veja o que falta pagar no mês, marque como pago com um toque e receba aviso antes de vencer.', pontos: ['Falta pagar em cada mês', 'Aviso antes do vencimento', 'Cartão e fatura no mesmo lugar'] },
+  { id: 'gastos', aba: 'Gastos', t: 'Para onde foi o dinheiro', d: 'Cada gasto anotado vira um número claro: quanto sobra, média por dia e a categoria que mais pesa.', pontos: ['Sobra do mês em verde ou vermelho', 'Média por dia', 'Onde dá para cortar'] },
+  { id: 'dividas', aba: 'Dívidas', t: 'Uma data para sair das dívidas', d: 'O app mostra o mês em que você fica livre e quanto pagar por mês para chegar lá, na ordem que mais economiza.', pontos: ['Mês em que você fica livre', 'Quanto pagar por mês', 'Ajuda para negociar'] },
+  { id: 'guardar', aba: 'Guardar', t: 'Reserva e metas', d: 'Quanto guardar por mês e em quanto tempo a sua reserva de emergência fica pronta.', pontos: ['Reserva de emergência', 'Metas com prazo', 'Para onde vai o dinheiro extra'] },
+  { id: 'online', aba: 'Compras online', t: 'Compras online sob controle', d: 'Defina quanto aceita gastar por mês nas lojas da internet e veja quanto já foi, com aviso quando chegar perto.', pontos: ['Limite mensal à sua escolha', 'Gasto por loja', 'Parcelas que ainda vêm'] },
+  { id: 'relatorios', aba: 'Relatórios', t: 'Relatórios simples', d: 'Receitas, despesas e categorias, mês a mês. Sem gráfico complicado e sem precisar entender de finanças.', pontos: ['Quanto entrou e saiu', 'Comparação com o mês passado', 'Onde o dinheiro mais vai'] },
+  { id: 'midas', aba: 'Midas', t: 'Midas, o assistente', d: 'Conte o problema com as suas palavras, ou escreva “mercado 35”. Ele anota e leva você até a ferramenta certa.', pontos: ['Responde com os seus números', 'Anota gastos falando', 'Sugere o próximo passo'] },
+];
+
+/** Vitrine: mostra as telas reais do app, uma por vez. Troca sozinha até a pessoa tocar. */
+function Vitrine() {
+  const [i, setI] = useState(0);
+  const [manual, setManual] = useState(false);
+  useEffect(() => {
+    if (manual || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = window.setInterval(() => setI((x) => (x + 1) % VITRINE_TELAS.length), 5200);
+    return () => window.clearInterval(t);
+  }, [manual]);
+  const a = VITRINE_TELAS[i];
+  return (
+    <div className="lx-vit">
+      <div className="lx-vit-abas" role="tablist" aria-label="Telas do app">
+        {VITRINE_TELAS.map((x, k) => (
+          <button key={x.id} type="button" role="tab" aria-selected={k === i} className={k === i ? 'on' : ''} onClick={() => { setI(k); setManual(true); }}>{x.aba}</button>
+        ))}
+      </div>
+      <div className="lx-vit-corpo">
+        <div className="lx-vit-fone">
+          <div className="lx-fone lx-fone-claro">
+            {VITRINE_TELAS.map((x, k) => (
+              <img key={x.id} className={k === i ? 'on' : ''} src={`/telas/${x.id}.webp`} width={600} height={1298} alt={k === i ? `Tela do app: ${x.t}` : ''} aria-hidden={k !== i} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" />
+            ))}
+          </div>
+        </div>
+        <div className="lx-vit-txt" key={a.id} aria-live="polite">
+          <span className="lx-eyebrow">{a.aba}</span>
+          <h3>{a.t}</h3>
+          <p>{a.d}</p>
+          <ul>{a.pontos.map((x) => <li key={x}><Check size={17} strokeWidth={3} aria-hidden="true" />{x}</li>)}</ul>
+          <div className="lx-vit-barra" aria-hidden="true"><i key={`${a.id}-${manual}`} className={manual ? 'parou' : ''} /></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VideoVenda() {
+  const [tocando, setTocando] = useState(false);
+  const v = useRef<HTMLVideoElement>(null);
+  return (
+    <div className="lx-vd">
+      <div className="lx-fone lx-fone-claro lx-vd-fone">
+        <video ref={v} playsInline controls={tocando} preload="none" poster="/video-venda-poster.jpg" src="/video-venda-grana-seria.mp4" aria-label="Vídeo: o Grana Séria em 36 segundos" onEnded={() => setTocando(false)} />
+        {!tocando && (
+          <button type="button" className="lx-vd-play" aria-label="Assistir ao vídeo de 36 segundos" onClick={() => { setTocando(true); void v.current?.play(); }}>
+            <span><Play size={28} fill="currentColor" aria-hidden="true" /></span>
+            <b>Assistir (36 s)</b>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const RECURSOS: { i: typeof Wallet; t: string; d: string }[] = [
+  { i: Wallet, t: 'Quanto posso gastar hoje', d: 'Um número por dia, já descontando contas, parcelas e a reserva.' },
+  { i: MessageCircle, t: 'Anote pelo WhatsApp', d: 'Mande “mercado 35” em texto ou áudio. Em 3 segundos está no painel.' },
+  { i: Bell, t: 'Avisos de contas', d: 'Lembrete antes de vencer, para não pagar multa nem juros à toa.' },
+  { i: Target, t: 'Data para sair das dívidas', d: 'O mês em que você fica livre e quanto pagar para chegar lá.' },
+  { i: CreditCard, t: 'Cartão e fatura', d: 'Quanto vem na fatura e o que já está comprometido nos próximos meses.' },
+  { i: ShoppingBag, t: 'Compras online', d: 'Um limite mensal só seu e o gasto por loja, para não estourar.' },
+  { i: PiggyBank, t: 'Reserva e metas', d: 'Guardar sem depender de força de vontade, com prazo e valor.' },
+  { i: Bot, t: 'Midas, o assistente', d: 'Conte o problema com as suas palavras e ele acha a ferramenta certa.' },
+];
+
+const PUBLICOS: { t: string; d: string; i: typeof Wallet }[] = [
+  { i: CalendarClock, t: 'Salário fixo', d: 'Todo dia 5 cai o salário? O app divide o mês em dias e mostra quanto pode gastar em cada um.' },
+  { i: TrendingUp, t: 'Renda que varia', d: 'Autônomo, entregador, comissão, bico. Ative “mês fraco” e o app planeja com o que é seguro receber.' },
+  { i: Mic, t: 'Pouco tempo', d: 'Sem planilha e sem digitar muito: manda um áudio no WhatsApp e pronto.' },
+];
+
+const COMPARA: [string, boolean, boolean, boolean][] = [
+  ['Diz quanto dá para gastar hoje', false, false, true],
+  ['Mostra o mês em que você sai das dívidas', false, false, true],
+  ['Anota gastos por mensagem ou áudio', false, false, true],
+  ['Avisa antes das contas vencerem', false, true, true],
+  ['Funciona com renda que varia', true, false, true],
+  ['Não pede senha do banco', true, false, true],
+];
+
+
+/** Página inicial: promessa, vídeo, o app por dentro, recursos, preço, garantia e dúvidas. */
 export function Landing({ resume, onStart, onResume }: { resume: number | null; onStart: () => void; onResume: () => void }) {
   const ir = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <div className="lx lx-claro">
-      <section className="lx-hero" id="topo-lx">
+      <section className="lx-hero lx-hero2" id="topo-lx">
         <div className="lx-hero-in">
           <div className="lx-hero-txt">
-            <span className="lx-selo"><MessageCircle size={14} aria-hidden="true" />Controle financeiro pelo WhatsApp</span>
-            <h1>Mande seus gastos pelo WhatsApp. <em>Saiba o dia em que sai do vermelho.</em></h1>
-            <p>Sem planilha e sem senha de banco. Você manda “mercado 35” e o Grana Séria mostra quanto pode gastar hoje e quando termina suas dívidas.</p>
+            <span className="lx-selo"><MessageCircle size={14} aria-hidden="true" />App de controle financeiro</span>
+            <h1>Saiba quanto pode gastar hoje. <em>E o dia em que sai do vermelho.</em></h1>
+            <p>O Grana Séria é um app que organiza o seu mês sozinho: contas, gastos, cartão, dívidas e reserva em um lugar só. Você anota pelo WhatsApp, em texto ou áudio, e ele faz as contas.</p>
             <div className="lx-preco-hero"><b>{brl0(PRECO_MENSAL)}</b><span>por mês · garantia de 7 dias</span></div>
             <div className="lx-acoes">
               <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar <ArrowRight size={18} aria-hidden="true" /></button>
+              <button type="button" className="lx-btn claro" onClick={() => ir('o-app')}>Ver o app por dentro</button>
             </div>
-            <p className="lx-mini"><button type="button" onClick={() => ir('teste-hoje')}>Ver quanto posso gastar hoje (teste grátis)</button> · <Link to="/entrar">Já sou membro</Link></p>
+            <p className="lx-mini"><button type="button" onClick={() => ir('teste-hoje')}>Teste grátis: quanto posso gastar hoje?</button> · <Link to="/entrar">Já sou membro</Link></p>
           </div>
-          <div className="lx-hero-vis">
-            <div className="lx-chat lx-zap lx-zap-hero">
-              <div className="lx-chat-in" role="img" aria-label="Exemplo de conversa com o Grana Séria no WhatsApp">
-                <div className="lx-zap-topo"><Moeda tamanho={26} /><b>Grana Séria</b><span>online</span></div>
-                <div className="b voce">gastei 35 no mercado no pix</div>
-                <div className="b bot">✅ Anotado: <b>Mercado R$ 35</b> no Pix.<br />Hoje ainda dá para gastar <b>R$ 82</b>.</div>
-                <div className="b voce">quando saio das dívidas?</div>
-                <div className="b bot">🎯 No ritmo de hoje: <b>jan/2027</b>.</div>
-                <small>Exemplo ilustrativo</small>
-              </div>
+          <div className="lx-hero-vis lx-h2-vis" aria-hidden="false">
+            <div className="lx-h2-fone lx-fone lx-fone-claro"><img src="/telas/inicio.webp" width={600} height={1298} alt="Tela inicial do app Grana Séria mostrando quanto dá para gastar hoje" fetchPriority="high" decoding="async" /></div>
+            <div className="lx-h2-zap" role="img" aria-label="Exemplo de conversa com o Grana Séria no WhatsApp">
+              <div className="lx-zap-topo"><Moeda tamanho={22} /><b>Grana Séria</b><span>online</span></div>
+              <div className="b voce">gastei 35 no mercado</div>
+              <div className="b bot">✅ Anotado. Hoje ainda dá para gastar <b>R$ 82</b>.</div>
             </div>
+            <div className="lx-h2-chip c1"><Target size={16} aria-hidden="true" /><span>Livre das dívidas em <b>jan/2027</b></span></div>
+            <div className="lx-h2-chip c2"><Bell size={16} aria-hidden="true" /><span>Luz vence em <b>3 dias</b></span></div>
           </div>
         </div>
       </section>
 
-      <section className="lx-sec lx-tres" id="como-funciona">
-        <Revela className="lx-centro"><span className="lx-eyebrow">Como funciona</span><h2>Três coisas. <em>Só isso.</em></h2></Revela>
-        <div className="lx-tres-grade">
-          {[
-            { n: '1', t: 'Anote pelo WhatsApp', d: 'Mande uma mensagem ou áudio, do jeito que você fala. Leva 3 segundos.', img: 'contas' },
-            { n: '2', t: 'Veja quanto pode gastar hoje', d: 'Um número por dia, já descontando contas e parcelas.', img: 'funil' },
-            { n: '3', t: 'Tenha uma data para sair das dívidas', d: 'O app mostra o que pagar primeiro e quando termina.', img: 'mapa' },
-          ].map((b, i) => (
-            <Revela key={b.n} atraso={i * 80} className="lx-bloco">
-              <div className="lx-fone lx-fone-claro"><img src={`/telas/${b.img}.webp`} width={600} height={1298} alt={`Tela do app: ${b.t}`} loading="lazy" decoding="async" /></div>
-              <b><i>{b.n}</i>{b.t}</b><span>{b.d}</span>
+      <ul className="lx-faixa2" aria-label="Em números">
+        <li><b>2 min</b><span>para configurar</span></li>
+        <li><b>3 s</b><span>para anotar um gasto</span></li>
+        <li><b>0</b><span>senha de banco</span></li>
+        <li><b>7 dias</b><span>de garantia</span></li>
+      </ul>
+
+      <section className="lx-sec lx-video-sec" id="video">
+        <div className="lx-duo">
+          <Revela className="lx-duo-txt">
+            <span className="lx-eyebrow">Em 36 segundos</span>
+            <h2>Veja o Grana Séria <em>funcionando</em></h2>
+            <p>Do primeiro gasto até a data em que as dívidas acabam. Sem planilha, sem complicação.</p>
+            <ol className="lx-passos3">
+              <li><b>1</b><span><strong>Assine e entre</strong>O acesso libera logo após o pagamento.</span></li>
+              <li><b>2</b><span><strong>Diga quanto ganha e o que paga</strong>Leva 2 minutos. O app monta o seu mês.</span></li>
+              <li><b>3</b><span><strong>Anote pelo WhatsApp</strong>“mercado 35”. O painel atualiza e avisa as contas.</span></li>
+            </ol>
+          </Revela>
+          <Revela atraso={80}><VideoVenda /></Revela>
+        </div>
+      </section>
+
+      <section className="lx-sec lx-por-dentro2" id="o-app">
+        <Revela className="lx-centro"><span className="lx-eyebrow">O app por dentro</span><h2>Telas de verdade, <em>do jeito que você vai usar</em></h2></Revela>
+        <Revela atraso={60}><Vitrine /></Revela>
+      </section>
+
+      <section className="lx-sec lx-recursos" id="recursos">
+        <Revela className="lx-centro"><span className="lx-eyebrow">O que vem no app</span><h2>Tudo para o seu dinheiro, <em>num só lugar</em></h2></Revela>
+        <div className="lx-rec-grade">
+          {RECURSOS.map((r, k) => (
+            <Revela key={r.t} atraso={(k % 4) * 60} className="lx-rec">
+              <span className="lx-rec-ic"><r.i size={22} aria-hidden="true" /></span>
+              <b>{r.t}</b>
+              <p>{r.d}</p>
             </Revela>
           ))}
         </div>
-        <p className="lx-mais"><Link to="/conheca-o-app">Conheça o app por dentro <ArrowRight size={15} aria-hidden="true" /></Link></p>
+      </section>
+
+      <section className="lx-sec lx-publicos">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Para qualquer renda</span><h2>Feito para quem ganha <em>de qualquer jeito</em></h2></Revela>
+        <div className="lx-pub-grade">
+          {PUBLICOS.map((x, k) => (
+            <Revela key={x.t} atraso={k * 70} className="lx-pub"><x.i size={26} aria-hidden="true" /><b>{x.t}</b><p>{x.d}</p></Revela>
+          ))}
+        </div>
+      </section>
+
+      <section className="lx-sec lx-compara">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Por que o Grana Séria</span><h2>Planilha e app do banco <em>não respondem isso</em></h2></Revela>
+        <Revela atraso={60} className="lx-tabela" >
+          <div className="lx-tab-cab"><span /><b>Planilha</b><b>App do banco</b><b className="eu">Grana Séria</b></div>
+          {COMPARA.map(([l, a, b, c]) => (
+            <div className="lx-tab-lin" key={l}>
+              <span>{l}</span>
+              {[a, b, c].map((v, k) => <i key={k} className={`${v ? 'sim' : 'nao'}${k === 2 ? ' eu' : ''}`} aria-label={v ? 'Sim' : 'Não'}>{v ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : <Minus size={16} aria-hidden="true" />}</i>)}
+            </div>
+          ))}
+        </Revela>
+        <p className="lx-nota-c">Comparação geral. Cada planilha e cada banco funcionam de um jeito.</p>
       </section>
 
       <section className="lx-sec lx-teste" id="teste-hoje">
@@ -517,7 +656,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       <section className="lx-sec estreita">
         <Revela><span className="lx-eyebrow">Dúvidas</span><h2>O que perguntam <em>antes</em></h2></Revela>
         <Revela atraso={60}><Sanfona itens={FAQ_CURTO} /></Revela>
-        <p className="lx-mais"><Link to="/faq">Ver todas as perguntas</Link></p>
+        <p className="lx-mais"><Link to="/faq">Ver todas as perguntas</Link> · <Link to="/conheca-o-app">Conheça o app por dentro</Link></p>
       </section>
 
       <section className="lx-fim">
