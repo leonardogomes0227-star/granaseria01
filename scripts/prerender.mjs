@@ -61,6 +61,8 @@ async function writePage(path, html) {
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 const { GUIDES } = await load('src/guides.ts');
 const { TOOLS } = await load('src/tools.ts');
+const { PRECO_MENSAL, PRECO_ANUAL, CHECKOUT_MENSAL, CHECKOUT_ANUAL } = await load('src/config.ts');
+const brl = (n) => Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
 const urls = ['/', '/conheca-o-app', '/guias', '/planos', '/faq', '/politica-de-privacidade', '/termos-de-uso'];
 
@@ -101,9 +103,22 @@ await writeFile(
   join(dist, 'index.html'),
   page(template, {
     path: '/',
-    title: 'Descubra para onde o seu dinheiro vai',
-    description: 'Descubra para onde o seu dinheiro vai: quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha e sem senha de banco. Assine por R$ 30 por mês, com garantia de 7 dias.',
-    body: `<h1>Seu dinheiro some todo mês. Descubra para onde.</h1><p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p><p>Assinatura de R$ 30 por mês ou R$ 300 por ano, com garantia de 7 dias. Depois de assinar, você recebe o acesso no WhatsApp.</p>`,
+    title: 'A sua vida financeira, inteira, no celular',
+    description: `Painel, lançamentos, contas, dívidas, metas, investir e o Midas no app e no WhatsApp. Sem senha de banco. Assine por ${brl(PRECO_MENSAL)} por mês ou ${brl(PRECO_ANUAL)} por ano, com garantia de 7 dias.`,
+    body:
+      `<h1>A sua vida financeira, inteira, no celular.</h1>` +
+      `<p>O painel mostra quanto entra, quanto sai e quanto você pode gastar hoje. Você anota os gastos, cuida das contas e das dívidas, guarda para uma meta e segue um caminho até investir. O Midas ajuda no app, por texto, e no WhatsApp, por texto ou áudio.</p>` +
+      `<h2>O que o app faz</h2><ul>` +
+      `<li>Painel: funil do mês e quanto você pode gastar hoje.</li>` +
+      `<li>Lançamentos: anote no app ou pelo WhatsApp, como “mercado 35”.</li>` +
+      `<li>Contas, cartão e dívidas: o que vence, o que está atrasado e a data em que você fica livre.</li>` +
+      `<li>Reserva e metas: quanto já guardou e quanto por mês para chegar.</li>` +
+      `<li>Investir em passos: contas em dia, dívida cara, reserva, perfil e só então o aporte. Mercado com CDI, Selic, poupança, dólar, Ibovespa e Bitcoin.</li>` +
+      `<li>Midas: você conta o problema e ele aponta a ferramenta. No áudio, ele repete o que entendeu. O áudio não fica gravado.</li>` +
+      `</ul>` +
+      `<h2>Privacidade</h2><p>Sem senha de banco e sem conta bancária conectada. Sem login, os números ficam neste aparelho. Com e-mail ou WhatsApp, uma cópia fica na sua conta e só você acessa. Cartão e Pix ficam na Cakto. Em Meus dados você exporta ou apaga.</p>` +
+      `<h2>Planos</h2><p>Acesso completo por ${brl(PRECO_MENSAL)} por mês ou ${brl(PRECO_ANUAL)} por ano, com garantia de 7 dias. O plano só libera quando o pagamento é confirmado no servidor.</p>` +
+      `<p><a href="${esc(CHECKOUT_MENSAL)}">Assinar mensal</a> · <a href="${esc(CHECKOUT_ANUAL)}">Assinar anual</a></p>`,
   })
 );
 
