@@ -6,6 +6,7 @@ import { supabase, accountsEnabled, WHATSAPP_NUMBER } from '../supabase';
 import { suporteLink } from '../config';
 import { clearLocalData, stopSync } from '../sync';
 import { track } from '../analytics';
+import { urlDepoisDoLogin } from '../gs/loginDestino';
 
 /* ---------- Minha conta: entrar, sincronizar, vincular WhatsApp ---------- */
 
@@ -37,7 +38,7 @@ function Login() {
     setState('sending');
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: `${window.location.origin}/conta` },
+      options: { emailRedirectTo: urlDepoisDoLogin(window.location.origin) },
     });
     setState(error ? 'error' : 'sent');
     if (!error) track('login_link_enviado');

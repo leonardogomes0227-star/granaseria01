@@ -111,6 +111,7 @@ export function comandoApp(texto: string): ComandoApp | null {
   if (!m) return null;
   // "paguei e não liberou" é suporte do app, não uma conta
   if (/\b(acesso|liberou|assinatura|o app|o plano)\b/.test(m[1])) return null;
+  if (/\b(outro e-?mail|e-?mail diferente|outro numero|numero diferente|outro whatsapp)\b/.test(m[1])) return null;
   const v = achaValor(m[1]);
   const resto = (v ? v.resto : m[1]).split(' ').filter((w) => w && !FILLER.has(w)).join(' ');
   if (resto.length < 3) return null; // "paguei 35" sem dizer o quê: continua sendo gasto

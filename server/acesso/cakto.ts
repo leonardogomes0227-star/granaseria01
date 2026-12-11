@@ -40,6 +40,40 @@ export function produtoConhecido(item: Obj, lista = produtosPermitidos()): boole
   return idsDoItem(item).some((id) => lista.has(id));
 }
 
+const FALHOU = /(fail|falh|refus|recus|cancel|refund|reembols|charge|estorn|expir)/;
+const REF_OK = /^[A-Za-z0-9_-]{1,80}$/;
+
+/** Renovação de verdade: o nome do evento diz que renovou, e não é falha, cancelamento ou reembolso. */
+export function ehRenovacao(evento: string): boolean {
+  const e = evento.toLowerCase();
+  if (FALHOU.test(e)) return false;
+  return /(renewed|renovad|renovacao|renovação)/.test(e);
+}
+
+/** Ids que podem apontar para uma assinatura já gravada. Sozinhos, não liberam ninguém novo. */
+export function refsDeAssinatura(item: Obj, raiz: Obj = {}): string[] {
+  const sub = obj(item.subscription ?? item.assinatura);
+  const subRaiz = obj(raiz.subscription ?? raiz.assinatura);
+  const brutos = [
+    txt(sub.id), txt(sub.code), txt(subRaiz.id), txt(subRaiz.code),
+    txt(item.subscriptionId), txt(item.subscription_id), txt(raiz.subscriptionId), txt(raiz.subscription_id),
+    txt(item.refId), txt(item.ref_id), txt(item.id),
+  ];
+  const vistos = new Set<string>();
+  for (const b of brutos) {
+    const s = b.trim();
+    if (REF_OK.test(s)) vistos.add(s);
+  }
+  return [...vistos];
+}
+
+/** Prazo a partir do pagamento (ou de agora, se a data vier no futuro ou faltar). */
+export function prazoAssinatura(plano: Plano, agora: number, pagoEmMs?: number | null): string {
+  const pago = typeof pagoEmMs === 'number' ? pagoEmMs : NaN;
+  const base = Number.isFinite(pago) && pago <= agora ? pago : agora;
+  return new Date(base + (plano === 'anual' ? 372 : 35) * 86_400_000).toISOString();
+}
+
 /** Os links de pagamento do Grana Séria na Cakto (o final do endereço) e o plano de cada um. */
 export const LINKS_CAKTO: Record<string, { plano: Plano; fundador: boolean }> = {
   'dkukzez_1373243': { plano: 'mensal', fundador: false },
@@ -76,6 +110,11 @@ export interface AvisoCakto {
   ref: string | null;
   /** false = outro produto da conta Cakto: a rota não grava nem revoga acesso */
   conhecido: boolean;
+  /** renovação (subscription_renewed e parecidos). Compra nova não entra aqui. */
+  renovacao: boolean;
+  /** ids para achar uma assinatura que já existe. Não autorizam acesso novo. */
+  refs: string[];
+  pagoEmMs: number | null;
 }
 
 export function interpretarAviso(corpo: unknown, agora = Date.now()): AvisoCakto {
@@ -88,14 +127,20 @@ export function interpretarAviso(corpo: unknown, agora = Date.now()): AvisoCakto
   const email = txt(cliente.email).toLowerCase() || null;
   const fone = normalizarFone(txt(cliente.phone ?? cliente.cellphone ?? cliente.whatsapp));
   const { plano, fundador } = planoDoItem(item);
-  const aprovado = /(approved|aprovad|paid|pago|renew|renov)/.test(evento) && !/(cancel|refund|reembols|charge|expir|refus|recus)/.test(evento);
+  const aprovado = /(approved|aprovad|paid|pago|renew|renov)/.test(evento) && !FALHOU.test(evento);
   const encerrado = /(cancel|refund|reembols|chargeback|estorn|expir)/.test(evento);
   // vale a partir do dia do pagamento (nunca no futuro), com uma folga de dias
-  const pagoEm = Date.parse(txt(item.paidAt));
-  const base = Number.isFinite(pagoEm) && pagoEm <= agora ? pagoEm : agora;
+  const pagoEmMs = Date.parse(txt(item.paidAt));
   // reembolso e estorno cortam na hora (senão dava para pagar, pedir o dinheiro de volta na garantia e seguir usando);
   // cancelamento simples da assinatura mantém o que já foi pago até o fim do período
   const devolvido = /(refund|reembols|chargeback|estorn)/.test(evento);
-  const validoAte = aprovado ? new Date(base + (plano === 'anual' ? 372 : 35) * 86_400_000).toISOString() : devolvido ? new Date(agora).toISOString() : null;
-  return { evento, aprovado, encerrado, email, fone, plano, fundador, validoAte, ref: txt(item.id) || null, conhecido: produtoConhecido(item) };
+  const validoAte = aprovado ? prazoAssinatura(plano, agora, Number.isFinite(pagoEmMs) ? pagoEmMs : null) : devolvido ? new Date(agora).toISOString() : null;
+  return {
+    evento, aprovado, encerrado, email, fone, plano, fundador, validoAte,
+    ref: txt(item.id) || null,
+    conhecido: produtoConhecido(item),
+    renovacao: ehRenovacao(evento),
+    refs: refsDeAssinatura(item, c),
+    pagoEmMs: Number.isFinite(pagoEmMs) ? pagoEmMs : null,
+  };
 }

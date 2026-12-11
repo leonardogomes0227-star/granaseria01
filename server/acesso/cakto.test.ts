@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { interpretarAviso, planoDoItem, produtoConhecido, produtosPadrao, produtosPermitidos, valorEmReais } from './cakto';
+import { ehRenovacao, interpretarAviso, planoDoItem, prazoAssinatura, produtoConhecido, produtosPadrao, produtosPermitidos, valorEmReais } from './cakto';
 
 // Forma do modelo "Agrupado" que a própria Cakto mostra: `data` é uma lista (venda principal + extras).
 const modelo = (evento: string, link: string, extra: Record<string, unknown> = {}) => ({
@@ -62,6 +62,21 @@ describe('aviso da Cakto (modelo agrupado)', () => {
     const dentro = interpretarAviso(modelo('refund', 'hquo3d7'), AGORA);
     expect(dentro.conhecido).toBe(true);
     expect(dentro.encerrado).toBe(true);
+  });
+  it('renovação sem link do checkout não vira produto conhecido, mas marca renovação e o id da assinatura', () => {
+    const a = interpretarAviso({
+      event: 'subscription_renewed',
+      data: { id: 'venda-nova', customer: { email: 'ana@exemplo.com', phone: '67999991234' }, subscription: { id: 'sub-99' }, amount: 300 },
+    }, AGORA);
+    expect(a.conhecido).toBe(false);
+    expect(a.renovacao).toBe(true);
+    expect(a.aprovado).toBe(true);
+    expect(a.encerrado).toBe(false);
+    expect(a.refs).toContain('sub-99');
+    expect(ehRenovacao('subscription_renewal_failed')).toBe(false);
+    expect(ehRenovacao('purchase_approved')).toBe(false);
+    expect(ehRenovacao('refund')).toBe(false);
+    expect(prazoAssinatura('mensal', AGORA, Date.parse('2026-12-01T12:00:00.000Z')).slice(0, 10)).toBe('2027-01-05');
   });
   it('valor em centavos ou reais', () => {
     expect(valorEmReais(30)).toBe(30);

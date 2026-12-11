@@ -1,6 +1,6 @@
 import { FerramentaLayout } from './gs/FerramentaLayout';
 import { AbasDoPainel } from './gs/AbasDoPainel';
-import { useState, useEffect, lazy, Suspense, ReactNode } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense, ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { useAdiantarTelas } from './gs/adiantar';
 import { PaginaInstalar } from './gs/InstalarApp';
@@ -62,7 +62,9 @@ const Sobre = lazy(() => importarComRetry(() => import('./gs/Sobre')).then((m) =
 const Planos = lazy(() => importarComRetry(() => import('./gs/Planos')).then((m) => ({ default: m.Planos })));
 import { Porteiro, SoAssinante } from './gs/Porteiro';
 import { ErroGlobal } from './gs/ErroGlobal';
-import { startPainelSync, captureLoginFromUrl, siteEvent } from './painel';
+import { startPainelSync, captureLoginFromUrl, consumirDepoisDoLogin, siteEvent } from './painel';
+import { caminhoInterno, voltouDoEmail } from './gs/loginDestino';
+import { supabase } from './supabase';
 import { LoginGate } from './components/LoginGate';
 const GuidesIndex = lazy(() => importarComRetry(() => import('./components/Guides')).then((m) => ({ default: m.GuidesIndex })));
 const GuidePage = lazy(() => importarComRetry(() => import('./components/Guides')).then((m) => ({ default: m.GuidePage })));
@@ -197,6 +199,25 @@ function App() {
   useEffect(() => {
     if (location.pathname === '/' || location.pathname === '/inicio') setSavedProgress(loadSavedProgress());
   }, [location.pathname]);
+
+  // O link do e-mail cai na página inicial (o painel, se já estiver logado). Caminho antigo /conta também vem para cá.
+  // Só aceita caminho do próprio site. Não lê um "next" da URL, para não abrir outro endereço.
+  const emailTratado = useRef(false);
+  useEffect(() => {
+    if (emailTratado.current) return;
+    const url = new URL(window.location.href);
+    if (!voltouDoEmail(url)) return;
+    emailTratado.current = true;
+    const destino = caminhoInterno(consumirDepoisDoLogin()) ?? '/';
+    const ir = () => {
+      const caminho = window.location.pathname;
+      const naConta = caminho === '/conta';
+      const noInicio = caminho === '/' || caminho === '/inicio';
+      if (naConta || (noInicio && destino !== '/' && destino !== caminho)) navigate(destino, { replace: true });
+    };
+    // espera a sessão gravar antes de trocar de página, senão o token do link se perde
+    void (supabase?.auth.getSession() ?? Promise.resolve()).finally(ir);
+  }, [navigate]);
 
   useEffect(() => {
     const noClique = (ev: MouseEvent) => {

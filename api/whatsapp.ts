@@ -196,7 +196,7 @@ const SEM_ACESSO_ZAP = `Oi! 👋 O Grana Séria é por assinatura, e este númer
 
 *Ainda não assinou?* Os planos estão aqui: ${SITE_URL}/planos
 
-Pagou com outro número ou e-mail? Responda aqui com o comprovante que a gente libera.`;
+Pagou com outro número ou e-mail? Mande *ajuda: paguei com outro e-mail* e diga o e-mail da compra, o e-mail com que entrou e o WhatsApp da compra, com o comprovante. A equipe libera na mão. Eu não libero daqui.`;
 
 /** Avisa quem não tem acesso. Nunca fica mudo (mudo parece que o bot quebrou): a explicação completa vai até 3 vezes
     por dia; depois disso, uma linha curta. */

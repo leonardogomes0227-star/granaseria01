@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AVISO_OBRIGADO, PASSOS_OBRIGADO, acessoLiberadoPelaPagina } from './Obrigado';
+import { AVISO_OBRIGADO, BOTAO_WHATSAPP_OBRIGADO, PASSOS_OBRIGADO, acessoLiberadoPelaPagina } from './Obrigado';
 
 describe('página de obrigado', () => {
   it('manda entrar pelo e-mail da compra e não promete o WhatsApp em poucos minutos', () => {
@@ -9,6 +9,9 @@ describe('página de obrigado', () => {
     expect(AVISO_OBRIGADO).not.toMatch(/poucos minutos/);
     expect(PASSOS_OBRIGADO[0].titulo).toMatch(/e-mail da compra/);
     expect(PASSOS_OBRIGADO.some((p) => /e-mail/i.test(p.texto))).toBe(true);
+    expect(BOTAO_WHATSAPP_OBRIGADO).toMatch(/Pedir o link no WhatsApp/);
+    expect(BOTAO_WHATSAPP_OBRIGADO).not.toMatch(/24 horas|já falei/i);
+    expect(AVISO_OBRIGADO).toMatch(/mesmo que você nunca tenha falado/);
   });
 
   it('parâmetro na URL nunca libera acesso', () => {

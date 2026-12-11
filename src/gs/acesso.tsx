@@ -1,6 +1,7 @@
 // Acesso ao app: o servidor diz se a pessoa está liberada, assinando, no prazo de fundador ou sem acesso.
 // Quem decide é o servidor (/api/acesso). Sem resposta e sem uma resposta boa recente, o app não abre.
 import { useEffect, useState } from 'react';
+import { OutroAcessoComSessao } from './OutroAcessoForm';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, MessageCircle, X } from 'lucide-react';
 import { painelToken } from '../painel';
@@ -33,6 +34,22 @@ const pagoGuardado = (v: EstadoAcesso) => v.estado === 'ativo' || v.estado === '
 const marca = (t: string | null) => (t ? t.slice(-12) : '');
 /** Esquece a resposta guardada (ao sair da conta ou depois de pagar). */
 export function esquecerAcesso() { try { localStorage.removeItem(CHAVE); } catch { /* ok */ } }
+
+/** Entre um "tentar de novo" e outro, para não martelar o servidor. */
+export const ESPERA_TENTATIVA_MS = 20_000;
+export const TITULO_ACABOU_DE_PAGAR = 'Acabou de pagar?';
+export const TEXTO_TENTAR_DE_NOVO = 'Espere um minuto e toque em tentar de novo. Esta tela não libera o app: ela só pergunta de novo ao servidor.';
+let proximaTentativa = 0;
+export function msAteTentar(agora = Date.now()): number {
+  return Math.max(0, proximaTentativa - agora);
+}
+/** true se esta tentativa pode ir ao servidor. A próxima só depois da espera. */
+export function registrarTentativa(agora = Date.now()): boolean {
+  if (agora < proximaTentativa) return false;
+  proximaTentativa = agora + ESPERA_TENTATIVA_MS;
+  return true;
+}
+export function zerarTentativas(): void { proximaTentativa = 0; }
 
 /** null enquanto pergunta. O servidor decide; sem resposta, vale a última boa da mesma pessoa (até 3 dias). Sem nada, não abre. */
 export function useAcesso(): { acesso: EstadoAcesso | null; deNovo: () => void } {
@@ -81,15 +98,16 @@ export function useAcesso(): { acesso: EstadoAcesso | null; deNovo: () => void }
     document.addEventListener('visibilitychange', volta);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', volta); };
   }, []);
-  return { acesso: a, deNovo: () => { setA(null); setRodada((r) => r + 1); } };
+  return { acesso: a, deNovo: () => { if (!registrarTentativa()) return; setA(null); setRodada((r) => r + 1); } };
 }
 
 const dataBR = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }) : '');
 
-function Ofertas() {
+function Ofertas({ secundario = false }: { secundario?: boolean }) {
+  const principal = secundario ? 'gs-btn sec' : 'gs-btn';
   return (
     <div className="ac-ofertas">
-      <a className="gs-btn" href={CHECKOUT_FUNDADOR_MENSAL} target="_blank" rel="noopener noreferrer">Fundador mensal · {brl0(PRECO_FUNDADOR_MENSAL)}/mês <ArrowRight size={16} aria-hidden="true" /></a>
+      <a className={principal} href={CHECKOUT_FUNDADOR_MENSAL} target="_blank" rel="noopener noreferrer">Fundador mensal · {brl0(PRECO_FUNDADOR_MENSAL)}/mês <ArrowRight size={16} aria-hidden="true" /></a>
       <a className="gs-btn sec" href={CHECKOUT_FUNDADOR_ANUAL} target="_blank" rel="noopener noreferrer">Fundador anual · {brl0(PRECO_FUNDADOR_ANUAL)}/ano</a>
     </div>
   );
@@ -111,11 +129,28 @@ export function AvisoFundador({ ate, dias }: { ate?: string; dias?: number }) {
   );
 }
 
-function OfertasNormais() {
+function OfertasNormais({ secundario = false }: { secundario?: boolean }) {
+  const principal = secundario ? 'gs-btn sec' : 'gs-btn';
   return (
     <div className="ac-ofertas">
-      <a className="gs-btn" href={CHECKOUT_MENSAL} target="_blank" rel="noopener noreferrer">Mensal · {brl0(PRECO_MENSAL)}/mês <ArrowRight size={16} aria-hidden="true" /></a>
+      <a className={principal} href={CHECKOUT_MENSAL} target="_blank" rel="noopener noreferrer">Mensal · {brl0(PRECO_MENSAL)}/mês <ArrowRight size={16} aria-hidden="true" /></a>
       <a className="gs-btn sec" href={CHECKOUT_ANUAL} target="_blank" rel="noopener noreferrer">Anual · {brl0(PRECO_ANUAL)}/ano</a>
+    </div>
+  );
+}
+
+function BotaoTentar({ deNovo }: { deNovo?: () => void }) {
+  const [faltam, setFaltam] = useState(() => msAteTentar());
+  useEffect(() => {
+    const id = window.setInterval(() => setFaltam(msAteTentar()), 500);
+    return () => window.clearInterval(id);
+  }, []);
+  const seg = Math.ceil(faltam / 1000);
+  return (
+    <div className="ac-ofertas">
+      <button type="button" className="gs-btn" disabled={faltam > 0} onClick={() => { deNovo?.(); setFaltam(msAteTentar()); }}>
+        {faltam > 0 ? `Aguarde ${seg}s` : 'Tentar de novo'} <ArrowRight size={16} aria-hidden="true" />
+      </button>
     </div>
   );
 }
@@ -146,17 +181,22 @@ export function TelaAcesso({ novo = false, motivo = 'bloqueado', deNovo }: { nov
       <Moeda tamanho={64} />
       {novo ? (
         <>
-          <h1>Escolha o seu plano para entrar</h1>
-          <p>O acesso é liberado assim que o pagamento for confirmado. Use o mesmo WhatsApp no checkout.</p>
-          <OfertasNormais />
+          <h1>{TITULO_ACABOU_DE_PAGAR}</h1>
+          <p>{TEXTO_TENTAR_DE_NOVO}</p>
+          <BotaoTentar deNovo={deNovo} />
+          <p>Ainda não assinou? Os planos ficam aqui, em segundo plano. Use o mesmo e-mail no checkout.</p>
+          <OfertasNormais secundario />
         </>
       ) : (
         <>
           <h1>Seu acesso ao Grana Séria terminou</h1>
-          <p>O período de uso liberado acabou. Os seus dados continuam guardados por um tempo, e é só assinar para voltar de onde parou.</p>
-          <Ofertas />
+          <p>{TEXTO_TENTAR_DE_NOVO} Se você acabou de renovar, é só a confirmação atrasar.</p>
+          <BotaoTentar deNovo={deNovo} />
+          <p>Se o prazo acabou de verdade, assine para voltar de onde parou. Os seus dados continuam guardados por um tempo.</p>
+          <Ofertas secundario />
         </>
       )}
+      <OutroAcessoComSessao />
       <div className="ac-links">
         <Link to="/dados"><Download size={15} aria-hidden="true" /> Baixar os meus dados</Link>
         <a href={suporteLink('Oi! Paguei mas não consegui entrar no Grana Séria.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> Paguei e não abriu? Falar com o suporte</a>

@@ -6,6 +6,7 @@ import type { Outgoing } from './meta.js';
 import { buttons, txt } from './hubcore.js';
 import { SITE_URL } from './site.js';
 import { CHECKOUT_ANUAL, CHECKOUT_MENSAL, PRECO_ANUAL, PRECO_MENSAL } from '../../src/config.js';
+import { TEXTO_BOT_OUTRO_ACESSO } from '../../src/gs/outroAcesso.js';
 
 const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[!?.,;:]+/g, ' ').replace(/\s+/g, ' ').trim();
 /** "Oi! Quero anotar meus gastos por aqui." vira "quero anotar meus gastos". */
@@ -50,7 +51,7 @@ const PLANOS = [
   `• *Anual:* R$ ${PRECO_ANUAL} por ano (sai R$ ${Math.round((PRECO_ANUAL / 12) * 100) / 100} por mês, dois meses de graça)`.replace('.', ','),
   CHECKOUT_ANUAL,
   '',
-  'Depois do pagamento, entre no site com o mesmo e-mail da compra. Por aqui o link só chega se você já conversou comigo nas últimas 24 horas.',
+  'Depois do pagamento, entre no site com o mesmo e-mail da compra. Por aqui, mande *entrar*: isso abre a conversa. A mensagem automática, sozinha, só chega nas 24 horas depois que você escreveu.',
   '🛡️ 7 dias de garantia: se não for para você, o dinheiro volta.',
 ].join('\n');
 
@@ -82,7 +83,7 @@ const ACESSO = [
   '🔑 *Seu acesso depois de pagar*',
   '',
   'O app libera com o *mesmo e-mail* da compra (a confirmação vem do pagamento, não de uma mensagem). Sem senha: o site manda um link para esse e-mail.',
-  'No WhatsApp o link só chega se esta conversa já estava aberta nas últimas 24 horas. Se não chegar, use o e-mail.',
+  'No WhatsApp, mande *entrar* (abrir a conversa já vale). A mensagem automática, sozinha, só chega se esta conversa já estava aberta nas últimas 24 horas. Se não chegar, use o e-mail.',
   '',
   '1. Abra o site e toque em *Entrar*.',
   '2. Use o e-mail da compra.',
@@ -151,6 +152,9 @@ export function intencao(texto: string): Intencao | null {
   if (!t) return null;
 
   // acesso e pagamento do app: antes de qualquer número, para não virar gasto nem "não entendi"
+  if (/(paguei com outro|outro e-?mail|e-?mail diferente|outro (numero|whatsapp|zap)|numero diferente|whatsapp diferente)/.test(t)) {
+    return { out: [txt(TEXTO_BOT_OUTRO_ACESSO)], evento: 'feedback:note:suporte', nota: original.trim().slice(0, 600) };
+  }
   if (/(nao recebi o acesso|nao chegou o (acesso|link)|paguei e nao liberou|comprei e nao entrou|pagamento nao (caiu|liberou|entrou)|sem acesso|nao consigo entrar|acesso nao (chegou|liberou|caiu))/.test(t)) {
     return { out: [txt(ACESSO), buttons('Próximo passo:', [['site:painel', '📲 Entrar no app'], ['gastos:sobra', '🎯 Quanto posso gastar']])], evento: 'feedback:note:suporte', nota: original.trim().slice(0, 600) };
   }

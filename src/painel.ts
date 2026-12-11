@@ -59,6 +59,13 @@ export function clearPainelToken() {
 export const getName = () => read(NAME_KEY);
 export const setName = (name: string) => write(NAME_KEY, name.trim().slice(0, 40));
 export const rememberAfterLogin = (path: string) => write(AFTER_LOGIN_KEY, path);
+/** Lê e apaga o caminho guardado antes do login. A chave não muda. */
+export function consumirDepoisDoLogin(): string | null {
+  const after = read(AFTER_LOGIN_KEY);
+  if (!after) return null;
+  write(AFTER_LOGIN_KEY, null);
+  return after;
+}
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{20,64}$/;
 

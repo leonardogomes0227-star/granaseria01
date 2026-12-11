@@ -5,11 +5,14 @@ import { Moeda } from '../components/ui/Moeda';
 import { waLink } from '../whatsapp';
 import { suporteLink } from '../config';
 import { esquecerAcesso } from './acesso';
+import { OutroAcessoComSessao } from './OutroAcessoForm';
 
 /* ---------- Depois do pagamento na Cakto: explica como entrar. Esta página NÃO libera acesso. ---------- */
 // Quem libera é só o webhook verificado da Cakto (server/acesso/rotas.ts). Um parâmetro na URL não conta.
 
-export const AVISO_OBRIGADO = 'Obrigado pela confiança. Esta página não libera o app sozinha: o pagamento é confirmado pelo servidor. Para entrar agora, use o mesmo e-mail da compra. O WhatsApp pode mandar um link se você já conversou com o Grana Séria nas últimas 24 horas. Se essa mensagem não chegar, o e-mail é o caminho certo.';
+export const BOTAO_WHATSAPP_OBRIGADO = 'Pedir o link no WhatsApp';
+
+export const AVISO_OBRIGADO = 'Obrigado pela confiança. Esta página não libera o app sozinha: o pagamento é confirmado pelo servidor. Para entrar agora, use o mesmo e-mail da compra. Se preferir o WhatsApp, toque em Pedir o link no WhatsApp: isso abre a conversa e manda entrar, mesmo que você nunca tenha falado antes. A mensagem que sai sozinha, sem você escrever, só chega se a conversa já estava aberta nas últimas 24 horas.';
 
 export const PASSOS_OBRIGADO: { titulo: string; texto: string; instalar?: boolean }[] = [
   { titulo: 'Toque em Entrar com o e-mail da compra', texto: 'e use o mesmo e-mail que você colocou ao pagar. Mandamos um link, sem senha.' },
@@ -37,9 +40,10 @@ export function Obrigado() {
       </ol>
       <div className="ob-acoes">
         <Link to="/conta" className="gs-btn cheio">Entrar com o e-mail da compra <ArrowRight size={18} aria-hidden="true" /></Link>
-        <a href={waLink('entrar')} target="_blank" rel="noopener noreferrer" className="gs-btn sec"><MessageCircle size={18} aria-hidden="true" /> Já falei no WhatsApp nas últimas 24 horas</a>
+        <a href={waLink('entrar')} target="_blank" rel="noopener noreferrer" className="gs-btn sec"><MessageCircle size={18} aria-hidden="true" /> {BOTAO_WHATSAPP_OBRIGADO}</a>
       </div>
-      <small>Se o app disser que ainda não tem acesso, espere uns minutos e tente de novo: é a confirmação do pagamento. Pagou com outro e-mail ou número? <a href={suporteLink('Oi! Acabei de pagar e preciso de ajuda para entrar.')} target="_blank" rel="noopener noreferrer">Fale com o suporte pelo WhatsApp</a>, com o comprovante.</small>
+      <OutroAcessoComSessao />
+      <small>Se o app disser que ainda não tem acesso, espere uns minutos e tente de novo: é a confirmação do pagamento. O e-mail da compra continua sendo o caminho mais certo. <a href={suporteLink('Oi! Acabei de pagar e preciso de ajuda para entrar.')} target="_blank" rel="noopener noreferrer">Fale com o suporte pelo WhatsApp</a> se preferir escrever sem o formulário.</small>
     </section>
   );
 }

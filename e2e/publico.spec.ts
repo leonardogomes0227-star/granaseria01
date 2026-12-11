@@ -13,7 +13,7 @@ test('páginas públicas têm título, FAQ e página de obrigado', async ({ page
   await expect(page).toHaveTitle(/Perguntas frequentes/);
   await expect(page.locator('summary')).toHaveCount(8);
   await page.goto('/obrigado');
-  await expect(page.getByRole('heading', { name: 'Recebemos o seu pedido' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Pagamento recebido. Bem-vindo ao Grana Séria.' })).toBeVisible();
   await page.goto('/esta-pagina-nao-existe');
   await expect(page.getByRole('heading', { name: 'Esse endereço não existe.' })).toBeVisible();
   await page.getByRole('link', { name: 'Voltar ao início' }).click();

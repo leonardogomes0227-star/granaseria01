@@ -50,6 +50,9 @@ export function responderLocal(pergunta: string, e: Estado, hoje: string): Respo
   if (tem(t, 'como usar', 'como funciona', 'o que voce faz', 'o que você faz', 'tutorial') || /^(ajuda|help|menu|me ajuda|socorro|nao sei (o que fazer|usar))$/.test(t)) {
     return { texto: 'Escreva o gasto do jeito que fala: "uber 18,50". Pergunte "quanto posso gastar hoje?" ou "qual meu saldo?". Eu respondo e deixo o próximo passo.', links: [{ titulo: 'Anotar um gasto', rota: '/lancamentos' }, { titulo: 'Perguntas frequentes', rota: '/faq' }] };
   }
+  if (/(paguei com outro|outro e-?mail|e-?mail diferente|outro (numero|whatsapp)|numero diferente|whatsapp diferente)/.test(t)) {
+    return { texto: 'Pagar com um contato e entrar com outro não libera o app, e eu também não libero. Fale com o suporte e diga o e-mail da compra, o e-mail que você usou para entrar e o WhatsApp da compra, com o comprovante. Não anotei nenhum gasto.', links: [{ titulo: 'Entrar com o e-mail da compra', rota: '/conta' }, { titulo: 'Falar com o suporte', rota: '/perfil#whatsapp' }] };
+  }
   if (/(nao recebi o acesso|nao chegou o (acesso|link)|paguei e nao liberou|comprei e nao entrou|pagamento nao (caiu|liberou|entrou)|sem acesso|nao consigo entrar)/.test(t)) {
     return { texto: 'O acesso usa o mesmo e-mail da compra. Toque em Entrar e use esse e-mail. Se o link não chegou, fale com o suporte e tenha o comprovante da Cakto por perto. Não anotei nenhum gasto.', links: [{ titulo: 'Entrar', rota: '/conta' }, { titulo: 'Falar no WhatsApp', rota: '/perfil#whatsapp' }] };
   }
