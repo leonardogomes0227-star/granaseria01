@@ -13,6 +13,7 @@ export interface Config {
   horasMes: number;
   diaSalario?: number;
   limiteOnline?: number; // quanto a pessoa aceita gastar por mês em compras online (a tela Compras online avisa perto dele)
+  modoCompleto?: boolean; // false/ausente = modo simples (só contas, dívidas, receitas e gastos); true = todas as ferramentas
   rendaVariavel?: boolean; // ganha valores diferentes a cada mês (entregador, autônomo, bicos): "renda" vira o mês fraco
   avisos: { antecedenciaDias: number; horario: string };
   onboardingFeito: boolean;

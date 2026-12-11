@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, LayoutGrid, Search, ShieldCheck, UserRound } from 'lucide-react';
+import { ChevronRight, Landmark, LayoutGrid, Receipt, RotateCcw, Search, ShieldCheck, UserRound, Wallet } from 'lucide-react';
+import { salvarConfig } from './acoes';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
 import { FERRAMENTAS_VISIVEIS, type Ferramenta, type StatusFerramenta } from './registroFerramentas';
@@ -64,7 +65,7 @@ function Linha({ item, classe = 'ms-linha' }: { item: ItemMais; classe?: string 
   );
 }
 
-export function Mais() {
+function MaisCompleto() {
   const e = useEstado();
   const hoje = useHoje();
   const nome = e.config.nome || getName() || '';
@@ -84,7 +85,7 @@ export function Mais() {
   return (
     <div className="ms-luxo">
       <h1 className="gs-titulo">Mais</h1>
-      <p className="gs-sub">Tudo o que o app faz, separado por assunto.</p>
+      <p className="gs-sub">Tudo o que o app faz, separado por assunto. <button type="button" className="gs-btn link" onClick={() => salvarConfig({ modoCompleto: false })}>Voltar ao modo simples</button></p>
 
       <nav className="ms-paineis" aria-label="Painéis do app">
         {PAINEIS.filter(([to]) => !['/', '/pagar', '/plano/dividas'].includes(to)).map(([to, nome, Icon, funcao]) => (
@@ -155,6 +156,51 @@ export function Mais() {
         </section>
       ))}
       </div>
+    </div>
+  );
+}
+
+export function Mais() {
+  const e = useEstado();
+  return e.config.modoCompleto ? <MaisCompleto /> : <MaisSimples />;
+}
+
+const SIMPLES: { to: string; t: string; d: string; I: typeof Receipt }[] = [
+  { to: '/pagar', t: 'Contas a pagar', d: 'O que vence e o que pagar primeiro', I: Receipt },
+  { to: '/plano/dividas', t: 'Dívidas', d: 'Quanto você deve e quando fica livre', I: Landmark },
+  { to: '/lancamentos', t: 'Receitas e gastos', d: 'O que entrou e o que saiu', I: Wallet },
+];
+
+/** Modo simples: só o essencial. As outras ferramentas continuam no app, atrás de um botão. */
+function MaisSimples() {
+  const e = useEstado();
+  return (
+    <div className="ms-luxo ms-simples">
+      <h1 className="gs-titulo">Mais</h1>
+      <p className="gs-sub">O essencial, sem complicação.</p>
+      <div className="ms-lista" role="list">
+        {SIMPLES.map(({ to, t, d, I }) => (
+          <Link key={to} to={to} role="listitem" className="ms-linha">
+            <i aria-hidden="true"><I size={20} strokeWidth={1.9} /></i>
+            <span><b>{t}</b><small>{d}</small></span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </Link>
+        ))}
+      </div>
+      <h2 className="gs-h2" style={{ marginTop: 24 }}>Seus dados</h2>
+      <div className="ms-lista" role="list">
+        <Link to="/dados" role="listitem" className="ms-linha">
+          <i aria-hidden="true"><UserRound size={20} strokeWidth={1.9} /></i>
+          <span><b>{e.config.nome || 'Meus dados'}</b><small>Renda, lembretes e WhatsApp</small></span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </Link>
+        <Link to="/dados#limpar" role="listitem" className="ms-linha">
+          <i aria-hidden="true"><RotateCcw size={20} strokeWidth={1.9} /></i>
+          <span><b>Zerar tudo e começar do zero</b><small>Apaga os seus dados para recomeçar</small></span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </Link>
+      </div>
+      <button type="button" className="gs-btn sec cheio" style={{ marginTop: 24 }} onClick={() => salvarConfig({ modoCompleto: true })}>Mostrar todas as ferramentas</button>
     </div>
   );
 }

@@ -246,3 +246,12 @@ html.gs-travado, html.gs-travado body { overflow: hidden !important; overscroll-
   html.gs-app body .midas-svg :is(.corpo, .braco-e, .braco-d, .olho) { animation: none !important; }
   html.gs-app body .as-mascote:not(.andando) .as-orbe, html.gs-app body .as-mascote .as-orbe i { animation: none !important; }
 }
+
+/* Início de quem acabou de chegar: três passos em vez de uma tela de zeros */
+.rv-comece h2 { margin: 0 0 4px; }
+.rv-comece p { margin: 0 0 12px; color: #5f5848; font-size: 14.5px; }
+.rv-comece ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rv-comece li > a, .rv-comece li > button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(201, 154, 62, .4); background: #FFFBF0; color: inherit; text-align: left; font: inherit; cursor: pointer; text-decoration: none; }
+.rv-comece li b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #EBCF8B, #C99A3E); color: #1d1608; }
+.rv-comece li span { display: flex; flex-direction: column; font-weight: 700; font-size: 15.5px; }
+.rv-comece li small { font-weight: 500; font-size: 13px; color: #5f5848; }
