@@ -85,8 +85,8 @@ const FRASES: { t: string; espera: Espera }[] = [
 function classe(t: string): Espera {
   const i = intencao(t);
   const tx = i ? i.out.map((o) => ('text' in o ? o.text : '')).join(' ') : '';
-  if (/acesso depois de pagar|mesmo e-mail/i.test(tx)) return 'acesso';
-  if (/Planos do Grana|mensal/i.test(tx) && /anual/i.test(tx)) return 'planos';
+  if (/Planos do Grana/i.test(tx)) return 'planos';
+  if (/Seu acesso depois de pagar/i.test(tx)) return 'acesso';
   if (/Como investir/i.test(tx)) return 'investir';
   if (/meta, não um gasto/i.test(tx)) return 'meta';
   const app = comandoApp(t);

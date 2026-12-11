@@ -47,13 +47,15 @@ export async function primeiroUso(fone: string): Promise<string | null> {
   return validas.length ? new Date(Math.min(...validas)).toISOString() : null;
 }
 
-/** Números postos à mão em ALLOWED_NUMBERS (o dono, testes): entram sempre, no app e no WhatsApp. */
-/** O número do dono: entra sempre, mesmo sem ALLOWED_NUMBERS configurado na Vercel. */
-export const DONOS = ['5567996388108'];
+/** Números postos à mão em ALLOWED_NUMBERS (testes e convites): entram sempre, no app e no WhatsApp. */
+/** O dono entra sempre, pelo número em DONO_WHATSAPP (vírgula se forem vários). Sem a variável, ninguém entra só por ser "o dono". */
+export function numerosDoDono(env = process.env.DONO_WHATSAPP): string[] {
+  return (env ?? '').split(/[,;]+/).map((n) => foneCanonico(n.trim())).filter((n): n is string => Boolean(n));
+}
 export const naListaDoDono = (fone: string | null) => {
   const f = foneCanonico(fone);
   if (!f) return false;
-  if (DONOS.includes(f)) return true;
+  if (numerosDoDono().includes(f)) return true;
   return (process.env.ALLOWED_NUMBERS ?? '').split(',').map((n) => foneCanonico(n.trim())).filter(Boolean).includes(f);
 };
 

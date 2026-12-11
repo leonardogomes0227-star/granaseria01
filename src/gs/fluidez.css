@@ -13,10 +13,9 @@ html.gs-app:not([data-tema="escuro"])::after {
     linear-gradient(180deg, #F4F1EA, #E9E5DB);
 }
 
-/* ----- vidro: o desfoque só fica onde a coisa flutua sobre o conteúdo (topo, barra de baixo, painéis e folhas) ----- */
-html.gs-app body *:not(.cm-topo):not(.cm-abas):not(.gs-topo):not(.as-painel):not(.as-fundo):not(.gs-fundo):not(.gs-folha):not(.cm-folha),
-html.gs-app body *:not(.cm-topo):not(.cm-abas)::before,
-html.gs-app body *::after {
+/* ----- vidro: o desfoque sai dos cartões. A lista é por classe de propósito:
+   um seletor em todo elemento (body *) reavaliava a página a cada quadro e derrubava Mais e Início. ----- */
+html.gs-app :is(.gs-card, .cm-card, .ms-linha, .ms-agora, .ms-painel, .ms-perfil, .pv-p, .pv-kpi, .rv-card, .rv-col, .rv-conta, .rv, .rv-moldura, .rv-abas, .rv-ftile, .pu-kpi, .pu-vidro, .dv-card, .as-barra, .ini-grafico, .pn-card, .pv-mais, .box, .vd-vidro, .vd-topo, .vd-abas) {
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
 /* sem o desfoque, o fundo do cartão fica um pouco mais cheio para continuar legível e com cara de vidro */

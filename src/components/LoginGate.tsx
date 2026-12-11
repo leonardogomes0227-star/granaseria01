@@ -75,7 +75,7 @@ function LoginWall({ what, onGo }: { what: string; onGo: () => void }) {
       <div className="kicker"><span className="wedge" />Área do assinante</div>
       <h1>Assine para usar {what}</h1>
       <p className="wizard-sub">
-        O Grana Séria é <b>só para assinantes</b>. Escolha o seu plano: depois do pagamento, o acesso chega no seu WhatsApp em poucos minutos.
+        O Grana Séria é <b>só para assinantes</b>. Escolha o seu plano. Depois de pagar, entre com o mesmo e-mail da compra. O WhatsApp também pode mandar um link, se a conversa já estiver aberta.
       </p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', margin: '4px 0 22px' }}>
         <a className="btn-primary btn-shine" href={CHECKOUT_MENSAL} target="_blank" rel="noopener noreferrer">Assinar mensal · R$ {PRECO_MENSAL}/mês</a>
@@ -86,7 +86,7 @@ function LoginWall({ what, onGo }: { what: string; onGo: () => void }) {
         <Link to="/conta" onClick={onGo} className="btn-outline login-cta">Entrar com o e-mail da compra</Link>
       )}
       <p className="field-hint" style={{ marginTop: 12 }}>
-        Assinou com o WhatsApp? O seu link de acesso chega na conversa com o Grana Séria assim que o pagamento é confirmado.
+        O caminho certo para entrar é o e-mail da compra. O WhatsApp só entrega o link se você já falou com o Grana Séria nas últimas 24 horas.
       </p>
     </div>
   );

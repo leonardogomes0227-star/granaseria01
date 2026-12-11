@@ -50,7 +50,7 @@ const PLANOS = [
   `• *Anual:* R$ ${PRECO_ANUAL} por ano (sai R$ ${Math.round((PRECO_ANUAL / 12) * 100) / 100} por mês, dois meses de graça)`.replace('.', ','),
   CHECKOUT_ANUAL,
   '',
-  'Depois do pagamento, o seu acesso chega aqui no WhatsApp em poucos minutos. Use o mesmo número na compra.',
+  'Depois do pagamento, entre no site com o mesmo e-mail da compra. Por aqui o link só chega se você já conversou comigo nas últimas 24 horas.',
   '🛡️ 7 dias de garantia: se não for para você, o dinheiro volta.',
 ].join('\n');
 
@@ -81,7 +81,8 @@ const CANCELAR = [
 const ACESSO = [
   '🔑 *Seu acesso depois de pagar*',
   '',
-  'O app libera com o *mesmo e-mail ou WhatsApp* que você usou na compra (Cakto). O link chega em poucos minutos, sem senha.',
+  'O app libera com o *mesmo e-mail* da compra (a confirmação vem do pagamento, não de uma mensagem). Sem senha: o site manda um link para esse e-mail.',
+  'No WhatsApp o link só chega se esta conversa já estava aberta nas últimas 24 horas. Se não chegar, use o e-mail.',
   '',
   '1. Abra o site e toque em *Entrar*.',
   '2. Use o e-mail da compra.',
