@@ -415,7 +415,12 @@ html.gs-app input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; b
 .gs-plano-selo { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #D8B060; color: #120E0C; font-size: 12px; font-weight: 800; }
 .gs-plano.dest h3 { color: #FBF6EC; }
 .gs-marca span { white-space: nowrap; }
-@media (max-width: 480px) { .gs-topo .gs-abas-topo a { padding: 0 8px; } .gs-topo-in { gap: 4px; } }
+@media (max-width: 760px) {
+  .gs-topo-in { padding: 8px 12px; gap: 8px; max-width: 100%; }
+  .gs-marca { min-width: 0; font-size: 17px; gap: 8px; }
+  .gs-topo .gs-btn.pequeno { flex: none; padding: 0 12px; }
+  .gs-casca { overflow-x: clip; }
+}
 .gs-plano ul { align-content: start; }
 .gs-plano .lp-btn { padding: 0 12px; text-align: center; white-space: nowrap; font-size: 16px; }
 /* Sair do atraso: passos do mês, numerados, com o botão ao lado */

@@ -16,11 +16,28 @@
 /* 3) Mascote e bolinhas "ao vivo" ficam paradas (o mascote só se mexe quando está andando/falando) */
 :is(html, html.gs-app) :is(.as-mascote .as-orbe, .as-mascote .as-orbe i, .as-figura:not(.andando) .as-orb-btn, .as-orbe i, .midas-svg .corpo, .midas-svg .braco-e, .midas-svg .braco-d, .midas-svg .olho, .rv-vivo i, .cm-vivo i, .vd-ao-vivo i, .cm-sino b) { animation: none !important; }
 
-/* 4) Vidro (backdrop-filter) só onde é necessário: barras fixas, menus e janelas.
-      Em cartões e blocos comuns ele custa caro a cada rolagem e ninguém percebe a falta. */
-html :not(header):not(nav):not(dialog):not([role="dialog"]):not([aria-modal="true"]):not(.gs-modal):not(.modal):not([class*="barra"]):not([class*="lateral"]) {
+/* 4) Vidro só nas barras fixas. A regra antiga usava :not() em todo elemento e
+      reavaliava a página inteira a cada quadro da rolagem (Mais e Perfil caíam para ~20fps). */
+html.gs-app :is(.gs-card, .cm-card, .ms-linha, .ms-painel, .ms-agora, .pv-p, .pv-kpi, .rv-card, .rv-col, .rv, .rv-moldura, .pu-kpi, .pu-vidro, .rv-ftile, .dv-card, .as-barra, .ini-grafico, .gs-folha, .cm-folha, .pv-mais, .rv-abas, .vd-vidro, .vd-topo, .vd-abas, .pn-card) {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+/* O fundo "fixed" no body (vários gradientes) faz o celular redesenhar a tela inteira a cada rolagem.
+   A cor de repouso é a mesma; os brilhos continuam na camada parada que já existe por cima. */
+html.gs-app:not([data-tema="escuro"]) body {
+  background: #F4F1EA !important;
+}
+html.gs-app[data-tema="escuro"] body {
+  background: #0E0D0B !important;
+}
+@media (max-width: 900px) {
+  html.gs-app body { text-rendering: auto !important; }
+  html.gs-rolando .as-mascote { transition: none !important; }
+  /* cada card vira uma caixinha isolada: rolar um não redesenha o vizinho. A sombra fica curta para não ser cortada. */
+  html.gs-app :is(.ms-linha, .ms-agora, .ms-painel, .rv-conta, .pv-p, .rv-card) {
+    box-shadow: 0 1px 2px rgba(48, 34, 8, .16) !important;
+    contain: layout paint;
+  }
 }
 
 /* 5) Quem pede menos movimento no aparelho fica sem nenhuma animação contínua */

@@ -18,11 +18,12 @@ export function useVisualDoApp(forcar?: boolean) {
     let ativo = false;
     let pausadas: Animation[] = [];
     const aoRolar = () => {
+      if (!document.documentElement.classList.contains('gs-rolando')) document.documentElement.classList.add('gs-rolando');
       if (!ativo) {
         ativo = true;
         const nos = document.querySelectorAll('.lx-faixa-in, .lx-flut, .lx-ponto, .as-orbe, .midas-svg, .pv-kpi.ouro, .cm-vivo, .rv-vivo, .cm-sino, .vd-blob, .medallion, .lp-raios');
         const achadas: Animation[] = [];
-        nos.forEach((el) => achadas.push(...el.getAnimations({ subtree: true })));
+        nos.forEach((el) => achadas.push(...el.getAnimations()));
         pausadas = achadas.filter((a) => {
           const vezes = a.effect && 'getTiming' in a.effect ? a.effect.getTiming().iterations : 1;
           return a.playState === 'running' && vezes === Infinity;
@@ -34,6 +35,7 @@ export function useVisualDoApp(forcar?: boolean) {
         for (const a of pausadas) a.play();
         pausadas = [];
         ativo = false;
+        document.documentElement.classList.remove('gs-rolando');
       }, 160);
     };
     window.addEventListener('scroll', aoRolar, { passive: true });

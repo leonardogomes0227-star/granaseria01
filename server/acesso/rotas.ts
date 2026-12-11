@@ -125,7 +125,12 @@ export async function rotaCakto(request: Request): Promise<Response> {
   }
 
   const av = interpretarAviso(corpo);
-  console.log('cakto:', av.evento || '(sem evento)', av.plano, av.fundador ? 'fundador' : 'normal', av.aprovado ? 'ativa' : av.encerrado ? 'encerra' : 'ignorado');
+  console.log('cakto:', av.evento || '(sem evento)', av.plano, av.fundador ? 'fundador' : 'normal', av.aprovado ? 'ativa' : av.encerrado ? 'encerra' : 'ignorado', av.conhecido ? 'produto-ok' : 'produto-fora');
+  // outro produto da mesma conta Cakto: não libera e não mexe em acesso que já existe
+  if (!av.conhecido) {
+    console.warn('cakto: produto fora da lista do Grana Séria; acesso existente não foi alterado', av.ref ?? '', av.evento || '');
+    return ok({ ignorado: true, motivo: 'produto' });
+  }
   if (!av.aprovado && !av.encerrado) return ok({ ignorado: true });
   if (!av.email && !av.fone) return ok({ ignorado: true, motivo: 'sem telefone nem e-mail' });
   const eventoId = idDoEvento(raw, av.evento, av.ref);

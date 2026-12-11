@@ -2,8 +2,9 @@
 // de verdade, sempre com "Desfazer". Usa o mesmo entendimento de frases do assistente do WhatsApp (sem IA, sem rede).
 
 import { parseMessage } from '../../server/whatsapp/parse';
+import { comandoApp } from '../../server/whatsapp/appbot';
 import { getEstado } from './store';
-import { removerLancamento, removerReceita, restaurarLancamento, restaurarReceita, salvarLancamento, salvarReceita } from './acoes';
+import { criarMeta, darBaixa, desfazerBaixa, removerLancamento, removerMeta, removerReceita, restaurarLancamento, restaurarReceita, salvarLancamento, salvarReceita } from './acoes';
 import { brl, somaDias } from './datas';
 import { comentarioDoGasto } from './midasDicas';
 import type { Lancamento, Receita } from './tipos';
@@ -15,9 +16,50 @@ export interface AcaoDoMidas {
 }
 
 const LIMITE = 1_000_000;
+const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const combinaNome = (nome: string, alvo: string) => {
+  const n = sem(nome);
+  return n.length >= 3 && (n.includes(alvo) || alvo.includes(n) || alvo.split(' ').filter((p) => p.length > 2).every((p) => n.includes(p)));
+};
+const CONTA_FIXA = /\b(luz|energia|eletric|agua|internet|wifi|aluguel|condominio|iptu|gas)\b/;
+
+/** "paguei 120 de luz" marca a conta fixa. Não cria um lançamento por cima. */
+function pagarContaPelaFrase(alvo: string, valor: number | null, hoje: string): AcaoDoMidas | null {
+  const a = sem(alvo);
+  const e = getEstado();
+  const contas = e.gastosFixos.filter((g) => combinaNome(g.nome, a) || combinaNome(g.categoria, a));
+  if (contas.length > 1) return { texto: `Achei mais de uma conta (${contas.map((c) => c.nome).join(', ')}). Diga o nome inteiro, por exemplo "paguei ${contas[0].nome}". Não anotei um gasto novo.`, links: [{ titulo: 'Ver contas', rota: '/pagar' }] };
+  if (contas.length === 0) {
+    if (!CONTA_FIXA.test(a)) return null;
+    return { texto: `Não achei uma conta de "${alvo}" para marcar como paga, então não anotei um gasto. Cadastre a conta e eu dou baixa na próxima.`, links: [{ titulo: 'Cadastrar conta', rota: '/pagar?nova=1' }] };
+  }
+  const c = contas[0];
+  const mes = hoje.slice(0, 7);
+  const ja = c.pagamentos[mes];
+  if (ja) return { texto: `${c.nome} já estava paga neste mês (${brl(ja.valorPago)}). Não anotei de novo.`, links: [{ titulo: 'Ver contas', rota: '/pagar' }] };
+  const v = valor ?? c.valor;
+  if (!darBaixa(c.id, mes, v, hoje)) return null;
+  return {
+    texto: `Marquei ${c.nome} como paga (${brl(v)}). Não criei um gasto novo.`,
+    links: [{ titulo: 'Ver contas', rota: '/pagar' }],
+    desfazer: () => desfazerBaixa(c.id, mes),
+  };
+}
 
 /** Entende a frase e faz a ação. Devolve null quando não é um comando (aí o Midas só responde a pergunta). */
 export function agirPorFrase(frase: string, hoje: string): AcaoDoMidas | null {
+  const doApp = comandoApp(frase.trim());
+  if (doApp?.kind === 'pagou') {
+    const pago = pagarContaPelaFrase(doApp.alvo, doApp.valor, hoje);
+    if (pago) return pago;
+  }
+  if (doApp?.kind === 'criarMeta' && doApp.valor && doApp.nome) {
+    const id = criarMeta({ nome: doApp.nome, alvo: doApp.valor });
+    if (!id) return { texto: 'Não consegui criar a meta agora. Abra Metas e confirme por lá. Não anotei um gasto.', links: [{ titulo: 'Abrir metas', rota: '/guardar#metas' }] };
+    const nome = doApp.nome;
+    const valor = doApp.valor;
+    return { texto: `Criei a meta ${nome} de ${brl(valor)}. Isso não entrou como gasto.`, links: [{ titulo: 'Ver metas', rota: '/guardar#metas' }], desfazer: () => removerMeta(id) };
+  }
   const cmd = parseMessage(frase.trim());
 
   if (cmd.kind === 'expense' || cmd.kind === 'multi') {

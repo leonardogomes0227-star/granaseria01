@@ -15,7 +15,7 @@ import { LOJAS, classificar, resumoOnline, usoDoLimite } from '../../src/gs/comp
 
 export const APP_KEY = 'grana-seria:v1';
 
-export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string } | { kind: 'limiteOnline'; valor: number | null };
+export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string } | { kind: 'limiteOnline'; valor: number | null } | { kind: 'criarMeta'; nome: string; valor: number | null };
 
 const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[!?.,]+$/g, '').replace(/\s+/g, ' ').trim();
 const FILLER = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'o', 'a', 'os', 'as', 'meu', 'minha', 'r$', 'reais', 'real', 'pro', 'pra', 'para', 'um', 'uma']);
@@ -97,8 +97,20 @@ export function comandoApp(texto: string): ComandoApp | null {
     }
   }
   if (/^(dividas|minhas dividas|quanto devo|quanto eu devo|o que eu devo|situacao das dividas|quando (eu )?fico livre( das dividas| das minhas dividas| de tudo)?|quando (eu )?saio das dividas|quando (eu )?quito( tudo| as dividas)?|minha divida|ver dividas|como estao (as |minhas )?dividas)$/.test(t)) return { kind: 'dividas' };
+  const meta = t.match(/^(?:sim[, ]+)?(?:criar|cria|confirmo|confirma) (?:a )?meta\s+(.+)$/);
+  if (meta) {
+    const corpo = numerosPorExtenso(meta[1]);
+    const v = achaValor(corpo);
+    const original = new Map(texto.split(/\s+/).map((w) => [sem(w), w.replace(/[!?.,]+$/g, '')] as const));
+    const bruto = (v ? v.resto : corpo).split(' ').filter((w) => w && !FILLER.has(w) && w !== 'de' && w !== 'da' && w !== 'do');
+    const nome = bruto.map((w) => original.get(w) ?? w).join(' ').trim();
+    const bonito = nome ? nome.charAt(0).toUpperCase() + nome.slice(1) : '';
+    return { kind: 'criarMeta', nome: bonito || 'Meta', valor: v?.valor ?? null };
+  }
   const m = t.match(/^(?:paguei|pago|quitei|pagamos)\s+(.+)$/);
   if (!m) return null;
+  // "paguei e não liberou" é suporte do app, não uma conta
+  if (/\b(acesso|liberou|assinatura|o app|o plano)\b/.test(m[1])) return null;
   const v = achaValor(m[1]);
   const resto = (v ? v.resto : m[1]).split(' ').filter((w) => w && !FILLER.has(w)).join(' ');
   if (resto.length < 3) return null; // "paguei 35" sem dizer o quê: continua sendo gasto
@@ -122,6 +134,8 @@ const combina = (nome: string, alvo: string) => {
   const n = sem(nome);
   return n.length >= 3 && (n.includes(alvo) || alvo.includes(n) || alvo.split(' ').every((p) => n.includes(p)));
 };
+/** "luz" também acha a conta pela categoria (nome "Enel", categoria Luz). */
+const CONTA_FIXA = /\b(luz|energia|eletric|agua|internet|wifi|aluguel|condominio|iptu|gas)\b/;
 
 export interface RespostaApp {
   reply: string;
@@ -197,8 +211,20 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
     const novo: Estado = { ...e, config: { ...e.config, limiteOnline: Math.round(cmd.valor) } };
     return { reply: `🎯 Limite de compras online definido: *${brl(Math.round(cmd.valor))}* por mês.\nMande *compras online* a qualquer hora pra ver quanto já usou.`, perfil: guardar(perfil, novo) };
   }
+  if (cmd.kind === 'criarMeta') {
+    if (!cmd.nome || cmd.valor === null) return { reply: 'Para criar a meta, mande o nome e o valor. Ex.: *criar meta viagem 5000*. Não anotei nenhum gasto.' };
+    if (!(cmd.valor > 0 && cmd.valor <= 1_000_000)) return { reply: 'Esse valor de meta não parece certo. Mande de novo, ex.: *criar meta viagem 5000*.' };
+    const eMeta = estadoDoPerfil(perfil);
+    if (eMeta.metas.length >= 20) return { reply: 'Você já tem 20 metas. Apague uma no app antes de criar outra. Não anotei nenhum gasto.' };
+    const nova = { id: novoId('m'), nome: cmd.nome.slice(0, 40), alvo: arred(cmd.valor), criadaEm: hojeBRT(agora), guardados: [] as { data: string; valor: number }[] };
+    return { reply: `✅ Meta criada: *${nova.nome}* de ${brl(nova.alvo)}. Isso não entrou como gasto.\nVeja em Metas (mande *painel*).`, perfil: guardar(perfil, { ...eMeta, metas: [...eMeta.metas, nova] }) };
+  }
   const e = lerApp(perfil);
-  if (!e) return cmd.kind === 'contas' ? { reply: listaContas(migrar(null), agora) } : null;
+  if (!e) {
+    if (cmd.kind === 'contas') return { reply: listaContas(migrar(null), agora) };
+    if (cmd.kind === 'pagou' && CONTA_FIXA.test(sem(cmd.alvo))) return { reply: `Não achei uma conta de *${cmd.alvo}* para marcar como paga, então não anotei um gasto.\nCadastre com *nova conta luz 120 dia 10* ou mande *contas* para ver as que você já tem.` };
+    return null;
+  }
   if (cmd.kind === 'contas') return { reply: listaContas(e, agora) };
   if (cmd.kind === 'dividas') return { reply: listaDividas(e) };
   if (cmd.kind === 'pode' || cmd.kind === 'comprar' || cmd.kind === 'online') return null; // respondidos em api/whatsapp.ts (precisam dos lançamentos do banco)
@@ -206,11 +232,15 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
   const alvo = sem(cmd.alvo);
   const hoje = hojeBRT(agora);
   const mes = mesDe(hoje);
-  const contas = e.gastosFixos.filter((g) => combina(g.nome, alvo));
+  const contas = e.gastosFixos.filter((g) => combina(g.nome, alvo) || combina(g.categoria, alvo));
   const dividas = e.dividas.filter((d) => saldoAtual(d) > 0 && combina(d.nome, alvo));
   // "paguei 450 no rotativo": com valor, uma dívida ganha de uma conta; sem valor, a conta ganha
   const querDivida = cmd.valor !== null && dividas.length > 0;
-  if (contas.length + dividas.length === 0) return null;
+  if (contas.length + dividas.length === 0) {
+    // conta de casa dita pelo nome comum: não inventa um gasto solto no lugar da baixa
+    if (CONTA_FIXA.test(alvo)) return { reply: `Não achei uma conta de *${cmd.alvo}* para marcar como paga, então não anotei um gasto.\nCadastre com *nova conta luz 120 dia 10* ou mande *contas* para ver as que você já tem.` };
+    return null;
+  }
 
   if (!querDivida && contas.length > 0) {
     if (contas.length > 1) return { reply: `Achei mais de uma conta com esse nome: ${contas.map((c) => `*${c.nome}*`).join(', ')}. Mande o nome inteiro, por exemplo *paguei ${contas[0].nome.toLowerCase()}*.` };

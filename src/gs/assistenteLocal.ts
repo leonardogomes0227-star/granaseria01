@@ -3,6 +3,7 @@
 // (ex.: fetch('/api/assistente', { method: 'POST', body: JSON.stringify({ pergunta, historico }) })) e devolva o mesmo formato
 // de `RespostaAssistente`. A tela (Assistente.tsx) não precisa mudar. `responderLocal` pode ficar como reserva quando a API falhar.
 
+import { PRECO_ANUAL, PRECO_MENSAL } from '../config.js';
 import { brl, brl0, diaCurto, mesDe, nomeMes } from './datas.js';
 import { sem } from './atrasosBase.js';
 import { contasDoMes, detalheDisponivel, guardadoNoMes, patrimonioGuardado } from './selectores.js';
@@ -46,8 +47,30 @@ export function responderLocal(pergunta: string, e: Estado, hoje: string): Respo
   if (tem(t, 'suporte', 'atendente', 'falar com gente', 'ajuda humana', 'nao consigo entrar', 'não consigo entrar')) {
     return { texto: 'Se travou no login ou no pagamento, fale pelo WhatsApp. Para o dia a dia, eu mesmo anoto e mostro as contas.', links: [{ titulo: 'Abrir o perfil', rota: '/perfil#whatsapp' }, { titulo: 'Perguntas frequentes', rota: '/faq' }] };
   }
-  if (tem(t, 'como usar', 'como funciona', 'o que voce faz', 'o que você faz', 'tutorial')) {
-    return { texto: 'Escreva o gasto do jeito que fala: "uber 18,50". Pergunte "quanto posso gastar hoje?" ou "quais contas vencem?". Eu respondo e deixo o caminho.', links: [{ titulo: 'Anotar um gasto', rota: '/lancamentos' }, { titulo: 'Perguntas frequentes', rota: '/faq' }] };
+  if (tem(t, 'como usar', 'como funciona', 'o que voce faz', 'o que você faz', 'tutorial') || /^(ajuda|help|menu|me ajuda|socorro|nao sei (o que fazer|usar))$/.test(t)) {
+    return { texto: 'Escreva o gasto do jeito que fala: "uber 18,50". Pergunte "quanto posso gastar hoje?" ou "qual meu saldo?". Eu respondo e deixo o próximo passo.', links: [{ titulo: 'Anotar um gasto', rota: '/lancamentos' }, { titulo: 'Perguntas frequentes', rota: '/faq' }] };
+  }
+  if (/(nao recebi o acesso|nao chegou o (acesso|link)|paguei e nao liberou|comprei e nao entrou|pagamento nao (caiu|liberou|entrou)|sem acesso|nao consigo entrar)/.test(t)) {
+    return { texto: 'O acesso usa o mesmo e-mail da compra. Toque em Entrar e use esse e-mail. Se o link não chegou, fale com o suporte e tenha o comprovante da Cakto por perto. Não anotei nenhum gasto.', links: [{ titulo: 'Entrar', rota: '/conta' }, { titulo: 'Falar no WhatsApp', rota: '/perfil#whatsapp' }] };
+  }
+  if (/^(planos|precos|preco|valores)$/.test(t) || /quais (sao )?os planos|ver planos|quanto custa/.test(t)) {
+    return { texto: `O mensal é ${brl0(PRECO_MENSAL)} e o anual é ${brl0(PRECO_ANUAL)} (dois meses de graça). Próximo passo: abra Planos e escolha. O acesso chega no e-mail da compra.`, links: [{ titulo: 'Ver planos', rota: '/planos' }] };
+  }
+  if (/\b(saldo|quanto (eu )?tenho)\b/.test(t) && !/\b(gastei|gasto)\b/.test(t)) {
+    const d = detalheDisponivel(e, mes, hoje);
+    const info = e.config.saldoInformado;
+    const base = info ? `Você informou ${brl(info.valor)} na conta. ` : '';
+    const resto = d.modo === 'incompleto' ? 'Para eu fechar o saldo do mês, preciso da sua renda.' : `Neste mês sobram ${brl0(d.livre)} depois das contas.`;
+    return { texto: `${base}${resto} Próximo passo: abra os lançamentos para ver o que entrou e o que saiu.`, links: d.modo === 'incompleto' ? [{ titulo: 'Informar minha renda', rota: '/dados' }] : [{ titulo: 'Ver lançamentos', rota: '/lancamentos' }] };
+  }
+  if (/\b(como investir|onde investir|quero investir|investir dinheiro)\b/.test(t)) {
+    return { texto: 'Isso é uma pergunta, não um gasto: não anotei nada. O caminho (reserva, dívida cara e só então investir) está na aba Investir. Próximo passo: abra Investir.', links: [{ titulo: 'Abrir Investir', rota: '/investir' }] };
+  }
+  if (/\b(posso comprar|da pra comprar|consigo comprar|vale a pena comprar|devo comprar|quero comprar)\b/.test(t)) {
+    return { texto: 'Compra ainda não feita: não anotei nada. Eu olho se cabe no mês e espero 72 horas se for por impulso. Próximo passo: abra Posso comprar isso?', links: [{ titulo: 'Posso comprar isso?', rota: '/plano/comprar' }] };
+  }
+  if (/\b(quero juntar|juntar|guardar pra|guardar para|pra viagem|para viagem|meta de)\b/.test(t) && !/\b(gastei|paguei|comprei|guardei)\b/.test(t)) {
+    return { texto: 'Isso é uma meta, não um gasto. Não anotei nada. Se quiser, crie a meta na tela de metas e confirme o valor por lá. Próximo passo: abra Metas.', links: [{ titulo: 'Criar a meta', rota: '/guardar#metas' }] };
   }
 
   // "abrir contas", "onde fica o orçamento": o Midas leva a pessoa até lá

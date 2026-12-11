@@ -124,7 +124,7 @@ export function Coach() {
       const achou = buscar(t)[0];
       setMsgs([...hist, achou
         ? { de: 'coach', texto: `Não tenho uma resposta pronta para isso, mas a ferramenta "${ferramenta(achou.ferramentaId)?.titulo}" resolve: ${achou.sub.toLowerCase()}`, acoes: [{ tipo: 'abrir_ferramenta', titulo: `Abrir ${ferramenta(achou.ferramentaId)?.titulo}`, detalhe: '', dados: { rota: achou.rota } }] }
-        : { de: 'coach', texto: 'Não entendi essa ainda. Escolha um dos assuntos acima: eu resolvo cada um deles com os seus números.' }]);
+        : { de: 'coach', texto: 'A conversa livre está desligada, e essa frase eu ainda não fecho sozinho. Próximo passo: escolha um assunto acima (eu faço a conta com os seus números) ou pergunte ao Midas, a bolinha dourada.', acoes: [{ tipo: 'abrir_ferramenta', titulo: 'Ver ferramentas', detalhe: '', dados: { rota: '/ferramentas' } }] }]);
       return;
     }
     const tk = await token();

@@ -205,6 +205,8 @@ function App() {
       const alvo = ev.target instanceof Element ? ev.target.closest('a[href]') : null;
       if (!(alvo instanceof HTMLAnchorElement) || alvo.target === '_blank' || alvo.origin !== window.location.origin) return;
       if (typeof document.startViewTransition !== 'function') return;
+      // no celular a transição síncrona trava a tela (~300ms) ao abrir cada página
+      if (window.matchMedia('(max-width: 900px)').matches) return;
       const url = new URL(alvo.href);
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
       ev.preventDefault();

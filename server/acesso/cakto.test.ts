@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { interpretarAviso, planoDoItem, valorEmReais } from './cakto';
+import { interpretarAviso, planoDoItem, produtoConhecido, produtosPadrao, produtosPermitidos, valorEmReais } from './cakto';
 
 // Forma do modelo "Agrupado" que a própria Cakto mostra: `data` é uma lista (venda principal + extras).
 const modelo = (evento: string, link: string, extra: Record<string, unknown> = {}) => ({
@@ -48,6 +48,20 @@ describe('aviso da Cakto (modelo agrupado)', () => {
   it('formato simples (um item só, sem lista) também funciona', () => {
     const a = interpretarAviso({ event: 'purchase_approved', data: { id: 'x', customer: { email: 'b@b.com' }, checkoutUrl: 'https://pay.cakto.com.br/32p9p4s' } }, AGORA);
     expect(a).toMatchObject({ aprovado: true, email: 'b@b.com', plano: 'anual', fundador: false });
+  });
+  it('só os checkouts do Grana Séria (e o que o env acrescentar) são produto conhecido', () => {
+    for (const slug of produtosPadrao()) {
+      expect(produtoConhecido({ checkoutUrl: `https://pay.cakto.com.br/${slug}` }), slug).toBe(true);
+    }
+    expect(produtosPadrao()).toEqual(['dkukzez_1373243', '32p9p4s', 'hquo3d7', '3dj7dj5']);
+    expect(produtoConhecido({ checkoutUrl: 'https://pay.cakto.com.br/outro-produto', offer: { id: 'ebook' } })).toBe(false);
+    expect(produtoConhecido({ offer: { id: 'oferta-nova' } }, produtosPermitidos('oferta-nova, https://pay.cakto.com.br/extra'))).toBe(true);
+    const fora = interpretarAviso(modelo('purchase_approved', 'curso-de-pix'), AGORA);
+    expect(fora.aprovado).toBe(true);
+    expect(fora.conhecido).toBe(false);
+    const dentro = interpretarAviso(modelo('refund', 'hquo3d7'), AGORA);
+    expect(dentro.conhecido).toBe(true);
+    expect(dentro.encerrado).toBe(true);
   });
   it('valor em centavos ou reais', () => {
     expect(valorEmReais(30)).toBe(30);

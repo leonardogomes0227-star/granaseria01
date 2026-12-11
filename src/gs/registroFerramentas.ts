@@ -43,7 +43,13 @@ export interface Ferramenta {
 
 const fixo = (texto: string) => (): StatusFerramenta => ({ texto, tom: '' });
 const s = (texto: string, tom: TomStatus = ''): StatusFerramenta => ({ texto, tom });
-const marcoData = (e: Estado, hoje: string, id: string) => calcularCaminho(e, hoje).find((m) => m.id === id);
+const caminhoCache = new WeakMap<Estado, { hoje: string; v: ReturnType<typeof calcularCaminho> }>();
+const marcoData = (e: Estado, hoje: string, id: string) => {
+  const hit = caminhoCache.get(e);
+  const v = hit && hit.hoje === hoje ? hit.v : calcularCaminho(e, hoje);
+  if (!hit || hit.hoje !== hoje) caminhoCache.set(e, { hoje, v });
+  return v.find((m) => m.id === id);
+};
 
 export const GRUPOS: Record<Area, string[]> = {
   pagar: ['Contas do mês', 'Sair do vermelho', 'Cartão e empréstimos'],

@@ -1,12 +1,44 @@
 // Lê o aviso de pagamento da Cakto (modelo "Agrupado": `data` é uma lista com a venda principal e os extras).
 // Puro e testado com o modelo de exemplo que a própria Cakto mostra.
 
+import { CHECKOUT_ANUAL, CHECKOUT_FUNDADOR_ANUAL, CHECKOUT_FUNDADOR_MENSAL, CHECKOUT_MENSAL } from '../../src/config.js';
 import { normalizarFone } from './db.js';
 
 export type Plano = 'mensal' | 'anual';
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
 const txt = (v: unknown) => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '');
+
+/** Final do link de checkout (ou o próprio id, se não for uma URL). */
+export function slugCakto(url: string): string {
+  const pedaco = url.split(/[?#]/)[0].split('/').filter(Boolean).pop() ?? '';
+  return pedaco.trim().toLowerCase();
+}
+
+/** Os quatro checkouts do Grana Séria, inclusive fundador. O env CAKTO_PRODUTOS só acrescenta ids. */
+export function produtosPadrao(): string[] {
+  return [CHECKOUT_MENSAL, CHECKOUT_ANUAL, CHECKOUT_FUNDADOR_MENSAL, CHECKOUT_FUNDADOR_ANUAL].map(slugCakto).filter(Boolean);
+}
+
+export function produtosPermitidos(env = process.env.CAKTO_PRODUTOS): Set<string> {
+  const extras = (env ?? '').split(/[,;\s]+/).map((s) => slugCakto(s) || s.trim().toLowerCase()).filter(Boolean);
+  return new Set([...produtosPadrao(), ...extras]);
+}
+
+export function idsDoItem(item: Obj): string[] {
+  const offer = obj(item.offer);
+  const product = obj(item.product ?? item.produto);
+  return [
+    slugCakto(txt(item.checkoutUrl ?? item.checkout_url)),
+    txt(offer.id), txt(offer.code), txt(product.id), txt(product.code),
+    txt(item.productId), txt(item.product_id), txt(item.offerId), txt(item.offer_id),
+  ].map((s) => s.trim().toLowerCase()).filter(Boolean);
+}
+
+/** Só estes produtos podem liberar acesso. Produto desconhecido não libera e também não revoga. */
+export function produtoConhecido(item: Obj, lista = produtosPermitidos()): boolean {
+  return idsDoItem(item).some((id) => lista.has(id));
+}
 
 /** Os links de pagamento do Grana Séria na Cakto (o final do endereço) e o plano de cada um. */
 export const LINKS_CAKTO: Record<string, { plano: Plano; fundador: boolean }> = {
@@ -42,6 +74,8 @@ export interface AvisoCakto {
   fundador: boolean;
   validoAte: string | null;
   ref: string | null;
+  /** false = outro produto da conta Cakto: a rota não grava nem revoga acesso */
+  conhecido: boolean;
 }
 
 export function interpretarAviso(corpo: unknown, agora = Date.now()): AvisoCakto {
@@ -63,5 +97,5 @@ export function interpretarAviso(corpo: unknown, agora = Date.now()): AvisoCakto
   // cancelamento simples da assinatura mantém o que já foi pago até o fim do período
   const devolvido = /(refund|reembols|chargeback|estorn)/.test(evento);
   const validoAte = aprovado ? new Date(base + (plano === 'anual' ? 372 : 35) * 86_400_000).toISOString() : devolvido ? new Date(agora).toISOString() : null;
-  return { evento, aprovado, encerrado, email, fone, plano, fundador, validoAte, ref: txt(item.id) || null };
+  return { evento, aprovado, encerrado, email, fone, plano, fundador, validoAte, ref: txt(item.id) || null, conhecido: produtoConhecido(item) };
 }
