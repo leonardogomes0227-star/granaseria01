@@ -124,6 +124,28 @@ export function filtroDeAcesso(whatsapp: string | null, email: string | null): s
   return `(${filtros.join(',')})`;
 }
 
+const REF_OK = /^[A-Za-z0-9_-]{1,80}$/;
+
+/** Assinatura que nasceu de um produto do Grana Séria (não cortesia, não liberação manual). */
+export function linhaDeProduto(r: AcessoRow): boolean {
+  return r.tipo === 'assinante' && Boolean(r.cakto_ref) && r.cakto_ref !== 'manual';
+}
+
+/**
+ * Quem já tem acesso do Grana Séria, pelo e-mail, pelo WhatsApp ou pelo id da assinatura.
+ * Serve para estender uma renovação que veio sem o link do checkout. Não cria acesso novo.
+ */
+export async function assinanteExistente(opts: { whatsapp: string | null; email: string | null; refs: string[] }): Promise<AcessoRow | null> {
+  const filtro = filtroDeAcesso(opts.whatsapp, opts.email);
+  const porPessoa = filtro ? await pegar<AcessoRow>(`acessos?${new URLSearchParams({ or: filtro, select: '*', limit: '5' })}`) : [];
+  const refs = [...new Set(opts.refs.filter((r) => REF_OK.test(r)))];
+  const porRef = refs.length
+    ? await pegar<AcessoRow>(`acessos?${new URLSearchParams({ cakto_ref: `in.(${refs.join(',')})`, select: '*', limit: '5' })}`)
+    : [];
+  const ok = [...porPessoa, ...porRef].filter(linhaDeProduto);
+  return ok.sort((a, b) => new Date(b.valido_ate ?? 0).getTime() - new Date(a.valido_ate ?? 0).getTime())[0] ?? null;
+}
+
 export async function acessoDe(whatsapp: string | null, email: string | null): Promise<AcessoRow | null> {
   const filtro = filtroDeAcesso(whatsapp, email);
   if (!filtro) return null;

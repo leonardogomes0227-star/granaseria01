@@ -37,6 +37,7 @@ describe('comandoApp (o que entendo da mensagem)', () => {
   it('paguei a luz marca a conta; acesso e meta confirmada não viram gasto', () => {
     expect(comandoApp('paguei 120 de luz')).toEqual({ kind: 'pagou', alvo: 'luz', valor: 120 });
     expect(comandoApp('paguei e não liberou')).toBeNull();
+    expect(comandoApp('paguei com outro email')).toBeNull();
     expect(comandoApp('quero juntar 5 mil pra viagem')).toBeNull();
     expect(comandoApp('criar meta viagem 5000')).toMatchObject({ kind: 'criarMeta', valor: 5000 });
     const e = base();

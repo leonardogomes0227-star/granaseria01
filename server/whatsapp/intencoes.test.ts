@@ -18,6 +18,12 @@ describe('frases do dia a dia que antes viravam "Não entendi"', () => {
     expect(tipo('quero reembolso')).toBe('cancelar');
     expect(tipo('falar com atendente')).toBe('suporte');
     expect(tipo('ajuda: paguei e não recebi o acesso')).toBe('pedido');
+    const outro = intencao('paguei com outro email');
+    const textoOutro = outro?.out.map((o) => ('text' in o ? o.text : '')).join(' ') ?? '';
+    expect(textoOutro).toMatch(/não libero/);
+    expect(textoOutro).toMatch(/comprovante/);
+    expect(textoOutro).not.toMatch(/liberei|acesso liberado|já está liberado/i);
+    expect(outro?.evento).toBe('feedback:note:suporte');
     expect(intencao('ajuda: paguei e não recebi o acesso')?.evento).toBe('feedback:note:suporte');
   });
   it('não rouba o que já funciona', () => {

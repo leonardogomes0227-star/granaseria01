@@ -4,8 +4,8 @@
 //  - cakto:  aviso de pagamento (webhook), protegido por CAKTO_WEBHOOK_SECRET.
 //  - acesso: o app pergunta se a pessoa está liberada, assinando, no prazo ou sem acesso. Fechado por padrão (ACESSO_MODO=aberto desliga).
 
-import { assinarConvite, convidarProximos, conviteValido, entrarNaFila, gravarAcesso, normalizarFone, situacaoDe, totalNaFila } from './db.js';
-import { interpretarAviso } from './cakto.js';
+import { assinanteExistente, assinarConvite, convidarProximos, conviteValido, entrarNaFila, gravarAcesso, normalizarFone, situacaoDe, totalNaFila } from './db.js';
+import { interpretarAviso, prazoAssinatura, type Plano } from './cakto.js';
 import { acessoLigado, decidirPara } from './portao.js';
 import { quemE } from './quem.js';
 import { createEntryLink } from '../whatsapp/hubdb.js';
@@ -125,14 +125,39 @@ export async function rotaCakto(request: Request): Promise<Response> {
   }
 
   const av = interpretarAviso(corpo);
-  console.log('cakto:', av.evento || '(sem evento)', av.plano, av.fundador ? 'fundador' : 'normal', av.aprovado ? 'ativa' : av.encerrado ? 'encerra' : 'ignorado', av.conhecido ? 'produto-ok' : 'produto-fora');
-  // outro produto da mesma conta Cakto: não libera e não mexe em acesso que já existe
+  console.log('cakto:', av.evento || '(sem evento)', av.plano, av.fundador ? 'fundador' : 'normal', av.aprovado ? 'ativa' : av.encerrado ? 'encerra' : 'ignorado', av.conhecido ? 'produto-ok' : 'produto-fora', av.renovacao ? 'renovacao' : 'nao-renovacao');
+  // outro produto: não libera ninguém novo e não revoga. A única exceção é renovação de quem JÁ é assinante do Grana Séria.
+  let plano: Plano = av.plano;
+  let fundador = av.fundador;
+  let email = av.email;
+  let fone = av.fone;
+  let validoAte = av.validoAte;
   if (!av.conhecido) {
-    console.warn('cakto: produto fora da lista do Grana Séria; acesso existente não foi alterado', av.ref ?? '', av.evento || '');
-    return ok({ ignorado: true, motivo: 'produto' });
+    const podeEstender = av.renovacao && av.aprovado && !av.encerrado;
+    if (!podeEstender) {
+      console.warn('cakto: produto fora da lista do Grana Séria; acesso existente não foi alterado', av.ref ?? '', av.evento || '');
+      return ok({ ignorado: true, motivo: 'produto' });
+    }
+    let ja;
+    try {
+      ja = await assinanteExistente({ whatsapp: av.fone, email: av.email, refs: av.refs });
+    } catch (e) {
+      console.error('cakto: não consegui conferir a assinatura', resumoErro(e));
+      return Response.json({ error: 'Não consegui conferir a assinatura.' }, { status: 500 });
+    }
+    if (!ja) {
+      console.warn('cakto: renovação sem produto e sem assinatura do Grana Séria; ninguém novo foi liberado', av.ref ?? '');
+      return ok({ ignorado: true, motivo: 'produto' });
+    }
+    plano = ja.plano === 'anual' ? 'anual' : 'mensal';
+    fundador = ja.fundador;
+    email = av.email ?? ja.email;
+    fone = av.fone ?? ja.whatsapp;
+    validoAte = prazoAssinatura(plano, Date.now(), av.pagoEmMs);
+    console.log('cakto: renovação sem link, prazo estendido para quem já assinava', plano);
   }
   if (!av.aprovado && !av.encerrado) return ok({ ignorado: true });
-  if (!av.email && !av.fone) return ok({ ignorado: true, motivo: 'sem telefone nem e-mail' });
+  if (!email && !fone) return ok({ ignorado: true, motivo: 'sem telefone nem e-mail' });
   const eventoId = idDoEvento(raw, av.evento, av.ref);
   let marquei = false;
   try {
@@ -147,14 +172,14 @@ export async function rotaCakto(request: Request): Promise<Response> {
     console.warn('cakto: idempotência indisponível', resumoErro(e));
   }
   try {
-    await gravarAcesso({ whatsapp: av.fone, email: av.email, plano: av.plano, fundador: av.fundador, status: av.aprovado ? 'ativo' : 'cancelado', validoAte: av.validoAte, ref: av.ref });
+    await gravarAcesso({ whatsapp: fone, email, plano, fundador, status: av.aprovado ? 'ativo' : 'cancelado', validoAte, ref: av.ref });
   } catch (e) {
     if (marquei) await rest(`cakto_eventos?id=eq.${valorFiltro(eventoId)}`, { method: 'DELETE' }).catch(() => undefined);
     console.error('cakto: erro ao gravar', resumoErro(e));
     return Response.json({ error: 'Não consegui gravar.' }, { status: 500 }); // a Cakto tenta de novo
   }
   // pagamento aprovado: o acesso já vai para o WhatsApp do comprador, sem ele precisar pedir
-  if (av.aprovado && av.fone) await enviarAcesso(av.fone);
+  if (av.aprovado && fone) await enviarAcesso(fone);
   return ok();
 }
 

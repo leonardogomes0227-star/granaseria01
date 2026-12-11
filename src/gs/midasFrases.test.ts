@@ -55,6 +55,7 @@ const FRASES: { t: string; espera: Espera }[] = [
   { t: 'comprei e não entrou', espera: 'acesso' },
   { t: 'pagamento não caiu', espera: 'acesso' },
   { t: 'não consigo entrar', espera: 'acesso' },
+  { t: 'paguei com outro email', espera: 'acesso' },
   { t: 'como investir', espera: 'investir' },
   { t: 'cmo investir', espera: 'investir' },
   { t: 'onde investir', espera: 'investir' },
@@ -87,6 +88,7 @@ function classe(t: string): Espera {
   const tx = i ? i.out.map((o) => ('text' in o ? o.text : '')).join(' ') : '';
   if (/Planos do Grana/i.test(tx)) return 'planos';
   if (/Seu acesso depois de pagar/i.test(tx)) return 'acesso';
+  if (/não libero/i.test(tx)) return 'acesso';
   if (/Como investir/i.test(tx)) return 'investir';
   if (/meta, não um gasto/i.test(tx)) return 'meta';
   const app = comandoApp(t);
@@ -100,6 +102,7 @@ function classe(t: string): Espera {
   if (cmd.kind === 'help') return 'ajuda';
   const local = responderLocal(t, estado(), HOJE).texto;
   if (/acesso usa o mesmo e-mail/i.test(local)) return 'acesso';
+  if (/não libero/i.test(local)) return 'acesso';
   if (/mensal é/i.test(local)) return 'planos';
   if (/aba Investir|Abrir Investir/i.test(local)) return 'investir';
   if (/é uma meta/i.test(local)) return 'meta';
