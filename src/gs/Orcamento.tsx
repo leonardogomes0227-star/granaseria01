@@ -44,7 +44,7 @@ export function Orcamento() {
       <>
         <Titulo titulo="Orçamento" sub="Quanto ainda dá em cada categoria." />
         <RespostaFerramenta id="orcamento" />
-        <Vazio titulo="Informe sua renda" texto="Com ela eu calculo quanto sobra pro dia a dia e divido em envelopes: mercado, transporte, lazer…" acao="Informar renda" rota="/dados" avatar="gastos" />
+        <Vazio titulo="Informe sua renda" texto="Com ela eu calculo quanto sobra para o dia a dia e separo um limite para cada tipo de gasto: mercado, transporte, lazer. Esse limite é o que o app chama de envelope." acao="Informar renda" rota="/dados" avatar="gastos" />
       </>
     );
 

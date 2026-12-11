@@ -34,7 +34,7 @@ export function Evolucao() {
       <>
         <Titulo titulo="Relatórios" sub="Como seu dinheiro está mudando." />
         <RespostaFerramenta id="relatorios" />
-        <Vazio titulo="Ainda não há dados para mostrar" texto="Registre receitas e despesas e os relatórios aparecem aqui." acao="Adicionar movimentação" onAcao={() => abrirAdicionar()} avatar="gastos" />
+        <Vazio titulo="Ainda não há dados para mostrar" texto="Anote gastos e ganhos. Os relatórios aparecem aqui." acao="Anotar um gasto" onAcao={() => abrirAdicionar()} avatar="gastos" />
       </>
     );
 

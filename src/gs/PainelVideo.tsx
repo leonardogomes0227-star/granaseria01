@@ -99,7 +99,7 @@ function Colunas({ passos, sel, onSel, m, comparar, rotuloPct }: { passos: Passo
   );
 }
 
-export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?: string; onCompartilhar: () => void; onSaldo: () => void; onPagar: (id: string) => void }) {
+export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar, onRenda }: { nome?: string; onCompartilhar: () => void; onSaldo: () => void; onPagar: (id: string) => void; onRenda?: () => void }) {
   const e = useEstado();
   const hoje = useHoje();
   const oculto = useOculto();
@@ -110,6 +110,8 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
   const contas = useMemo(() => contasDoMes(e, mes, hoje), [e, mes, hoje]);
   const m = (t: string) => (oculto ? mascarar(t, oculto) : t);
   const funilId = 'mes';
+  const mesVazio = disp.modo === 'incompleto' && e.lancamentos.length === 0 && e.gastosFixos.length === 0 && e.dividas.length === 0;
+  const [funilAberto, setFunilAberto] = useState(!mesVazio);
   const [sel, setSel] = useState(0);
   const [comparar, setComparar] = useState(true);
   const [chip, setChip] = useState('todas');
@@ -149,7 +151,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
       const sobrou = f.passos[f.passos.length - 1].valor;
       const dSaldo = kpi('saldo')?.delta;
       lista.push({
-        id: 'mes', nome: 'Este mês', resumo: `4 etapas · ${mesNome}`, desc: semRenda ? 'Conte quanto você ganha para ver o funil completo' : `Para onde foi cada real que entrou em ${mesNome}`,
+        id: 'mes', nome: 'Este mês', resumo: `4 etapas · ${mesNome}`, desc: semRenda ? 'Conte quanto você ganha para ver para onde o dinheiro vai' : `Para onde foi cada real que entrou em ${mesNome}`,
         pct: semRenda ? 0 : Math.round((sobrou / rec) * 100),
         delta: !semRenda && dSaldo && dSaldo.pct !== null && dSaldo.sentido !== 'igual' ? { pct: Math.abs(Math.round(dSaldo.pct)), bom: dSaldo.sentido === 'sobe' } : null,
         passos: f.passos.map((ps, i) => ({ id: ps.id, rotulo: ps.rotulo, valor: ps.valor, nota: ps.nota, tom: i === 3 ? 'verde' as const : undefined, ref: ps.id === 'receita' ? anteriorDe('receitas') : ps.id === 'variaveis' ? anteriorDe('despesas') : null })),
@@ -214,7 +216,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
 
   // ---------- título e subtítulo de cada página ----------
   const titulo = useEmbaralhar('Seu mês');
-  const subtitulo = <>{saldo === null ? 'Conte quanto você ganha para ver quanto sobra' : <>Do que entrou neste mês, sobrou <b><N v={saldo} oculto={oculto} /></b> até agora</>}</>;
+  const subtitulo = <>{saldo === null ? 'Conte quanto você ganha para ver quanto sobra.' : saldo < 0 ? <>Você gastou <b><N v={Math.abs(saldo)} oculto={oculto} /></b> a mais do que entrou neste mês. <Link to="/plano/cortar">Ver o que dá para segurar</Link></> : <>Do que entrou neste mês, sobrou <b><N v={saldo} oculto={oculto} /></b>.</>}</>;
   const proximas = [...abertas].sort((x, y) => x.dias - y.dias).slice(0, 3);
   const ultimos = [...e.lancamentos].sort((x, y) => y.data.localeCompare(x.data) || (y.id > x.id ? 1 : y.id < x.id ? -1 : 0)).slice(0, 3);
   const jurosMes = e.dividas.reduce((t, d) => t + (saldoAtual(d) * d.jurosMensal) / 100, 0);
@@ -254,6 +256,15 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
       </div>
 
       <div className="rv-pagina">
+            {gastarHoje === null && (
+              <section className="rv-hoje rv-card" aria-label="Informar renda">
+                <span className="rv-hoje-rot">Para começar</span>
+                <p>Conte quanto você ganha. Com isso eu mostro quanto você pode gastar hoje.</p>
+                <div className="rv-hoje-acoes">
+                  <button type="button" className="gs-btn" onClick={() => { tocar('tique'); onRenda?.(); }}>Informar minha renda</button>
+                </div>
+              </section>
+            )}
             {gastarHoje !== null && (
               <section className={`rv-hoje rv-card${disp.livre <= 0 ? ' aperto' : ''}`} aria-label="Quanto você pode gastar hoje">
                 <span className="rv-hoje-rot">{disp.livre > 0 ? 'Hoje você pode gastar' : 'Hoje o melhor é não gastar'}</span>
@@ -289,7 +300,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
           </section>
           <section className="pv-p rv-card" aria-label="Últimos gastos">
             <h2>Últimos gastos</h2>
-            {ultimos.length === 0 ? <p className="pv-vazio">Nada anotado ainda. Anote o primeiro gasto.</p> : (
+            {ultimos.length === 0 ? <div className="pv-vazio"><p>Nada anotado ainda. O primeiro gasto leva uns 5 segundos.</p><button type="button" className="gs-btn" style={{ marginTop: 10 }} onClick={() => { tocar('tique'); abrirAdicionar(); }}>Anotar o primeiro gasto</button></div> : (
               <ul className="rv-lista">
                 {ultimos.map((l) => (<li key={l.id}><span><b>{cap(l.descricao || l.categoria)}</b><small>{dataCurta(l.data)} · {l.categoria}</small></span><em>{m(brl0(l.valor))}</em></li>))}
               </ul>
@@ -318,7 +329,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
           </section>
         )}
         {atual && (
-          <details className="rv-funil-det" open>
+          <details className="rv-funil-det" open={funilAberto} onToggle={(ev) => setFunilAberto(ev.currentTarget.open)}>
             <summary>Como o seu mês fecha, passo a passo</summary>
               <section className="pv-p pv-funil rv-card" style={{ ['--i' as string]: 1 }} aria-label={atual.nome}>
                 <header>
@@ -343,7 +354,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
           </details>
         )}
         <OQueFazer />
-            {atual.id === 'mes' && cat.length > 0 && (
+            {atual?.id === 'mes' && cat.length > 0 && (
               <div className="pv-grade b">
                 <section className="pv-p rv-card" style={{ ['--i' as string]: 2 }} aria-label="Gasto por categoria">
                   <h2>Gastos do dia a dia, por tipo</h2><p className="s">{f ? `${m(brl0(f.passos[2].valor))} do dia a dia em ${mesNome}` : ''}</p>

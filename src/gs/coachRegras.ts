@@ -113,7 +113,7 @@ export function recomendacoes(e: Estado, hoje: string): Recomendacao[] {
   }
   for (const r of regrasExtras(e, hoje, disp)) add(r);
   if (situacaoFinanceira(e, hoje) === 'sem-dados') {
-    add({ id: 'comecar', tom: 'info', tipo: 'coach', prioridade: 10, titulo: 'Vamos começar pelo básico', texto: 'Me conte sua renda e anote o primeiro gasto. Com isso já consigo te mostrar quanto você pode gastar hoje.', porque: 'Ainda não há dados suficientes para uma análise.', acao: { rotulo: 'Adicionar movimentação', abrir: 'adicionar' } });
+    add({ id: 'comecar', tom: 'info', tipo: 'coach', prioridade: 10, titulo: 'Vamos começar pelo básico', texto: 'Me conte sua renda e anote o primeiro gasto. Com isso já consigo te mostrar quanto você pode gastar hoje.', porque: 'Ainda não há dados suficientes para uma análise.', acao: { rotulo: 'Anotar um gasto', abrir: 'adicionar' } });
   }
   if (lista.length === 0) {
     add({ id: 'tudo-certo', tom: 'ok', tipo: 'coach', prioridade: 1, titulo: 'Está tudo em ordem por aqui', texto: 'Nada urgente agora. Continue anotando seus gastos para eu enxergar seus padrões.', porque: 'Sem contas atrasadas, sem vencimentos próximos e dentro do orçamento.', acao: { rotulo: 'Ver minha evolução', rota: '/evolucao' } });
@@ -136,7 +136,7 @@ export function missaoDoDia(e: Estado, hoje: string): Missao {
   const top = recs.find((r) => r.tom === 'perigo' || r.tom === 'aviso');
   if (top) return { id: top.id, titulo: top.id.startsWith('limite') || top.id.startsWith('subiu') ? 'Revisar o orçamento' : top.id === 'fatura' ? 'Conferir a fatura do cartão' : top.id === 'acima-da-renda' ? 'Equilibrar o mês' : 'Resolver a prioridade do dia', texto: 'Reserve alguns minutos hoje para isso. Um passo de cada vez já resolve.', feita: false, acao: top.acao };
   const anotouRecente = e.lancamentos.some((l) => l.data >= somaDias(hoje, -1));
-  if (!anotouRecente && e.config.renda > 0) return { id: 'registrar', titulo: 'Registrar suas despesas', texto: 'Você não anotou nada nos últimos dois dias. Leva poucos segundos.', feita: false, acao: { rotulo: 'Adicionar movimentação', abrir: 'adicionar' } };
+  if (!anotouRecente && e.config.renda > 0) return { id: 'registrar', titulo: 'Anotar os gastos', texto: 'Você não anotou nada nos últimos dois dias. Leva poucos segundos.', feita: false, acao: { rotulo: 'Anotar um gasto', abrir: 'adicionar' } };
   if (e.metas.length > 0 && !e.metas.some((m) => m.guardados.some((g) => g.data === hoje))) return { id: 'guardar', titulo: 'Guardar um pouco para sua meta', texto: `Qualquer valor para ${e.metas[0].nome} ajuda a criar o hábito.`, feita: false, acao: { rotulo: 'Ver metas', rota: '/evolucao' } };
   if (diasEntre(hoje, somaDias(hoje, 0)) === 0 && e.lancamentos.some((l) => l.data === hoje)) return { id: 'ok', titulo: 'Missão cumprida hoje', texto: 'Você registrou seus gastos e não há pendências urgentes.', feita: true };
   return { id: 'revisar', titulo: 'Revisar a semana', texto: 'Dê uma olhada em como foram seus gastos nos últimos dias.', feita: false, acao: { rotulo: 'Ver evolução', rota: '/evolucao' } };

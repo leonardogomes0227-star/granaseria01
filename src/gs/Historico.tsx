@@ -84,7 +84,7 @@ export function Historico({ mes, hoje }: { mes: string; hoje: string }) {
       </details>
       <ContasSheet aberta={contas} onFechar={() => setContas(false)} />
       {lista.length === 0 ? (
-        <Vazio titulo={todos.length === 0 ? 'Nada registrado neste mês' : 'Nada encontrado com esse filtro'} texto={todos.length === 0 ? 'Registre uma receita ou uma despesa em poucos segundos.' : 'Tente outra busca ou limpe os filtros.'} acao={todos.length === 0 ? 'Adicionar movimentação' : undefined} onAcao={() => abrirAdicionar()} avatar="gastos" />
+        <Vazio titulo={todos.length === 0 ? 'Nada anotado neste mês' : 'Nada encontrado com esse filtro'} texto={todos.length === 0 ? 'Anote um gasto ou um dinheiro que entrou. Leva uns 5 segundos.' : 'Tente outra busca ou limpe os filtros.'} acao={todos.length === 0 ? 'Anotar um gasto' : undefined} onAcao={() => abrirAdicionar()} avatar="gastos" />
       ) : (
         <ListaDoMes lista={lista} hoje={hoje} abrir={abrir} />
       )}
