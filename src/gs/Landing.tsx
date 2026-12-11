@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bell, Bot, CalendarClock, Check, ChevronDown, Compass, CreditCard, Landmark, Lock, MessageCircle, Mic, Minus, PiggyBank, Play, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Target, TrendingUp, Wallet } from 'lucide-react';
+import { ArrowRight, Bell, Bot, CalendarClock, Check, ChevronDown, Compass, CreditCard, Landmark, Lock, MessageCircle, Mic, Minus, MoreVertical, PiggyBank, Play, PlusSquare, Share, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Target, TrendingUp, Wallet } from 'lucide-react';
 import { CampoDinheiro } from './ui';
 import { Moeda } from '../components/ui/Moeda';
 import { CartoesPlanos } from './Planos';
@@ -549,7 +549,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
               <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar <ArrowRight size={18} aria-hidden="true" /></button>
               <button type="button" className="lx-btn claro" onClick={() => ir('o-app')}>Ver o app por dentro</button>
             </div>
-            <p className="lx-mini"><button type="button" onClick={() => ir('teste-hoje')}>Teste grátis: quanto posso gastar hoje?</button> · <Link to="/entrar">Já sou membro</Link></p>
+            <p className="lx-mini"><button type="button" onClick={() => ir('teste-hoje')}>Teste grátis: quanto posso gastar hoje?</button> · <button type="button" onClick={() => ir('instalar')}>Como baixar o app</button> · <Link to="/entrar">Já sou membro</Link></p>
           </div>
           <div className="lx-hero-vis lx-h2-vis" aria-hidden="false">
             <div className="lx-h2-fone lx-fone lx-fone-claro"><img src="/telas/inicio.webp" width={600} height={1298} alt="Tela inicial do app Grana Séria mostrando quanto dá para gastar hoje" fetchPriority="high" decoding="async" /></div>
@@ -590,6 +590,32 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       <section className="lx-sec lx-por-dentro2" id="o-app">
         <Revela className="lx-centro"><span className="lx-eyebrow">O app por dentro</span><h2>Telas de verdade, <em>do jeito que você vai usar</em></h2></Revela>
         <Revela atraso={60}><Vitrine /></Revela>
+      </section>
+
+      <section className="lx-sec lx-instalar" id="instalar">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Baixe como aplicativo</span><h2>Instale em <em>20 segundos</em>, sem loja de apps</h2>
+          <p className="lx-sub">Depois de assinar, coloque o Grana Séria na tela inicial do celular. Fica com ícone, abre em tela cheia e entra direto na sua conta.</p></Revela>
+        <div className="lx-inst-grade">
+          <Revela className="lx-inst">
+            <h3>iPhone <small>pelo Safari</small></h3>
+            <ol>
+              <li><b>1</b><span>Abra o site no <strong>Safari</strong> (a bússola azul).</span></li>
+              <li><b>2</b><span>Toque em <strong>Compartilhar</strong> <Share size={15} aria-hidden="true" />, o quadrado com a seta para cima.</span></li>
+              <li><b>3</b><span>Toque em <strong>Adicionar à Tela de Início</strong> <PlusSquare size={15} aria-hidden="true" />.</span></li>
+              <li><b>4</b><span>Toque em <strong>Adicionar</strong>. O ícone aparece com os seus apps.</span></li>
+            </ol>
+          </Revela>
+          <Revela atraso={80} className="lx-inst">
+            <h3>Android <small>pelo Chrome</small></h3>
+            <ol>
+              <li><b>1</b><span>Abra o site no <strong>Chrome</strong>.</span></li>
+              <li><b>2</b><span>Toque nos <strong>três pontinhos</strong> <MoreVertical size={15} aria-hidden="true" /> no canto de cima.</span></li>
+              <li><b>3</b><span>Toque em <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</span></li>
+              <li><b>4</b><span>Confirme. O ícone aparece com os seus apps.</span></li>
+            </ol>
+          </Revela>
+        </div>
+        <p className="lx-mais">Está no Instagram ou no WhatsApp? Toque nos três pontinhos e escolha <b>Abrir no navegador</b> antes. <Link to="/instalar">Ver o passo a passo completo</Link></p>
       </section>
 
       <section className="lx-sec lx-recursos" id="recursos">

@@ -103,7 +103,7 @@ export function InstalarApp() {
   return (
     <aside className="in-cartao" aria-label="Instalar o app">
       <button type="button" className="in-x" aria-label="Agora não" onClick={fechar}><X size={16} aria-hidden="true" /></button>
-      <b><Smartphone size={18} aria-hidden="true" /> Tenha o Grana Séria como aplicativo</b>
+      <b><Smartphone size={18} aria-hidden="true" /> Baixe o app no seu celular (grátis, 20 segundos)</b>
       <PassosInstalar />
     </aside>
   );

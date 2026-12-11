@@ -532,3 +532,16 @@ html.gs-app body .lx .lx-hero h1, html.gs-app body .lx .lx-fim h2, html.gs-app b
   .lx-rec b { font-size: 15px; } .lx-rec p { font-size: 13px; }
   .lx-rec-ic { width: 38px; height: 38px; margin-bottom: 10px; }
 }
+
+.lx-inst-grade { display: grid; gap: 16px; margin-top: 34px; max-width: 900px; }
+@media (min-width: 760px) { .lx-inst-grade { grid-template-columns: 1fr 1fr; } }
+.lx-inst { padding: 24px; border-radius: 24px; background: #fff; border: 1px solid var(--fio); box-shadow: 0 22px 44px -32px rgba(100, 70, 12, .5); }
+.lx-inst h3 { margin: 0 0 14px; font: 700 20px 'Outfit', 'Inter', sans-serif; }
+.lx-inst h3 small { font: 500 13px 'Inter', sans-serif; color: var(--m); margin-left: 6px; }
+.lx-inst ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.lx-inst li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
+.lx-inst li > b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #C99A3E; color: #1d1608; font-size: 14px; }
+.lx-inst li svg { vertical-align: -2px; color: #8A5A0A; }
+.lx-instalar .lx-mais { text-align: center; margin-top: 22px; font-size: 14.5px; color: var(--m); }
+.lx-inst li > span { display: block; margin: 0; max-width: none; font-size: 15px; color: inherit; }
+.lx-inst li svg { display: inline-block; }

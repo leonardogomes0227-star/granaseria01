@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Landmark, LayoutGrid, Receipt, RotateCcw, Search, ShieldCheck, UserRound, Wallet } from 'lucide-react';
+import { ChevronRight, Landmark, LayoutGrid, Receipt, RotateCcw, Search, ShieldCheck, Smartphone, UserRound, Wallet } from 'lucide-react';
 import { salvarConfig } from './acoes';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
@@ -169,6 +169,7 @@ const SIMPLES: { to: string; t: string; d: string; I: typeof Receipt }[] = [
   { to: '/pagar', t: 'Contas a pagar', d: 'O que vence e o que pagar primeiro', I: Receipt },
   { to: '/plano/dividas', t: 'Dívidas', d: 'Quanto você deve e quando fica livre', I: Landmark },
   { to: '/lancamentos', t: 'Receitas e gastos', d: 'O que entrou e o que saiu', I: Wallet },
+  { to: '/instalar', t: 'Baixar o app no celular', d: 'Passo a passo: ícone na tela inicial', I: Smartphone },
 ];
 
 /** Modo simples: só o essencial. As outras ferramentas continuam no app, atrás de um botão. */
