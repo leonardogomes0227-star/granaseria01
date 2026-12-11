@@ -36,6 +36,7 @@ import { mascarar, useOculto } from './privacidade';
 import { getName } from '../painel';
 import { waLink } from '../whatsapp';
 import { JanelaArea } from './JanelaArea';
+import { EscolherModo } from './ModoSimplesPainel';
 
 /** A grade de ferramentas de uma área: só as que o plano liberou; as outras ficam recolhidas, com "Liberar". */
 export function GradeFerramentas({ area, todas = false }: { area: Area; todas?: boolean }) {
@@ -501,6 +502,10 @@ export function Perfil() {
 
       <GradeFerramentas area="perfil" />
 
+      <h2 className="cm-h2" id="modo">O que você quer ver</h2>
+      <p className="cm-mudo">Esconder uma parte não apaga os números. Mostrar tudo traz de volta.</p>
+      <EscolherModo />
+
       <h2 className="cm-h2">Letra grande</h2>
       <Segmented rotulo="Tamanho da letra" valor={grande ? 'on' : 'off'} onChange={(id) => { const l = id === 'on'; try { localStorage.setItem(LETRA_GRANDE, l ? '1' : '0'); } catch { /* sem armazenamento */ } setGrande(l); aplicarLetraGrande(); }}
         opcoes={[{ id: 'off', nome: 'Normal' }, { id: 'on', nome: 'Letra grande' }]} />
@@ -519,6 +524,8 @@ export function Perfil() {
         <ListItem titulo="Planos" sub="Mensal, anual e preço de fundador" rota="/planos" />
         <ListItem titulo="Perguntas frequentes" sub="Respostas curtas, em linguagem simples" rota="/faq" />
         <ListItem titulo="Minha conta" sub="Entrar com e-mail" rota="/conta" />
+        <ListItem titulo="Começar do zero" sub="Baixa uma cópia e apaga os números. O login fica." rota="/dados#zerar" />
+        <ListItem titulo="O que aparece no app" sub="Só o básico ou todas as ferramentas" rota="/perfil#modo" />
         <ListItem titulo="Meus dados" sub="Baixar, recuperar ou limpar" rota="/dados" />
         <ListItem titulo="Privacidade e termos" sub="O que guardamos e os seus direitos" rota="/politica-de-privacidade" />
       </Lista>

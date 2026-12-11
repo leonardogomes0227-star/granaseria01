@@ -12,10 +12,10 @@ const Simulacao = lazy(() => importarComRetry(() => import('./Simulacao')).then(
 const Conversar = lazy(() => importarComRetry(() => import('./Conversar')).then((m) => ({ default: m.Conversar })));
 
 const ABAS = [
-  ['caminho', 'Caminho'],
-  ['mercado', 'Mercado'],
-  ['conversar', 'Perguntar'],
-  ['simulacao', 'Treinar'],
+  ['caminho', 'Começar'],
+  ['mercado', 'Preços'],
+  ['conversar', 'Dúvida'],
+  ['simulacao', 'Simular'],
 ] as const;
 
 export function Investir() {

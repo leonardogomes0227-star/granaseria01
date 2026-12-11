@@ -9,6 +9,8 @@ import { abrirResolver } from './Resolver';
 import { getName } from '../painel';
 import { PAINEIS } from '../components/AppShell';
 import { brl0 } from './datas';
+import { ferramentaVisivel, useModo } from './modoSimples';
+import { EscolherModo } from './ModoSimplesPainel';
 
 /* ---------- Mais: todas as ferramentas do app, agrupadas por o que a pessoa quer fazer ---------- */
 // Nada sai do app: cada ferramenta do registro cai em um dos três grupos. O que não estiver na lista de
@@ -68,13 +70,14 @@ export function Mais() {
   const e = useEstado();
   const hoje = useHoje();
   const nome = e.config.nome || getName() || '';
+  const modo = useModo();
   const [filtro, setFiltro] = useState<GrupoMais | 'tudo'>('tudo');
   const grupos = useMemo(
     () => GRUPOS_MAIS.map((g) => ({
       ...g,
-      itens: ordenar(g.id, FERRAMENTAS_VISIVEIS.filter((f) => grupoDaFerramenta(f.id) === g.id)).map((f) => ({ f, st: f.status(e, hoje), cont: f.continuar?.(e, hoje) ?? null })),
+      itens: ordenar(g.id, FERRAMENTAS_VISIVEIS.filter((f) => grupoDaFerramenta(f.id) === g.id && ferramentaVisivel(f.id, modo))).map((f) => ({ f, st: f.status(e, hoje), cont: f.continuar?.(e, hoje) ?? null })),
     })),
-    [e, hoje],
+    [e, hoje, modo],
   );
   const urgentes = grupos.flatMap((g) => g.itens).filter((i) => i.st.tom === 'perigo' || i.st.tom === 'aviso').slice(0, 3);
   const ja = new Set(filtro === 'tudo' ? urgentes.map((u) => u.f.id) : []); // o que já está em "Precisa de você" não repete embaixo
@@ -84,7 +87,14 @@ export function Mais() {
   return (
     <div className="ms-luxo">
       <h1 className="gs-titulo">Mais</h1>
-      <p className="gs-sub">Tudo o que o app faz, separado por assunto.</p>
+      <p className="gs-sub">{modo.tipo === 'completo' ? 'Tudo o que o app faz, separado por assunto.' : 'Só o que você pediu para ver. Nada foi apagado.'}</p>
+      {modo.tipo !== 'completo' && (
+        <section className="gs-card" aria-label="Modo simples">
+          <b>Modo simples</b>
+          <p className="gs-sub" style={{ margin: '4px 0 8px' }}>Contas, dívidas e receitas ficam na frente. O resto continua aqui quando você quiser.</p>
+          <EscolherModo />
+        </section>
+      )}
 
       <nav className="ms-paineis" aria-label="Painéis do app">
         {PAINEIS.filter(([to]) => !['/', '/pagar', '/plano/dividas'].includes(to)).map(([to, nome, Icon, funcao]) => (

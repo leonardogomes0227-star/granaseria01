@@ -25,6 +25,7 @@ import { compartilharMes } from './cartaoDoMes';
 import { patrimonioGuardado, reservaMeta } from './selectores';
 import { painelVidro } from './painelVidro';
 import { toast } from '../components/ui/Toast';
+import { ferramentaVisivel, useModo } from './modoSimples';
 
 /* ---------- Início: o painel ---------- */
 // Saudação, o número do dia, o mês e as ferramentas que a pessoa mais usa — cada uma com a pergunta que responde.
@@ -61,13 +62,14 @@ function Secao({ titulo, sub, extra, children }: { titulo: string; sub?: string;
 function FerramentasDoPainel() {
   const e = useEstado();
   const hoje = useHoje();
+  const modo = useModo();
   const grupos = useMemo(() => GRUPOS_PAINEL.map((g) => ({
     titulo: g.titulo,
-    itens: g.ids.flatMap((id) => {
+    itens: g.ids.filter((id) => ferramentaVisivel(id, modo)).flatMap((id) => {
       const f = FERRAMENTAS.find((x) => x.id === id);
       return f ? [{ f, st: f.status(e, hoje) }] : [];
     }),
-  })), [e, hoje]);
+  })).filter((g) => g.itens.length > 0), [e, hoje, modo]);
   return (
     <Secao titulo="Ferramentas" sub="A pergunta embaixo do nome diz para que ela serve. Um toque abre." extra={<Link to="/mais">Ver todas</Link>}>
       <div className="pn-ferramentas">
@@ -100,7 +102,9 @@ export function Caderno() {
   const oculto = useOculto();
   const [calc, setCalc] = useState(false);
   const [renda, setRenda] = useState(false);
+  const [ferramentasAbertas, setFerramentasAbertas] = useState(() => !(e.config.renda > 0 && e.gastosFixos.length > 0));
   const [baixa, setBaixa] = useState<string | null>(null);
+  const modo = useModo();
   const nome = primeiroNome(e.config.nome || getName() || '');
   const disp = useMemo(() => detalheDisponivel(e, mes, hoje), [e, mes, hoje]);
   const contas = useMemo(() => contasDoMes(e, mes, hoje), [e, mes, hoje]);
@@ -124,10 +128,11 @@ export function Caderno() {
   };
 
   // primeiros passos: somem sozinhos quando renda e contas estão cadastradas
+  const querSairDasDividas = /d[ií]vida/i.test(e.config.objetivo ?? '');
   const passos = [
     { feito: e.config.renda > 0, titulo: 'Conte quanto você ganha', ganho: 'Assim eu calculo quanto você pode gastar por dia.', acao: () => setRenda(true), rota: undefined as string | undefined },
     { feito: !semContas, titulo: 'Cadastre suas contas fixas', ganho: 'Assim eu te mostro o que pagar primeiro e te aviso antes de vencer.', acao: undefined, rota: '/pagar?nova=1' },
-    { feito: e.dividas.length > 0, titulo: 'Tem dívidas? Cadastre', ganho: 'Assim eu mostro o dia em que você fica livre delas.', acao: undefined, rota: '/plano/dividas?nova=1' },
+    ...((querSairDasDividas || e.dividas.length > 0) ? [{ feito: e.dividas.length > 0, titulo: 'Cadastre suas dívidas', ganho: 'Assim eu mostro o dia em que você fica livre delas.', acao: undefined, rota: '/plano/dividas?nova=1' as string | undefined }] : []),
   ];
   const configurando = !(passos[0].feito && passos[1].feito);
   const proximoPasso = passos.findIndex((p) => !p.feito);
@@ -175,7 +180,7 @@ export function Caderno() {
         <button type="button" className="pn-redondo" onClick={() => definirOculto(!oculto)} aria-pressed={oculto} aria-label={oculto ? 'Mostrar valores' : 'Ocultar valores'}>{oculto ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}</button>
       </header>
       <ConectarWhatsApp destaque />
-      <PainelVideo nome={nome} onSaldo={() => setCalc(true)} onCompartilhar={() => void compartilhar()} onPagar={(id) => setBaixa(id)} />
+      <PainelVideo nome={nome} onSaldo={() => setCalc(true)} onRenda={() => setRenda(true)} onCompartilhar={() => void compartilhar()} onPagar={(id) => setBaixa(id)} />
       </div>
 
       <nav className="pn-acoes" aria-label="Ações rápidas">
@@ -185,10 +190,17 @@ export function Caderno() {
             <span><b>Pagar {paraPagar.gasto.nome}</b><small>{quando(paraPagar)}</small></span>
           </button>
         )}
-        <button type="button" className={`pn-acao${pagarPrimeiro ? '' : ' forte'}`} onClick={() => abrirAdicionar()}>
-          <i aria-hidden="true"><Wallet size={18} /></i>
-          <span><b>Anotar gasto</b><small>Leva 5 segundos</small></span>
-        </button>
+        {modo.tipo === 'completo' ? (
+          <button type="button" className={`pn-acao${pagarPrimeiro ? '' : ' forte'}`} onClick={() => abrirAdicionar()}>
+            <i aria-hidden="true"><Wallet size={18} /></i>
+            <span><b>Anotar gasto</b><small>Leva 5 segundos</small></span>
+          </button>
+        ) : (
+          <button type="button" className={`pn-acao${pagarPrimeiro ? '' : ' forte'}`} onClick={() => abrirAdicionar({ tipo: 'receita' })}>
+            <i aria-hidden="true"><Wallet size={18} /></i>
+            <span><b>Anotar receita</b><small>Salário ou dinheiro que entrou</small></span>
+          </button>
+        )}
         <Link to="/pagar?nova=1" className="pn-acao">
           <i aria-hidden="true"><Receipt size={18} /></i>
           <span><b>Nova conta</b><small>Eu aviso antes de vencer</small></span>
@@ -198,9 +210,10 @@ export function Caderno() {
           <span><b>Nova dívida</b><small>Veja quando fica livre</small></span>
         </Link>
       </nav>
+      <p className="cm-mudo" style={{ textAlign: 'center', margin: '4px 0 0' }}><Link to="/dados#zerar">Está confuso? Baixe uma cópia e comece do zero.</Link></p>
 
-      <details className="pv-mais">
-        <summary>Ferramentas, sua nota e ajuda</summary>
+      <details className="pv-mais" open={ferramentasAbertas} onToggle={(ev) => setFerramentasAbertas(ev.currentTarget.open)}>
+        <summary>Ver ferramentas, sua nota e ajuda</summary>
       {saude ? (
         <Link to="/perfil#saude" className="pn-card pn-voce">{nota}</Link>
       ) : (

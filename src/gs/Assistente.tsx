@@ -91,6 +91,7 @@ let posMemoria: { x: number; y: number } | null = null;
 
 type Passo = { sel: string; texto: string; rota?: string };
 const TOUR: Passo[] = [
+  { sel: '.ini-config .atual .gs-btn', texto: 'Toque em Começar. É o primeiro passo para eu calcular quanto você pode gastar hoje.', rota: '/' },
   { sel: '.rv-hoje', texto: 'Este é o número mais importante: quanto você pode gastar hoje sem apertar o mês.', rota: '/' },
   { sel: '.rv-precisa', texto: 'Toque no que você precisa. Cada botão leva direto ao lugar certo.', rota: '/' },
   { sel: '.rv-midas', texto: 'Não achou? Escreva aqui o seu problema, do seu jeito, que eu levo você até a ferramenta.', rota: '/' },

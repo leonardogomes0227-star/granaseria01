@@ -11,8 +11,14 @@ import { brl, hoje as hojeSP, mesDe } from './datas';
 import { apagarComDesfazer } from '../components/ui/Toast';
 import { NovaDividaSheet } from './NovaDivida';
 import { saldoAtual } from './dividas';
+import { EscolherModo } from './ModoSimplesPainel';
 
 /* ---------- Primeira abertura: só a renda. O resto é opcional. ---------- */
+
+/** Pular a renda não encerra a boas-vindas. Só o botão final marca o começo como feito. */
+export function onboardingTermina(concluir: boolean, pulouRenda: boolean): boolean {
+  return concluir && !pulouRenda;
+}
 
 export function FormRenda({ onFeito, rotuloBotao = 'Continuar', pular, concluir = true }: { onFeito?: () => void; rotuloBotao?: string; pular?: boolean; concluir?: boolean }) {
   const [renda, setRenda] = useState(0);
@@ -26,7 +32,7 @@ export function FormRenda({ onFeito, rotuloBotao = 'Continuar', pular, concluir 
     if (!semRenda && !(renda > 0)) return setTentou(true);
     atualizar((e) => ({
       ...e,
-      config: { ...e.config, renda: semRenda ? e.config.renda : renda, rendaVariavel: semRenda ? e.config.rendaVariavel : variavel || undefined, diaSalario: !variavel && typeof dia === 'number' && dia >= 1 && dia <= 31 ? dia : e.config.diaSalario, horasMes: typeof horas === 'number' && horas > 0 ? horas : 220, onboardingFeito: concluir || semRenda ? true : e.config.onboardingFeito },
+      config: { ...e.config, renda: semRenda ? e.config.renda : renda, rendaVariavel: semRenda ? e.config.rendaVariavel : variavel || undefined, diaSalario: !variavel && typeof dia === 'number' && dia >= 1 && dia <= 31 ? dia : e.config.diaSalario, horasMes: typeof horas === 'number' && horas > 0 ? horas : 220, onboardingFeito: onboardingTermina(concluir, semRenda) ? true : e.config.onboardingFeito },
     }));
     onFeito?.();
   };
@@ -73,7 +79,7 @@ export function Onboarding() {
   const [temDivida, setTemDivida] = useState<boolean | null>(null);
   const [temCartao, setTemCartao] = useState<boolean | null>(null);
   const [objetivo, setObjetivo] = useState('');
-  const TOTAL = 5;
+  const TOTAL = 6;
   const proximo = () => setPasso((p) => p + 1);
   const terminar = (rota?: string) => {
     salvarConfig({ onboardingFeito: true, objetivo: objetivo || e.config.objetivo });
@@ -103,12 +109,22 @@ export function Onboarding() {
             {OBJETIVOS.map((o) => <button key={o} type="button" className={`gs-chip ${objetivo === o ? 'on' : ''}`} onClick={() => setObjetivo(o)}>{o}</button>)}
           </div>
           <div className="gs-acoes">
-            <button type="button" className="gs-btn cheio" onClick={() => { salvarConfig({ objetivo: objetivo || undefined }); proximo(); }}>{objetivo ? 'Ver minha situação' : 'Pular e ver minha situação'}</button>
+            <button type="button" className="gs-btn cheio" onClick={() => { salvarConfig({ objetivo: objetivo || undefined }); proximo(); }}>{objetivo ? 'Continuar' : 'Pular esta pergunta'}</button>
+          </div>
+        </>
+      )}
+      {passo === 5 && (
+        <>
+          <h1 className="gs-titulo">O que você quer controlar?</h1>
+          <p className="gs-sub">Dá para mudar depois, no Perfil. Esconder uma parte não apaga nada.</p>
+          <EscolherModo />
+          <div className="gs-acoes">
+            <button type="button" className="gs-btn cheio" onClick={proximo}>Ver minha situação</button>
           </div>
         </>
       )}
       {passo >= TOTAL && <PrimeiraVisao temDivida={temDivida} temCartao={temCartao} onIr={terminar} />}
-      {passo > 0 && passo < TOTAL && passo !== 1 && passo !== 4 && <button type="button" className="gs-btn link" onClick={proximo}>Pular esta pergunta</button>}
+      {passo > 0 && passo < TOTAL && passo !== 1 && passo !== 4 && passo !== 5 && <button type="button" className="gs-btn link" onClick={proximo}>Pular esta pergunta</button>}
     </div>
   );
 }
@@ -202,8 +218,8 @@ function PrimeiraVisao({ temDivida, temCartao, onIr }: { temDivida: boolean | nu
         </p>
       )}
       <div className="gs-acoes">
-        {proximos.map(([t, r]) => <button key={r} type="button" className="gs-btn sec" onClick={() => onIr(r)}>{t}</button>)}
-        <button type="button" className="gs-btn cheio" onClick={() => onIr()}>Abrir meu caderno</button>
+        {proximos.map(([t, r], i) => <button key={r} type="button" className={i === 0 ? 'gs-btn cheio' : 'gs-btn sec'} onClick={() => onIr(r)}>{t}</button>)}
+        <button type="button" className={proximos.length ? 'gs-btn sec' : 'gs-btn cheio'} onClick={() => onIr()}>Abrir meu painel</button>
       </div>
       <section className="cm-card" style={{ marginTop: 20 }} aria-label="WhatsApp">
         <span className="cm-eyebrow">Mais fácil ainda</span>

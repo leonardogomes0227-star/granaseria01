@@ -1,15 +1,16 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { apagarCopiaDoNumero, limparCopiaDoNumero, clearPainelToken, painelToken, startPainelSync, stopPainelSync } from '../painel';
+import { apagarCopiaDoNumero, clearPainelToken, painelToken, startPainelSync, stopPainelSync } from '../painel';
 import { CHAVE_PERMITIR, guardarCopiaLocal } from '../sync';
 import { SecaoRecuperar } from './RecuperarDados';
-import { apagarCopiaDaConta, clearLocalData, limparCopiaDaConta, stopSync } from '../sync';
+import { apagarCopiaDaConta, clearLocalData } from '../sync';
 import { apagarTudo, getEstado, STORE_KEY, substituir } from './store';
 import { salvarConfig } from './acoes';
 import { Campo, CampoDinheiro, CampoNumero, Confirmar, Titulo } from './ui';
 import { toast } from '../components/ui/Toast';
-import { hoje } from './datas';
 import { pedirPermissaoAvisos } from './avisos';
+import { baixarCopiaDosDados } from './zerarDados';
+import { ComecarDoZero } from './ComecarDoZero';
 
 /* ---------- Meus dados: o que o app sabe de você, e o controle total ---------- */
 
@@ -27,7 +28,6 @@ export function MeusDados() {
   const [hora, setHora] = useState(e0.config.avisos.horario);
   const [pct, setPct] = useState<number | ''>(e0.config.reservaPct);
   const [apagar, setApagar] = useState<0 | 1 | 2>(0);
-  const [limpar, setLimpar] = useState<0 | 1 | 2>(0);
   const arquivo = useRef<HTMLInputElement>(null);
 
   const salvar = () => {
@@ -43,14 +43,7 @@ export function MeusDados() {
     toast('Dados salvos');
   };
 
-  const exportar = () => {
-    const blob = new Blob([JSON.stringify(getEstado(), null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `grana-seria-${hoje()}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  };
+  const exportar = () => baixarCopiaDosDados();
   const importar = async (f: File | undefined) => {
     if (!f) return;
     try {
@@ -102,67 +95,28 @@ export function MeusDados() {
           <Link to="/sobre" className="gs-btn pequeno sec">Abrir</Link></div>
       </section>
 
+      <ComecarDoZero />
+
       <details className="ms-mais">
-        <summary>Backup, limpar tudo e apagar conta</summary>
+        <summary>Baixar meus dados ou apagar a conta</summary>
       <section className="gs-card">
         <div className="gs-acoes" style={{ marginTop: 0 }}>
-          <button type="button" className="gs-btn sec" onClick={exportar}>Exportar (JSON)</button>
-          <button type="button" className="gs-btn sec" onClick={() => arquivo.current?.click()}>Importar</button>
+          <button type="button" className="gs-btn sec" onClick={exportar}>Baixar uma cópia</button>
+          <button type="button" className="gs-btn sec" onClick={() => arquivo.current?.click()}>Trazer uma cópia</button>
           <input ref={arquivo} type="file" accept="application/json,.json" hidden onChange={(ev) => void importar(ev.target.files?.[0])} />
         </div>
-        <p className="gs-nota">O backup tem tudo: contas, gastos, dívidas, assistentes. Importar substitui o que está no app agora.</p>
+        <p className="gs-nota">A cópia é um arquivo com contas, gastos e dívidas. Trazer uma cópia substitui o que está no app agora.</p>
       </section>
       <SecaoRecuperar />
 
-      <section className="gs-card perigo" id="limpar" aria-label="Limpar meus dados">
-        <b>Limpar tudo e recomeçar</b>
-        <p className="gs-sub" style={{ margin: '4px 0 8px' }}>Zera os seus dados e <b>mantém a sua conta e o WhatsApp conectados</b>. Você não precisa entrar de novo.</p>
-        <ul className="gs-lista-simples">
-          <li><b>No site:</b> renda, contas, gastos, receitas, dívidas, metas, cartão, histórico do coach e preferências, neste aparelho e na cópia da conta.</li>
-          <li><b>No WhatsApp:</b> gastos e entradas anotados por mensagem, seu plano e a conversa com o assistente.</li>
-        </ul>
-        <p className="gs-nota">Não dá pra desfazer. Se quiser guardar uma cópia antes, use "Exportar (JSON)" aqui em cima.</p>
-        <button type="button" className="gs-btn perigo" onClick={() => setLimpar(1)}>Limpar tudo</button>
-      </section>
-
       <section className="gs-card">
         <b>Apagar conta e desconectar</b>
-        <p className="gs-sub" style={{ margin: '4px 0 12px' }}>Faz o mesmo que "Limpar tudo" e ainda apaga o acesso: o link do painel e a conta de e-mail. Para voltar, você precisa conectar o WhatsApp de novo.</p>
+        <p className="gs-sub" style={{ margin: '4px 0 12px' }}>Além de zerar os números, apaga o acesso: o link do painel e a conta de e-mail. Para voltar, você precisa conectar o WhatsApp de novo.</p>
         <button type="button" className="gs-btn sec" onClick={() => setApagar(1)}>Apagar conta e desconectar</button>
       </section>
 
       </details>
 
-      <Confirmar aberta={limpar === 1} titulo="Limpar tudo?" texto="Você vai perder todos os dados do app e do WhatsApp. Sua conta e a conexão com o WhatsApp continuam." rotulo="Continuar" onCancelar={() => setLimpar(0)} onConfirmar={() => setLimpar(2)} />
-      <Confirmar
-        aberta={limpar === 2}
-        titulo="Última confirmação"
-        texto="Para confirmar, digite a palavra abaixo. Depois disso não há como recuperar."
-        digitar="LIMPAR"
-        rotulo="Limpar tudo agora"
-        onCancelar={() => setLimpar(0)}
-        onConfirmar={async () => {
-          // primeiro o servidor: se não der pra limpar, não finge que limpou e não mexe no aparelho
-          stopPainelSync();
-          stopSync();
-          const [numero, conta] = await Promise.all([limparCopiaDoNumero(), limparCopiaDaConta().catch(() => false)]);
-          if (!numero || !conta) {
-            void startPainelSync().catch(() => undefined);
-            toast('Não consegui limpar a cópia guardada no servidor. Nada foi apagado neste aparelho. Confira a internet e tente de novo.');
-            setLimpar(0);
-            return;
-          }
-          const nomeAntes = (() => { try { return localStorage.getItem('gs-nome'); } catch { return null; } })();
-          apagarTudo();
-          clearLocalData();
-          for (const k of [STORE_KEY, ...PREFERENCIAS_LOCAIS]) {
-            try { localStorage.removeItem(k); } catch { /* sem localStorage */ }
-          }
-          if (nomeAntes) { try { localStorage.setItem('gs-nome', nomeAntes); } catch { /* sem localStorage */ } }
-          setLimpar(0);
-          window.location.assign('/'); // recarrega: a sincronização recomeça já com tudo vazio
-        }}
-      />
       <Confirmar aberta={apagar === 1} titulo="Apagar conta e desconectar?" texto="Além dos dados, você perde o acesso: o link do painel e a conta de e-mail. Para voltar, precisa conectar o WhatsApp de novo." rotulo="Continuar" onCancelar={() => setApagar(0)} onConfirmar={() => setApagar(2)} />
       <Confirmar
         aberta={apagar === 2}
