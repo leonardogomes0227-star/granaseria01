@@ -97,6 +97,18 @@ export function categoryEmoji(name: string): string {
   return CATEGORIES.find((c) => c.name === name)?.emoji ?? OTHER_CATEGORY.emoji;
 }
 
+/** Erros curtos de digitação, sem mexer no valor nem na categoria. */
+export function corrigirJeito(text: string): string {
+  return text
+    .replace(/\bqro\b/g, 'quero')
+    .replace(/\bcmo\b/g, 'como')
+    .replace(/\bql\b/g, 'qual')
+    .replace(/\bvc\b/g, 'voce')
+    .replace(/\bpq\b/g, 'porque')
+    .replace(/\bnaum\b/g, 'nao')
+    .replace(/\btb\b/g, 'tambem');
+}
+
 export function normalize(text: string): string {
   return text
     .toLowerCase()
@@ -265,9 +277,25 @@ const CORRIGE_FOI = new RegExp(`^(?:(?:errei|na verdade)[, ]+(?:na verdade[, ]+)
 // "não era 35, era 30" → o segundo número é o certo
 const CORRIGE_2 = new RegExp(`^(?:errei[, ]+)?nao (?:era|foi|eram) ${NUM}[, ]+(?:e sim |mas |era |foi |e )+${NUM}$`);
 
+/**
+ * Pergunta, intenção ou meta: nunca vira lançamento.
+ * "onde investir 500", "posso comprar celular 2000" e "quero juntar 5 mil pra viagem"
+ * têm número, mas a pessoa não está contando um gasto que já aconteceu.
+ */
+export function ehConversa(input: string): boolean {
+  const t = corrigirJeito(normalize(expandWords(expandThousands(input)))).replace(/[!?.]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t || /\b(gastei|paguei|comprei|recebi|ganhei|anotei)\b/.test(t)) return false;
+  if (/\b(onde|como|qual|quais|por ?que|porque|sera que|vale a pena|posso|consigo|cabe|sera q)\b/.test(t)) return true;
+  if (/\bquando\b/.test(t) && !/\b(vence|vencimento)\b/.test(t)) return true;
+  if (/\b(quero|queria|vou|vamos|pretendo|pensando em|sonho)\b/.test(t) && /\b(juntar|guardar|investir|economizar|poupar|comprar|viajar)\b/.test(t)) return true;
+  if (/\b(juntar|guardar)\b/.test(t) && /\b(pra|para)\b/.test(t)) return true;
+  if (/\b(meta de|pra viagem|para viagem|para a viagem)\b/.test(t)) return true;
+  return false;
+}
+
 export function parseMessage(input: string): Command {
   const text = expandWords(input.trim());
-  const t = normalize(text).replace(/[!?.]+$/, '');
+  const t = corrigirJeito(normalize(text)).replace(/[!?.]+$/, '');
 
   if (/^(oi|ola|oie|e ai|eae|opa|salve|hey|bom dia|boa tarde|boa noite|menu|ajuda|help|comandos|inicio|comecar|como funciona|como usar|o que (voce|vc) faz|o que (voce|vc) sabe fazer|como (voce|vc) funciona|o que da pra fazer( aqui)?|o que eu posso (fazer|mandar)|me ajuda|preciso de ajuda|nao sei usar|como (eu )?uso|como (eu )?anoto|como anotar|\?)$/.test(t)) return { kind: 'help' };
   if (/^(obrigad[oa]|muito obrigad[oa]|brigad[oa]|valeu|vlw|show|top|massa|beleza|blz|ok|okay|certo|perfeito|otimo|tmj|👍|🙏|❤️|😊|🙂|👏)+$/u.test(t)) return { kind: 'thanks' };
@@ -288,13 +316,15 @@ export function parseMessage(input: string): Command {
   if (/^(apagar|apaga|desfazer|desfaz|cancelar|cancela|apagar (o )?ultimo|apaga o ultimo|apaga (isso|esse|esse ultimo)|remove|remover|excluir|exclui|tira (isso|esse)|errei|foi errado|mandei errado|anotei errado)$/.test(t)) return { kind: 'undo' };
   if (/^(apagar|apaga|desfazer|desfaz) (a )?(ultima )?(entrada|receita)( anotada)?$/.test(t)) return { kind: 'undoIncome' };
   if (/^(entradas|minhas entradas|entradas do mes|receitas|minhas receitas|receitas do mes|ganhos|quanto recebi|quanto entrou|dinheiro que entrou)$/.test(t)) return { kind: 'incomes' };
-  if (/^(saldo|meu saldo|saldo do mes|balanco|balanco do mes|entrou e saiu|quanto (me )?sobrou|quanto (eu )?tenho|quanto (eu )?tenho de saldo|quanto tem|quanto sobra)$/.test(t)) return { kind: 'balance' };
+  if (/^(saldo|meu saldo|saldo do mes|saldo atual|balanco|balanco do mes|entrou e saiu|quanto (me )?sobrou|quanto (eu )?tenho|quanto (eu )?tenho de saldo|quanto tem|quanto sobra|qual (e |o )?meu saldo( agora| atual)?|qual (o )?saldo( atual| do mes)?|como (ta|esta) (o |meu )?saldo)$/.test(t)) return { kind: 'balance' };
   if (/^(resumo semanal|resumo da semana|minha semana|ligar resumo|ligar o resumo|receber resumo|quero o resumo|quero resumo)$/.test(t)) return { kind: 'weekly' };
   if (/^(parar resumo|parar o resumo|desligar resumo|desligar o resumo|sem resumo|nao quero resumo|cancelar resumo)$/.test(t)) return { kind: 'weeklyOff' };
   if (/^(formas de pagamento|forma de pagamento|gastos por forma de pagamento|gastos por pagamento|como paguei|pagamentos|por pagamento)$/.test(t)) return { kind: 'methods' };
 
-  // pergunta ("pq 155?") não é gasto, mesmo que tenha número
-  if (text.includes('?')) return { kind: 'unknown' };
+  // pergunta ("pq 155?", "onde investir 500") não é gasto, mesmo que tenha número
+  if (text.includes('?') || ehConversa(text)) return { kind: 'unknown' };
+  // "paguei 120 de luz" fecha a conta fixa; não nasce um lançamento novo
+  if (/^(?:paguei|pago|quitei|pagamos)\b/.test(t) && /\b(luz|energia|eletric|agua|internet|wifi|aluguel|condominio|iptu|gas)\b/.test(t) && !/\b(acesso|liberou|assinatura)\b/.test(t)) return { kind: 'unknown' };
 
   const income = parseIncome(expandThousands(text));
   if (income) return income;

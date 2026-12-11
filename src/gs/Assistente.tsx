@@ -13,7 +13,7 @@ function FraseDica({ texto }: { texto: string }) {
   return <>{pedacos.map((p, i) => (/^(R\$|\d+%)/.test(p) ? <strong key={i}>{p}</strong> : <span key={i}>{p}</span>))}</>;
 }
 import { rotaDoApp } from './visual';
-import { aoLadoDoAlvo, casaDoMidas, cruza, lugarSemCobrir, type Caixa } from './midasPosicao';
+import { aoLadoDoAlvo, cantoSemCobrir, casaDoMidas, lugarSemCobrir, type Caixa } from './midasPosicao';
 import { EXEMPLOS_ANOTAR, NOME_ASSISTENTE, SUGESTOES, perguntarAoAssistente, type MensagemAssistente } from './assistenteLocal';
 
 /* ---------- O assistente: a bolinha dourada que flutua, a barra "pergunte" e o painel de conversa ---------- */
@@ -128,24 +128,18 @@ const navCaixa = (): Caixa | null => {
   return rectDe(r);
 };
 const casaAgora = () => casaDoMidas(window.innerWidth, window.innerHeight, navCaixa());
-/** Sobe o canto de casa enquanto ele cobrir um botão da tela (o atalho de anotar gasto, por exemplo). */
+/** Canto de casa que não cobre o card principal, o orçamento nem os atalhos. */
 const cantoLivre = () => {
   const base = casaAgora();
   const nav = navCaixa();
-  let y = base.y;
-  const cobre = (yy: number) => {
-    const corpo: Caixa = { l: base.x - 4, t: yy - 8, r: base.x + 70, b: yy + 78 };
-    if (nav && cruza(corpo, nav, 0)) return true;
-    for (const el of document.querySelectorAll('.pn-acao, .pn-stat, .pn-ftile, .cm-mais')) {
-      if (el.closest('.as-mascote, .as-painel, nav.cm-abas')) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 20 || r.height < 20 || r.bottom < 0 || r.top > window.innerHeight) continue;
-      if (cruza(corpo, rectDe(r), 0)) return true;
-    }
-    return false;
-  };
-  for (let i = 0; i < 14 && cobre(y); i++) y = Math.max(64, y - 22);
-  return { x: base.x, y };
+  const obstaculos: Caixa[] = [];
+  for (const el of document.querySelectorAll('.rv-hoje, .pn-hero, .ms-painel, .ms-paineis, .ms-linha, .ms-agora, .ms-filtros, .cm-busca, .ms-perfil, .ms-grupo > p, .ms-grupo > h2, .pn-acao, .pn-stat, .pn-ftile, .cm-mais, .rv-card')) {
+    if (el.closest('.as-mascote, .as-painel, nav.cm-abas')) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 20 || r.height < 20 || r.bottom < 0 || r.top > window.innerHeight) continue;
+    obstaculos.push(rectDe(r));
+  }
+  return cantoSemCobrir(base, obstaculos, nav, window.innerWidth, window.innerHeight);
 };
 const escolher = (sel: string): Element | null => {
   const els = [...document.querySelectorAll(sel)].filter((el) => {

@@ -28,15 +28,55 @@ export function casaDoMidas(vw: number, vh: number, nav: Caixa | null): Ponto {
   };
 }
 
-/** Ao lado do alvo, sem descer por cima da barra. */
+const corpoDoMascote = (p: Ponto): Caixa => ({ l: p.x - 4, t: p.y - 4, r: p.x + 64, b: p.y + 68 });
+
+/** Ao lado do alvo, sem descer por cima da barra e sem sentar em cima do texto do card. */
 export function aoLadoDoAlvo(alvo: Caixa, vw: number, vh: number, nav: Caixa | null): Ponto {
   const limite = (nav ? nav.t : vh) - 80;
+  const clamp = (p: Ponto): Ponto => ({
+    x: Math.max(MARGEM, Math.min(p.x, vw - 70)),
+    y: Math.max(MARGEM, Math.min(p.y, Math.max(MARGEM, limite))),
+  });
   let x = alvo.l - 74;
   if (x < MARGEM) x = Math.min(alvo.r + 12, vw - 74);
-  x = Math.max(MARGEM, Math.min(x, vw - 70));
-  let y = alvo.t + (alvo.b - alvo.t) / 2 - 28;
-  y = Math.max(MARGEM, Math.min(y, Math.max(MARGEM, limite)));
-  return { x, y };
+  const meio = clamp({ x, y: alvo.t + (alvo.b - alvo.t) / 2 - 28 });
+  const candidatos = [
+    meio,
+    clamp({ x: vw - 78, y: alvo.t - 76 }),
+    clamp({ x: MARGEM, y: alvo.t - 76 }),
+    clamp({ x: vw - 78, y: alvo.b + 8 }),
+    casaDoMidas(vw, vh, nav),
+  ];
+  for (const p of candidatos) {
+    if (cruza(corpoDoMascote(p), alvo, 2)) continue;
+    if (nav && cruza(corpoDoMascote(p), nav, 0)) continue;
+    return p;
+  }
+  return meio;
+}
+
+/**
+ * Canto de descanso que não cobre os cards visíveis. Sobe e, se precisar, vai para a esquerda.
+ * Se a tela estiver cheia, fica no canto de casa.
+ */
+export function cantoSemCobrir(base: Ponto, obstaculos: Caixa[], nav: Caixa | null, vw: number, vh: number): Ponto {
+  let melhor = base;
+  let melhorArea = Number.POSITIVE_INFINITY;
+  const considerar = (x: number, y: number) => {
+    if (x < MARGEM || y < 64 || x > vw - 70) return;
+    const c = corpoDoMascote({ x, y });
+    if (c.r > vw - 2) return;
+    if (nav && cruza(c, nav, 0)) return;
+    if (!nav && c.b > vh - 4) return;
+    let area = 0;
+    for (const o of obstaculos) area += areaCruze(c, o);
+    if (area < melhorArea) { melhorArea = area; melhor = { x, y }; }
+  };
+  for (let y = Math.min(base.y, (nav ? nav.t : vh) - 88); y >= 64; y -= 16) considerar(base.x, y);
+  for (let x = base.x; x >= MARGEM; x -= 36) {
+    for (let y = Math.min(base.y, (nav ? nav.t : vh) - 88); y >= 64; y -= 28) considerar(x, y);
+  }
+  return melhor;
 }
 
 /**

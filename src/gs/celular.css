@@ -58,6 +58,13 @@
 .ms-painel i { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 4px; border-radius: 12px; background: #F6E7C4; color: #8A6418; }
 .ms-painel b { font: 700 15px/1.25 'Inter', sans-serif; }
 .ms-painel small { font-size: 12.5px; line-height: 1.35; color: #6b6355; }
+.ms-filtros { padding-inline-end: 18px; scroll-padding-inline-end: 18px; }
+.ms-filtros > button { flex: 0 0 auto; }
+@media (max-width: 420px) {
+  html.gs-app body .ms-luxo .ms-filtros { flex-wrap: wrap; overflow: visible; }
+  html.gs-app .ms-luxo > .gs-sub { padding-right: 88px; }
+  .gs-app2.cm-casca .gs-principal { padding-bottom: 188px; }
+}
 
 /* Computador largo: o menu lateral mostra o nome de cada painel (nos 1000 a 1199px segue só com ícones e o nome ao passar o mouse) */
 @media (min-width: 1200px) {

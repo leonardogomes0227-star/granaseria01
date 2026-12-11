@@ -44,6 +44,22 @@ describe('Midas anota por frase', () => {
     expect(getEstado().receitas).toHaveLength(0);
   });
 
+  it('pergunta, meta e conta fixa não viram lançamento', () => {
+    expect(agirPorFrase('onde investir 500', HOJE)).toBeNull();
+    expect(agirPorFrase('posso comprar celular 2000', HOJE)).toBeNull();
+    expect(agirPorFrase('quero juntar 5 mil pra viagem', HOJE)).toBeNull();
+    expect(getEstado().lancamentos).toHaveLength(0);
+    const e = getEstado();
+    e.gastosFixos = [{ id: 'luz', nome: 'Luz', valor: 180, diaVencimento: 10, categoria: 'Luz', pagamentos: {}, criadaEm: HOJE }];
+    substituir(e);
+    const r = agirPorFrase('paguei 120 de luz', HOJE);
+    expect(r?.texto).toContain('paga');
+    expect(getEstado().lancamentos).toHaveLength(0);
+    expect(getEstado().gastosFixos[0].pagamentos['2026-01']?.valorPago).toBe(120);
+    r?.desfazer?.();
+    expect(getEstado().gastosFixos[0].pagamentos['2026-01']).toBeUndefined();
+  });
+
   it('pergunta não vira lançamento', () => {
     expect(agirPorFrase('quanto posso gastar hoje?', HOJE)).toBeNull();
     expect(getEstado().lancamentos).toHaveLength(0);

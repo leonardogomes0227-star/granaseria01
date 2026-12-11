@@ -36,6 +36,15 @@ describe('webhook da Cakto', () => {
   it('sem segredo configurado, recusa tudo', async () => {
     expect((await rotaCakto(post('/api/cakto', { event: 'purchase_approved' }))).status).toBe(503);
   });
+  it('produto que não é do Grana Séria não libera e não revoga', async () => {
+    process.env.CAKTO_WEBHOOK_SECRET = 'certo';
+    process.env.SUPABASE_URL = 'https://x.supabase.co';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'k';
+    const corpo = { secret: 'certo', event: 'purchase_approved', data: [{ id: 'x', customer: { email: 'a@a.com' }, checkoutUrl: 'https://pay.cakto.com.br/outro-produto', offer: { id: 'ebook', price: 30 }, offer_type: 'main' }] };
+    const res = await rotaCakto(post('/api/cakto', corpo));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ ok: true, ignorado: true, motivo: 'produto' });
+  });
   it('com segredo errado, recusa', async () => {
     process.env.CAKTO_WEBHOOK_SECRET = 'certo';
     process.env.SUPABASE_URL = 'https://x.supabase.co';

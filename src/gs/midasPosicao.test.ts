@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aoLadoDoAlvo, areaCruze, casaDoMidas, cruza, lugarDaFala, lugarSemCobrir, type Caixa } from './midasPosicao';
+import { aoLadoDoAlvo, areaCruze, cantoSemCobrir, casaDoMidas, cruza, lugarDaFala, lugarSemCobrir, type Caixa } from './midasPosicao';
 
 const navDe = (vw: number, vh: number): Caixa => ({ l: 12, t: vh - 86, r: vw - 12, b: vh - 10 });
 
@@ -32,6 +32,20 @@ describe('lugar do Midas', () => {
       }
     });
   }
+
+  it('não senta em cima do card principal quando ele ocupa a largura do celular', () => {
+    const vw = 360;
+    const vh = 740;
+    const nav = navDe(vw, vh);
+    const card: Caixa = { l: 16, t: 240, r: 344, b: 520 };
+    const lado = aoLadoDoAlvo(card, vw, vh, nav);
+    expect(cruza(corpo(lado), card, 0)).toBe(false);
+    expect(cruza(corpo(lado), nav, 0)).toBe(false);
+    const casa = casaDoMidas(vw, vh, nav);
+    const linha: Caixa = { l: 16, t: casa.y - 10, r: 344, b: casa.y + 70 };
+    const livre = cantoSemCobrir(casa, [linha], nav, vw, vh);
+    expect(cruza(corpo(livre), linha, 0)).toBe(false);
+  });
 
   it('não cobre o alvo nem a barra quando aponta um botão baixo', () => {
     const vw = 360;

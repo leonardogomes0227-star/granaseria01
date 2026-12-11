@@ -1,4 +1,4 @@
-import { parseMessage, categoryEmoji, detectIncomeSource, detectCategory, normalize as normalizeText, SAVED_CATEGORY, OTHER_CATEGORY, CATEGORIES } from './parse.js';
+import { parseMessage, ehConversa, categoryEmoji, detectIncomeSource, detectCategory, normalize as normalizeText, SAVED_CATEGORY, OTHER_CATEGORY, CATEGORIES } from './parse.js';
 import type { Expense, Income } from './db.js';
 import { SUMMARY_OFFER, type Offer } from './offers.js';
 import { weeklySummary } from './summary.js';
@@ -500,6 +500,18 @@ export async function handleText(
     }
 
     default: {
+      if (ehConversa(msg.text)) {
+        return [
+          'Isso parece pergunta ou plano, não um gasto. Não anotei nada.',
+          '',
+          'Próximo passo, mande uma destas:',
+          '• *saldo* — o que entrou e saiu',
+          '• *planos* — preços do app',
+          '• *como investir* — o caminho no app',
+          '• *contas* — o que falta pagar',
+          '• *menu* — tudo o que eu faço',
+        ].join('\n');
+      }
       // fala de um gasto sem dizer o valor ("mercado", "paguei a luz"): pergunta quanto foi
       const cat = detectCategory(msg.text);
       if (cat !== OTHER_CATEGORY.name && !/\d/.test(msg.text) && !msg.text.includes('?')) {

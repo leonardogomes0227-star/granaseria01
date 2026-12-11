@@ -251,7 +251,7 @@ function CascaPublica({ children }: { children: ReactNode }) {
             <Moeda tamanho={30} />
             <span className="nome-marca">Grana <em>Séria</em></span>
           </Link>
-          <nav className="gs-abas-topo" aria-label="Seções" style={{ display: 'flex' }}>
+          <nav className="gs-abas-topo" aria-label="Seções">
             <NavLink to="/guias">Guias</NavLink>
             <NavLink to="/planos">Planos</NavLink>
           </nav>

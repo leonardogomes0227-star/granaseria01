@@ -34,6 +34,20 @@ describe('comandoApp (o que entendo da mensagem)', () => {
     expect(comandoApp('paguei 1.500 do aluguel')).toEqual({ kind: 'pagou', alvo: 'aluguel', valor: 1500 });
     expect(comandoApp('paguei o aluguel 1500,50')).toEqual({ kind: 'pagou', alvo: 'aluguel', valor: 1500.5 });
   });
+  it('paguei a luz marca a conta; acesso e meta confirmada não viram gasto', () => {
+    expect(comandoApp('paguei 120 de luz')).toEqual({ kind: 'pagou', alvo: 'luz', valor: 120 });
+    expect(comandoApp('paguei e não liberou')).toBeNull();
+    expect(comandoApp('quero juntar 5 mil pra viagem')).toBeNull();
+    expect(comandoApp('criar meta viagem 5000')).toMatchObject({ kind: 'criarMeta', valor: 5000 });
+    const e = base();
+    e.gastosFixos[2] = { ...e.gastosFixos[2], nome: 'Enel', pagamentos: {} };
+    const r = rodarApp(comandoApp('paguei 120 de luz')!, perfil(e), AGORA)!;
+    expect(r.reply).toContain('paga');
+    expect(estadoDe(r.perfil).gastosFixos[2].pagamentos['2026-10'].valorPago).toBe(120);
+    const meta = rodarApp(comandoApp('criar meta viagem 5000')!, {}, AGORA)!;
+    expect(meta.reply).toContain('Viagem');
+    expect(estadoDe(meta.perfil).metas[0]).toMatchObject({ alvo: 5000 });
+  });
   it('sem dizer o quê, ou outra coisa: não é comigo', () => {
     expect(comandoApp('paguei 35')).toBeNull();
     expect(comandoApp('gastei 35 no mercado')).toBeNull();
