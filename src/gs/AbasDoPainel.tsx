@@ -2,10 +2,15 @@ import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { painelDaTela } from './abasDoPainel';
 import { tocar } from './sons';
+import { useEstado } from './store';
+
+/** No modo simples, cada painel mostra só as abas essenciais. */
+const ESSENCIAIS: Record<string, string[]> = { contas: ['resumo', 'contas'], dividas: ['quitar', 'atrasos'], gastos: ['resumo', 'lancamentos'] };
 
 /** Faixa de abas do painel (Dívidas: Quitar · Atrasos · Empréstimo · Direitos · Recuperação). Some nas telas sem painel. */
 export function AbasDoPainel() {
   const { pathname, search } = useLocation();
+  const simples = !useEstado().config.modoCompleto;
   const achou = painelDaTela(pathname, search);
   const lista = useRef<HTMLDivElement>(null);
   const ativaId = achou?.ativa;
@@ -22,7 +27,7 @@ export function AbasDoPainel() {
     <nav className="ab-painel" aria-label={`Partes de ${painel.titulo}`}>
       <span className="ab-painel-nome">{painel.titulo}</span>
       <div className="ab-painel-lista" ref={lista}>
-        {painel.abas.map((a) => (
+        {painel.abas.filter((a) => !simples || !ESSENCIAIS[painel.id] || ESSENCIAIS[painel.id].includes(a.id) || a.id === ativa).map((a) => (
           <Link key={a.id} to={a.rota} className={a.id === ativa ? 'on' : ''} aria-current={a.id === ativa ? 'page' : undefined} onClick={() => tocar('tique')}>{a.rotulo}</Link>
         ))}
       </div>

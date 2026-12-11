@@ -271,6 +271,17 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
                 </div>
               </section>
             )}
+          {!e.config.modoCompleto && e.gastosFixos.length === 0 && e.dividas.length === 0 && e.receitas.length === 0 && e.lancamentos.length === 0 && (
+            <section className="pv-p rv-card rv-comece" aria-label="Comece por aqui">
+              <h2>Comece por aqui</h2>
+              <p>Três passos e o app já mostra o seu mês.</p>
+              <ol>
+                <li><Link to="/pagar" onClick={() => tocar('tique')}><b>1</b><span>Cadastre as contas do mês<small>Aluguel, luz, internet…</small></span></Link></li>
+                <li><Link to="/plano/dividas" onClick={() => tocar('tique')}><b>2</b><span>Cadastre as dívidas, se tiver<small>Eu mostro quando você fica livre</small></span></Link></li>
+                <li><button type="button" onClick={() => { tocar('tique'); abrirAdicionar({ tipo: 'receita' }); }}><b>3</b><span>Anote o que você recebe<small>Salário ou qualquer ganho</small></span></button></li>
+              </ol>
+            </section>
+          )}
         <div className="pv-grade b rv-agora">
           <section className="pv-p rv-card" aria-label="Contas para pagar">
             <h2>Contas para pagar</h2>
@@ -317,7 +328,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
             </ul>
           </section>
         )}
-        {atual && (
+        {atual && e.config.modoCompleto && (
           <details className="rv-funil-det" open>
             <summary>Como o seu mês fecha, passo a passo</summary>
               <section className="pv-p pv-funil rv-card" style={{ ['--i' as string]: 1 }} aria-label={atual.nome}>
@@ -342,8 +353,8 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
               </section>
           </details>
         )}
-        <OQueFazer />
-            {atual.id === 'mes' && cat.length > 0 && (
+        {e.config.modoCompleto && <OQueFazer />}
+            {e.config.modoCompleto && atual.id === 'mes' && cat.length > 0 && (
               <div className="pv-grade b">
                 <section className="pv-p rv-card" style={{ ['--i' as string]: 2 }} aria-label="Gasto por categoria">
                   <h2>Gastos do dia a dia, por tipo</h2><p className="s">{f ? `${m(brl0(f.passos[2].valor))} do dia a dia em ${mesNome}` : ''}</p>
@@ -376,7 +387,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
             )}
       </div>
 
-      <ZapPainel />
+      {e.config.modoCompleto && <ZapPainel />}
     </div>
   );
 }

@@ -102,7 +102,7 @@ export function MeusDados() {
           <Link to="/sobre" className="gs-btn pequeno sec">Abrir</Link></div>
       </section>
 
-      <details className="ms-mais">
+      <details className="ms-mais" open={typeof window !== 'undefined' && window.location.hash === '#limpar'}>
         <summary>Backup, limpar tudo e apagar conta</summary>
       <section className="gs-card">
         <div className="gs-acoes" style={{ marginTop: 0 }}>
