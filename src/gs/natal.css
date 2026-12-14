@@ -242,3 +242,14 @@ html.nv-6 .lx .lx-hero2 { overflow: hidden; }
 html.natal.gs-app body .rv-card:not(.rv-hoje) { border-top: 3px solid #C8102E !important; box-shadow: 0 1px 0 rgba(229, 196, 111, .8), 0 14px 26px -20px rgba(122, 15, 28, .5); }
 html.natal.gs-app body .rv-card h2::before { content: '✦ '; color: #C99A3E; font-size: .8em; }
 @media (prefers-reduced-motion: reduce) { .nt-faixa-logo { animation: none !important; } }
+
+/* ===== Painel do app, mais rico: neve nos cartões, fundo com luzes douradas, faixa com bokeh ===== */
+html.natal.gs-app body { background-image: radial-gradient(520px 340px at 8% 0%, rgba(200, 16, 46, .10), transparent 70%), radial-gradient(520px 340px at 96% 8%, rgba(229, 182, 75, .22), transparent 70%), radial-gradient(260px 260px at 90% 70%, rgba(229, 182, 75, .12), transparent 70%), radial-gradient(300px 300px at 4% 55%, rgba(31, 122, 61, .08), transparent 70%) !important; background-attachment: fixed; }
+html.natal.gs-app body .rv-card { position: relative; overflow: visible !important; margin-top: 12px; }
+html.natal.gs-app body .rv-card::before { content: ''; position: absolute; left: 14px; right: 14px; top: -9px; height: 14px; pointer-events: none; z-index: 2;
+  background: radial-gradient(circle at 12px 9px, #fff 7px, transparent 7.6px) 0 0 / 24px 14px repeat-x, radial-gradient(circle at 5px 8px, #fff 4px, transparent 4.6px) 0 0 / 17px 14px repeat-x, linear-gradient(#fff, #fff) 0 7px / 100% 7px no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(120, 150, 190, .55)); border-radius: 8px 8px 0 0; }
+html.natal.gs-app body .rv-card.rv-hoje::before { left: 20px; right: 60px; }
+.nt-faixa-bk { width: 46px; height: 46px; }
+.nt-faixa { box-shadow: 0 20px 38px -16px rgba(122, 15, 28, .75), inset 0 0 0 2px rgba(229, 196, 111, .7), inset 0 0 40px rgba(0, 0, 0, .35); }
+html.natal.gs-app .ab-painel-lista a.on, html.natal.gs-app .cm-abas a.on { background: linear-gradient(180deg, #E63148, #B3202F) !important; color: #fff !important; }

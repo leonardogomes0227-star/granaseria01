@@ -212,6 +212,7 @@ export function FaixaNatal({ nome }: { nome?: string }) {
       <div className="nt-faixa-lampadas" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 5) * 0.35}s` }} />)}</div>
       <NeveHero />
       <Brilhos />
+      {[[44, 20, 0], [66, 36, 1.3], [82, 14, 2.4], [90, 60, 0.7], [58, 70, 1.9]].map(([x, y, d], i) => <i key={i} className="c6-bokeh nt-faixa-bk" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />)}
       <img className="nt-faixa-logo" src="/natal/arte-natal.jpg" width={96} height={96} alt="" loading="lazy" decoding="async" />
       <span className="nt-faixa-t">🎄 Feliz Natal{nome ? `, ${nome}` : ''}!</span>
       <small>Que o seu dinheiro renda bastante neste fim de ano.</small>
