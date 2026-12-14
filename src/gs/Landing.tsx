@@ -9,6 +9,8 @@ import { brl0 } from './datas';
 import { useContagem } from './base';
 import { FERRAMENTAS_VISIVEIS as FERRAMENTAS } from './registroFerramentas';
 import './landing.css';
+import { IntroNatal } from './Natal';
+import { NATAL } from '../temaSazonal';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
 
@@ -538,10 +540,11 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
   const ir = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <div className="lx lx-claro">
+      <IntroNatal />
       <section className="lx-hero lx-hero2" id="topo-lx">
         <div className="lx-hero-in">
           <div className="lx-hero-txt">
-            <span className="lx-selo"><MessageCircle size={14} aria-hidden="true" />App de controle financeiro</span>
+            <span className="lx-selo">{NATAL ? <>🎄 Feliz Natal · </> : <MessageCircle size={14} aria-hidden="true" />}App de controle financeiro</span>
             <h1>Saiba quanto pode gastar hoje. <em>E o dia em que sai do vermelho.</em></h1>
             <p>O Grana Séria é um app que organiza o seu mês sozinho: contas, gastos, cartão, dívidas e reserva em um lugar só. Você anota pelo WhatsApp, em texto ou áudio, e ele faz as contas.</p>
             <div className="lx-preco-hero"><b>{brl0(PRECO_MENSAL)}</b><span>por mês · garantia de 7 dias</span></div>

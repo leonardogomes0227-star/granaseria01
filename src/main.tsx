@@ -23,6 +23,8 @@ import './gs/fluidez.css';
 import './gs/leve.css';
 import './gs/legivel.css';
 import './gs/celular.css';
+import './gs/natal.css';
+import { aplicarTemaSazonal } from './gs/Natal';
 import './gs/tema';
 import { initAnalytics } from './analytics';
 import { recarregarParaVersaoNova } from './gs/importar';
@@ -30,6 +32,7 @@ import { recarregarParaVersaoNova } from './gs/importar';
 // versão nova publicada com a página aberta: o Vite avisa que um pedaço antigo sumiu; recarrega em vez de quebrar
 window.addEventListener('vite:preloadError', (ev) => { if (recarregarParaVersaoNova()) ev.preventDefault(); });
 
+aplicarTemaSazonal();
 initAnalytics();
 
 // PWA: guarda só o casco do app; nunca mexe em /api (public/sw.js)
