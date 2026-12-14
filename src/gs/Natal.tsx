@@ -116,10 +116,33 @@ function Pinho({ x, h, f }: { x: number; h: number; f: number }) {
   return <g>{tier(0, c1)}{tier(1, c2)}{tier(2, c1)}<rect x={x - 5} y={base - 6} width="10" height="14" fill="#5a3a1c" /></g>;
 }
 
+const BOLINHAS = Array.from({ length: 46 }, (_, i) => {
+  const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+  return { x: r(1) * 100, t: 3 + r(2) * 5, d: -r(3) * 9, s: 5 + r(4) * 7, b: 10 + r(5) * 30, o: 0.55 + r(6) * 0.45 };
+});
+
+/** Neve que cai só dentro do topo da página de vendas (mais densa e visível que a neve geral). */
+function NeveHero() {
+  return (
+    <div className="nt-nh" aria-hidden="true">
+      {BOLINHAS.map((b, i) => (
+        <i key={i} style={{ left: `${b.x}%`, width: b.s, height: b.s, opacity: b.o, animationDuration: `${b.t + 4}s, ${b.t / 1.6}s`, animationDelay: `${b.d}s, ${b.d}s`, ['--bal' as string]: `${b.b}px` }} />
+      ))}
+    </div>
+  );
+}
+
+const BRILHOS: [number, number, number][] = [[12, 22, 0], [30, 70, 0.6], [48, 14, 1.2], [64, 58, 0.3], [80, 26, 0.9], [90, 74, 1.5], [22, 46, 1.8], [72, 10, 2.1]];
+function Brilhos() {
+  return <div className="nt-brilhos" aria-hidden="true">{BRILHOS.map(([x, y, d], i) => <b key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />)}</div>;
+}
+
 export function DecorHero() {
   if (!NATAL) return null;
   return (
     <>
+      <NeveHero />
+      <Brilhos />
       {/* 1: guirlanda de pinheiro com bolas douradas */}
       <svg className="nv-d nv-d1" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-20 16 Q 150 96 300 34 T 600 38 T 900 34 T 1220 22" fill="none" stroke="#1B5230" strokeWidth="22" strokeLinecap="round" />

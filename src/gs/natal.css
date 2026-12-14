@@ -123,3 +123,35 @@ html.nv-4 .nv-d4-arte { display: block; position: relative; width: min(420px, 82
 html.nv-4 .nv-d4-arte img { display: block; width: 100%; height: auto; }
 html.nv-4 .lx-h2-vis { min-height: 0; padding: 10px 0 20px; }
 html.nv-2 .lx .lx-hero2 { position: relative; overflow: hidden; }
+
+/* ===== MOVIMENTO (tudo some com "reduzir movimento" ligado) ===== */
+.nt-nh, .nt-brilhos { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.nt-nh i { position: absolute; top: -12px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255, 255, 255, .8), 0 0 2px rgba(120, 160, 210, .6); animation: nt-cai-h linear infinite, nt-balanca ease-in-out infinite alternate; will-change: transform; }
+@keyframes nt-cai-h { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 110vh, 0); } }
+html.nv-2 .nt-nh i, html.nv-1 .nt-nh i, html.nv-4 .nt-nh i { background: #fff; box-shadow: 0 0 0 1px rgba(150, 185, 225, .55), 0 0 8px 2px rgba(255, 255, 255, .9); }
+/* brilhos dourados piscando */
+.nt-brilhos b { position: absolute; width: 16px; height: 16px; opacity: 0; background: radial-gradient(circle, #fff 0 18%, rgba(255, 226, 140, .9) 30%, transparent 62%); animation: nt-brilho 3.2s ease-in-out infinite; }
+.nt-brilhos b::before, .nt-brilhos b::after { content: ''; position: absolute; left: 50%; top: 50%; background: linear-gradient(90deg, transparent, #fff3c4, transparent); }
+.nt-brilhos b::before { width: 34px; height: 2px; margin: -1px 0 0 -17px; }
+.nt-brilhos b::after { width: 2px; height: 34px; margin: -17px 0 0 -1px; background: linear-gradient(180deg, transparent, #fff3c4, transparent); }
+@keyframes nt-brilho { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+/* guirlanda e pinheiros balançam */
+html.nv-1 .nv-d1 { transform-origin: 50% 0; animation: nt-guir 5s ease-in-out infinite alternate; }
+@keyframes nt-guir { from { transform: rotate(-.7deg) translateY(0); } to { transform: rotate(.7deg) translateY(4px); } }
+html.nv-2 .nv-d2 { animation: nt-pinhos 6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes nt-pinhos { from { transform: skewX(-1.2deg); } to { transform: skewX(1.2deg); } }
+/* moldura do cartão com luzes correndo */
+html.nv-4 .nv-d4 { border-image: none; animation: nt-moldura 2.4s ease-in-out infinite alternate; }
+@keyframes nt-moldura { from { box-shadow: inset 0 0 0 6px rgba(255, 255, 255, .7), inset 0 0 0 7px rgba(201, 154, 62, .35), 0 0 0 rgba(229, 182, 75, 0); } to { box-shadow: inset 0 0 0 6px rgba(255, 255, 255, .7), inset 0 0 0 7px rgba(201, 154, 62, .9), 0 0 28px rgba(229, 182, 75, .65); } }
+/* arte e botão dourado com brilho passando */
+html.nv-4 .nv-d4-arte::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); animation: nt-varre 4.5s ease-in-out infinite; }
+@keyframes nt-varre { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+html.natal .lx .lx-hero2 .lx-btn:not(.claro) { position: relative; overflow: hidden; }
+html.natal .lx .lx-hero2 .lx-btn:not(.claro)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .6) 50%, transparent 62%); transform: translateX(-130%); animation: nt-varre 3.6s ease-in-out infinite; pointer-events: none; }
+/* texto dourado da opção vermelha brilha */
+html.natal:not(.nv-1):not(.nv-2):not(.nv-4) .lx .lx-hero2 h1 em { background-size: 220% 100%; animation: nt-ouro 4s linear infinite; }
+@keyframes nt-ouro { from { background-position: 0 0; } to { background-position: -220% 0; } }
+/* celular do app flutua */
+html.natal .lx-h2-fone { animation: nt-flutua 6s ease-in-out infinite; }
+@keyframes nt-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .nt-nh, .nt-brilhos, .nv-d, .nv-d4-arte::after, .lx-btn::after { animation: none !important; } .nt-nh, .nt-brilhos { display: none; } html.natal .lx-h2-fone, html.natal .lx .lx-hero2 h1 em { animation: none !important; } }
