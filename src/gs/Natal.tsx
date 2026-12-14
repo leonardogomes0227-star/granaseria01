@@ -10,9 +10,9 @@ export const temaNatalAtivo = NATAL;
 export function aplicarTemaSazonal() {
   if (typeof document === 'undefined') return;
   document.documentElement.classList.toggle('natal', NATAL);
-  // PRÉVIA das opções de visual: ?nv=1..4 (o padrão é a opção atual). Sai quando a escolha for feita.
+  // Visual escolhido: opção 6 "Logo viva" (padrão). ?nv=1..5 ainda mostra as outras só para comparar.
   const v = new URLSearchParams(window.location.search).get('nv');
-  if (v && /^[1-6]$/.test(v)) document.documentElement.classList.add(`nv-${v}`);
+  document.documentElement.classList.add(`nv-${v && /^[1-6]$/.test(v) ? v : '6'}`);
 }
 
 const FLOCOS = Array.from({ length: 18 }, (_, i) => ({
@@ -212,6 +212,7 @@ export function FaixaNatal({ nome }: { nome?: string }) {
       <div className="nt-faixa-lampadas" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 5) * 0.35}s` }} />)}</div>
       <NeveHero />
       <Brilhos />
+      <img className="nt-faixa-logo" src="/natal/arte-natal.jpg" width={96} height={96} alt="" loading="lazy" decoding="async" />
       <span className="nt-faixa-t">🎄 Feliz Natal{nome ? `, ${nome}` : ''}!</span>
       <small>Que o seu dinheiro renda bastante neste fim de ano.</small>
     </div>

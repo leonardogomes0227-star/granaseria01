@@ -233,3 +233,12 @@ html.nv-6 .lx .lx-hero2 .lx-selo { background: rgba(255, 255, 255, .1); border-c
 
 html.nv-6 .lx .lx-hero2 { overflow: hidden; }
 @media (max-width: 700px) { .c6-arte { width: 100%; margin-left: 0; } }
+
+/* ===== Painel do app: logo de Natal na faixa + detalhes dourados nos cartões ===== */
+.nt-faixa { min-height: 118px; }
+.nt-faixa-logo { position: absolute; left: 14px; top: 50%; width: 82px; height: 82px; margin-top: -38px; border-radius: 20px; z-index: 1; object-fit: cover; box-shadow: 0 0 0 2px #E5C46F, 0 10px 22px rgba(20, 0, 4, .6), 0 0 26px rgba(255, 214, 110, .35); animation: nt-flutua 5s ease-in-out infinite; }
+.nt-faixa-t, .nt-faixa small { padding-left: 94px; }
+@media (min-width: 700px) { .nt-faixa-logo { width: 96px; height: 96px; margin-top: -46px; left: 20px; } .nt-faixa-t, .nt-faixa small { padding-left: 116px; } .nt-faixa { min-height: 134px; padding-top: 34px; } }
+html.natal.gs-app body .rv-card:not(.rv-hoje) { border-top: 3px solid #C8102E !important; box-shadow: 0 1px 0 rgba(229, 196, 111, .8), 0 14px 26px -20px rgba(122, 15, 28, .5); }
+html.natal.gs-app body .rv-card h2::before { content: '✦ '; color: #C99A3E; font-size: .8em; }
+@media (prefers-reduced-motion: reduce) { .nt-faixa-logo { animation: none !important; } }
