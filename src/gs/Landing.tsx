@@ -9,6 +9,8 @@ import { brl0 } from './datas';
 import { useContagem } from './base';
 import { FERRAMENTAS_VISIVEIS as FERRAMENTAS } from './registroFerramentas';
 import './landing.css';
+import { DecorHero, DecorVis, Enfeites, IntroNatal } from './Natal';
+import { NATAL } from '../temaSazonal';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
 
@@ -538,10 +540,13 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
   const ir = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <div className="lx lx-claro">
+      <IntroNatal />
       <section className="lx-hero lx-hero2" id="topo-lx">
+        <Enfeites />
+        <DecorHero />
         <div className="lx-hero-in">
           <div className="lx-hero-txt">
-            <span className="lx-selo"><MessageCircle size={14} aria-hidden="true" />App de controle financeiro</span>
+            <span className="lx-selo">{NATAL ? <>Boas festas · </> : <MessageCircle size={14} aria-hidden="true" />}App de controle financeiro</span>
             <h1>Saiba quanto pode gastar hoje. <em>E o dia em que sai do vermelho.</em></h1>
             <p>O Grana Séria é um app que organiza o seu mês sozinho: contas, gastos, cartão, dívidas e reserva em um lugar só. Você anota pelo WhatsApp, em texto ou áudio, e ele faz as contas.</p>
             <div className="lx-preco-hero"><b>{brl0(PRECO_MENSAL)}</b><span>por mês · garantia de 7 dias</span></div>
@@ -552,6 +557,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
             <p className="lx-mini"><button type="button" onClick={() => ir('teste-hoje')}>Teste grátis: quanto posso gastar hoje?</button> · <button type="button" onClick={() => ir('instalar')}>Como baixar o app</button> · <Link to="/entrar">Já sou membro</Link></p>
           </div>
           <div className="lx-hero-vis lx-h2-vis" aria-hidden="false">
+            <DecorVis />
             <div className="lx-h2-fone lx-fone lx-fone-claro"><img src="/telas/inicio.webp" width={600} height={1298} alt="Tela inicial do app Grana Séria mostrando quanto dá para gastar hoje" fetchPriority="high" decoding="async" /></div>
             <div className="lx-h2-zap" role="img" aria-label="Exemplo de conversa com o Grana Séria no WhatsApp">
               <div className="lx-zap-topo"><Moeda tamanho={22} /><b>Grana Séria</b><span>online</span></div>

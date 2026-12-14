@@ -112,6 +112,18 @@ export function Caderno() {
   const sequencia = useMemo(() => sequenciaDeDias(e, hoje), [e, hoje]);
   const semContas = e.gastosFixos.length === 0;
   const mesNome = nomeMes(mes);
+  // final do mês (últimos 7 dias): o cartão "Seu mês em resumo" fecha o mês com uma conquista que dá para compartilhar
+  const resumoMes = useMemo(() => {
+    const d = new Date(`${hoje}T12:00:00`);
+    const ultimo = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    if (ultimo - d.getDate() > 6) return null;
+    const k = painelVidro(e, hoje).kpis;
+    const rec = k.find((x) => x.id === 'receitas')?.valor ?? null;
+    const sal = k.find((x) => x.id === 'saldo')?.valor ?? null;
+    if (!rec || rec <= 0 || sal === null) return null;
+    return { mes: mesNome, sobraPct: Math.round((sal / rec) * 100), dias: sequencia };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [e, hoje, sequencia]);
   const compartilhar = async () => {
     try {
       const k = painelVidro(e, hoje).kpis;
@@ -175,7 +187,7 @@ export function Caderno() {
         <button type="button" className="pn-redondo" onClick={() => definirOculto(!oculto)} aria-pressed={oculto} aria-label={oculto ? 'Mostrar valores' : 'Ocultar valores'}>{oculto ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}</button>
       </header>
       <ConectarWhatsApp destaque />
-      <PainelVideo nome={nome} onSaldo={() => setCalc(true)} onCompartilhar={() => void compartilhar()} onPagar={(id) => setBaixa(id)} />
+      <PainelVideo resumoMes={resumoMes} nome={nome} onSaldo={() => setCalc(true)} onCompartilhar={() => void compartilhar()} onPagar={(id) => setBaixa(id)} />
       </div>
 
       <nav className="pn-acoes" aria-label="Ações rápidas">

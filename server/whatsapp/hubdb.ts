@@ -1,6 +1,6 @@
 // Estado das conversas e dos perfis do WhatsApp (tabelas de supabase/whatsapp-hub.sql).
 
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, randomInt } from 'node:crypto';
 import { rest } from './db.js';
 import type { Session } from './hub.js';
 import type { StateSnapshot } from '../account/db.js';
@@ -130,6 +130,34 @@ export async function createEntryLink(phone: string): Promise<string> {
   return token;
 }
 
+/**
+ * Código de 8 dígitos para entrar no APP INSTALADO (no iPhone o app da tela inicial não compartilha o login do Safari, e o link
+ * do WhatsApp abre no navegador). A pessoa digita o código dentro do app e recebe o acesso longo. Vale 10 minutos e uma vez só.
+ */
+const CODIGO_TTL_MS = 10 * 60 * 1000;
+export async function createLoginCode(phone: string): Promise<string> {
+  const code = String(randomInt(0, 100_000_000)).padStart(8, '0');
+  await check(
+    await upsert('wa_sessions', 'phone', { phone: `webcode:${tokenHash(code)}`, flow: 'webcode', step: 'active', data: { phone }, updated_at: new Date().toISOString() }),
+    'upsert'
+  );
+  return code;
+}
+
+/** Troca o código pelo token longo (e apaga o código). null se não existe, já foi usado ou venceu. */
+export async function redeemLoginCode(code: string): Promise<string | null> {
+  if (!/^\d{8}$/.test(code)) return null;
+  const key = `webcode:${tokenHash(code)}`;
+  const res = await rest(`wa_sessions?${new URLSearchParams({ phone: `eq.${key}`, select: 'data,updated_at', limit: '1' })}`);
+  await check(res, 'select');
+  const [row] = (await res.json()) as { data: { phone?: string }; updated_at: string }[];
+  const phone = row?.data?.phone;
+  if (!row || !phone) return null;
+  await rest(`wa_sessions?${new URLSearchParams({ phone: `eq.${key}` })}`, { method: 'DELETE' }).catch(() => undefined);
+  if (Date.now() - new Date(row.updated_at).getTime() > CODIGO_TTL_MS) return null;
+  return createWebLink(phone);
+}
+
 /** O número dono do token, ou null se não existe ou expirou. Renova o prazo uma vez por dia. */
 export async function phoneFromWebLink(token: string): Promise<string | null> {
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) return null;
@@ -189,7 +217,7 @@ export async function sessaoDuravel(token: string): Promise<string | null> {
 
 /** Desconecta todos os navegadores ligados a este número, e os links de entrada que ainda não venceram. */
 export async function deleteWebLinks(phone: string): Promise<void> {
-  for (const flow of ['weblink', 'webonce']) {
+  for (const flow of ['weblink', 'webonce', 'webcode']) {
     await check(await rest(`wa_sessions?${new URLSearchParams({ flow: `eq.${flow}`, 'data->>phone': `eq.${phone}` })}`, { method: 'DELETE' }), 'delete');
   }
 }

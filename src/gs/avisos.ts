@@ -1,3 +1,4 @@
+import { NATAL } from '../temaSazonal';
 // Avisos: Notification API do navegador quando dá; senão, o banner dentro do app. Nada de WhatsApp automático.
 
 export async function pedirPermissaoAvisos(): Promise<NotificationPermission | 'unsupported'> {
@@ -20,7 +21,7 @@ export function avisarUmaVez(id: string, titulo: string, corpo: string, hoje: st
     if (vistos.has(k)) return false;
     vistos.add(k);
     localStorage.setItem(VISTOS, JSON.stringify([...vistos].slice(-200)));
-    new Notification(titulo, { body: corpo, icon: '/moeda.svg' });
+    new Notification(titulo, { body: corpo, icon: NATAL ? '/icon-192-v4.png' : '/moeda.svg' });
     return true;
   } catch {
     return false;

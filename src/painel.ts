@@ -45,13 +45,50 @@ function write(key: string, value: string | null) {
   }
 }
 
-export const painelToken = () => read(TOKEN_KEY);
+// O link pessoal fica guardado em dois lugares (armazenamento do navegador e um cookie de 1 ano): se o navegador
+// limpar um deles, o outro devolve o acesso e a pessoa não precisa entrar de novo neste celular.
+const COOKIE = 'gs_t';
+function lerCookie(): string | null {
+  try { const m = document.cookie.match(new RegExp(`(?:^|; )${COOKIE}=([^;]+)`)); return m ? decodeURIComponent(m[1]) : null; } catch { return null; }
+}
+function gravarCookie(v: string | null) {
+  try { document.cookie = `${COOKIE}=${v ? encodeURIComponent(v) : ''}; path=/; max-age=${v ? 60 * 60 * 24 * 400 : 0}; SameSite=Lax; Secure`; } catch { /* ok */ }
+}
+/** A troca do link curto (30 min) pelo token longo (180 dias). Roda NA HORA em que o link é aberto, antes de qualquer outra chamada,
+    para não depender de a pessoa continuar na tela nem do sessionStorage: era assim que o login "durava só um dia". */
+let entradaPronta: Promise<void> = Promise.resolve();
+export const aguardarEntrada = () => entradaPronta;
+async function trocarPorTokenLongo(curto: string): Promise<void> {
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    try {
+      const res = await fetch('/api/painel?entrada=1', { headers: { Authorization: `Bearer ${curto}` } });
+      if (res.ok) {
+        const body = (await res.json()) as { token?: string };
+        if (body.token && TOKEN_RE.test(body.token)) { write(TOKEN_KEY, body.token); gravarCookie(body.token); }
+        try { sessionStorage.removeItem(ENTRADA_KEY); } catch { /* ok */ }
+        return;
+      }
+      if (res.status === 401) return; // o link curto já não vale
+    } catch { /* sem rede: tenta de novo */ }
+    await new Promise((r) => setTimeout(r, 1500 * (tentativa + 1)));
+  }
+}
+
+export const painelToken = () => {
+  const t = read(TOKEN_KEY);
+  if (t) return t;
+  const c = lerCookie();
+  if (c) write(TOKEN_KEY, c); // restaura
+  return c;
+};
 export function setPainelToken(token: string) {
   write(TOKEN_KEY, token);
+  gravarCookie(token);
   write(SEEN_KEY, null);
 }
 export function clearPainelToken() {
   write(TOKEN_KEY, null);
+  gravarCookie(null);
   write(SEEN_KEY, null);
   stopPainelSync();
 }
@@ -89,6 +126,7 @@ export function captureLoginFromUrl(): void {
       try { sessionStorage.setItem(ENTRADA_KEY, '1'); } catch { /* sem storage: o token curto ainda vale alguns minutos */ }
     }
     if (t !== painelToken()) setPainelToken(t);
+    if (url.searchParams.get('entrada') === '1') entradaPronta = trocarPorTokenLongo(t);
     url.searchParams.delete('t');
     url.searchParams.delete('entrada');
     const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
@@ -147,6 +185,7 @@ export async function apagarCopiaDoNumero(): Promise<boolean> {
 
 /** O que está guardado pelo número. null: sem link, ou link que não vale mais (aí o token é esquecido). */
 export async function fetchPainel(): Promise<PainelData | null> {
+  await entradaPronta;
   const token = painelToken();
   if (!token) return null;
   let entrada = false;

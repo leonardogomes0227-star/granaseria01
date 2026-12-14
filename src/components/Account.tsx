@@ -46,17 +46,21 @@ function Login() {
 
   return (
     <>
-      <h1>Entrar</h1>
-      <p className="wizard-sub">
-        Sem senha: mandamos um link pro seu e-mail. Com a conta, seu diagnóstico e seu plano ficam salvos em qualquer aparelho, e você pode receber os lembretes do plano no WhatsApp.
-      </p>
+      <h1>Entrar no Grana Séria</h1>
+      <p className="wizard-sub">Use o <b>mesmo e-mail da compra</b>. Sem senha: você recebe um link e toca nele.</p>
       {state === 'sent' ? (
         <div className="insight insight-good">
-          <b>Link enviado!</b> Abra seu e-mail ({email}) e toque no link pra entrar. Pode fechar esta aba.
+          <b>Pronto! Mandamos o link para {email}.</b>
+          <ol style={{ margin: '10px 0 0', paddingLeft: 20, lineHeight: 1.6 }}>
+            <li>Abra o seu e-mail.</li>
+            <li>Toque no botão do link.</li>
+            <li>O app abre sozinho, já com a sua conta.</li>
+          </ol>
+          <p className="field-hint" style={{ marginTop: 10 }}>Não chegou? Olhe o spam ou a lixeira, ou <button type="button" className="plan-more" onClick={() => setState('idle')}>tente de novo</button>.</p>
         </div>
       ) : (
         <form className="account-form" onSubmit={send} noValidate>
-          <label className="field-label" htmlFor="account-email">Seu e-mail</label>
+          <label className="field-label" htmlFor="account-email">E-mail da compra</label>
           <input
             id="account-email"
             className="field-input"
@@ -69,15 +73,20 @@ function Login() {
           />
           {state === 'error' && <p className="field-error">Não consegui mandar o link agora. Confere o e-mail e tenta de novo.</p>}
           <button className="btn-primary" type="submit" disabled={state === 'sending'}>
-            <Mail size={16} /> {state === 'sending' ? 'Enviando…' : 'Mandar link de acesso'}
+            <Mail size={16} /> {state === 'sending' ? 'Enviando…' : 'Receber meu link de acesso'}
           </button>
         </form>
       )}
-      <p className="field-hint" style={{ marginTop: 14 }}>
-        Pagou e não consegue entrar? <a href={suporteLink('Oi! Paguei e não consigo entrar no Grana Séria.')} target="_blank" rel="noopener noreferrer">Fale com o suporte</a>.
-      </p>
-      <p className="field-hint" style={{ marginTop: 14 }}>
-        Os números que você já preencheu neste aparelho vão junto pra sua conta.
+      {state !== 'sent' && WHATSAPP_NUMBER && (
+        <>
+          <p className="field-hint" style={{ margin: '18px 0 8px', textAlign: 'center' }}>ou</p>
+          <a className="btn-outline" style={{ display: 'flex', justifyContent: 'center', gap: 8, textDecoration: 'none' }} href={`https://wa.me/${WHATSAPP_NUMBER}?text=entrar`} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={16} /> Receber o link no WhatsApp
+          </a>
+        </>
+      )}
+      <p className="field-hint" style={{ marginTop: 18 }}>
+        Pagou e não consegue entrar? <a href={suporteLink('Oi! Paguei e não consigo entrar no Grana Séria.')} target="_blank" rel="noopener noreferrer">Fale com o suporte</a>. O pagamento pode levar alguns minutos para ser confirmado.
       </p>
     </>
   );

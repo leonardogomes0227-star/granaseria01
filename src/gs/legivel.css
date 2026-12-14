@@ -255,3 +255,17 @@ html.gs-travado, html.gs-travado body { overflow: hidden !important; overscroll-
 .rv-comece li b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #EBCF8B, #C99A3E); color: #1d1608; }
 .rv-comece li span { display: flex; flex-direction: column; font-weight: 700; font-size: 15.5px; }
 .rv-comece li small { font-weight: 500; font-size: 13px; color: #5f5848; }
+/* pico: o número do dia dá um "pulo" dourado ao chegar no valor */
+html.gs-app body .rv-hoje-v.pico { animation: rv-pico 1.2s ease-out; }
+@keyframes rv-pico { 0% { transform: scale(1); text-shadow: none; } 30% { transform: scale(1.14); text-shadow: 0 0 22px rgba(229, 182, 75, .9); } 100% { transform: scale(1); text-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { html.gs-app body .rv-hoje-v.pico { animation: none; } }
+/* final do mês: cartão de conquista */
+html.gs-app body .rv-fecha { position: relative; display: grid; gap: 6px; justify-items: start; margin: 0 2px 16px; padding: 20px 20px 18px; border-radius: 22px; background: linear-gradient(150deg, #FFF6D8, #F3D98E 55%, #E5B64B); border: 1px solid rgba(185, 138, 45, .6); box-shadow: 0 18px 34px -20px rgba(150, 100, 10, .7); overflow: hidden; }
+html.gs-app body .rv-fecha small { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 11.5px; color: #6A4A06; }
+html.gs-app body .rv-fecha-n { font: 800 clamp(44px, 13vw, 62px)/1 'Outfit', system-ui, sans-serif; color: #5B3A00; text-shadow: 0 2px 0 rgba(255, 255, 255, .6); animation: rv-pico 1.4s ease-out; }
+html.gs-app body .rv-fecha p { margin: 0; color: #4A3300; font-weight: 600; }
+html.gs-app body .rv-fecha-sel { position: absolute; top: 14px; right: 16px; font-size: 38px; animation: rv-flutua-sel 3s ease-in-out infinite; }
+@keyframes rv-flutua-sel { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { html.gs-app body .rv-fecha-n, html.gs-app body .rv-fecha-sel { animation: none; } }
+html.gs-app body .rv-fecha .rv-fecha-n { display: block; font-size: clamp(48px, 14vw, 64px) !important; line-height: 1 !important; font-weight: 800 !important; color: #5B3A00 !important; }
+html.gs-app body .rv-fecha small { padding-right: 52px; }

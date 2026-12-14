@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react';
 import { OutroAcessoComSessao } from './OutroAcessoForm';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, MessageCircle, X } from 'lucide-react';
-import { painelToken } from '../painel';
+import { aguardarEntrada, painelToken } from '../painel';
 import { supabase } from '../supabase';
 import { suporteLink, CHECKOUT_ANUAL, CHECKOUT_FUNDADOR_ANUAL, CHECKOUT_FUNDADOR_MENSAL, CHECKOUT_MENSAL, PRECO_ANUAL, PRECO_FUNDADOR_ANUAL, PRECO_FUNDADOR_MENSAL, PRECO_MENSAL } from '../config';
 import { Moeda } from '../components/ui/Moeda';
+import { EntrarComCodigo } from '../components/EntrarComCodigo';
 import { brl0 } from './datas';
 
 export interface EstadoAcesso { estado: 'liberado' | 'ativo' | 'carencia' | 'bloqueado' | 'entrar' | 'erro'; ate?: string; dias?: number; novo?: boolean }
@@ -17,9 +18,12 @@ const OFFLINE = 72 * 3600_000; // sem internet, vale a última resposta boa por 
 
 /** O token de quem está logado (link do WhatsApp ou sessão de e-mail), para chamar o servidor. */
 export async function tokenDaSessao(): Promise<string | null> {
+  await aguardarEntrada(); // se acabou de abrir o link do WhatsApp, espera a troca pelo token longo
   const link = painelToken();
   if (link) return link;
-  const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
+  let { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
+  // sessão vencida mas com chave de renovação guardada: renova em silêncio em vez de pedir login de novo
+  if (!data.session) data = (await supabase?.auth.refreshSession().catch(() => null)) ?? { data: { session: null } } as never;
   return data.session?.access_token ?? null;
 }
 
@@ -31,7 +35,12 @@ const podeUsar = (v: EstadoAcesso) => v.estado === 'liberado' || v.estado === 'a
 /** Sem internet, só vale uma resposta "pagou" guardada (nunca um "liberado" geral). */
 const pagoGuardado = (v: EstadoAcesso) => v.estado === 'ativo' || v.estado === 'carencia';
 /** Um pedaço do token, só para saber se a resposta guardada é da mesma pessoa logada. */
-const marca = (t: string | null) => (t ? t.slice(-12) : '');
+const marca = (t: string | null) => {
+  if (!t) return '';
+  // o token do e-mail muda a cada hora (renovação): a marca é a pessoa (campo "sub"), não o token
+  try { const sub = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; if (typeof sub === 'string') return sub.slice(-12); } catch { /* token do WhatsApp */ }
+  return t.slice(-12);
+};
 /** Esquece a resposta guardada (ao sair da conta ou depois de pagar). */
 export function esquecerAcesso() { try { localStorage.removeItem(CHAVE); } catch { /* ok */ } }
 
@@ -174,6 +183,7 @@ export function TelaAcesso({ novo = false, motivo = 'bloqueado', deNovo }: { nov
         <Link to="/entrar" className="gs-btn">Já sou assinante: entrar <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link to="/planos" className="gs-btn sec">Ainda não assinei: ver os planos</Link>
       </div>
+      <EntrarComCodigo />
     </section>
   );
   return (
