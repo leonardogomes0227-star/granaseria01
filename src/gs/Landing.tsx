@@ -9,7 +9,7 @@ import { brl0 } from './datas';
 import { useContagem } from './base';
 import { FERRAMENTAS_VISIVEIS as FERRAMENTAS } from './registroFerramentas';
 import './landing.css';
-import { IntroNatal } from './Natal';
+import { Enfeites, IntroNatal } from './Natal';
 import { NATAL } from '../temaSazonal';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
@@ -542,6 +542,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
     <div className="lx lx-claro">
       <IntroNatal />
       <section className="lx-hero lx-hero2" id="topo-lx">
+        <Enfeites />
         <div className="lx-hero-in">
           <div className="lx-hero-txt">
             <span className="lx-selo">{NATAL ? <>🎄 Feliz Natal · </> : <MessageCircle size={14} aria-hidden="true" />}App de controle financeiro</span>
