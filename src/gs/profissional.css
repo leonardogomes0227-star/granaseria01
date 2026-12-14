@@ -84,7 +84,11 @@ html.gs-app.gs-app.gs-app body .lx .gs-btn.cheio, html.gs-app.gs-app.gs-app body
 
 /* ---------- Depoimentos ---------- */
 .lx-depo-grade { max-width: 1040px; margin: 34px auto 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
-@media (min-width: 760px) { .lx-depo-grade { grid-template-columns: repeat(3, 1fr); } }
+
 .lx-depo-i { padding: 22px; background: #fff; border: 1px solid #E3E0D6; border-left: 3px solid #C9972F; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .lx-depo-i p { margin: 0; font-size: 16px; line-height: 1.55; color: #1B1812; }
 .lx-depo-i span { font-size: 13px; color: #8A8576; }
+.lx-depo-grade { display: flex; flex-wrap: wrap; justify-content: center; }
+.lx-depo-i { flex: 1 1 300px; max-width: 340px; }
+.lx-confianca .lx-nota-c { margin-top: 28px; }
+.lx-conf-i p { margin-top: 8px; }
