@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bell, Bot, CalendarClock, Check, ChevronDown, Compass, CreditCard, Landmark, Lock, MessageCircle, Mic, Minus, MoreVertical, PiggyBank, Play, PlusSquare, Share, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Target, TrendingUp, Wallet } from 'lucide-react';
+import { ArrowRight, Bell, Building2, Download, Trash2, Bot, CalendarClock, Check, ChevronDown, Compass, CreditCard, Landmark, Lock, MessageCircle, Mic, Minus, MoreVertical, PiggyBank, Play, PlusSquare, Share, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Target, TrendingUp, Wallet } from 'lucide-react';
 import { CampoDinheiro } from './ui';
 import { Moeda } from '../components/ui/Moeda';
 import { CartoesPlanos } from './Planos';
@@ -435,6 +435,15 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
   );
 }
 
+const CONFIANCA: [typeof Lock, string, string][] = [
+  [Lock, 'Nunca pedimos senha de banco', 'O app não se conecta à sua conta bancária. Você anota os gastos e vê os números. Só isso.'],
+  [ShieldCheck, 'Seus dados são só seus', 'Não vendemos o que você registra nem usamos para publicidade. Seguimos a LGPD.'],
+  [Download, 'Leve tudo com você', 'Baixe os seus dados quando quiser, em Meus dados, dentro do app.'],
+  [Trash2, 'Apague quando quiser', 'Quer sair? Você apaga a sua conta e tudo o que registrou, direto no app.'],
+  [Building2, 'Empresa de verdade', 'Operado por empresa com CNPJ 69.557.683/0001-89. Pagamento pela Cakto, que guarda o cartão, não nós.'],
+  [MessageCircle, 'Suporte de gente de verdade', 'Deu problema? Fale com a gente pelo WhatsApp.'],
+];
+
 const FAQ_CURTO: [string, string][] = [
   FAQ[1],
   ['Posso cancelar quando quiser?', 'Sim. Você tem 7 dias de garantia para pedir o reembolso, e depois pode cancelar a assinatura quando quiser, sem perder o que registrou.'],
@@ -658,6 +667,17 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           ))}
         </Revela>
         <p className="lx-nota-c">Comparação geral. Cada planilha e cada banco funcionam de um jeito.</p>
+      </section>
+
+      <section className="lx-sec lx-confianca" id="confianca">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Segurança e confiança</span><h2>Seu dinheiro é assunto sério. <em>Seus dados também.</em></h2>
+          <p className="lx-sub">O que fazemos, em português claro e sem letra miúda.</p></Revela>
+        <div className="lx-conf-grade">
+          {CONFIANCA.map(([Icone, t, d], k) => (
+            <Revela key={t} atraso={k * 60} className="lx-conf-i"><i aria-hidden="true"><Icone size={22} /></i><b>{t}</b><p>{d}</p></Revela>
+          ))}
+        </div>
+        <p className="lx-nota-c">Leia a <Link to="/politica-de-privacidade">política de privacidade</Link> e os <Link to="/termos-de-uso">termos de uso</Link>.</p>
       </section>
 
       <section className="lx-sec lx-teste" id="teste-hoje">

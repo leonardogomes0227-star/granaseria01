@@ -7,7 +7,7 @@ import { FaixaNatal } from './Natal';
 import { reduzivelDoMes } from './recuperacaoLogica';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, ArrowDownRight, ArrowUpRight, Eye, EyeOff, Flame, PiggyBank, Plus, Receipt, Share2, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
+import { Award, Check, Lock, ArrowDownRight, ArrowUpRight, Eye, EyeOff, Flame, PiggyBank, Plus, Receipt, Share2, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
 import { brl0, mesDe, nomeMes } from './datas';
 import { useContagem } from './base';
 import { painelVidro } from './painelVidro';
@@ -309,6 +309,23 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
                 </div>
               </section>
             )}
+          {e.lancamentos.length > 0 && (() => {
+            const sq = diasSeguidos(e, hoje).dias;
+            const lista: [boolean, string][] = [
+              [e.lancamentos.length >= 1, 'Primeiro gasto anotado'],
+              [e.gastosFixos.some((g) => Object.keys(g.pagamentos ?? {}).length > 0), 'Primeira conta paga'],
+              [sq >= 3, '3 dias seguidos'],
+              [sq >= 7, '7 dias seguidos'],
+              [e.lancamentos.length >= 30, '30 gastos anotados'],
+            ];
+            const feitas = lista.filter(([ok]) => ok).length;
+            return (
+              <section className="rv-conq" aria-label="Suas conquistas">
+                <h2><Award size={16} aria-hidden="true" /> Suas conquistas · {feitas} de {lista.length}</h2>
+                <ul>{lista.map(([ok, t]) => <li key={t} className={ok ? 'ok' : ''}>{ok ? <Check size={14} aria-hidden="true" /> : <Lock size={13} aria-hidden="true" />}{t}</li>)}</ul>
+              </section>
+            );
+          })()}
           {!e.config.modoCompleto && e.gastosFixos.length === 0 && e.dividas.length === 0 && e.receitas.length === 0 && e.lancamentos.length === 0 && (
             <section className="pv-p rv-card rv-comece" aria-label="Comece por aqui">
               <h2>Comece por aqui</h2>
