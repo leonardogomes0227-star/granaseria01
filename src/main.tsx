@@ -24,6 +24,7 @@ import './gs/leve.css';
 import './gs/legivel.css';
 import './gs/celular.css';
 import './gs/natal.css';
+import './gs/profissional.css';
 import { aplicarTemaSazonal } from './gs/Natal';
 import './gs/tema';
 import { initAnalytics } from './analytics';
