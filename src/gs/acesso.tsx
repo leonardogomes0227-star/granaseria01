@@ -18,7 +18,9 @@ const OFFLINE = 72 * 3600_000; // sem internet, vale a última resposta boa por 
 export async function tokenDaSessao(): Promise<string | null> {
   const link = painelToken();
   if (link) return link;
-  const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
+  let { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
+  // sessão vencida mas com chave de renovação guardada: renova em silêncio em vez de pedir login de novo
+  if (!data.session) data = (await supabase?.auth.refreshSession().catch(() => null)) ?? { data: { session: null } } as never;
   return data.session?.access_token ?? null;
 }
 
@@ -30,7 +32,12 @@ const podeUsar = (v: EstadoAcesso) => v.estado === 'liberado' || v.estado === 'a
 /** Sem internet, só vale uma resposta "pagou" guardada (nunca um "liberado" geral). */
 const pagoGuardado = (v: EstadoAcesso) => v.estado === 'ativo' || v.estado === 'carencia';
 /** Um pedaço do token, só para saber se a resposta guardada é da mesma pessoa logada. */
-const marca = (t: string | null) => (t ? t.slice(-12) : '');
+const marca = (t: string | null) => {
+  if (!t) return '';
+  // o token do e-mail muda a cada hora (renovação): a marca é a pessoa (campo "sub"), não o token
+  try { const sub = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; if (typeof sub === 'string') return sub.slice(-12); } catch { /* token do WhatsApp */ }
+  return t.slice(-12);
+};
 /** Esquece a resposta guardada (ao sair da conta ou depois de pagar). */
 export function esquecerAcesso() { try { localStorage.removeItem(CHAVE); } catch { /* ok */ } }
 
