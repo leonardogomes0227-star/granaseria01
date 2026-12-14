@@ -19,14 +19,12 @@ export function FormRenda({ onFeito, rotuloBotao = 'Continuar', pular, concluir 
   const cfg = useEstado().config;
   const [variavel, setVariavel] = useState(cfg.rendaVariavel === true);
   const [dia, setDia] = useState<number | ''>('');
-  const [horas, setHoras] = useState<number | ''>(220);
-  const [ajustar, setAjustar] = useState(false);
   const [tentou, setTentou] = useState(false);
   const salvar = (semRenda = false) => {
     if (!semRenda && !(renda > 0)) return setTentou(true);
     atualizar((e) => ({
       ...e,
-      config: { ...e.config, renda: semRenda ? e.config.renda : renda, rendaVariavel: semRenda ? e.config.rendaVariavel : variavel || undefined, diaSalario: !variavel && typeof dia === 'number' && dia >= 1 && dia <= 31 ? dia : e.config.diaSalario, horasMes: typeof horas === 'number' && horas > 0 ? horas : 220, onboardingFeito: concluir || semRenda ? true : e.config.onboardingFeito },
+      config: { ...e.config, renda: semRenda ? e.config.renda : renda, rendaVariavel: semRenda ? e.config.rendaVariavel : variavel || undefined, diaSalario: !variavel && typeof dia === 'number' && dia >= 1 && dia <= 31 ? dia : e.config.diaSalario, horasMes: e.config.horasMes ?? 220, onboardingFeito: concluir || semRenda ? true : e.config.onboardingFeito },
     }));
     onFeito?.();
   };
@@ -44,13 +42,6 @@ export function FormRenda({ onFeito, rotuloBotao = 'Continuar', pular, concluir 
       {variavel && <p className="gs-sub">Entregador, motorista de app, autônomo, bico: tudo bem. Coloque o que você ganha num <b>mês fraco</b>, para o plano nunca te enganar. O que entrar além disso você anota na hora (ex.: “Corridas / entregas”) e eu somo.</p>}
       <CampoDinheiro rotulo={variavel ? 'Quanto você ganha num mês fraco?' : 'Quanto você recebe por mês?'} valor={renda} onChange={setRenda} grande autoFocus erro={tentou && !(renda > 0) ? 'Digite um valor maior que zero.' : undefined} />
       {!variavel && <CampoNumero rotulo="Dia em que o salário cai (opcional)" valor={dia} onChange={setDia} min={1} max={31} placeholder="Ex.: 5" />}
-      {ajustar ? (
-        <CampoNumero rotulo="Horas de trabalho por mês" valor={horas} onChange={setHoras} min={1} max={744} placeholder="220" />
-      ) : (
-        <button type="button" className="gs-btn link" onClick={() => setAjustar(true)}>
-          Ajustar horas de trabalho por mês (padrão 220)
-        </button>
-      )}
       <div className="gs-acoes">
         <button type="submit" className="gs-btn cheio">{rotuloBotao}</button>
         {pular && (

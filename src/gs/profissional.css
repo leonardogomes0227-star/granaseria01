@@ -55,3 +55,13 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ini-grade a, 
 /* sem animações decorativas nos cartões */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje { animation: none !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas .cm-mais { border-radius: 50% !important; }
+
+/* ---------- Página de venda: mesmo acabamento sóbrio do painel (menos ar, títulos com mais corpo, cartões planos) ---------- */
+html.gs-app.gs-app.gs-app body .lx .lx-sec { padding-top: clamp(44px, 6vw, 76px) !important; padding-bottom: clamp(44px, 6vw, 76px) !important; }
+html.gs-app.gs-app.gs-app body .lx .lx-sec h2 { font-weight: 500 !important; letter-spacing: -.02em !important; line-height: 1.12 !important; font-size: clamp(28px, 4vw, 44px) !important; }
+html.gs-app.gs-app.gs-app body .lx .lx-hero h1 { font-weight: 500 !important; letter-spacing: -.025em !important; line-height: 1.04 !important; }
+html.gs-app.gs-app.gs-app body .lx .lx-fim h2 { font-weight: 500 !important; letter-spacing: -.02em !important; }
+html.gs-app.gs-app.gs-app body .lx .lx-hero { padding-bottom: clamp(44px, 6vw, 80px) !important; }
+html.gs-app.gs-app.gs-app body .lx .lx-fim { padding-top: clamp(52px, 7vw, 84px) !important; padding-bottom: clamp(52px, 7vw, 84px) !important; }
+html.gs-app.gs-app.gs-app body .lx [class*="lx-"][class*="card"], html.gs-app.gs-app.gs-app body .lx .lx-pl, html.gs-app.gs-app.gs-app body .lx .lx-faq details { box-shadow: none !important; border: 1px solid #E3E0D6 !important; border-radius: 14px !important; }
+html.gs-app.gs-app.gs-app body .lx .gs-btn.cheio, html.gs-app.gs-app.gs-app body .lx .lx-hero .gs-btn:not(.sec) { box-shadow: none !important; }
