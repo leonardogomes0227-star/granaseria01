@@ -12,7 +12,7 @@ export function aplicarTemaSazonal() {
   document.documentElement.classList.toggle('natal', NATAL);
   // PRÉVIA das opções de visual: ?nv=1..4 (o padrão é a opção atual). Sai quando a escolha for feita.
   const v = new URLSearchParams(window.location.search).get('nv');
-  if (v && /^[1-5]$/.test(v)) document.documentElement.classList.add(`nv-${v}`);
+  if (v && /^[1-6]$/.test(v)) document.documentElement.classList.add(`nv-${v}`);
 }
 
 const FLOCOS = Array.from({ length: 18 }, (_, i) => ({
@@ -186,6 +186,15 @@ export function DecorVis() {
         <ellipse cx="110" cy="72" rx="17" ry="15" fill="url(#ouro2)" stroke="#8A5A0A" strokeWidth="1.5" />
         <ellipse cx="105" cy="67" rx="6" ry="4" fill="#fff" opacity=".6" />
       </svg>
+      {/* 6: a arte da logo viva (bokeh, brilhos e neve por cima) */}
+      <div className="nv-d nv-d6" aria-hidden="true">
+        <div className="c6-arte">
+          <img src="/natal/arte-natal.jpg" width={640} height={640} alt="" loading="eager" decoding="async" />
+          {[[8, 12, 70, 0], [18, 40, 54, 1.4], [6, 70, 46, 2.2], [92, 16, 62, 0.8], [88, 56, 50, 2.8], [30, 6, 40, 1.9], [74, 4, 44, 3.4]].map(([x, y, t, d], i) => <i key={i} className="c6-bokeh" style={{ left: `${x}%`, top: `${y}%`, width: t, height: t, animationDelay: `${d}s` }} />)}
+          {[[50, 47, 0], [42, 55, 1.1], [58, 40, 2.3], [26, 84, 0.6], [16, 87, 1.7], [86, 42, 2.9]].map(([x, y, d], i) => <b key={i} className="c6-brilho" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />)}
+          <span className="c6-reflexo" />
+        </div>
+      </div>
       {/* 4: a arte da logo em destaque */}
       <div className="nv-d nv-d4-arte" aria-hidden="true"><img src="/natal/arte-natal.jpg" width={560} height={560} alt="" loading="eager" decoding="async" /></div>
     </>

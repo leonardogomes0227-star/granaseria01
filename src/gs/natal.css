@@ -205,3 +205,31 @@ html.nv-5 .lx .lx-hero2 .lx-hero-in { position: relative; z-index: 2; }
 @media (max-width: 700px) { .c5-arvore { right: 2%; } html.nv-5 .lx .lx-hero2 { padding-bottom: 170px; } }
 @media (prefers-reduced-motion: reduce) { .c5-treno, .c5-rena, .c5-lua, .c5-estrela, .c5-arvore circle { animation: none !important; } .c5-treno { left: 30%; } }
 @media (max-width: 700px) { .c5-lua { top: 2.5%; right: 5%; width: 74px; box-shadow: 0 0 0 6px rgba(255, 233, 166, .18), 0 0 50px 16px rgba(255, 214, 110, .5); } .c5-treno { top: 1%; width: 190px; } html.nv-5 .nt-brilhos b:nth-child(n+4) { display: none; } }
+
+/* ===== 6 · Logo viva: a arte real da logo, mesclada ao fundo vinho, com bokeh, brilhos e reflexo ===== */
+html.nv-6 .nv-d6 { display: block; }
+html.nv-6 .lx .lx-hero2 { background: radial-gradient(70% 70% at 78% 45%, #8E0F16 0%, #5E070C 55%, #3A0408 100%) !important; }
+html.nv-6 .lx .lx-hero2::before, html.nv-6 .lx .lx-hero2::after { display: none; }
+html.nv-6 .nt-enfeites { display: none; }
+html.nv-6 .lx-h2-fone, html.nv-6 .lx-h2-zap, html.nv-6 .lx-h2-chip { display: none; }
+html.nv-6 .lx-h2-vis { min-height: 0; display: grid; place-items: center; }
+.c6-arte { position: relative; width: min(600px, 112vw); margin-inline: auto; z-index: 2; animation: c6-resp 9s ease-in-out infinite alternate; -webkit-mask-image: radial-gradient(closest-side, #000 84%, transparent 100%); mask-image: radial-gradient(closest-side, #000 84%, transparent 100%); }
+.c6-arte img { display: block; width: 100%; height: auto; }
+@keyframes c6-resp { from { transform: scale(1) translateY(0) rotate(-.4deg); } to { transform: scale(1.045) translateY(-8px) rotate(.4deg); } }
+.c6-bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 120, .85), rgba(255, 190, 80, .25) 60%, transparent 72%); mix-blend-mode: screen; filter: blur(2px); opacity: 0; animation: c6-bk 5s ease-in-out infinite; }
+@keyframes c6-bk { 0%, 100% { opacity: .1; transform: scale(.85) translateY(0); } 50% { opacity: .95; transform: scale(1.15) translateY(-14px); } }
+.c6-brilho { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; opacity: 0; mix-blend-mode: screen; animation: nt-brilho 3.4s ease-in-out infinite; }
+.c6-brilho::before, .c6-brilho::after { content: ''; position: absolute; left: 50%; top: 50%; background: linear-gradient(90deg, transparent, #fff, transparent); }
+.c6-brilho::before { width: 36px; height: 2px; margin: -1px 0 0 -18px; }
+.c6-brilho::after { width: 2px; height: 36px; margin: -18px 0 0 -1px; background: linear-gradient(180deg, transparent, #fff, transparent); }
+.c6-brilho { background: radial-gradient(circle, #fff 0 10%, rgba(255, 230, 150, .8) 24%, transparent 55%); }
+.c6-reflexo { position: absolute; inset: 14% 14%; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .5) 50%, transparent 62%); mix-blend-mode: soft-light; transform: translateX(-130%); animation: nt-varre 6s ease-in-out infinite; pointer-events: none; }
+html.nv-6 .lx .lx-hero2 .lx-selo { background: rgba(255, 255, 255, .1); border-color: rgba(229, 196, 111, .7); color: #FFE9A6; }
+@media (max-width: 700px) { .c6-arte { width: 104vw; margin-left: -2vw; margin-top: 6px; } }
+@media (prefers-reduced-motion: reduce) { .c6-arte, .c6-bokeh, .c6-brilho, .c6-reflexo { animation: none !important; } }
+
+/* ===== Painel do app: veludo vinho como na logo ===== */
+.nt-faixa { min-height: 112px; background: radial-gradient(90% 140% at 20% 0%, #9A1220 0%, #6A0A14 55%, #43050B 100%); }
+
+html.nv-6 .lx .lx-hero2 { overflow: hidden; }
+@media (max-width: 700px) { .c6-arte { width: 100%; margin-left: 0; } }
