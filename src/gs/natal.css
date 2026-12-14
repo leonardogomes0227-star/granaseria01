@@ -289,3 +289,11 @@ html.natal .lx-h2-fone { animation: none; }
 html.natal .lx .lx-hero2 .lx-btn:not(.claro)::after { display: none; }
 html.natal:not(.nv-1):not(.nv-2):not(.nv-4) .lx .lx-hero2 h1 em { animation: none; background: none; -webkit-text-fill-color: #E9C46F; color: #E9C46F; }
 @media (min-width: 700px) { .nt-faixa { padding: 18px 22px; } .nt-faixa-logo { width: 64px; height: 64px; margin-top: -32px; } .nt-faixa-t, .nt-faixa small { padding-left: 84px; } }
+
+/* ===== Abertura estendida: a arte ocupa o fundo todo do topo, sem "logozinho" solto ===== */
+html.nv-6 .lx .lx-hero2 { background: linear-gradient(90deg, #4A070F 0%, rgba(74, 7, 15, .96) 36%, rgba(74, 7, 15, .5) 52%, rgba(74, 7, 15, 0) 68%), url('/natal/arte-natal.jpg') right -2% center / auto 112% no-repeat, #4A070F !important; }
+html.nv-6 .lx .lx-hero2 .c6-arte { display: none; }
+html.nv-6 .lx .lx-hero2 .lx-h2-vis { min-height: 0; }
+@media (max-width: 900px) {
+  html.nv-6 .lx .lx-hero2 { background: linear-gradient(180deg, rgba(74, 7, 15, 0) 0%, rgba(74, 7, 15, 0) 42%, #4A070F 80%), url('/natal/arte-natal.jpg') center top / 100% auto no-repeat, #4A070F !important; padding-top: clamp(350px, 94vw, 620px) !important; }
+}
