@@ -45,13 +45,30 @@ function write(key: string, value: string | null) {
   }
 }
 
-export const painelToken = () => read(TOKEN_KEY);
+// O link pessoal fica guardado em dois lugares (armazenamento do navegador e um cookie de 1 ano): se o navegador
+// limpar um deles, o outro devolve o acesso e a pessoa não precisa entrar de novo neste celular.
+const COOKIE = 'gs_t';
+function lerCookie(): string | null {
+  try { const m = document.cookie.match(new RegExp(`(?:^|; )${COOKIE}=([^;]+)`)); return m ? decodeURIComponent(m[1]) : null; } catch { return null; }
+}
+function gravarCookie(v: string | null) {
+  try { document.cookie = `${COOKIE}=${v ? encodeURIComponent(v) : ''}; path=/; max-age=${v ? 60 * 60 * 24 * 400 : 0}; SameSite=Lax; Secure`; } catch { /* ok */ }
+}
+export const painelToken = () => {
+  const t = read(TOKEN_KEY);
+  if (t) return t;
+  const c = lerCookie();
+  if (c) write(TOKEN_KEY, c); // restaura
+  return c;
+};
 export function setPainelToken(token: string) {
   write(TOKEN_KEY, token);
+  gravarCookie(token);
   write(SEEN_KEY, null);
 }
 export function clearPainelToken() {
   write(TOKEN_KEY, null);
+  gravarCookie(null);
   write(SEEN_KEY, null);
   stopPainelSync();
 }

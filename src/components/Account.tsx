@@ -28,16 +28,8 @@ export function AccountPage({ session }: { session: Session | null }) {
 }
 
 function Login() {
-  const [email, setEmail] = useState(() => { try { return localStorage.getItem('gs-email-login') ?? ''; } catch { return ''; } });
+  const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  const lembrado = (() => { try { return localStorage.getItem('gs-email-login') ?? ''; } catch { return ''; } })();
-  const [modo, setModo] = useState<'senha' | 'codigo'>(lembrado ? 'senha' : 'codigo');
-  const [senha, setSenha] = useState('');
-  const [entrando, setEntrando] = useState(false);
-  const [erroSenha, setErroSenha] = useState('');
-  const [codigo, setCodigo] = useState('');
-  const [conferindo, setConferindo] = useState(false);
-  const [erroCodigo, setErroCodigo] = useState('');
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,60 +43,16 @@ function Login() {
     if (!error) track('login_link_enviado');
   };
 
-  // Entrar com e-mail e senha: direto, sem código nem link, em qualquer aparelho.
-  const entrarComSenha = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!supabase || !/^\S+@\S+\.\S+$/.test(email) || senha.length < 6) return;
-    setEntrando(true);
-    setErroSenha('');
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha });
-    setEntrando(false);
-    if (error) setErroSenha('E-mail ou senha incorretos. Se ainda não criou uma senha, receba o código por e-mail.');
-    else { try { localStorage.setItem('gs-email-login', email.trim()); } catch { /* ok */ } track('login_senha_ok'); }
-  };
-
-  // Entrar digitando o código do e-mail: não precisa sair do app nem abrir link em outro navegador.
-  const conferir = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const token = codigo.replace(/\D/g, '');
-    if (!supabase || token.length < 6) return;
-    setConferindo(true);
-    setErroCodigo('');
-    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token, type: 'email' });
-    setConferindo(false);
-    if (error) setErroCodigo('Esse código não confere ou já venceu. Confira o e-mail ou peça um novo.');
-    else { try { localStorage.setItem('gs-email-login', email.trim()); } catch { /* ok */ } track('login_codigo_ok'); }
-  };
-
   return (
     <>
       <h1>Entrar</h1>
       <p className="wizard-sub">
-        {modo === 'senha' ? 'Entre com o seu e-mail e a sua senha. ' : 'Primeira vez? Mandamos um código pro seu e-mail e você digita aqui. Depois você cria uma senha e nunca mais precisa de código. '}Com a conta, seu diagnóstico e seu plano ficam salvos em qualquer aparelho, e você pode receber os lembretes do plano no WhatsApp.
+        Sem senha: mandamos um link pro seu e-mail. Com a conta, seu diagnóstico e seu plano ficam salvos em qualquer aparelho, e você pode receber os lembretes do plano no WhatsApp.
       </p>
-      {modo === 'senha' ? (
-        <form className="account-form" onSubmit={entrarComSenha} noValidate>
-          <label className="field-label" htmlFor="account-email-s">Seu e-mail</label>
-          <input id="account-email-s" className="field-input" type="email" inputMode="email" autoComplete="username" placeholder="voce@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <label className="field-label" htmlFor="account-senha">Senha</label>
-          <input id="account-senha" className="field-input" type="password" autoComplete="current-password" placeholder="Sua senha" value={senha} onChange={(e) => setSenha(e.target.value)} />
-          {erroSenha && <p className="field-error">{erroSenha}</p>}
-          <button className="btn-primary" type="submit" disabled={entrando || senha.length < 6}>{entrando ? 'Entrando…' : 'Entrar'} <ArrowRight size={16} /></button>
-          <button type="button" className="btn-outline" onClick={() => setModo('codigo')}>Primeira vez ou esqueci a senha: receber código no e-mail</button>
-        </form>
-      ) : state === 'sent' ? (
-        <form className="account-form" onSubmit={conferir} noValidate>
-          <div className="insight insight-good">
-            <b>Enviamos para {email}.</b> Abra o e-mail, copie o código e digite abaixo. Se preferir, toque no link do e-mail.
-          </div>
-          <label className="field-label" htmlFor="account-codigo">Código do e-mail</label>
-          <input id="account-codigo" className="field-input" inputMode="numeric" autoComplete="one-time-code" placeholder="000000" maxLength={8} value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ''))} autoFocus style={{ letterSpacing: '.3em', fontSize: 22, textAlign: 'center' }} />
-          {erroCodigo && <p className="field-error">{erroCodigo}</p>}
-          <button className="btn-primary" type="submit" disabled={conferindo || codigo.length < 6}>
-            {conferindo ? 'Conferindo…' : 'Entrar'} <ArrowRight size={16} />
-          </button>
-          <button type="button" className="btn-outline" onClick={() => { setState('idle'); setCodigo(''); setErroCodigo(''); }}>Usar outro e-mail ou pedir novo código</button>
-        </form>
+      {state === 'sent' ? (
+        <div className="insight insight-good">
+          <b>Link enviado!</b> Abra seu e-mail ({email}) e toque no link pra entrar. Pode fechar esta aba.
+        </div>
       ) : (
         <form className="account-form" onSubmit={send} noValidate>
           <label className="field-label" htmlFor="account-email">Seu e-mail</label>
@@ -118,11 +66,10 @@ function Login() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          {state === 'error' && <p className="field-error">Não consegui mandar o código agora. Confere o e-mail e tenta de novo.</p>}
+          {state === 'error' && <p className="field-error">Não consegui mandar o link agora. Confere o e-mail e tenta de novo.</p>}
           <button className="btn-primary" type="submit" disabled={state === 'sending'}>
-            <Mail size={16} /> {state === 'sending' ? 'Enviando…' : 'Mandar código de acesso'}
+            <Mail size={16} /> {state === 'sending' ? 'Enviando…' : 'Mandar link de acesso'}
           </button>
-          <button type="button" className="btn-outline" onClick={() => setModo('senha')}>Já tenho senha</button>
         </form>
       )}
       <p className="field-hint" style={{ marginTop: 14 }}>
@@ -146,39 +93,6 @@ interface Row {
 function maskPhone(p: string) {
   const d = p.replace(/\D/g, '');
   return d.length >= 12 ? `(${d.slice(2, 4)}) •••••-${d.slice(-4)}` : p;
-}
-
-/** Criar (ou trocar) a senha: a pessoa entra direto, em qualquer aparelho, sem código nem link. */
-function SenhaCard({ session }: { session: Session }) {
-  const tem = Boolean((session.user.user_metadata as { tem_senha?: boolean } | undefined)?.tem_senha);
-  const [aberto, setAberto] = useState(!tem);
-  const [senha, setSenha] = useState('');
-  const [estado, setEstado] = useState<'idle' | 'salvando' | 'ok' | 'erro'>('idle');
-  const salvar = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!supabase || senha.length < 8) return;
-    setEstado('salvando');
-    const { error } = await supabase.auth.updateUser({ password: senha, data: { tem_senha: true } });
-    setEstado(error ? 'erro' : 'ok');
-    if (!error) { setSenha(''); setAberto(false); try { localStorage.setItem('gs-email-login', session.user.email ?? ''); } catch { /* ok */ } track('senha_criada'); }
-  };
-  if (!aberto) {
-    return (
-      <div className="stat-card account-card">
-        <p className="account-line"><Check size={14} style={{ verticalAlign: '-2px' }} /> {estado === 'ok' ? 'Senha salva. ' : 'Você entra com e-mail e senha. '}<button type="button" className="link-btn" onClick={() => { setAberto(true); setEstado('idle'); }}>Trocar senha</button></p>
-      </div>
-    );
-  }
-  return (
-    <form className="stat-card account-card account-form" onSubmit={salvar}>
-      <p className="diag-label" style={{ marginBottom: 6 }}>{tem ? 'Trocar a senha' : 'Crie uma senha: entre direto da próxima vez'}</p>
-      {!tem && <p className="field-hint">Com a senha você entra em qualquer aparelho, sem receber código nem link. Leva 10 segundos.</p>}
-      <label className="field-label" htmlFor="nova-senha">Senha (mínimo 8 caracteres)</label>
-      <input id="nova-senha" className="field-input" type="password" autoComplete="new-password" value={senha} onChange={(e) => setSenha(e.target.value)} />
-      {estado === 'erro' && <p className="field-error">Não consegui salvar a senha agora. Tente de novo.</p>}
-      <button className="btn-primary" type="submit" disabled={estado === 'salvando' || senha.length < 8}>{estado === 'salvando' ? 'Salvando…' : 'Salvar senha'}</button>
-    </form>
-  );
 }
 
 function LoggedIn({ session }: { session: Session }) {
@@ -273,8 +187,6 @@ function LoggedIn({ session }: { session: Session }) {
       <Link to="/inicio" className="btn-primary" style={{ marginBottom: 18, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', textDecoration: 'none' }}>
         Abrir meu painel <ArrowRight size={16} aria-hidden="true" />
       </Link>
-
-      <SenhaCard session={session} />
 
       <div className="stat-card account-card">
         <p className="diag-label" style={{ marginBottom: 6 }}><MessageCircle size={14} style={{ verticalAlign: '-2px' }} /> Lembretes no WhatsApp</p>
