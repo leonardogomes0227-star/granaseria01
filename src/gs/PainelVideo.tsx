@@ -100,6 +100,32 @@ function Colunas({ passos, sel, onSel, m, comparar, rotuloPct }: { passos: Passo
   );
 }
 
+/** O pico do app: o número do dia sobe animado até o valor (uma vez por abertura do app) e brilha ao chegar. */
+function useContagem(alvo: number) {
+  const [animar] = useState(() => {
+    try { if (sessionStorage.getItem('gs-pico') === '1') return false; } catch { return false; }
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+  const [v, setV] = useState(animar ? 0 : alvo);
+  const [fim, setFim] = useState(false);
+  const [rodando, setRodando] = useState(animar);
+  useEffect(() => {
+    if (!rodando || alvo <= 0) { if (rodando) setRodando(false); return; }
+    try { sessionStorage.setItem('gs-pico', '1'); } catch { /* ok */ }
+    const t0 = performance.now(); let raf = 0; let t2 = 0;
+    const passo = (t: number) => {
+      const x = Math.min(1, (t - t0) / 1300);
+      setV(Math.round(alvo * (1 - Math.pow(1 - x, 3))));
+      if (x < 1) raf = requestAnimationFrame(passo);
+      else { setRodando(false); setFim(true); t2 = window.setTimeout(() => setFim(false), 1400); }
+    };
+    raf = requestAnimationFrame(passo);
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(t2); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rodando, alvo > 0]);
+  return { v: rodando ? v : alvo, fim };
+}
+
 export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?: string; onCompartilhar: () => void; onSaldo: () => void; onPagar: (id: string) => void }) {
   const e = useEstado();
   const hoje = useHoje();
@@ -212,6 +238,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
   const abertas = contas.filter((c) => c.estado !== 'paga');
   const saldo = kpi('saldo')?.valor ?? null;
   const gastarHoje = disp.modo !== 'incompleto' ? Math.max(0, disp.porDia) : null;
+  const pico = useContagem(gastarHoje ?? 0);
 
   // ---------- título e subtítulo de cada página ----------
   const titulo = useEmbaralhar('Seu mês');
@@ -259,7 +286,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
             {gastarHoje !== null && (
               <section className={`rv-hoje rv-card${disp.livre <= 0 ? ' aperto' : ''}`} aria-label="Quanto você pode gastar hoje">
                 <span className="rv-hoje-rot">{disp.livre > 0 ? 'Hoje você pode gastar' : 'Hoje o melhor é não gastar'}</span>
-                <b className="rv-hoje-v">{m(brl0(Math.max(0, gastarHoje)))}</b>
+                <b className={`rv-hoje-v${pico.fim ? ' pico' : ''}`}>{m(brl0(Math.max(0, pico.v)))}</b>
                 <p>{disp.livre > 0 ? <>Até o fim do mês: <b>{m(brl0(disp.livre))}</b> para {disp.diasRestantes} {disp.diasRestantes === 1 ? 'dia' : 'dias'}.</> : <>Já saiu <b>{m(brl0(Math.abs(disp.livre)))}</b> a mais do que o mês comporta. Evite gastos novos e veja onde cortar.</>}</p>
                 {(() => {
                   const sq = diasSeguidos(e, hoje);

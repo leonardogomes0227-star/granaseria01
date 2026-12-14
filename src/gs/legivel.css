@@ -255,3 +255,7 @@ html.gs-travado, html.gs-travado body { overflow: hidden !important; overscroll-
 .rv-comece li b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #EBCF8B, #C99A3E); color: #1d1608; }
 .rv-comece li span { display: flex; flex-direction: column; font-weight: 700; font-size: 15.5px; }
 .rv-comece li small { font-weight: 500; font-size: 13px; color: #5f5848; }
+/* pico: o número do dia dá um "pulo" dourado ao chegar no valor */
+html.gs-app body .rv-hoje-v.pico { animation: rv-pico 1.2s ease-out; }
+@keyframes rv-pico { 0% { transform: scale(1); text-shadow: none; } 30% { transform: scale(1.14); text-shadow: 0 0 22px rgba(229, 182, 75, .9); } 100% { transform: scale(1); text-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { html.gs-app body .rv-hoje-v.pico { animation: none; } }
