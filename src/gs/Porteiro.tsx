@@ -16,7 +16,7 @@ export function SoAssinante({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const { acesso, deNovo } = useAcesso();
   if (pathname === '/dados') return <>{children}</>;
-  if (!acesso) return <div className="ac-tela" aria-busy="true" aria-label="Confirmando acesso"><Moeda tamanho={48} /></div>;
+  if (!acesso) return <div className="ac-tela" aria-busy="true" aria-label="Confirmando acesso"><Moeda tamanho={48} /><p className="gs-mudo" role="status">Abrindo o seu painel…</p></div>;
   if (acesso.estado === 'bloqueado' || acesso.estado === 'entrar' || acesso.estado === 'erro') return <TelaAcesso novo={acesso.novo} motivo={acesso.estado} deNovo={deNovo} />;
   return <>{children}{acesso.estado === 'carencia' && <AvisoFundador ate={acesso.ate} dias={acesso.dias} />}</>;
 }

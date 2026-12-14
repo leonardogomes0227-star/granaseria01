@@ -178,7 +178,13 @@ export function AdicionarMov() {
           const d = detalheDisponivel(getEstado(), mesDe(hojeSP()), hojeSP());
           if (!editId && d.modo !== 'incompleto') resto = d.porDia > 0 ? ` Hoje ainda dá para gastar ${brl(d.porDia)}.` : ' Hoje o melhor é segurar os gastos.';
         } catch { /* sem a conta do dia, só confirma */ }
-        toast(`${editId ? 'Gasto atualizado' : 'Gasto anotado'}: ${brl(valor)} em ${cat || 'Outros'}.${resto}`);
+        const apos = getEstado();
+        const primeiro = !editId && apos.lancamentos.length === 1;
+        const semContas = !editId && apos.gastosFixos.length === 0;
+        toast(
+          `${primeiro ? 'Primeiro gasto anotado! Conquista desbloqueada. ' : `${editId ? 'Gasto atualizado' : 'Gasto anotado'}: ${brl(valor)} em ${cat || 'Outros'}.`}${resto}`,
+          semContas ? { acao: { rotulo: 'Próximo: cadastrar contas', onClick: () => nav('/pagar?nova=1') } } : undefined,
+        );
       } else if (tipo === 'receita') {
         if (!salvarReceita({ id: editId ?? undefined, descricao: desc, valor, data, tipo: rTipo, contaId: conta || undefined, serverId: (original as Receita | null)?.serverId })) { setErro('Confira os dados e tente de novo.'); return false; }
         if (rTipo === 'extra' && !editId) toast(`Renda extra registrada: +${brl(valor)} no que você tem este mês`, { acao: { rotulo: 'Melhor destino', onClick: () => nav('/plano/extras') } });
