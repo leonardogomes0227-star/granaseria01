@@ -35,6 +35,10 @@ export function Neve() {
   );
 }
 
+/** false = Natal sóbrio (sem bolas, luzes, brilhos nem emojis). Só a arte da logo, as cores e a neve leve. */
+const ENFEITES = false;
+export const NATAL_SOBRIO = !ENFEITES;
+
 const CHAVE = 'gs-intro-natal';
 const hojeChave = () => new Date().toISOString().slice(0, 10);
 
@@ -62,7 +66,6 @@ export function IntroNatal() {
       <div className="nt-luzes" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ left: `${8 + i * 10.5}%`, width: 14 + (i % 4) * 10, height: 14 + (i % 4) * 10, animationDelay: `${-(i * 1.3)}s`, animationDuration: `${7 + (i % 4)}s` }} />)}</div>
       <div className="nt-intro-neve" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i key={i} style={{ left: `${(i * 31) % 100}%`, width: 3 + (i % 5) * 2, height: 3 + (i % 5) * 2, animationDelay: `${-(i % 9)}s`, animationDuration: `${6 + (i % 5)}s`, opacity: 0.55 + (i % 4) * 0.12 }} />)}</div>
       <div className="nt-intro-txt">
-        <img className="nt-noel" src="/natal/midas-noel.webp" width={170} height={170} alt="" decoding="async" draggable={false} />
         <span className="nt-sel">Ho ho ho</span>
         <strong>Feliz Natal</strong>
         <span className="nt-sub">Que o próximo ano comece com as contas em ordem.</span>
@@ -75,7 +78,7 @@ export function IntroNatal() {
 
 /** Bolas e pisca-pisca pendurados no topo da página de vendas. */
 export function Enfeites() {
-  if (!NATAL) return null;
+  if (!NATAL || !ENFEITES) return null;
   const bola = (id: string, c1: string, c2: string, c3: string) => (
     <radialGradient id={id} cx="35%" cy="30%" r="75%"><stop offset="0" stopColor={c1} /><stop offset=".45" stopColor={c2} /><stop offset="1" stopColor={c3} /></radialGradient>
   );
@@ -124,6 +127,7 @@ const BOLINHAS = Array.from({ length: 46 }, (_, i) => {
 
 /** Neve que cai só dentro do topo da página de vendas (mais densa e visível que a neve geral). */
 function NeveHero() {
+  if (!ENFEITES) return null;
   return (
     <div className="nt-nh" aria-hidden="true">
       {BOLINHAS.map((b, i) => (
@@ -135,6 +139,7 @@ function NeveHero() {
 
 const BRILHOS: [number, number, number][] = [[12, 22, 0], [30, 70, 0.6], [48, 14, 1.2], [64, 58, 0.3], [80, 26, 0.9], [90, 74, 1.5], [22, 46, 1.8], [72, 10, 2.1]];
 function Brilhos() {
+  if (!ENFEITES) return null;
   return <div className="nt-brilhos" aria-hidden="true">{BRILHOS.map(([x, y, d], i) => <b key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />)}</div>;
 }
 
@@ -144,7 +149,6 @@ export function DecorHero() {
     <>
       <NeveHero />
       <Brilhos />
-      <CenaNatal />
       {/* 1: guirlanda de pinheiro com bolas douradas */}
       <svg className="nv-d nv-d1" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-20 16 Q 150 96 300 34 T 600 38 T 900 34 T 1220 22" fill="none" stroke="#1B5230" strokeWidth="22" strokeLinecap="round" />
@@ -207,59 +211,9 @@ export function FaixaNatal({ nome }: { nome?: string }) {
   if (!NATAL) return null;
   return (
     <div className="nt-faixa" role="presentation">
-      <svg className="nt-faixa-luz" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 3 Q 50 22 100 6 T 200 6 T 300 6 T 400 4" fill="none" stroke="#14532d" strokeWidth="2" />
-      </svg>
-      <div className="nt-faixa-lampadas" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 5) * 0.35}s` }} />)}</div>
-      <NeveHero />
-      <Brilhos />
-      {[[44, 20, 0], [66, 36, 1.3], [82, 14, 2.4], [90, 60, 0.7], [58, 70, 1.9]].map(([x, y, d], i) => <i key={i} className="c6-bokeh nt-faixa-bk" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />)}
-      <img className="nt-faixa-noel" src="/natal/midas-noel-128.webp" width={86} height={86} alt="" loading="lazy" decoding="async" />
       <img className="nt-faixa-logo" src="/natal/arte-natal.jpg" width={96} height={96} alt="" loading="lazy" decoding="async" />
-      <span className="nt-faixa-t">🎄 Feliz Natal{nome ? `, ${nome}` : ''}!</span>
-      <small>Que o seu dinheiro renda bastante neste fim de ano.</small>
-    </div>
-  );
-}
-
-const LUZES_ARV: [number, number, string][] = [[100, 58, '#FFD24D'], [86, 74, '#FF5A6E'], [116, 78, '#7CF29A'], [70, 104, '#FFD24D'], [104, 100, '#fff'], [132, 106, '#FF5A6E'], [52, 134, '#7CF29A'], [86, 132, '#FFD24D'], [120, 136, '#FF5A6E'], [150, 140, '#fff'], [34, 164, '#FF5A6E'], [70, 166, '#fff'], [108, 168, '#7CF29A'], [146, 170, '#FFD24D'], [172, 172, '#FF5A6E']];
-
-/** Cena de Natal (opção 5): lua dourada, trenó voando com rastro de brilho, morros de neve e árvore acesa com presentes. */
-function CenaNatal() {
-  return (
-    <div className="nv-d nv-d5" aria-hidden="true">
-      <i className="c5-lua" />
-      <svg className="c5-treno" viewBox="0 0 330 90">
-        <defs>
-          <linearGradient id="c5ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF1B8" /><stop offset="1" stopColor="#E0A63A" /></linearGradient>
-          <symbol id="c5rena" viewBox="0 0 64 44">
-            <path d="M12 20 Q30 12 46 18 L52 8 Q58 4 60 9 Q61 14 54 17 L50 24 Q30 30 12 24Z" fill="url(#c5ouro)" />
-            <path d="M52 8 L50 0 M52 8 L58 1 M50 4 L45 1 M56 5 L62 4" stroke="url(#c5ouro)" strokeWidth="2" strokeLinecap="round" fill="none" />
-            <path d="M44 24 L60 34 M40 24 L52 40 M18 24 L4 34 M22 24 L10 40" stroke="url(#c5ouro)" strokeWidth="3.4" strokeLinecap="round" fill="none" />
-            <circle cx="60" cy="9" r="2.2" fill="#E63148" />
-          </symbol>
-        </defs>
-        <g className="c5-rena"><use href="#c5rena" x="214" y="14" width="56" height="38" /><use href="#c5rena" x="160" y="20" width="56" height="38" /><use href="#c5rena" x="108" y="14" width="56" height="38" /></g>
-        <path d="M110 40 H72 M150 34 H100" stroke="#F6D77A" strokeWidth="1.6" />
-        <path d="M8 62 Q4 40 22 38 L96 38 Q104 38 100 50 Q94 66 66 68 L12 70Z" fill="url(#c5ouro)" />
-        <path d="M4 74 Q50 84 102 70" stroke="url(#c5ouro)" strokeWidth="3.4" fill="none" strokeLinecap="round" />
-        <circle cx="38" cy="26" r="9" fill="#E63148" /><path d="M28 24 Q38 6 52 24Z" fill="#E63148" /><circle cx="50" cy="8" r="3.6" fill="#fff" /><rect x="28" y="22" width="22" height="4.5" rx="2" fill="#fff" />
-        <path d="M60 40 Q90 20 98 44Z" fill="#B3202F" />
-      </svg>
-      <svg className="c5-morros" viewBox="0 0 1200 140" preserveAspectRatio="none">
-        <path d="M0 80 Q 220 30 460 70 T 900 60 T 1200 72 V140 H0Z" fill="#F2F7FF" opacity=".55" />
-        <path d="M0 100 Q 260 56 520 92 T 1200 84 V140 H0Z" fill="#fff" />
-      </svg>
-      <svg className="c5-arvore" viewBox="0 0 210 240">
-        <defs><linearGradient id="c5ver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3FB063" /><stop offset="1" stopColor="#14562F" /></linearGradient></defs>
-        <rect x="94" y="196" width="22" height="26" fill="#6B3F1E" />
-        <polygon points="105,40 178,112 32,112" fill="url(#c5ver)" /><polygon points="105,74 188,150 22,150" fill="url(#c5ver)" /><polygon points="105,108 198,196 12,196" fill="url(#c5ver)" />
-        <path d="M32 112 Q105 126 178 112 M22 150 Q105 168 188 150 M12 196 Q105 214 198 196" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".9" />
-        {LUZES_ARV.map(([x, y, c], i) => <circle key={i} cx={x} cy={y} r="4.6" fill={c} style={{ animationDelay: `${(i % 5) * 0.3}s` }} />)}
-        <polygon className="c5-estrela" points="105,10 111,26 128,26 114,36 119,52 105,42 91,52 96,36 82,26 99,26" fill="#FFD24D" />
-        <rect x="150" y="204" width="34" height="26" rx="3" fill="#E63148" /><rect x="164" y="204" width="6" height="26" fill="#FFE9A6" />
-        <rect x="20" y="210" width="30" height="20" rx="3" fill="#FFD24D" /><rect x="32" y="210" width="6" height="20" fill="#B3202F" />
-      </svg>
+      <span className="nt-faixa-t">Boas festas{nome ? `, ${nome}` : ''}</span>
+      <small>Que o próximo ano comece com as contas em ordem.</small>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { NATAL } from '../temaSazonal';
+import { NATAL_SOBRIO } from './Natal';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { travarRolagem } from './travaRolagem';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -27,7 +28,7 @@ export const abrirAssistente = (pergunta?: string) => window.dispatchEvent(new C
 
 /** A bolinha com olhos: pisca e flutua (parada para quem pediu menos movimento). */
 export function Orbe({ tamanho = 44, pensando = false }: { tamanho?: number; pensando?: boolean }) {
-  if (NATAL) {
+  if (NATAL && !NATAL_SOBRIO) {
     // No Natal o Midas é o Papai Noel (imagem); a caixa fica do tamanho da bolinha e o gorro/barba "transbordam" um pouco.
     return (
       <span className={`as-orbe noel${pensando ? ' pensando' : ''}`} style={{ width: tamanho, height: tamanho }} aria-hidden="true">

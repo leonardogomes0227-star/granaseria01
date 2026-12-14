@@ -7,7 +7,7 @@ import { FaixaNatal } from './Natal';
 import { reduzivelDoMes } from './recuperacaoLogica';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDownRight, ArrowUpRight, Eye, EyeOff, Flame, PiggyBank, Plus, Receipt, Share2, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
+import { Award, ArrowDownRight, ArrowUpRight, Eye, EyeOff, Flame, PiggyBank, Plus, Receipt, Share2, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
 import { brl0, mesDe, nomeMes } from './datas';
 import { useContagem } from './base';
 import { painelVidro } from './painelVidro';
@@ -285,7 +285,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
       <div className="rv-pagina">
         {resumoMes && (
           <section className="rv-fecha" aria-label="Seu mês em resumo">
-            <span className="rv-fecha-sel" aria-hidden="true">{resumoMes.sobraPct >= 20 ? '🏆' : resumoMes.sobraPct >= 1 ? '⭐' : '💪'}</span>
+            <span className="rv-fecha-sel" aria-hidden="true"><Award size={34} strokeWidth={1.6} /></span>
             <small>Seu mês em resumo · {resumoMes.mes}</small>
             <b className="rv-fecha-n">{resumoMes.sobraPct >= 1 ? `${resumoMes.sobraPct}%` : 'Mês apertado'}</b>
             <p>{resumoMes.sobraPct >= 20 ? 'da sua renda sobrou. Mês de campeão!' : resumoMes.sobraPct >= 1 ? 'da sua renda sobrou. Você fechou no azul.' : 'Mas você anotou tudo, e isso já muda o próximo mês.'}{resumoMes.dias >= 3 ? ` ${resumoMes.dias} dias seguidos anotando.` : ''}</p>

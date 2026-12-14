@@ -546,7 +546,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
         <DecorHero />
         <div className="lx-hero-in">
           <div className="lx-hero-txt">
-            <span className="lx-selo">{NATAL ? <>🎄 Feliz Natal · </> : <MessageCircle size={14} aria-hidden="true" />}App de controle financeiro</span>
+            <span className="lx-selo">{NATAL ? <>Boas festas · </> : <MessageCircle size={14} aria-hidden="true" />}App de controle financeiro</span>
             <h1>Saiba quanto pode gastar hoje. <em>E o dia em que sai do vermelho.</em></h1>
             <p>O Grana Séria é um app que organiza o seu mês sozinho: contas, gastos, cartão, dívidas e reserva em um lugar só. Você anota pelo WhatsApp, em texto ou áudio, e ele faz as contas.</p>
             <div className="lx-preco-hero"><b>{brl0(PRECO_MENSAL)}</b><span>por mês · garantia de 7 dias</span></div>

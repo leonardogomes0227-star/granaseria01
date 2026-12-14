@@ -263,3 +263,29 @@ html.natal.gs-app .ab-painel-lista a.on, html.natal.gs-app .cm-abas a.on { backg
 .nt-faixa-t, .nt-faixa small { padding-right: 84px; }
 @media (min-width: 700px) { .nt-faixa-noel { width: 118px; height: 118px; right: 18px; } .nt-faixa-t, .nt-faixa small { padding-right: 120px; } }
 @media (prefers-reduced-motion: reduce) { .nt-noel, .nt-faixa-noel { animation: none !important; } }
+
+/* ===== NATAL SÓBRIO: nada de brilho, emoji ou enfeite pendurado. Fica a arte da logo, o vinho e a neve leve ===== */
+html.natal body::before { display: none !important; }
+html.natal .gs-titulo::after { content: none !important; }
+html.natal.gs-app body .rv-hoje::after { content: none !important; }
+html.natal.gs-app body .rv-card::before { display: none !important; }
+html.natal.gs-app body .rv-card h2::before { content: none !important; }
+html.natal.gs-app body .rv-hoje, html.natal.gs-app body .rv-card:not(.rv-hoje) { box-shadow: 0 1px 2px rgba(20, 15, 5, .06), 0 8px 24px -16px rgba(20, 15, 5, .2) !important; }
+html.natal.gs-app body .rv-card:not(.rv-hoje) { border-top-width: 1px !important; border-top-color: rgba(185, 138, 45, .35) !important; }
+html.natal.gs-app body .rv-hoje { border: 1px solid rgba(185, 138, 45, .45) !important; }
+html.natal.gs-app body { background-image: none !important; }
+.c6-bokeh, .c6-brilho, .c6-reflexo, .nt-nh, .nt-brilhos { display: none !important; }
+.nt-neve i:nth-child(n+7) { display: none; }
+.nt-neve i { opacity: .55; }
+.nt-faixa { min-height: 0; padding: 16px 18px; border-radius: 16px; background: linear-gradient(135deg, #7A0F1C, #5A0A14); box-shadow: 0 1px 2px rgba(20, 0, 4, .2), 0 10px 24px -16px rgba(90, 10, 20, .6); }
+.nt-faixa-logo { width: 56px; height: 56px; margin-top: -28px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(229, 196, 111, .6); animation: none; }
+.nt-faixa-t, .nt-faixa small { padding-left: 72px; padding-right: 0; }
+.nt-faixa-t { font-size: clamp(17px, 4.6vw, 20px); -webkit-text-fill-color: #F3DDA0; color: #F3DDA0; filter: none; font-weight: 700; }
+.nt-faixa small { font-size: 13px; opacity: .85; }
+.nt-faixa-noel, .nt-faixa-lampadas, .nt-faixa-luz { display: none !important; }
+html.nv-6 .lx .lx-hero2 { background: linear-gradient(135deg, #6A0C17 0%, #4A070F 100%) !important; }
+.c6-arte { animation: none; }
+html.natal .lx-h2-fone { animation: none; }
+html.natal .lx .lx-hero2 .lx-btn:not(.claro)::after { display: none; }
+html.natal:not(.nv-1):not(.nv-2):not(.nv-4) .lx .lx-hero2 h1 em { animation: none; background: none; -webkit-text-fill-color: #E9C46F; color: #E9C46F; }
+@media (min-width: 700px) { .nt-faixa { padding: 18px 22px; } .nt-faixa-logo { width: 64px; height: 64px; margin-top: -32px; } .nt-faixa-t, .nt-faixa small { padding-left: 84px; } }
