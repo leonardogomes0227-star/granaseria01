@@ -12,7 +12,7 @@ export function aplicarTemaSazonal() {
   document.documentElement.classList.toggle('natal', NATAL);
   // PRÉVIA das opções de visual: ?nv=1..4 (o padrão é a opção atual). Sai quando a escolha for feita.
   const v = new URLSearchParams(window.location.search).get('nv');
-  if (v && /^[1-4]$/.test(v)) document.documentElement.classList.add(`nv-${v}`);
+  if (v && /^[1-5]$/.test(v)) document.documentElement.classList.add(`nv-${v}`);
 }
 
 const FLOCOS = Array.from({ length: 18 }, (_, i) => ({
@@ -143,6 +143,7 @@ export function DecorHero() {
     <>
       <NeveHero />
       <Brilhos />
+      <CenaNatal />
       {/* 1: guirlanda de pinheiro com bolas douradas */}
       <svg className="nv-d nv-d1" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-20 16 Q 150 96 300 34 T 600 38 T 900 34 T 1220 22" fill="none" stroke="#1B5230" strokeWidth="22" strokeLinecap="round" />
@@ -204,6 +205,48 @@ export function FaixaNatal({ nome }: { nome?: string }) {
       <Brilhos />
       <span className="nt-faixa-t">🎄 Feliz Natal{nome ? `, ${nome}` : ''}!</span>
       <small>Que o seu dinheiro renda bastante neste fim de ano.</small>
+    </div>
+  );
+}
+
+const LUZES_ARV: [number, number, string][] = [[100, 58, '#FFD24D'], [86, 74, '#FF5A6E'], [116, 78, '#7CF29A'], [70, 104, '#FFD24D'], [104, 100, '#fff'], [132, 106, '#FF5A6E'], [52, 134, '#7CF29A'], [86, 132, '#FFD24D'], [120, 136, '#FF5A6E'], [150, 140, '#fff'], [34, 164, '#FF5A6E'], [70, 166, '#fff'], [108, 168, '#7CF29A'], [146, 170, '#FFD24D'], [172, 172, '#FF5A6E']];
+
+/** Cena de Natal (opção 5): lua dourada, trenó voando com rastro de brilho, morros de neve e árvore acesa com presentes. */
+function CenaNatal() {
+  return (
+    <div className="nv-d nv-d5" aria-hidden="true">
+      <i className="c5-lua" />
+      <svg className="c5-treno" viewBox="0 0 330 90">
+        <defs>
+          <linearGradient id="c5ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF1B8" /><stop offset="1" stopColor="#E0A63A" /></linearGradient>
+          <symbol id="c5rena" viewBox="0 0 64 44">
+            <path d="M12 20 Q30 12 46 18 L52 8 Q58 4 60 9 Q61 14 54 17 L50 24 Q30 30 12 24Z" fill="url(#c5ouro)" />
+            <path d="M52 8 L50 0 M52 8 L58 1 M50 4 L45 1 M56 5 L62 4" stroke="url(#c5ouro)" strokeWidth="2" strokeLinecap="round" fill="none" />
+            <path d="M44 24 L60 34 M40 24 L52 40 M18 24 L4 34 M22 24 L10 40" stroke="url(#c5ouro)" strokeWidth="3.4" strokeLinecap="round" fill="none" />
+            <circle cx="60" cy="9" r="2.2" fill="#E63148" />
+          </symbol>
+        </defs>
+        <g className="c5-rena"><use href="#c5rena" x="214" y="14" width="56" height="38" /><use href="#c5rena" x="160" y="20" width="56" height="38" /><use href="#c5rena" x="108" y="14" width="56" height="38" /></g>
+        <path d="M110 40 H72 M150 34 H100" stroke="#F6D77A" strokeWidth="1.6" />
+        <path d="M8 62 Q4 40 22 38 L96 38 Q104 38 100 50 Q94 66 66 68 L12 70Z" fill="url(#c5ouro)" />
+        <path d="M4 74 Q50 84 102 70" stroke="url(#c5ouro)" strokeWidth="3.4" fill="none" strokeLinecap="round" />
+        <circle cx="38" cy="26" r="9" fill="#E63148" /><path d="M28 24 Q38 6 52 24Z" fill="#E63148" /><circle cx="50" cy="8" r="3.6" fill="#fff" /><rect x="28" y="22" width="22" height="4.5" rx="2" fill="#fff" />
+        <path d="M60 40 Q90 20 98 44Z" fill="#B3202F" />
+      </svg>
+      <svg className="c5-morros" viewBox="0 0 1200 140" preserveAspectRatio="none">
+        <path d="M0 80 Q 220 30 460 70 T 900 60 T 1200 72 V140 H0Z" fill="#F2F7FF" opacity=".55" />
+        <path d="M0 100 Q 260 56 520 92 T 1200 84 V140 H0Z" fill="#fff" />
+      </svg>
+      <svg className="c5-arvore" viewBox="0 0 210 240">
+        <defs><linearGradient id="c5ver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3FB063" /><stop offset="1" stopColor="#14562F" /></linearGradient></defs>
+        <rect x="94" y="196" width="22" height="26" fill="#6B3F1E" />
+        <polygon points="105,40 178,112 32,112" fill="url(#c5ver)" /><polygon points="105,74 188,150 22,150" fill="url(#c5ver)" /><polygon points="105,108 198,196 12,196" fill="url(#c5ver)" />
+        <path d="M32 112 Q105 126 178 112 M22 150 Q105 168 188 150 M12 196 Q105 214 198 196" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".9" />
+        {LUZES_ARV.map(([x, y, c], i) => <circle key={i} cx={x} cy={y} r="4.6" fill={c} style={{ animationDelay: `${(i % 5) * 0.3}s` }} />)}
+        <polygon className="c5-estrela" points="105,10 111,26 128,26 114,36 119,52 105,42 91,52 96,36 82,26 99,26" fill="#FFD24D" />
+        <rect x="150" y="204" width="34" height="26" rx="3" fill="#E63148" /><rect x="164" y="204" width="6" height="26" fill="#FFE9A6" />
+        <rect x="20" y="210" width="30" height="20" rx="3" fill="#FFD24D" /><rect x="32" y="210" width="6" height="20" fill="#B3202F" />
+      </svg>
     </div>
   );
 }

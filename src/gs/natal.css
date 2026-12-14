@@ -184,3 +184,24 @@ html.gs-app body .nt-faixa small { color: #fff !important; opacity: 1 !important
 html.gs-app body .nt-faixa .nt-faixa-t { background: none !important; -webkit-text-fill-color: #FFE9A6 !important; color: #FFE9A6 !important; text-shadow: 0 2px 0 rgba(60, 0, 8, .55), 0 0 14px rgba(255, 214, 110, .55); filter: none; }
 .nt-faixa .nt-brilhos b:nth-child(n+5) { display: none; }
 .nt-faixa { padding-top: 28px; }
+
+/* ===== 5 · Cena de Natal: lua dourada, trenó voando, morros de neve e árvore acesa ===== */
+html.nv-5 .nv-d5 { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+html.nv-5 .lx .lx-hero2 { padding-bottom: clamp(150px, 18vw, 200px); background: radial-gradient(60% 50% at 82% 14%, rgba(255, 214, 110, .55), transparent 65%), radial-gradient(90% 70% at 15% 0%, #E63148 0%, #B3202F 42%, #6E0B19 100%) !important; }
+html.nv-5 .lx .lx-hero2 .lx-hero-in { position: relative; z-index: 2; }
+.c5-lua { position: absolute; top: 9%; right: 8%; width: clamp(90px, 14vw, 170px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #FFFBE6 0 40%, #FFE9A6 62%, #F2C35A 100%); box-shadow: 0 0 0 10px rgba(255, 233, 166, .18), 0 0 0 26px rgba(255, 233, 166, .09), 0 0 90px 30px rgba(255, 214, 110, .55); animation: c5-pulsa 5s ease-in-out infinite alternate; }
+@keyframes c5-pulsa { from { transform: scale(1); } to { transform: scale(1.06); } }
+.c5-treno { position: absolute; top: 6%; left: 0; width: clamp(190px, 26vw, 330px); filter: drop-shadow(0 0 10px rgba(255, 214, 110, .9)); animation: c5-voa 15s linear infinite, c5-ondula 3.2s ease-in-out infinite; }
+.c5-treno::after { content: ''; }
+@keyframes c5-voa { from { left: -45%; } to { left: 112%; } }
+@keyframes c5-ondula { 0%, 100% { margin-top: 0; transform: rotate(-4deg); } 50% { margin-top: 26px; transform: rotate(3deg); } }
+.c5-rena { animation: c5-galope .5s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+@keyframes c5-galope { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+.c5-morros { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(70px, 10vw, 130px); filter: drop-shadow(0 -4px 10px rgba(255, 255, 255, .35)); }
+.c5-arvore { position: absolute; right: 3%; bottom: clamp(6px, 1.2vw, 18px); width: clamp(104px, 15vw, 190px); filter: drop-shadow(0 10px 14px rgba(40, 0, 8, .5)); }
+.c5-arvore circle { animation: nt-brilha .9s ease-in-out infinite alternate; filter: drop-shadow(0 0 5px currentColor); }
+.c5-estrela { transform-origin: 105px 30px; animation: c5-gira 3s ease-in-out infinite; filter: drop-shadow(0 0 10px #FFD24D); }
+@keyframes c5-gira { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(14deg); } }
+@media (max-width: 700px) { .c5-arvore { right: 2%; } html.nv-5 .lx .lx-hero2 { padding-bottom: 170px; } }
+@media (prefers-reduced-motion: reduce) { .c5-treno, .c5-rena, .c5-lua, .c5-estrela, .c5-arvore circle { animation: none !important; } .c5-treno { left: 30%; } }
+@media (max-width: 700px) { .c5-lua { top: 2.5%; right: 5%; width: 74px; box-shadow: 0 0 0 6px rgba(255, 233, 166, .18), 0 0 50px 16px rgba(255, 214, 110, .5); } .c5-treno { top: 1%; width: 190px; } html.nv-5 .nt-brilhos b:nth-child(n+4) { display: none; } }
