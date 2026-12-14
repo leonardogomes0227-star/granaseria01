@@ -1,3 +1,4 @@
+import { NATAL } from '../temaSazonal';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { travarRolagem } from './travaRolagem';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -29,6 +30,7 @@ export function Orbe({ tamanho = 44, pensando = false }: { tamanho?: number; pen
   return (
     <span className={`as-orbe${pensando ? ' pensando' : ''}`} style={{ width: tamanho, height: tamanho }} aria-hidden="true">
       <i /><i />
+      {NATAL && <><b className="as-barba" /><b className="as-gorro" /></>}
     </span>
   );
 }
