@@ -30,6 +30,9 @@ export function AccountPage({ session }: { session: Session | null }) {
 function Login() {
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [codigo, setCodigo] = useState('');
+  const [conferindo, setConferindo] = useState(false);
+  const [erroCodigo, setErroCodigo] = useState('');
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,16 +46,38 @@ function Login() {
     if (!error) track('login_link_enviado');
   };
 
+  // Entrar digitando o código do e-mail: não precisa sair do app nem abrir link em outro navegador.
+  const conferir = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const token = codigo.replace(/\D/g, '');
+    if (!supabase || token.length < 6) return;
+    setConferindo(true);
+    setErroCodigo('');
+    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token, type: 'email' });
+    setConferindo(false);
+    if (error) setErroCodigo('Esse código não confere ou já venceu. Confira o e-mail ou peça um novo.');
+    else track('login_codigo_ok');
+  };
+
   return (
     <>
       <h1>Entrar</h1>
       <p className="wizard-sub">
-        Sem senha: mandamos um link pro seu e-mail. Com a conta, seu diagnóstico e seu plano ficam salvos em qualquer aparelho, e você pode receber os lembretes do plano no WhatsApp.
+        Sem senha: mandamos um código pro seu e-mail e você digita aqui. Com a conta, seu diagnóstico e seu plano ficam salvos em qualquer aparelho, e você pode receber os lembretes do plano no WhatsApp.
       </p>
       {state === 'sent' ? (
-        <div className="insight insight-good">
-          <b>Link enviado!</b> Abra seu e-mail ({email}) e toque no link pra entrar. Pode fechar esta aba.
-        </div>
+        <form className="account-form" onSubmit={conferir} noValidate>
+          <div className="insight insight-good">
+            <b>Enviamos para {email}.</b> Abra o e-mail, copie o código e digite abaixo. Se preferir, toque no link do e-mail.
+          </div>
+          <label className="field-label" htmlFor="account-codigo">Código do e-mail</label>
+          <input id="account-codigo" className="field-input" inputMode="numeric" autoComplete="one-time-code" placeholder="000000" maxLength={8} value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ''))} autoFocus style={{ letterSpacing: '.3em', fontSize: 22, textAlign: 'center' }} />
+          {erroCodigo && <p className="field-error">{erroCodigo}</p>}
+          <button className="btn-primary" type="submit" disabled={conferindo || codigo.length < 6}>
+            {conferindo ? 'Conferindo…' : 'Entrar'} <ArrowRight size={16} />
+          </button>
+          <button type="button" className="btn-outline" onClick={() => { setState('idle'); setCodigo(''); setErroCodigo(''); }}>Usar outro e-mail ou pedir novo código</button>
+        </form>
       ) : (
         <form className="account-form" onSubmit={send} noValidate>
           <label className="field-label" htmlFor="account-email">Seu e-mail</label>
@@ -66,9 +91,9 @@ function Login() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          {state === 'error' && <p className="field-error">Não consegui mandar o link agora. Confere o e-mail e tenta de novo.</p>}
+          {state === 'error' && <p className="field-error">Não consegui mandar o código agora. Confere o e-mail e tenta de novo.</p>}
           <button className="btn-primary" type="submit" disabled={state === 'sending'}>
-            <Mail size={16} /> {state === 'sending' ? 'Enviando…' : 'Mandar link de acesso'}
+            <Mail size={16} /> {state === 'sending' ? 'Enviando…' : 'Mandar código de acesso'}
           </button>
         </form>
       )}
