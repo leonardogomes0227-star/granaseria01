@@ -190,3 +190,20 @@ export function DecorVis() {
     </>
   );
 }
+
+/** Faixa de Natal no topo do painel do app: vermelho vivo, luzes piscando, neve e brilhos. */
+export function FaixaNatal({ nome }: { nome?: string }) {
+  if (!NATAL) return null;
+  return (
+    <div className="nt-faixa" role="presentation">
+      <svg className="nt-faixa-luz" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 3 Q 50 22 100 6 T 200 6 T 300 6 T 400 4" fill="none" stroke="#14532d" strokeWidth="2" />
+      </svg>
+      <div className="nt-faixa-lampadas" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 5) * 0.35}s` }} />)}</div>
+      <NeveHero />
+      <Brilhos />
+      <span className="nt-faixa-t">🎄 Feliz Natal{nome ? `, ${nome}` : ''}!</span>
+      <small>Que o seu dinheiro renda bastante neste fim de ano.</small>
+    </div>
+  );
+}

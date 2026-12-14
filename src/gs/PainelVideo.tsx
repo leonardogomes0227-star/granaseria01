@@ -3,6 +3,7 @@
 //  Contas = "Campaigns": quadro em colunas (Atrasadas, Vencem logo, Mais pra frente, Pagas) e a aba Resultados.
 //  Mapa   = "Cohorts": quatro cartões e a tabela de calor com a linha destacada.
 // A pílula das abas estica e desliza como no vídeo; o título embaralha; o conteúdo entra com desfoque, cartão por cartão.
+import { FaixaNatal } from './Natal';
 import { reduzivelDoMes } from './recuperacaoLogica';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'react';
 import { Link } from 'react-router-dom';
@@ -237,6 +238,7 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
     <div className="pv rv" onPointerMove={seguir}>
       <i className="pv-halo" aria-hidden="true" /><i className="pv-halo b" aria-hidden="true" />
 
+      <FaixaNatal nome={nome || undefined} />
       <div className="pv-ph">
         <div>
           {nome && <small className="rv-ola">Olá, {nome}</small>}
