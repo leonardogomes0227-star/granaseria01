@@ -78,3 +78,48 @@ html.natal .lx .lx-hero2 .lx-selo { background: rgba(255, 255, 255, .14); border
 html.natal .lx .lx-hero2 .lx-mini, html.natal .lx .lx-hero2 .lx-mini a, html.natal .lx .lx-hero2 .lx-mini button { color: #F6DE9D !important; }
 html.natal .lx .lx-hero2 .lx-btn.claro { background: rgba(255, 255, 255, .95); color: #7A0F1C; border-color: transparent; }
 html.natal .lx .lx-hero2 .lx-h2-fone { box-shadow: 0 0 0 1px rgba(246, 222, 157, .6), 0 40px 70px -24px rgba(40, 0, 6, .75), 0 0 80px -8px rgba(246, 200, 90, .45); }
+
+/* ===== PRÉVIA das opções de visual (?nv=1..4). A opção atual (vermelho) é a padrão. ===== */
+.nv-d { display: none; }
+
+/* base clara para as opções 1, 2 e 4: desfaz o vermelho e volta o texto escuro */
+html.nv-1 .lx .lx-hero2, html.nv-2 .lx .lx-hero2, html.nv-4 .lx .lx-hero2 { color: #17150F !important; }
+html.nv-1 .lx .lx-hero2::before, html.nv-2 .lx .lx-hero2::before, html.nv-4 .lx .lx-hero2::before, html.nv-1 .lx .lx-hero2::after, html.nv-2 .lx .lx-hero2::after, html.nv-4 .lx .lx-hero2::after { display: none; }
+html.nv-1 .lx .lx-hero2 h1, html.nv-2 .lx .lx-hero2 h1, html.nv-4 .lx .lx-hero2 h1 { color: #17150F !important; }
+html.nv-1 .lx .lx-hero2 h1 em, html.nv-2 .lx .lx-hero2 h1 em, html.nv-4 .lx .lx-hero2 h1 em { background: none; -webkit-text-fill-color: initial; color: #B3202F !important; }
+html.nv-1 .lx .lx-hero2 .lx-hero-txt > p, html.nv-2 .lx .lx-hero2 .lx-hero-txt > p, html.nv-4 .lx .lx-hero2 .lx-hero-txt > p, html.nv-1 .lx .lx-hero2 .lx-preco-hero span, html.nv-2 .lx .lx-hero2 .lx-preco-hero span, html.nv-4 .lx .lx-hero2 .lx-preco-hero span { color: #5F5848 !important; }
+html.nv-1 .lx .lx-hero2 .lx-preco-hero b, html.nv-2 .lx .lx-hero2 .lx-preco-hero b, html.nv-4 .lx .lx-hero2 .lx-preco-hero b { color: #17150F !important; }
+html.nv-1 .lx .lx-hero2 .lx-selo, html.nv-2 .lx .lx-hero2 .lx-selo, html.nv-4 .lx .lx-hero2 .lx-selo { background: #FFF7E3; border-color: rgba(179, 32, 47, .4); color: #6A4A06; }
+html.nv-1 .lx .lx-hero2 .lx-mini, html.nv-1 .lx .lx-hero2 .lx-mini a, html.nv-1 .lx .lx-hero2 .lx-mini button, html.nv-2 .lx .lx-hero2 .lx-mini, html.nv-2 .lx .lx-hero2 .lx-mini a, html.nv-2 .lx .lx-hero2 .lx-mini button, html.nv-4 .lx .lx-hero2 .lx-mini, html.nv-4 .lx .lx-hero2 .lx-mini a, html.nv-4 .lx .lx-hero2 .lx-mini button { color: #7A4F08 !important; }
+html.nv-1 .lx .lx-hero2 .lx-btn.claro, html.nv-2 .lx .lx-hero2 .lx-btn.claro, html.nv-4 .lx .lx-hero2 .lx-btn.claro { background: #fff; color: #17150F; border-color: rgba(28, 25, 20, .15); }
+
+/* 1 · Ouro e marfim: fundo marfim com brilho dourado e guirlanda de pinheiro */
+html.nv-1 .lx .lx-hero2 { background: radial-gradient(70% 55% at 85% 10%, rgba(246, 222, 157, .55), transparent 70%), linear-gradient(180deg, #FFFDF6, #F7EBCB) !important; padding-top: clamp(110px, 12vw, 140px); }
+html.nv-1 .nt-enfeites .nt-pisca { display: none; }
+html.nv-1 .nv-d1 { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 96px; z-index: 3; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(30, 60, 30, .3)); }
+html.nv-1 .nt-bola { top: 34px; }
+
+/* 2 · Floresta nevada: céu gelado, pinheiros com neve e neve no chão */
+html.nv-2 .lx .lx-hero2 { background: linear-gradient(180deg, #DCEBFA 0%, #EEF6FF 55%, #FFFFFF 100%) !important; padding-bottom: clamp(150px, 16vw, 190px); }
+html.nv-2 .nt-enfeites { display: none; }
+html.nv-2 .nv-d2 { display: block; position: absolute; left: 0; bottom: -2px; width: 100%; height: clamp(120px, 15vw, 170px); z-index: 1; pointer-events: none; }
+html.nv-2 .lx .lx-hero2 .lx-hero-in { position: relative; z-index: 2; }
+html.nv-2 .lx .lx-hero2 .lx-selo { border-color: rgba(31, 90, 52, .5); }
+html.nv-2 .lx .lx-hero2 h1 em { color: #1E5B33 !important; }
+
+/* 3 · Presente: vermelho com laço dourado de presente sobre o celular */
+html.nv-3 .nv-d3 { display: block; position: absolute; top: -34px; left: 50%; width: 170px; margin-left: -85px; z-index: 6; pointer-events: none; filter: drop-shadow(0 10px 8px rgba(40, 0, 6, .5)); animation: nt-pulsa 4s ease-in-out infinite; }
+@keyframes nt-pulsa { 0%, 100% { transform: scale(1) rotate(-1deg); } 50% { transform: scale(1.04) rotate(1deg); } }
+html.nv-3 .lx .lx-hero2 { border-bottom: 6px solid #E5B64B; }
+html.nv-3 .lx .lx-hero2 .lx-hero-in::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 0; }
+html.nv-3 .lx .lx-hero2 .lx-h2-fone { margin-top: 26px; }
+
+/* 4 · Arte em destaque: marfim, a arte da logo grande à direita e moldura dourada */
+html.nv-4 .lx .lx-hero2 { background: linear-gradient(180deg, #FFFDF6, #F6ECD2) !important; padding-top: clamp(100px, 12vw, 130px); }
+html.nv-4 .nt-enfeites .nt-pisca { display: none; }
+html.nv-4 .nv-d4 { display: block; position: absolute; inset: 14px; border: 2px solid rgba(201, 154, 62, .6); border-radius: 26px; box-shadow: inset 0 0 0 6px rgba(255, 255, 255, .7), inset 0 0 0 7px rgba(201, 154, 62, .35); pointer-events: none; z-index: 1; }
+html.nv-4 .lx-h2-fone, html.nv-4 .lx-h2-zap, html.nv-4 .lx-h2-chip { display: none; }
+html.nv-4 .nv-d4-arte { display: block; position: relative; width: min(420px, 82vw); margin-inline: auto; border-radius: 34px; overflow: hidden; z-index: 2; box-shadow: 0 0 0 3px #E5C46F, 0 40px 70px -26px rgba(80, 10, 20, .6); animation: lx2-flutua 8s ease-in-out infinite; }
+html.nv-4 .nv-d4-arte img { display: block; width: 100%; height: auto; }
+html.nv-4 .lx-h2-vis { min-height: 0; padding: 10px 0 20px; }
+html.nv-2 .lx .lx-hero2 { position: relative; overflow: hidden; }

@@ -8,7 +8,11 @@ export const temaNatalAtivo = NATAL;
 
 /** Liga a classe "natal" no <html>, que ativa as cores e enfeites de src/gs/natal.css. */
 export function aplicarTemaSazonal() {
-  if (typeof document !== 'undefined') document.documentElement.classList.toggle('natal', NATAL);
+  if (typeof document === 'undefined') return;
+  document.documentElement.classList.toggle('natal', NATAL);
+  // PRÉVIA das opções de visual: ?nv=1..4 (o padrão é a opção atual). Sai quando a escolha for feita.
+  const v = new URLSearchParams(window.location.search).get('nv');
+  if (v && /^[1-4]$/.test(v)) document.documentElement.classList.add(`nv-${v}`);
 }
 
 const FLOCOS = Array.from({ length: 18 }, (_, i) => ({
@@ -97,5 +101,69 @@ export function Enfeites() {
       <Bola x="91%" fio={52} r={22} g="d" d={-0.6} dur={5.2} />
       <Bola x="85%" fio={24} r={16} g="v" d={-2} dur={4.8} />
     </div>
+  );
+}
+
+/* ---------- PRÉVIA: decorações das opções de visual (cada uma só aparece com a sua classe nv-N no <html>) ---------- */
+const PINHOS: [number, number, number][] = [[20, 120, 0], [90, 90, 1], [150, 140, 0], [230, 100, 1], [300, 130, 0], [380, 85, 1], [450, 145, 0], [530, 105, 1], [610, 125, 0], [690, 90, 1], [770, 140, 0], [850, 100, 1], [930, 128, 0], [1010, 92, 1], [1090, 138, 0], [1170, 108, 1]];
+function Pinho({ x, h, f }: { x: number; h: number; f: number }) {
+  const c1 = f ? '#2F8A4D' : '#1E5B33', c2 = f ? '#3C9D5B' : '#256B3E';
+  const base = 170, w = h * 0.55;
+  const tier = (k: number, col: string) => {
+    const top = base - h + k * h * 0.3, bot = base - h + (k + 1) * h * 0.42 + 8, ww = w * (0.45 + k * 0.28);
+    return <g key={k}><polygon points={`${x},${top} ${x - ww},${bot} ${x + ww},${bot}`} fill={col} /><polygon points={`${x},${top} ${x - ww * 0.55},${top + (bot - top) * 0.45} ${x - ww * 0.1},${top + (bot - top) * 0.38} ${x + ww * 0.3},${top + (bot - top) * 0.5} ${x + ww * 0.62},${top + (bot - top) * 0.42}`} fill="#fff" opacity=".85" /></g>;
+  };
+  return <g>{tier(0, c1)}{tier(1, c2)}{tier(2, c1)}<rect x={x - 5} y={base - 6} width="10" height="14" fill="#5a3a1c" /></g>;
+}
+
+export function DecorHero() {
+  if (!NATAL) return null;
+  return (
+    <>
+      {/* 1: guirlanda de pinheiro com bolas douradas */}
+      <svg className="nv-d nv-d1" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 16 Q 150 96 300 34 T 600 38 T 900 34 T 1220 22" fill="none" stroke="#1B5230" strokeWidth="22" strokeLinecap="round" />
+        <path d="M-20 16 Q 150 96 300 34 T 600 38 T 900 34 T 1220 22" fill="none" stroke="#2F8A4D" strokeWidth="14" strokeLinecap="round" strokeDasharray="2 5" />
+        <path d="M-20 16 Q 150 96 300 34 T 600 38 T 900 34 T 1220 22" fill="none" stroke="#0E3A21" strokeWidth="4" strokeLinecap="round" strokeDasharray="1 7" />
+        {[[120, 70, '#D4162E'], [300, 36, '#E5B64B'], [470, 50, '#D4162E'], [640, 40, '#E5B64B'], [820, 38, '#D4162E'], [1000, 34, '#E5B64B'], [1130, 30, '#D4162E']].map(([x, y, c], i) => (
+          <g key={i}><circle cx={x as number} cy={(y as number) + 6} r="11" fill={c as string} /><ellipse cx={(x as number) - 4} cy={(y as number)} rx="4" ry="2.4" fill="#fff" opacity=".7" /></g>
+        ))}
+      </svg>
+      {/* 2: floresta nevada */}
+      <svg className="nv-d nv-d2" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 150 Q 300 120 600 148 T 1200 140 V170 H0Z" fill="#fff" />
+        {PINHOS.filter((q) => q[2] === 1).map(([x, h, f]) => <Pinho key={`b${x}`} x={x} h={h} f={f} />)}
+        <path d="M0 160 Q 300 134 600 158 T 1200 152 V170 H0Z" fill="#F4F9FF" />
+        {PINHOS.filter((q) => q[2] === 0).map(([x, h, f]) => <Pinho key={`a${x}`} x={x} h={h * 0.8} f={f} />)}
+        <path d="M0 166 Q 300 150 600 165 T 1200 160 V170 H0Z" fill="#fff" />
+      </svg>
+      {/* 4: moldura dourada de cartão de Natal */}
+      <i className="nv-d nv-d4" aria-hidden="true" />
+    </>
+  );
+}
+
+export function DecorVis() {
+  if (!NATAL) return null;
+  return (
+    <>
+      {/* 3: laço dourado de presente sobre o celular */}
+      <svg className="nv-d nv-d3" viewBox="0 0 220 130" aria-hidden="true">
+        <defs>
+          <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF3C4" /><stop offset=".5" stopColor="#E9B94E" /><stop offset="1" stopColor="#9A6410" /></linearGradient>
+          <linearGradient id="ouro2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F9DE8B" /><stop offset="1" stopColor="#B67A1A" /></linearGradient>
+        </defs>
+        <path d="M110 70 C 70 10 8 8 6 44 C 4 84 70 84 110 70Z" fill="url(#ouro)" stroke="#8A5A0A" strokeWidth="1.5" />
+        <path d="M110 70 C 150 10 212 8 214 44 C 216 84 150 84 110 70Z" fill="url(#ouro)" stroke="#8A5A0A" strokeWidth="1.5" />
+        <path d="M100 76 L 60 124 L 86 118 L 104 80Z" fill="url(#ouro2)" stroke="#8A5A0A" strokeWidth="1.2" />
+        <path d="M120 76 L 160 124 L 134 118 L 116 80Z" fill="url(#ouro2)" stroke="#8A5A0A" strokeWidth="1.2" />
+        <path d="M30 40 C 50 28 80 36 100 62" fill="none" stroke="#FFF6CF" strokeWidth="3" opacity=".7" strokeLinecap="round" />
+        <path d="M190 40 C 170 28 140 36 120 62" fill="none" stroke="#FFF6CF" strokeWidth="3" opacity=".7" strokeLinecap="round" />
+        <ellipse cx="110" cy="72" rx="17" ry="15" fill="url(#ouro2)" stroke="#8A5A0A" strokeWidth="1.5" />
+        <ellipse cx="105" cy="67" rx="6" ry="4" fill="#fff" opacity=".6" />
+      </svg>
+      {/* 4: a arte da logo em destaque */}
+      <div className="nv-d nv-d4-arte" aria-hidden="true"><img src="/natal/arte-natal.jpg" width={560} height={560} alt="" loading="eager" decoding="async" /></div>
+    </>
   );
 }

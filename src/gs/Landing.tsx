@@ -9,7 +9,7 @@ import { brl0 } from './datas';
 import { useContagem } from './base';
 import { FERRAMENTAS_VISIVEIS as FERRAMENTAS } from './registroFerramentas';
 import './landing.css';
-import { Enfeites, IntroNatal } from './Natal';
+import { DecorHero, DecorVis, Enfeites, IntroNatal } from './Natal';
 import { NATAL } from '../temaSazonal';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
@@ -543,6 +543,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       <IntroNatal />
       <section className="lx-hero lx-hero2" id="topo-lx">
         <Enfeites />
+        <DecorHero />
         <div className="lx-hero-in">
           <div className="lx-hero-txt">
             <span className="lx-selo">{NATAL ? <>🎄 Feliz Natal · </> : <MessageCircle size={14} aria-hidden="true" />}App de controle financeiro</span>
@@ -556,6 +557,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
             <p className="lx-mini"><button type="button" onClick={() => ir('teste-hoje')}>Teste grátis: quanto posso gastar hoje?</button> · <button type="button" onClick={() => ir('instalar')}>Como baixar o app</button> · <Link to="/entrar">Já sou membro</Link></p>
           </div>
           <div className="lx-hero-vis lx-h2-vis" aria-hidden="false">
+            <DecorVis />
             <div className="lx-h2-fone lx-fone lx-fone-claro"><img src="/telas/inicio.webp" width={600} height={1298} alt="Tela inicial do app Grana Séria mostrando quanto dá para gastar hoje" fetchPriority="high" decoding="async" /></div>
             <div className="lx-h2-zap" role="img" aria-label="Exemplo de conversa com o Grana Séria no WhatsApp">
               <div className="lx-zap-topo"><Moeda tamanho={22} /><b>Grana Séria</b><span>online</span></div>
