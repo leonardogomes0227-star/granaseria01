@@ -295,5 +295,5 @@ html.nv-6 .lx .lx-hero2 { background: linear-gradient(90deg, #4A070F 0%, rgba(74
 html.nv-6 .lx .lx-hero2 .c6-arte { display: none; }
 html.nv-6 .lx .lx-hero2 .lx-h2-vis { min-height: 0; }
 @media (max-width: 900px) {
-  html.nv-6 .lx .lx-hero2 { background: linear-gradient(180deg, rgba(74, 7, 15, 0) 0%, rgba(74, 7, 15, 0) 42%, #4A070F 80%), url('/natal/arte-natal.jpg') center top / 100% auto no-repeat, #4A070F !important; padding-top: clamp(350px, 94vw, 620px) !important; }
+  html.nv-6 .lx .lx-hero2 { background: linear-gradient(180deg, rgba(74, 7, 15, 0) 0%, rgba(74, 7, 15, 0) 58%, rgba(74, 7, 15, .7) 88%, #4A070F 100%) top / 100% 100vw no-repeat, url('/natal/arte-natal.jpg') center top / 100% auto no-repeat, #4A070F !important; padding-top: clamp(350px, 94vw, 620px) !important; }
 }
