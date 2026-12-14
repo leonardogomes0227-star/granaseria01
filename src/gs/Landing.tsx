@@ -435,6 +435,14 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
   );
 }
 
+const DEPOIMENTOS = [
+  'Comecei hoje e já tô com dinheiro todo controlado.',
+  'Melhor coisa que já fiz foi começar a usar, já organizei até o que eu nem sabia que gastava.',
+  'Que ferramenta boa, já deixei meu dinheiro organizado, tudo separado aqui.',
+  'Já deixei o dinheiro do décimo terceiro organizado pra não gastar.',
+  'Acabei de fazer a compra do app e colocar meus dados, agora já tenho mais confiança pra juntar dinheiro nesse 2027.',
+];
+
 const CONFIANCA: [typeof Lock, string, string][] = [
   [Lock, 'Nunca pedimos senha de banco', 'O app não se conecta à sua conta bancária. Você anota os gastos e vê os números. Só isso.'],
   [ShieldCheck, 'Seus dados são só seus', 'Não vendemos o que você registra nem usamos para publicidade. Seguimos a LGPD.'],
@@ -667,6 +675,16 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           ))}
         </Revela>
         <p className="lx-nota-c">Comparação geral. Cada planilha e cada banco funcionam de um jeito.</p>
+      </section>
+
+      <section className="lx-sec lx-depo" id="quem-usa">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Quem já usa</span><h2>Mensagens de <em>clientes de verdade</em></h2>
+          <p className="lx-sub">Palavras deles, enviadas por WhatsApp. Sem nomes, para proteger a privacidade.</p></Revela>
+        <div className="lx-depo-grade">
+          {DEPOIMENTOS.map((t, k) => (
+            <Revela key={t} atraso={k * 60} className="lx-depo-i"><p>“{t}”</p><span>Cliente do Grana Séria</span></Revela>
+          ))}
+        </div>
       </section>
 
       <section className="lx-sec lx-confianca" id="confianca">
