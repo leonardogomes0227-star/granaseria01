@@ -5,6 +5,7 @@ import { useSession } from '../account';
 import { accountsEnabled } from '../supabase';
 import { fetchPainel, getName, painelToken, rememberAfterLogin, setName } from '../painel';
 import { track } from '../analytics';
+import { EntrarComCodigo } from './EntrarComCodigo';
 import { CHECKOUT_ANUAL, CHECKOUT_MENSAL, PRECO_ANUAL, PRECO_MENSAL } from '../config';
 
 /* ---------- Login obrigatório pra usar as ferramentas ---------- */
@@ -85,6 +86,7 @@ function LoginWall({ what, onGo }: { what: string; onGo: () => void }) {
       {accountsEnabled && (
         <Link to="/conta" onClick={onGo} className="btn-outline login-cta">Entrar com o e-mail da compra</Link>
       )}
+      <EntrarComCodigo />
       <p className="field-hint" style={{ marginTop: 12 }}>
         Assinou com o WhatsApp? O seu link de acesso chega na conversa com o Grana Séria assim que o pagamento é confirmado.
       </p>

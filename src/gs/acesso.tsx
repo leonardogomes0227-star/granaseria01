@@ -7,6 +7,7 @@ import { aguardarEntrada, painelToken } from '../painel';
 import { supabase } from '../supabase';
 import { suporteLink, CHECKOUT_ANUAL, CHECKOUT_FUNDADOR_ANUAL, CHECKOUT_FUNDADOR_MENSAL, CHECKOUT_MENSAL, PRECO_ANUAL, PRECO_FUNDADOR_ANUAL, PRECO_FUNDADOR_MENSAL, PRECO_MENSAL } from '../config';
 import { Moeda } from '../components/ui/Moeda';
+import { EntrarComCodigo } from '../components/EntrarComCodigo';
 import { brl0 } from './datas';
 
 export interface EstadoAcesso { estado: 'liberado' | 'ativo' | 'carencia' | 'bloqueado' | 'entrar' | 'erro'; ate?: string; dias?: number; novo?: boolean }
@@ -147,6 +148,7 @@ export function TelaAcesso({ novo = false, motivo = 'bloqueado', deNovo }: { nov
         <Link to="/entrar" className="gs-btn">Já sou assinante: entrar <ArrowRight size={16} aria-hidden="true" /></Link>
         <Link to="/planos" className="gs-btn sec">Ainda não assinei: ver os planos</Link>
       </div>
+      <EntrarComCodigo />
     </section>
   );
   return (

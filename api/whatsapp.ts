@@ -16,7 +16,7 @@ import { PLAN_BUTTON_TEXT } from '../server/whatsapp/coach.js';
 import { GASTOS_BUTTON_TEXT } from '../server/whatsapp/hubcore.js';
 import { loadShortcuts } from '../server/whatsapp/shortcuts.js';
 import { FEEDBACK_ASK, loadFeedbackEvents, shouldAskFeedback } from '../server/whatsapp/feedback.js';
-import { bumpUsage, getFlag, setFlag, setLastInbound, takeHandoff, createEntryLink, deleteWebLinks, NOTICE_FLAG, clearSession, eraseWhatsAppData, getProfile, getSession, refundUsage, saveProfile, saveSession, trackEvent } from '../server/whatsapp/hubdb.js';
+import { bumpUsage, getFlag, setFlag, setLastInbound, takeHandoff, createEntryLink, createLoginCode, deleteWebLinks, NOTICE_FLAG, clearSession, eraseWhatsAppData, getProfile, getSession, refundUsage, saveProfile, saveSession, trackEvent } from '../server/whatsapp/hubdb.js';
 import { ErroCripto } from '../server/cripto.js';
 import { mesmoSegredo } from '../server/segredo.js';
 import { acessoLigado, decidirPara, podeEntrar } from '../server/acesso/portao.js';
@@ -140,12 +140,14 @@ async function siteNotice(phone: string): Promise<Outgoing[]> {
 
 
 /** O link pessoal do painel, com o aviso de que é só da pessoa. */
-function painelText(token: string): string {
+function painelText(token: string, codigo?: string): string {
   return [
     '📲 *Seu painel no site:*',
     `${SITE_URL}/painel?t=${token}&entrada=1`,
     '',
     'Lá ficam salvos seu plano de ação, seus gastos e entradas do mês e as ferramentas, tudo junto com o que você anota aqui.',
+    '',
+    ...(codigo ? ['', `📱 *Usa o app instalado na tela inicial?* Abra o app e digite este código: *${codigo}* (vale 10 minutos, uma vez só).`] : []),
     '',
     '🔒 O link é só seu, não compartilhe. Pra desconectar, mande *sair do painel*.',
   ].join('\n');
@@ -261,7 +263,7 @@ async function reply(msg: { id: string; from: string; text: string; profileName?
     if (!(await markProcessed(msg.id))) return null;
     await trackEvent(phone, 'painel_link');
     await rememberName(user, phone, msg.profileName);
-    return text(painelText(await createEntryLink(phone)));
+    return text(painelText(await createEntryLink(phone), await createLoginCode(phone).catch(() => undefined)));
   }
   if (/^(sair do painel|desconectar painel|desconectar o painel|desconectar site)$/.test(t)) {
     if (!(await markProcessed(msg.id))) return null;

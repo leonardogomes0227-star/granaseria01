@@ -4,7 +4,7 @@
 
 import { barrarFone } from '../server/acesso/portao.js';
 import { avisarDoPainel } from '../server/avisosPainel.js';
-import { phoneFromWebLink, getProfileWithDate, saveProfile, trackEvent, eraseWhatsAppData, clearWhatsAppData, HANDOFF_KEYS, sessaoDuravel, bumpUsage } from '../server/whatsapp/hubdb.js';
+import { phoneFromWebLink, redeemLoginCode, getProfileWithDate, saveProfile, trackEvent, eraseWhatsAppData, clearWhatsAppData, HANDOFF_KEYS, sessaoDuravel, bumpUsage } from '../server/whatsapp/hubdb.js';
 import { listExpensesSince, listIncomesSince } from '../server/whatsapp/db.js';
 import { startOfMonthBRT } from '../server/whatsapp/bot.js';
 import { accountsConfigured, definirCodigoDeVinculo, findUserByPhone, saveState, userIdFromToken, type StateSnapshot } from '../server/account/db.js';
@@ -41,6 +41,20 @@ async function loadState(phone: string): Promise<{ state: StateSnapshot; updated
 }
 
 const masked = (phone: string) => `(${phone.slice(2, 4)}) •••••-${phone.slice(-4)}`;
+
+/** O app instalado entra digitando o código de 8 dígitos que o WhatsApp mandou. Poucas tentativas por pessoa, para ninguém adivinhar. */
+async function entrarPorCodigo(request: Request): Promise<Response> {
+  const ip = ipDoCliente(request);
+  if (await excedeuLimiteDb(`codigo-ip:${ip}`, 8, 60 * 60 * 1000)) return json({ error: 'Muitas tentativas. Espere um pouco e peça um código novo no WhatsApp.' }, 429);
+  let code = '';
+  try { code = String(((await request.json()) as { code?: unknown }).code ?? '').replace(/\D/g, ''); } catch { /* corpo inválido */ }
+  const token = await redeemLoginCode(code).catch(() => null);
+  if (!token) {
+    await contarLimiteDb(`codigo-ip:${ip}`, 60 * 60 * 1000);
+    return json({ error: 'Esse código não vale (errado, já usado ou vencido). Peça um novo no WhatsApp mandando "entrar".' }, 401);
+  }
+  return json({ token });
+}
 
 /** Código de vínculo do WhatsApp. O navegador manda o token da sessão de e-mail; o código nasce aqui, com entropia de verdade. */
 async function criarVinculo(request: Request): Promise<Response> {
@@ -152,6 +166,7 @@ export async function POST(request: Request): Promise<Response> {
   const origem = recusarOrigem(request);
   if (origem) return origem;
   if (new URL(request.url).searchParams.get('acao') === 'vincular') return criarVinculo(request);
+  if (new URL(request.url).searchParams.get('acao') === 'codigo') return entrarPorCodigo(request);
   const phone = await auth(request);
   if (!phone) return json({ error: 'Link inválido ou expirado. Peça um novo no WhatsApp.' }, 401);
   const barrado = await barrarFone(phone);
