@@ -126,7 +126,7 @@ function useContagem(alvo: number) {
   return { v: rodando ? v : alvo, fim };
 }
 
-export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?: string; onCompartilhar: () => void; onSaldo: () => void; onPagar: (id: string) => void }) {
+export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar }: { nome?: string; onCompartilhar: () => void; resumoMes?: { mes: string; sobraPct: number; dias: number } | null; onSaldo: () => void; onPagar: (id: string) => void }) {
   const e = useEstado();
   const hoje = useHoje();
   const oculto = useOculto();
@@ -283,6 +283,15 @@ export function PainelVideo({ nome, onCompartilhar, onSaldo, onPagar }: { nome?:
       </div>
 
       <div className="rv-pagina">
+        {resumoMes && (
+          <section className="rv-fecha" aria-label="Seu mês em resumo">
+            <span className="rv-fecha-sel" aria-hidden="true">{resumoMes.sobraPct >= 20 ? '🏆' : resumoMes.sobraPct >= 1 ? '⭐' : '💪'}</span>
+            <small>Seu mês em resumo · {resumoMes.mes}</small>
+            <b className="rv-fecha-n">{resumoMes.sobraPct >= 1 ? `${resumoMes.sobraPct}%` : 'Mês apertado'}</b>
+            <p>{resumoMes.sobraPct >= 20 ? 'da sua renda sobrou. Mês de campeão!' : resumoMes.sobraPct >= 1 ? 'da sua renda sobrou. Você fechou no azul.' : 'Mas você anotou tudo, e isso já muda o próximo mês.'}{resumoMes.dias >= 3 ? ` ${resumoMes.dias} dias seguidos anotando.` : ''}</p>
+            <button type="button" className="rv-ouro" onClick={onCompartilhar}><Share2 size={15} aria-hidden="true" />Compartilhar meu mês</button>
+          </section>
+        )}
             {gastarHoje !== null && (
               <section className={`rv-hoje rv-card${disp.livre <= 0 ? ' aperto' : ''}`} aria-label="Quanto você pode gastar hoje">
                 <span className="rv-hoje-rot">{disp.livre > 0 ? 'Hoje você pode gastar' : 'Hoje o melhor é não gastar'}</span>
