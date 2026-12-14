@@ -65,3 +65,30 @@ html.gs-app.gs-app.gs-app body .lx .lx-hero { padding-bottom: clamp(44px, 6vw, 8
 html.gs-app.gs-app.gs-app body .lx .lx-fim { padding-top: clamp(52px, 7vw, 84px) !important; padding-bottom: clamp(52px, 7vw, 84px) !important; }
 html.gs-app.gs-app.gs-app body .lx [class*="lx-"][class*="card"], html.gs-app.gs-app.gs-app body .lx .lx-pl, html.gs-app.gs-app.gs-app body .lx .lx-faq details { box-shadow: none !important; border: 1px solid #E3E0D6 !important; border-radius: 14px !important; }
 html.gs-app.gs-app.gs-app body .lx .gs-btn.cheio, html.gs-app.gs-app.gs-app body .lx .lx-hero .gs-btn:not(.sec) { box-shadow: none !important; }
+
+/* ---------- Segurança e confiança (página de venda) ---------- */
+.lx-conf-grade { max-width: 1040px; margin: 36px auto 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .lx-conf-grade { grid-template-columns: repeat(3, 1fr); } }
+.lx-conf-i { padding: 22px; background: #fff; border: 1px solid #E3E0D6; border-radius: 14px; }
+.lx-conf-i i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #F6EFD9; color: #8A5A0A; }
+.lx-conf-i b { display: block; margin-top: 14px; font-size: 16px; color: #1B1812; }
+.lx-conf-i p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #5C564A; }
+
+/* ---------- Conquistas no painel ---------- */
+.rv-conq { margin: 14px 0; padding: 16px 18px; background: #fff; border: 1px solid #E3E0D6; border-radius: 14px; }
+.rv-conq h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14.5px; font-weight: 700; color: #1B1812; }
+.rv-conq h2 svg { color: #8A5A0A; }
+.rv-conq ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rv-conq li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 13px; background: #F4F3EF; color: #8A8576; border: 1px solid #E3E0D6; }
+.rv-conq li.ok { background: #F6EFD9; color: #6B4506; border-color: #E0C77E; font-weight: 600; }
+
+/* ---------- Depoimentos ---------- */
+.lx-depo-grade { max-width: 1040px; margin: 34px auto 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
+
+.lx-depo-i { padding: 22px; background: #fff; border: 1px solid #E3E0D6; border-left: 3px solid #C9972F; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.lx-depo-i p { margin: 0; font-size: 16px; line-height: 1.55; color: #1B1812; }
+.lx-depo-i span { font-size: 13px; color: #8A8576; }
+.lx-depo-grade { display: flex; flex-wrap: wrap; justify-content: center; }
+.lx-depo-i { flex: 1 1 300px; max-width: 340px; }
+.lx-confianca .lx-nota-c { margin-top: 28px; }
+.lx-conf-i p { margin-top: 8px; }

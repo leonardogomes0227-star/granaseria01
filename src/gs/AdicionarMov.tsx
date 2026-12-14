@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRightLeft, Camera, Check, Copy } from 'lucide-react';
 import { painelToken } from '../painel';
-import { useEstado } from './store';
+import { getEstado, useEstado } from './store';
 import { atalhosFrequentes, sugerirCategoria, sugerirForma } from './sugestoes';
 import { comprarNoCartao, criarConta, removerLancamento, removerReceita, removerTransferencia, restaurarLancamento, restaurarReceita, restaurarTransferencia, salvarLancamento, salvarReceita, salvarTransferencia } from './acoes';
 import { CATEGORIAS_MOV, type Lancamento, type Receita, type Transferencia } from './tipos';
@@ -173,7 +173,12 @@ export function AdicionarMov() {
       }
       if (tipo === 'despesa') {
         if (!salvarLancamento({ id: editId ?? undefined, descricao: desc, valor, data, categoria: cat || 'Outros', forma: forma || undefined, contaId: conta || undefined, serverId: (original as Lancamento | null)?.serverId })) { setErro('Confira os dados e tente de novo.'); return false; }
-        toast(`${editId ? 'Gasto atualizado' : 'Gasto anotado'}: ${brl(valor)} em ${cat || 'Outros'}`);
+        let resto = '';
+        try {
+          const d = detalheDisponivel(getEstado(), mesDe(hojeSP()), hojeSP());
+          if (!editId && d.modo !== 'incompleto') resto = d.porDia > 0 ? ` Hoje ainda dá para gastar ${brl(d.porDia)}.` : ' Hoje o melhor é segurar os gastos.';
+        } catch { /* sem a conta do dia, só confirma */ }
+        toast(`${editId ? 'Gasto atualizado' : 'Gasto anotado'}: ${brl(valor)} em ${cat || 'Outros'}.${resto}`);
       } else if (tipo === 'receita') {
         if (!salvarReceita({ id: editId ?? undefined, descricao: desc, valor, data, tipo: rTipo, contaId: conta || undefined, serverId: (original as Receita | null)?.serverId })) { setErro('Confira os dados e tente de novo.'); return false; }
         if (rTipo === 'extra' && !editId) toast(`Renda extra registrada: +${brl(valor)} no que você tem este mês`, { acao: { rotulo: 'Melhor destino', onClick: () => nav('/plano/extras') } });
