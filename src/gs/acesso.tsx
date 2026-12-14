@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, MessageCircle, X } from 'lucide-react';
-import { painelToken } from '../painel';
+import { aguardarEntrada, painelToken } from '../painel';
 import { supabase } from '../supabase';
 import { suporteLink, CHECKOUT_ANUAL, CHECKOUT_FUNDADOR_ANUAL, CHECKOUT_FUNDADOR_MENSAL, CHECKOUT_MENSAL, PRECO_ANUAL, PRECO_FUNDADOR_ANUAL, PRECO_FUNDADOR_MENSAL, PRECO_MENSAL } from '../config';
 import { Moeda } from '../components/ui/Moeda';
@@ -16,6 +16,7 @@ const OFFLINE = 72 * 3600_000; // sem internet, vale a última resposta boa por 
 
 /** O token de quem está logado (link do WhatsApp ou sessão de e-mail), para chamar o servidor. */
 export async function tokenDaSessao(): Promise<string | null> {
+  await aguardarEntrada(); // se acabou de abrir o link do WhatsApp, espera a troca pelo token longo
   const link = painelToken();
   if (link) return link;
   let { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
