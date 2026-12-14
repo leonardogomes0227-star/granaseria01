@@ -62,6 +62,7 @@ export function IntroNatal() {
       <div className="nt-luzes" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ left: `${8 + i * 10.5}%`, width: 14 + (i % 4) * 10, height: 14 + (i % 4) * 10, animationDelay: `${-(i * 1.3)}s`, animationDuration: `${7 + (i % 4)}s` }} />)}</div>
       <div className="nt-intro-neve" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i key={i} style={{ left: `${(i * 31) % 100}%`, width: 3 + (i % 5) * 2, height: 3 + (i % 5) * 2, animationDelay: `${-(i % 9)}s`, animationDuration: `${6 + (i % 5)}s`, opacity: 0.55 + (i % 4) * 0.12 }} />)}</div>
       <div className="nt-intro-txt">
+        <img className="nt-noel" src="/natal/midas-noel.webp" width={170} height={170} alt="" decoding="async" draggable={false} />
         <span className="nt-sel">Ho ho ho</span>
         <strong>Feliz Natal</strong>
         <span className="nt-sub">Que o próximo ano comece com as contas em ordem.</span>
@@ -213,6 +214,7 @@ export function FaixaNatal({ nome }: { nome?: string }) {
       <NeveHero />
       <Brilhos />
       {[[44, 20, 0], [66, 36, 1.3], [82, 14, 2.4], [90, 60, 0.7], [58, 70, 1.9]].map(([x, y, d], i) => <i key={i} className="c6-bokeh nt-faixa-bk" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />)}
+      <img className="nt-faixa-noel" src="/natal/midas-noel-128.webp" width={86} height={86} alt="" loading="lazy" decoding="async" />
       <img className="nt-faixa-logo" src="/natal/arte-natal.jpg" width={96} height={96} alt="" loading="lazy" decoding="async" />
       <span className="nt-faixa-t">🎄 Feliz Natal{nome ? `, ${nome}` : ''}!</span>
       <small>Que o seu dinheiro renda bastante neste fim de ano.</small>
