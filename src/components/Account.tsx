@@ -51,7 +51,7 @@ function Login() {
       {state === 'sent' ? (
         <div className="insight insight-good">
           <b>Pronto! Mandamos o link para {email}.</b>
-          <ol style={{ margin: '10px 0 0', paddingLeft: 20, lineHeight: 1.6 }}>
+          <ol style={{ margin: '10px 0 0', paddingLeft: 22, lineHeight: 1.6, listStyle: 'decimal' }}>
             <li>Abra o seu e-mail.</li>
             <li>Toque no botão do link.</li>
             <li>O app abre sozinho, já com a sua conta.</li>
