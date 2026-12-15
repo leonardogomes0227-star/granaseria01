@@ -14,6 +14,7 @@ import { mesclarDoServidor, type EntradaServidor } from '../src/gs/mesclar.js';
 import { brl, brl0, mesDe } from '../src/gs/datas.js';
 import { contasDoMes, detalheDisponivel } from '../src/gs/selectores.js';
 import { diasSeguidos } from '../src/gs/sequencia.js';
+import { proximaData, usoDoLimite } from '../src/gs/cartaoLogica.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const FLAG_BOMDIA = 'bomdia';
@@ -39,6 +40,15 @@ export function textoBomDia(perfil: StateSnapshot, entradas: EntradaServidor[], 
     ...(atrasadas.length ? [`🔴 Atrasada: ${lista(atrasadas)}`] : []),
     ...(hojeVence.length ? [`📅 Vence hoje: ${lista(hojeVence)}`] : []),
     ...(amanha.length ? [`⏰ Vence amanhã: ${lista(amanha)}`] : []),
+    ...(() => {
+      const c = e.cartao;
+      if (!c || c.usado <= 0) return [];
+      const venc = proximaData(c.venceDia, hoje).dias;
+      const out: string[] = [];
+      if (venc <= 3) out.push(`💳 A fatura do cartão (${brl(c.usado)}) vence ${venc === 0 ? 'hoje' : venc === 1 ? 'amanhã' : `em ${venc} dias`}.`);
+      if (usoDoLimite(c) >= 80) out.push(`⚠️ Você já usou ${Math.round(usoDoLimite(c))}% do limite do cartão.`);
+      return out;
+    })(),
     ...(() => { const sq = diasSeguidos(e, hoje); return sq.dias >= 2 ? [`🔥 ${sq.dias} dias seguidos anotando. Não quebre a sequência!`] : sq.dias === 0 && e.lancamentos.length > 0 ? ['Ontem ficou sem anotação. Mande o gasto de ontem que faltou: *mercado 35*.'] : []; })(),
     '',
     'Gastou e não anotou? Mande aqui: *mercado 35*.',

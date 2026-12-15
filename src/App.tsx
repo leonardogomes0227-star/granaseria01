@@ -35,6 +35,7 @@ const Obrigado = lazy(() => importarComRetry(() => import('./gs/Obrigado')).then
 const Reserva = lazy(() => importarComRetry(() => import('./gs/Reserva')).then((m) => ({ default: m.Reserva })));
 const Renda = lazy(() => importarComRetry(() => import('./gs/Renda')).then((m) => ({ default: m.Renda })));
 const Emprestimos = lazy(() => importarComRetry(() => import('./gs/Emprestimos')).then((m) => ({ default: m.Emprestimos })));
+const Caixinha = lazy(() => importarComRetry(() => import('./gs/Caixinha')).then((m) => ({ default: m.Caixinha })));
 const Extras = lazy(() => importarComRetry(() => import('./gs/Extras')).then((m) => ({ default: m.Extras })));
 const Orcamento = lazy(() => importarComRetry(() => import('./gs/Orcamento')).then((m) => ({ default: m.Orcamento })));
 const Calendario = lazy(() => importarComRetry(() => import('./gs/Calendario')).then((m) => ({ default: m.Calendario })));
@@ -344,6 +345,7 @@ function App() {
         <Route path="/plano/calendario" element={<Pagina titulo="Calendário de contas" o="o calendário"><Calendario /></Pagina>} />
         <Route path="/plano/parcelado" element={<Pagina titulo="À vista ou parcelado?" o="a ferramenta"><ParceladoTela /></Pagina>} />
         <Route path="/plano/cartao" element={<Pagina titulo="Cartão de crédito" o="o seu cartão"><CartaoTela /></Pagina>} />
+        <Route path="/plano/caixinha" element={<Pagina titulo="Caixinha" o="a ferramenta"><Caixinha /></Pagina>} />
         <Route path="/plano/extras" element={<Pagina titulo="Dinheiro extra" o="a ferramenta"><Extras /></Pagina>} />
         <Route path="/investir" element={<Pagina titulo="Investir" o="a aba Investir"><Suspense fallback={null}><Investir /></Suspense></Pagina>} />
         <Route path="/evolucao" element={<Pagina titulo="Evolução" o="a sua evolução"><Evolucao /></Pagina>} />

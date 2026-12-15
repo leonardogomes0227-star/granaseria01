@@ -24,6 +24,18 @@ describe('bom dia no WhatsApp', () => {
     expect(t).toContain('Vence amanhã: Luz');
     expect(t).toContain('parar resumo diário');
   });
+  it('avisa da fatura do cartão que vence e do limite quase no fim', () => {
+    const comCartao = { ...app, cartao: { limite: 1000, usado: 850, fechaDia: 10, venceDia: 21 } };
+    const t = textoBomDia({ 'grana-seria:v1': JSON.stringify(comCartao) }, [], AGORA, 'Leo');
+    expect(t).toContain('fatura do cartão');
+    expect(t).toContain('vence em 2 dias');
+    expect(t).toContain('85% do limite');
+  });
+  it('sem cartão ou com a fatura longe, não fala de cartão', () => {
+    expect(textoBomDia(perfil, [], AGORA, 'Leo')).not.toContain('cartão');
+    const longe = { ...app, cartao: { limite: 1000, usado: 100, fechaDia: 3, venceDia: 10 } };
+    expect(textoBomDia({ 'grana-seria:v1': JSON.stringify(longe) }, [], AGORA, 'Leo')).not.toContain('fatura do cartão');
+  });
   it('sem renda, pede a renda em vez de inventar um número', () => {
     expect(textoBomDia({}, [], AGORA)).toContain('quanto você ganha');
   });
