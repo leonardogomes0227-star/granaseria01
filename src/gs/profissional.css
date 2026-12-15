@@ -183,3 +183,24 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { 
   html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { flex: 1 1 0 !important; min-width: 0; overflow: hidden; }
   html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola small { overflow: hidden; text-overflow: ellipsis; display: block; }
 }
+
+/* Conserto: telas dentro de um invólucro sem classe (Meu plano, Meus selos, Frase do dia...) ocupavam 1/12 da largura */
+html.gs-app .gs-app2.cm-casca .gs-principal > div:not([class]) > *, html.gs-app .gs-app2.cm-casca .gs-principal .tool-screen { grid-column: 1 / -1 !important; min-width: 0; width: 100%; }
+
+/* ===== Mais presença: o que importa chama atenção (nada apagado) ===== */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app { --pf-suave: #4A4538; --pf-linha: #D9D3C2; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta { background: linear-gradient(135deg, #FFF3CF 0%, #FBE3A0 100%) !important; border: 1px solid #E3BE5C !important; border-left: 6px solid #B8821A !important; border-radius: 16px !important; padding: 18px 20px !important; box-shadow: 0 14px 28px -18px rgba(150, 100, 10, .55) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta b { font-size: clamp(18px, 4.6vw, 23px) !important; line-height: 1.3 !important; font-weight: 800 !important; color: #1B1812 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta > :first-child { color: #7A5207 !important; font-weight: 800 !important; letter-spacing: .1em; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta .cm-link { color: #7A5207 !important; font-weight: 700 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .card { border-color: var(--pf-linha) !important; box-shadow: 0 8px 22px -16px rgba(60, 45, 10, .45) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi b, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi strong, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi [class*="valor"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi [class*="num"] { font-weight: 800 !important; font-size: 1.55em; letter-spacing: -.02em; color: #1B1812; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi { background: #fff !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body h1, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .tool-top h1 { font-weight: 800 !important; color: #1B1812 !important; letter-spacing: -.02em; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-card h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body h3 { font-weight: 800 !important; color: #1B1812 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main p, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main small, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main li { color: var(--pf-suave); }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-eyebrow, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-lab, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .section-label, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .diag-label { color: #7A5207 !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-ouro, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn.cheio, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-primary, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-acoes .gs-btn:first-child { background: linear-gradient(180deg, #E8BE55 0%, #C9972F 100%) !important; color: #1B1204 !important; font-weight: 800 !important; border: 1px solid #A87B1C !important; box-shadow: 0 10px 20px -10px rgba(168, 123, 28, .8), inset 0 1px 0 rgba(255, 255, 255, .45) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-b2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-outline, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn:not(.cheio) { border: 1.5px solid #CFC7B0 !important; font-weight: 700 !important; color: #1B1812 !important; background: #fff !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-abas a { color: #4A4538; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje b.rv-hoje-v { font-size: clamp(42px, 11vw, 54px) !important; font-weight: 800 !important; }
