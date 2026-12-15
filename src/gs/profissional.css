@@ -204,3 +204,9 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-ouro, html.gs-app.gs-app
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-b2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-outline, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn:not(.cheio) { border: 1.5px solid #CFC7B0 !important; font-weight: 700 !important; color: #1B1812 !important; background: #fff !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-abas a { color: #4A4538; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje b.rv-hoje-v { font-size: clamp(42px, 11vw, 54px) !important; font-weight: 800 !important; }
+
+/* Rótulos de gráfico inteiros (sem "Reserva d...") e cartões de atalho com largura útil */
+html.gs-app.gs-app.gs-app.gs-app body .pu-eixo.cada span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; text-align: center; line-height: 1.2; font-size: 11.5px; font-weight: 600; color: var(--pf-suave); }
+@media (min-width: 1000px) { html.gs-app.gs-app.gs-app.gs-app body .pn-grade { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important; } }
+/* passos do Caminho não passam da coluna */
+html.gs-app.gs-app.gs-app.gs-app body main [class*="passo"], html.gs-app.gs-app.gs-app.gs-app body main [class*="cm-pass"] { max-width: 100%; box-sizing: border-box; }
