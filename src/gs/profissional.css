@@ -297,3 +297,10 @@ html.gs-app.gs-app.gs-app.gs-app body main .gs-chips, html.gs-app.gs-app.gs-app.
 .as-total { margin: 4px 0 10px; padding: 12px 14px; border-radius: 12px; background: #FBF3DC; border: 1.5px solid #E2C877; font-size: 15px; color: #3B2F0F; }
 .as-total b { font-weight: 800; }
 .as-ok { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #2E7D4F; background: #E7F4EC; color: #1E6B3F; font-weight: 800; font-size: 14px; white-space: nowrap; cursor: pointer; }
+
+/* Bem-vindo de volta: cartão claro, texto forte (nada escuro) */
+html.gs-app.gs-app.gs-app.gs-app .cm-volta { background: #FFFFFF !important; color: #1F1A0E !important; border: 1px solid #E8DFC8; border-left: 6px solid #C9972B; box-shadow: 0 8px 22px -14px rgba(60,45,10,.35) !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta .cm-eyebrow { color: #7A5B12 !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta p { color: #2B2414 !important; font-size: 16px; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta p b { color: #1F1A0E !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta .cm-fechar { color: #5B4A1F; }
