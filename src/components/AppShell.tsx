@@ -97,7 +97,6 @@ function Casca({ children }: { children: ReactNode }) {
   const urgentes = useMemo(() => urgentesDaArea('pagar', e, hoje).length, [e, hoje]);
   const atrasada = urgentes > 0;
   const pronto = e.config.onboardingFeito;
-  const ehInicio = pathname === '/' || pathname.startsWith('/inicio');
   // a pílula dourada do menu lateral desliza esticando: a borda da frente corre e a de trás vem depois
   const lateral = useRef<HTMLElement>(null);
   const antesTopo = useRef(0);
@@ -142,9 +141,9 @@ function Casca({ children }: { children: ReactNode }) {
         <Link to="/perfil" className={`cm-item${painel === '/perfil' ? ' on' : ''}`}><Settings size={20} strokeWidth={1.75} aria-hidden="true" /><span>Configurações</span></Link>
       </aside>
       <div className="gs-coluna">
-        <header className={`cm-topo${ehInicio ? ' cm-topo-inicio' : ''}`}>
+        <header className="cm-topo cm-topo-inicio">
           <Link to="/" className="cm-marca" aria-label="Grana Séria, início"><Moeda tamanho={32} girar={false} /><span className="nome-marca">Grana <em>Séria</em></span></Link>
-          {ehInicio && (
+          {(
             <span className="cm-ola">
               <b>Olá, {nome || 'tudo bem'} <span aria-hidden="true">👋</span></b>
               <small>{saudacaoDoDia()} · {dataPorExtenso(hoje)}</small>
@@ -153,7 +152,7 @@ function Casca({ children }: { children: ReactNode }) {
           <span className="cm-cam" aria-hidden="true"><i>Grana Séria</i><u>/</u><b>{TITULO_ROTA(pathname)}</b></span>
           <span className="cm-vivo" aria-label="Dados ao vivo"><i />Ao vivo</span>
           <Link to="/pagar" className="cm-sino" aria-label={urgentes ? `${urgentes} ${urgentes === 1 ? 'aviso' : 'avisos'} de contas` : 'Nenhum aviso de contas'} onClick={() => tocar('tique')}><Bell size={17} aria-hidden="true" />{urgentes > 0 && <b>{urgentes}</b>}</Link>
-          <button type="button" className="gl-busca" onClick={() => abrirResolver()} aria-label="Buscar no app"><Search size={15} aria-hidden="true" /><span>{ehInicio ? 'Pergunte ao Midas…' : 'Buscar…'}</span><kbd>Ctrl K</kbd></button>
+          <button type="button" className="gl-busca" onClick={() => abrirResolver()} aria-label="Buscar no app"><Search size={15} aria-hidden="true" /><span>Pergunte ao Midas…</span><kbd>Ctrl K</kbd></button>
           <button type="button" className="cm-novo" onClick={() => abrirMenuAdicionar()}><Plus size={14} aria-hidden="true" />Novo</button>
           <Link to="/perfil" className="cm-avatar" aria-label="Perfil">{inicialDo(nome)}</Link>
         </header>
