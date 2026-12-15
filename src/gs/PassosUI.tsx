@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { EyeOff, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { useEstado } from './store';
 import { brl0, mesDe } from './datas';
 import { concluirPasso, desfazerGuardarNaMeta, desfazerPagamentoDivida, guardar, guardarNaMeta, mostrarPasso, ocultarPasso, pagarDivida, removerAporte, removerPasso } from './acoes';
@@ -75,7 +75,7 @@ export function ListaDePassos({ passos, executar, brilhar, hoje }: { passos: Pas
                     {idManual ? (
                       <button type="button" className="gs-icone-btn" aria-label={`Apagar o passo: ${p.titulo}`} onClick={() => { removerPasso(idManual); toast('Passo apagado.'); }}><Trash2 size={18} aria-hidden="true" /></button>
                     ) : p.status !== 'continuo' && (
-                      <button type="button" className="gs-icone-btn" aria-label={`Esconder este mês: ${p.titulo}`} title="Esconder este mês" onClick={() => { ocultarPasso(p.id, mes); toast('Passo escondido até o mês que vem.', { acao: { rotulo: 'Desfazer', onClick: () => mostrarPasso(p.id) } }); }}><EyeOff size={18} aria-hidden="true" /></button>
+                      <button type="button" className="gs-btn link" aria-label={`Esconder este mês: ${p.titulo}`} title="Esconder este mês" onClick={() => { ocultarPasso(p.id, mes); toast('Passo escondido até o mês que vem.', { acao: { rotulo: 'Desfazer', onClick: () => mostrarPasso(p.id) } }); }}>Esconder</button>
                     )}
                   </>
                 )}

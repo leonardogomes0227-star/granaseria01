@@ -267,7 +267,7 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card.destaque { border: 
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input[type="search"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input[type="text"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input:not([type]) { border: 1.5px solid #B9AE8C !important; background: #fff !important; color: #1B1812 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input::placeholder { color: #6B6556 !important; opacity: 1; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-chip, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button { border: 1.5px solid #B9AE8C !important; font-weight: 800 !important; color: #1B1812 !important; background: #fff !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button[aria-pressed="true"] { background: #1B1812 !important; color: #fff !important; border-color: #1B1812 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button[aria-pressed="true"] { background: #F6E3A8 !important; color: #1F1A0E !important; border: 2px solid #C9972B !important; font-weight: 800 !important; }
 
 /* celular: o topo rola junto com a página (não cobre o conteúdo) e botões pequenos não quebram o texto */
 @media (max-width: 899px) {
@@ -293,3 +293,61 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa b { color: #FFE9A8
 html.gs-app.gs-app.gs-app.gs-app body main .gs-chips, html.gs-app.gs-app.gs-app.gs-app body main .gs-acoes { flex-wrap: wrap !important; overflow: visible !important; }
 
 .ab-painel-dica { flex-basis: 100%; margin: 4px 2px 0; font-size: 13px; font-weight: 600; color: #5B4A1F; }
+
+.as-total { margin: 4px 0 10px; padding: 12px 14px; border-radius: 12px; background: #FBF3DC; border: 1.5px solid #E2C877; font-size: 15px; color: #3B2F0F; }
+.as-total b { font-weight: 800; }
+.as-ok { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #2E7D4F; background: #E7F4EC; color: #1E6B3F; font-weight: 800; font-size: 14px; white-space: nowrap; cursor: pointer; }
+
+/* Bem-vindo de volta: cartão claro, texto forte (nada escuro) */
+html.gs-app.gs-app.gs-app.gs-app .cm-volta { background: #FFFFFF !important; color: #1F1A0E !important; border: 1px solid #E8DFC8; border-left: 6px solid #C9972B; box-shadow: 0 8px 22px -14px rgba(60,45,10,.35) !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta .cm-eyebrow { color: #7A5B12 !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta p { color: #2B2414 !important; font-size: 16px; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta p b { color: #1F1A0E !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta .cm-fechar { color: #5B4A1F; }
+
+/* Meu plano */
+.pt-inicio { display: grid; gap: 14px; }
+.pt-lead { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.3; color: #1F1A0E; }
+.pt-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pt-passos li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid #E8DFC8; border-left: 5px solid #C9972B; }
+.pt-passos li > span { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #C9972B; color: #1F1A0E; font-weight: 800; display: grid; place-items: center; }
+.pt-passos b { display: block; font-size: 16px; color: #1F1A0E; }
+.pt-passos small { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: #4A3F25; line-height: 1.4; }
+.pt-btn { width: 100%; justify-content: center; text-align: center; min-height: 52px; font-weight: 800; }
+.pt-sec { display: inline-flex; align-items: center; text-decoration: none; }
+html.gs-app.gs-app.gs-app.gs-app .tk-status { font-size: 16px; font-weight: 800; border-left-width: 6px; }
+html.gs-app.gs-app.gs-app.gs-app .tk-month { background: #fff !important; border: 1px solid #E8DFC8 !important; }
+html.gs-app.gs-app.gs-app.gs-app .tk-q { color: #1F1A0E !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app .tk-from, html.gs-app.gs-app.gs-app.gs-app .tk-month .field-hint { color: #4A3F25 !important; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app .tk-task-head { color: #1F1A0E !important; font-size: 17px; }
+html.gs-app.gs-app.gs-app.gs-app .tk-task-head span { color: #7A5B12; font-size: 18px; }
+html.gs-app.gs-app.gs-app.gs-app .tk-choices button { background: #fff !important; border: 1.5px solid #8F7430 !important; color: #1F1A0E !important; font-weight: 700; min-height: 48px; }
+html.gs-app.gs-app.gs-app.gs-app .tk-choices button.on { background: #C9972B !important; border-color: #8F7430 !important; color: #1F1A0E !important; font-weight: 800; }
+
+/* Configure no seu ritmo: título em cima, botões embaixo */
+.ck-linha { flex-wrap: wrap; align-items: center; }
+.ck-linha .gs-corpo { flex: 1 1 calc(100% - 40px); min-width: 0; }
+.ck-linha .gs-corpo b { font-size: 16px; }
+.ck-linha .gs-btn { margin-left: 34px; }
+.ck-linha .gs-btn + .gs-btn { margin-left: 0; }
+
+/* Coach: escolhas marcadas em dourado (nada escuro), texto legível */
+html.gs-app.gs-app.gs-app.gs-app .cm-chip.on { background: #F6E3A8 !important; border: 2px solid #C9972B !important; color: #1F1A0E !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-chip.on * , html.gs-app.gs-app.gs-app.gs-app .cm-chip.on small { color: #3B2F0F !important; opacity: 1 !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-chip { font-weight: 700; min-height: 48px; }
+html.gs-app.gs-app.gs-app.gs-app .cm-chip small { font-size: 13.5px; font-weight: 600 !important; color: #4A3F25; display: block; }
+.cm-chips { display: grid; gap: 10px; }
+.cm-chips .cm-chip { width: 100%; text-align: left; flex: none !important; }
+
+/* Guardar: barra de progresso no lugar do anel vazio (celular) */
+.gu-prog { margin: 8px 0 6px; }
+.gu-prog-barra { height: 14px; border-radius: 999px; background: #EADFC2; overflow: hidden; }
+.gu-prog-barra i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #D9B45E, #B8851C); }
+.gu-prog b { display: block; margin-top: 6px; font-size: 15px; color: #1F1A0E; }
+@media (max-width: 899px) { .cm-topo-area .cm-anel { display: none; } .cm-topo-area .cm-num { font-size: 44px; font-weight: 800; } }
+
+/* Selos / conquistas: bloqueados legíveis, ganhos em destaque */
+html.gs-app.gs-app.gs-app.gs-app .selo-tile { background: #fff !important; border: 1.5px solid #E2D6B4 !important; }
+html.gs-app.gs-app.gs-app.gs-app .selo-tile.locked { opacity: 1 !important; filter: none !important; }
+html.gs-app.gs-app.gs-app.gs-app .selo-tile-label { color: #1F1A0E !important; font-weight: 700; font-size: 14px; }
+html.gs-app.gs-app.gs-app.gs-app .selo-tile.earned { background: #FBF1CF !important; border: 2px solid #C9972B !important; }

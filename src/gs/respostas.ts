@@ -153,7 +153,7 @@ export function respostaDe(id: string, e: Estado, hoje: string): RespostaFerrame
 
     case 'assinaturas': {
       const t = assinaturasTotal(e);
-      if (t <= 0) return { frase: 'Cadastre o que você paga todo mês e eu mostro quanto isso vira em 1, 5 e 10 anos.', porque: ['Streaming, academia, aplicativos: valores pequenos que somam muito.'], acao: { rotulo: 'Adicionar assinatura', rota: '/plano/assinaturas' } };
+      if (t <= 0) return { frase: 'Marque abaixo o que você paga todo mês. Eu somo tudo e mostro quanto isso vira em 1, 5 e 10 anos.', porque: ['Streaming, academia, aplicativos: valores pequenos que somam muito.'], acao: { rotulo: 'Ver onde mais cortar', rota: '/plano/cortar' } };
       return { frase: `Você paga ${brl0(t)} por mês em assinaturas: ${brl0(t * 12)} por ano. Corte a que você menos usa.`, porque: e.assinaturas.filter((a) => a.ativa).map((a) => `${a.nome}: ${brl0(a.valor)} por mês.`), acao: { rotulo: 'Revisar as assinaturas', rota: '/plano/assinaturas' }, tom: '' };
     }
 
