@@ -370,3 +370,5 @@ html.gs-app.gs-app.gs-app.gs-app .ms-perfil b { color: #1F1A0E !important; }
 html.gs-app.gs-app.gs-app.gs-app .ms-perfil svg:last-child { color: #8F7430 !important; }
 html.gs-app.gs-app.gs-app.gs-app .ms-perfil i { background: #C9972B !important; color: #1F1A0E !important; }
 @media (max-width: 899px) { .ms-luxo .ms-paineis { display: none !important; } .ms-filtros { flex-wrap: nowrap !important; overflow-x: auto; } }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo .ms-linha i svg, html.gs-app.gs-app.gs-app.gs-app .ms-perfil i svg { color: #fff !important; stroke: #fff !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo .ms-linha i, html.gs-app.gs-app.gs-app.gs-app .ms-perfil i { background: #A97B1C !important; }
