@@ -338,3 +338,16 @@ html.gs-app.gs-app.gs-app.gs-app .cm-chip { font-weight: 700; min-height: 48px; 
 html.gs-app.gs-app.gs-app.gs-app .cm-chip small { font-size: 13.5px; font-weight: 600 !important; color: #4A3F25; display: block; }
 .cm-chips { display: grid; gap: 10px; }
 .cm-chips .cm-chip { width: 100%; text-align: left; flex: none !important; }
+
+/* Guardar: barra de progresso no lugar do anel vazio (celular) */
+.gu-prog { margin: 8px 0 6px; }
+.gu-prog-barra { height: 14px; border-radius: 999px; background: #EADFC2; overflow: hidden; }
+.gu-prog-barra i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #D9B45E, #B8851C); }
+.gu-prog b { display: block; margin-top: 6px; font-size: 15px; color: #1F1A0E; }
+@media (max-width: 899px) { .cm-topo-area .cm-anel { display: none; } .cm-topo-area .cm-num { font-size: 44px; font-weight: 800; } }
+
+/* Selos / conquistas: bloqueados legíveis, ganhos em destaque */
+html.gs-app.gs-app.gs-app.gs-app .selo-tile { background: #fff !important; border: 1.5px solid #E2D6B4 !important; }
+html.gs-app.gs-app.gs-app.gs-app .selo-tile.locked { opacity: 1 !important; filter: none !important; }
+html.gs-app.gs-app.gs-app.gs-app .selo-tile-label { color: #1F1A0E !important; font-weight: 700; font-size: 14px; }
+html.gs-app.gs-app.gs-app.gs-app .selo-tile.earned { background: #FBF1CF !important; border: 2px solid #C9972B !important; }

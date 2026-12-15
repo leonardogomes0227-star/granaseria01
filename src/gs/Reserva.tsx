@@ -66,21 +66,6 @@ export function Reserva() {
       <Titulo titulo="Reserva de emergência" sub="O que segura você se a renda parar." />
       <RespostaFerramenta id="reserva" />
 
-      {meta > 0 && (
-        <>
-          <FaixaKpis itens={[
-            { rotulo: 'Guardado', valor: Math.max(0, guardado), icone: PiggyBank, tom: guardado > 0 ? 'ok' : '', nota: `de ${brl0(meta)} da meta` },
-            { rotulo: 'Meses protegido', valor: Math.round(protegido * 10) / 10 < 10 ? `${fmt1(protegido)}` : `${Math.round(protegido)}`, icone: ShieldCheck, tom: protegido >= metaMeses ? 'ok' : protegido >= 1 ? 'aviso' : 'perigo', nota: `meta: ${metaMeses} meses` },
-            { rotulo: 'Missão do mês', valor: Math.max(0, plano), icone: Target, nota: missaoFeita ? 'cumprida' : `guardado: ${brl0(feito)}` },
-            { rotulo: 'Meses seguidos', valor: sequencia, formato: 'int', icone: Flame, tom: sequencia >= 2 ? 'ok' : '', nota: 'guardando' },
-          ]} />
-          {recentes.length > 0 && (
-            <GraficoBarras titulo="Seus últimos depósitos na reserva" sub="mais recente à direita"
-              dados={[...recentes].reverse().map((a) => ({ rotulo: diaCurto(a.data), valor: Math.max(0, a.valor), tom: a.valor < 0 ? 'perigo' : 'ok', legenda: `${diaCurto(a.data)}${a.valor < 0 ? ' · saque' : ''}` }) as const)} />
-          )}
-        </>
-      )}
-
       {meta <= 0 ? (
         <section className="gs-card destaque">
           <span className="gs-rotulo">Primeiro passo</span>
@@ -92,29 +77,6 @@ export function Reserva() {
         </section>
       ) : (
         <>
-          <section className="gs-card destaque gs-jogo">
-            {completa ? (
-              <>
-                <span className="gs-rotulo">Todas as fases completas</span>
-                <p className="gs-grande" style={{ margin: '4px 0' }}><Trophy size={30} style={{ verticalAlign: '-4px', marginRight: 8, color: '#D8B060' }} />Reserva completa</p>
-                <p className="gs-sub" style={{ margin: 0 }}>{brl0(guardado)} guardados. Você aguenta {fmt1(protegido)} meses sem renda.</p>
-              </>
-            ) : (
-              <>
-                <span className="gs-rotulo">Fase {jogo.nivel + 1} de {jogo.fases.length}</span>
-                <p className="gs-grande" style={{ margin: '4px 0 2px', fontSize: 'clamp(24px, 7vw, 32px)' }}>{jogo.proxima!.nome}</p>
-                <p className="gs-sub" style={{ margin: 0 }}>{jogo.proxima!.porque}</p>
-                <div className="gs-xp" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(jogo.pct)} aria-label="Progresso da fase">
-                  <i style={{ width: `${Math.max(3, jogo.pct)}%` }} />
-                  <span>{brl0(guardado)} / {brl0(jogo.proxima!.alvo)}</span>
-                </div>
-                <p className="gs-sub" style={{ margin: 0 }}>
-                  Faltam <b>{brl0(jogo.falta)}</b> pra passar de fase{jogo.proxima!.quando ? ` · no seu ritmo, em ${mesCurto(jogo.proxima!.quando)}` : ''}. Hoje você aguenta {protegido > 0 && protegido < 1 ? `${Math.max(1, Math.round(protegido * 30))} ${Math.round(protegido * 30) <= 1 ? 'dia' : 'dias'}` : `${fmt1(protegido)} ${protegido === 1 ? 'mês' : 'meses'}`} sem renda.
-                </p>
-              </>
-            )}
-          </section>
-
           {!completa && (
             <section className={`gs-card gs-missao ${missaoFeita ? 'feita' : ''}`}>
               <span className="gs-rotulo">Missão de {nomeMesCurto(mes)}</span>
@@ -141,8 +103,45 @@ export function Reserva() {
             </section>
           )}
 
-          <h2 className="gs-h2">O mapa até a meta</h2>
-          <ol className="gs-fases">
+          <section className="gs-card destaque gs-jogo">
+            {completa ? (
+              <>
+                <span className="gs-rotulo">Todas as fases completas</span>
+                <p className="gs-grande" style={{ margin: '4px 0' }}><Trophy size={30} style={{ verticalAlign: '-4px', marginRight: 8, color: '#D8B060' }} />Reserva completa</p>
+                <p className="gs-sub" style={{ margin: 0 }}>{brl0(guardado)} guardados. Você aguenta {fmt1(protegido)} meses sem renda.</p>
+              </>
+            ) : (
+              <>
+                <span className="gs-rotulo">Fase {jogo.nivel + 1} de {jogo.fases.length}</span>
+                <p className="gs-grande" style={{ margin: '4px 0 2px', fontSize: 'clamp(24px, 7vw, 32px)' }}>{jogo.proxima!.nome}</p>
+                <p className="gs-sub" style={{ margin: 0 }}>{jogo.proxima!.porque}</p>
+                <div className="gs-xp" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(jogo.pct)} aria-label="Progresso da fase">
+                  <i style={{ width: `${Math.max(3, jogo.pct)}%` }} />
+                  <span>{brl0(guardado)} / {brl0(jogo.proxima!.alvo)}</span>
+                </div>
+                <p className="gs-sub" style={{ margin: 0 }}>
+                  Faltam <b>{brl0(jogo.falta)}</b> pra passar de fase{jogo.proxima!.quando ? ` · no seu ritmo, em ${mesCurto(jogo.proxima!.quando)}` : ''}. Hoje você aguenta {protegido > 0 && protegido < 1 ? `${Math.max(1, Math.round(protegido * 30))} ${Math.round(protegido * 30) <= 1 ? 'dia' : 'dias'}` : `${fmt1(protegido)} ${protegido === 1 ? 'mês' : 'meses'}`} sem renda.
+                </p>
+              </>
+            )}
+          </section>
+
+          {(<>
+          <FaixaKpis itens={[
+            { rotulo: 'Guardado', valor: Math.max(0, guardado), icone: PiggyBank, tom: guardado > 0 ? 'ok' : '', nota: `de ${brl0(meta)} da meta` },
+            { rotulo: 'Meses protegido', valor: Math.round(protegido * 10) / 10 < 10 ? `${fmt1(protegido)}` : `${Math.round(protegido)}`, icone: ShieldCheck, tom: protegido >= metaMeses ? 'ok' : protegido >= 1 ? 'aviso' : 'perigo', nota: `meta: ${metaMeses} meses` },
+            { rotulo: 'Missão do mês', valor: Math.max(0, plano), icone: Target, nota: missaoFeita ? 'cumprida' : `guardado: ${brl0(feito)}` },
+            { rotulo: 'Meses seguidos', valor: sequencia, formato: 'int', icone: Flame, tom: sequencia >= 2 ? 'ok' : '', nota: 'guardando' },
+          ]} />
+          {recentes.length > 0 && (
+            <GraficoBarras titulo="Seus últimos depósitos na reserva" sub="mais recente à direita"
+              dados={[...recentes].reverse().map((a) => ({ rotulo: diaCurto(a.data), valor: Math.max(0, a.valor), tom: a.valor < 0 ? 'perigo' : 'ok', legenda: `${diaCurto(a.data)}${a.valor < 0 ? ' · saque' : ''}` }) as const)} />
+          )}
+          </>)}
+
+          <details className="gs-card" style={{ padding: '4px 20px' }}>
+            <summary style={{ minHeight: 52, display: 'flex', alignItems: 'center', cursor: 'pointer', fontWeight: 700 }}>O mapa até a meta ({jogo.fases.length} fases)</summary>
+                    <ol className="gs-fases">
             {jogo.fases.map((f, i) => {
               const estado = f.feita ? 'feita' : i === jogo.nivel ? 'atual' : 'bloqueada';
               return (
@@ -157,6 +156,7 @@ export function Reserva() {
               );
             })}
           </ol>
+          </details>
 
           <section className="gs-card">
             <span className="gs-rotulo">A sua meta, e por quê</span>

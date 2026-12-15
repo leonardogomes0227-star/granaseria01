@@ -353,8 +353,14 @@ export function AreaGuardar() {
         <div style={{ flex: 1, minWidth: 200 }}>
           <Eyebrow>Reserva de emergência</Eyebrow>
           <span className="cm-num">{m(brl0(guardado))}</span>
+          {meta > 0 && (
+            <div className="gu-prog" role="img" aria-label={`Reserva ${Math.round(Math.min(100, (guardado / meta) * 100))}% completa`}>
+              <div className="gu-prog-barra"><i style={{ width: `${Math.max(2, Math.min(100, (guardado / meta) * 100))}%` }} /></div>
+              <b>{Math.round(Math.min(100, (guardado / meta) * 100))}% de {m(brl0(meta))}</b>
+            </div>
+          )}
           <p>
-            {meta > 0 ? `de ${m(brl0(meta))}. ` : ''}
+            {meta > 0 ? '' : ''}
             {marco?.status === 'feito' ? 'Reserva completa. Agora é manter.' : f?.data ? `No ritmo de hoje, completa em ${f.data}.` : marco?.pendencia}
             {segurado ? ' Guardar está em espera até as contas ficarem em dia.' : guardadoNoMes(e, mes) > 0 ? ` Neste mês você já guardou ${m(brl0(guardadoNoMes(e, mes)))}.` : ''}
           </p>
