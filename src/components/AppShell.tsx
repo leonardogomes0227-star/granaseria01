@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Bell, ChartPie, House, Landmark, Menu, PiggyBank, Plus, Receipt, Search, Sparkles, UserRound, type LucideIcon } from 'lucide-react';
+import { Bell, ChartPie, House, Landmark, Menu, PiggyBank, Plus, Receipt, Search, Settings, Sparkles, UserRound, type LucideIcon } from 'lucide-react';
 import { AdicionarMov } from '../gs/AdicionarMov';
 import { MenuAdicionar, abrirMenuAdicionar } from '../gs/MenuAdicionar';
 import { Resolver } from '../gs/Resolver';
@@ -65,6 +65,15 @@ export function areaDaRota(pathname: string, search = ''): Area {
   return f ? f.area : 'caminho';
 }
 
+function saudacaoDoDia() {
+  const h = Number(new Date().toLocaleString('pt-BR', { hour: 'numeric', hour12: false, timeZone: 'America/Sao_Paulo' }));
+  return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+}
+function dataPorExtenso(iso: string) {
+  const d = new Date(`${iso}T12:00:00`);
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 function inicialDo(nome?: string | null) {
   return ((nome ?? '').trim().charAt(0) || 'V').toUpperCase();
 }
@@ -80,6 +89,7 @@ function Casca({ children }: { children: ReactNode }) {
   const urgentes = useMemo(() => urgentesDaArea('pagar', e, hoje).length, [e, hoje]);
   const atrasada = urgentes > 0;
   const pronto = e.config.onboardingFeito;
+  const ehInicio = pathname === '/' || pathname.startsWith('/inicio');
   // a pílula dourada do menu lateral desliza esticando: a borda da frente corre e a de trás vem depois
   const lateral = useRef<HTMLElement>(null);
   const antesTopo = useRef(0);
@@ -121,11 +131,17 @@ function Casca({ children }: { children: ReactNode }) {
         ))}
         {pronto && <button type="button" className="gs-btn" onClick={() => abrirMenuAdicionar()}><Plus size={18} aria-hidden="true" /><span>Adicionar</span></button>}
         <hr />
-        <Link to="/perfil" className={`cm-item${painel === '/perfil' ? ' on' : ''}`}><UserRound size={20} strokeWidth={1.75} aria-hidden="true" /><span>Perfil</span></Link>
+        <Link to="/perfil" className={`cm-item${painel === '/perfil' ? ' on' : ''}`}><Settings size={20} strokeWidth={1.75} aria-hidden="true" /><span>Configurações</span></Link>
       </aside>
       <div className="gs-coluna">
-        <header className="cm-topo">
+        <header className={`cm-topo${ehInicio ? ' cm-topo-inicio' : ''}`}>
           <Link to="/" className="cm-marca" aria-label="Grana Séria, início"><Moeda tamanho={32} girar={false} /><span className="nome-marca">Grana <em>Séria</em></span></Link>
+          {ehInicio && (
+            <span className="cm-ola">
+              <b>Olá, {nome || 'tudo bem'} <span aria-hidden="true">👋</span></b>
+              <small>{saudacaoDoDia()} · {dataPorExtenso(hoje)}</small>
+            </span>
+          )}
           <span className="cm-cam" aria-hidden="true"><i>Grana Séria</i><u>/</u><b>{TITULO_ROTA(pathname)}</b></span>
           <span className="cm-vivo" aria-label="Dados ao vivo"><i />Ao vivo</span>
           <Link to="/pagar" className="cm-sino" aria-label={urgentes ? `${urgentes} ${urgentes === 1 ? 'aviso' : 'avisos'} de contas` : 'Nenhum aviso de contas'} onClick={() => tocar('tique')}><Bell size={17} aria-hidden="true" />{urgentes > 0 && <b>{urgentes}</b>}</Link>

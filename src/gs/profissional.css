@@ -128,3 +128,27 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barr
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.falta { background: #FBE6E3 !important; border-color: #EBB4AB !important; color: #8E2A1E !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje:not(.aperto) { background: #fff !important; border: 1px solid #E3E0D6 !important; border-left: 4px solid #2B8A5A !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ms-painel, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ms-agora, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-card { box-shadow: none !important; border: 1px solid #E3E0D6 !important; border-radius: 14px !important; }
+
+/* ---------- Topo do Início como na referência: saudação com data, avatar, busca e Novo ---------- */
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { display: flex; flex-direction: column; margin-right: auto; line-height: 1.25; min-width: 0; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola b { font-size: 18px; font-weight: 700; color: #1B1812; white-space: nowrap; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola small { font-size: 12.5px; color: #6B6556; white-space: nowrap; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-cam, html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-vivo { display: none !important; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-marca { display: none !important; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar { order: -1; background: #F6EFD9; border: 1px solid #E0C77E; color: #6B4506; font-weight: 700; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-ola { display: none !important; }
+@media (max-width: 899px) {
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio { flex-wrap: wrap; row-gap: 10px; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { flex: 1 1 auto; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .gl-busca { flex: 1 1 0; order: 5; min-width: 0; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-novo { order: 6; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .gl-busca kbd { display: none; }
+}
+html.gs-app.gs-app.gs-app.gs-app body .rv-hoje .rv-hoje-v, html.gs-app.gs-app.gs-app.gs-app body .rv-hoje b.pico { font-size: clamp(34px, 6vw, 44px); line-height: 1.05; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-casca:has(.pn) .cm-topo.cm-topo-inicio, html.gs-app.gs-app.gs-app.gs-app body .cm-casca .cm-topo.cm-topo-inicio { display: flex !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje b.rv-hoje-v { display: block; font-size: clamp(36px, 9vw, 46px) !important; line-height: 1.05 !important; font-weight: 700 !important; margin: 2px 0 4px; letter-spacing: -.02em; }
+@media (max-width: 520px) {
+  html.gs-app.gs-app.gs-app.gs-app body .pv-ph .pv-acoes { flex-wrap: nowrap; gap: 8px; width: 100%; }
+  html.gs-app.gs-app.gs-app.gs-app body .pv-ph .pv-acoes .rv-mes-pill { flex: 1 1 auto; justify-content: center; }
+  html.gs-app.gs-app.gs-app.gs-app body .pv-ph .pv-acoes .rv-mes-pill { white-space: nowrap; font-size: 12.5px; padding-inline: 9px; }
+}
