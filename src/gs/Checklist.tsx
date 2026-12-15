@@ -31,10 +31,10 @@ export function Checklist({ onRenda }: { onRenda: () => void }) {
       </div>
       <Barra pct={(feitos / passos.length) * 100} rotulo="Configuração" />
       {passos.filter((p) => !resolvido(p)).slice(0, 3).map((p) => (
-        <div className="gs-linha" key={p.id}>
+        <div className="gs-linha ck-linha" key={p.id}>
           <span className="gs-bolinha" aria-hidden="true" />
           <div className="gs-corpo"><b>{p.titulo}</b></div>
-          {p.rota ? <Link className="gs-btn sec pequeno" to={p.rota}>Fazer</Link> : <button type="button" className="gs-btn sec pequeno" onClick={p.acao}>Fazer</button>}
+          {p.rota ? <Link className="gs-btn pequeno" to={p.rota}>Fazer agora</Link> : <button type="button" className="gs-btn pequeno" onClick={p.acao}>Fazer agora</button>}
           <button type="button" className="gs-btn link" onClick={() => dispensar(p.id)}>Agora não</button>
         </div>
       ))}

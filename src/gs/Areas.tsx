@@ -110,9 +110,9 @@ export function AtalhosDasAreas() {
           </div>
         </div>
       )}
-      <ToolGrid>{(todas ? minhas : minhas.slice(0, 6)).map((f) => <ToolTile key={f.id} icone={f.icone} titulo={f.titulo} resolve={f.resolve} status={f.st.texto} tom={f.st.tom} rota={f.rota} />)}</ToolGrid>
+      <ToolGrid>{(todas ? minhas : minhas.slice(0, 4)).map((f) => <ToolTile key={f.id} icone={f.icone} titulo={f.titulo} resolve={f.resolve} status={f.st.texto} tom={f.st.tom} rota={f.rota} />)}</ToolGrid>
       <div className="gs-acoes">
-        {minhas.length > 6 && <button type="button" className="cm-link" onClick={() => setTodas(!todas)}>{todas ? 'Mostrar menos' : `Ver as ${minhas.length} do seu plano`}</button>}
+        {minhas.length > 4 && <button type="button" className="cm-link" onClick={() => setTodas(!todas)}>{todas ? 'Mostrar menos' : `Ver as ${minhas.length} do seu plano`}</button>}
         <Link to="/ferramentas" className="cm-link">Todas as {FERRAMENTAS_VISIVEIS.length} do app <ChevronRight size={16} aria-hidden="true" /></Link>
       </div>
     </section>

@@ -21,26 +21,29 @@ export function PlanTracker({ data, onStart, ...nav }: { data: WizardData; onSta
   if (!tracking) {
     return (
       <ToolShell id="tracker" {...nav}>
-        <p className="wizard-sub">
-          Uma vez por mês você responde uma pergunta: conseguiu fazer o que o plano pedia? O plano ajusta as datas sozinho.
-        </p>
-        {diag ? (
-          <button className="btn-primary" type="button" onClick={() => {
-            track('plano_seguido');
-            setTracking(startTracking(data));
-          }}>
-            Começar a seguir meu plano <ArrowRight size={16} className="arrow" />
-          </button>
-        ) : (
-          <button className="btn-primary" type="button" onClick={onStart}>
-            Fazer diagnóstico pra montar o plano <ArrowRight size={16} className="arrow" />
-          </button>
-        )}
-        {!diag && (
-          <p className="wizard-sub" style={{ marginTop: 12 }}>
-            Sem tempo agora? <a href="/caminho">Siga os passos do Meu caminho</a>, que já usam os seus números, e volte aqui depois.
-          </p>
-        )}
+        <div className="pt-inicio">
+          <p className="pt-lead">Um plano com datas, que se ajusta sozinho todo mês.</p>
+          <ol className="pt-passos">
+            <li><span>1</span><div><b>Faça o diagnóstico</b><small>2 minutos: renda, contas e dívidas.</small></div></li>
+            <li><span>2</span><div><b>Receba seu plano</b><small>Quanto guardar e pagar por mês, e quando você chega lá.</small></div></li>
+            <li><span>3</span><div><b>Responda 1 pergunta por mês</b><small>"Consegui?" Se não deu, as datas se recalculam.</small></div></li>
+          </ol>
+          {diag ? (
+            <button className="btn-primary pt-btn" type="button" onClick={() => {
+              track('plano_seguido');
+              setTracking(startTracking(data));
+            }}>
+              Começar a seguir meu plano <ArrowRight size={16} className="arrow" />
+            </button>
+          ) : (
+            <>
+              <button className="btn-primary pt-btn" type="button" onClick={onStart}>
+                Montar meu plano <ArrowRight size={16} className="arrow" />
+              </button>
+              <a href="/caminho" className="btn-outline pt-btn pt-sec">Sem tempo? Ver meus passos agora</a>
+            </>
+          )}
+        </div>
       </ToolShell>
     );
   }
