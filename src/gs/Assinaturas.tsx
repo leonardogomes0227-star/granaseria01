@@ -74,13 +74,13 @@ export function Assinaturas() {
       )}
 
       <details className="gs-card" open={r.total === 0} style={{ padding: '4px 20px' }}>
-        <summary style={{ minHeight: 52, display: 'flex', alignItems: 'center', cursor: 'pointer', fontWeight: 600 }}>{r.total > 0 ? 'Marcar outras que você paga' : 'Marque as que você paga'}</summary>
+        <summary style={{ minHeight: 52, display: 'flex', alignItems: 'center', cursor: 'pointer', fontWeight: 600 }}>{r.total > 0 ? 'Marcar outras que você paga' : 'Marque as que você paga (toque em "Eu pago")'}</summary>
         {SUGESTOES_ASSINATURAS.map((sug) => {
           const a = marcada(sug.nome);
           return (
             <div className="gs-linha" key={sug.nome}>
               <div className="gs-corpo"><b>{sug.nome}</b><small>{a ? `${brl(a.valor)} por mês${a.ativa ? '' : ' · cortada'}` : `cerca de ${brl0(sug.valor)}`}</small></div>
-              {!a ? <button type="button" className="gs-btn pequeno sec" onClick={() => salvarAssinatura({ nome: sug.nome, valor: sug.valor, ativa: true, personalizada: false })}>Eu pago</button> : null}
+              {!a ? <button type="button" className="gs-btn pequeno" onClick={() => salvarAssinatura({ nome: sug.nome, valor: sug.valor, ativa: true, personalizada: false })}>Eu pago</button> : null}
             </div>
           );
         })}
