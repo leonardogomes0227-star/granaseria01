@@ -92,3 +92,94 @@ html.gs-app.gs-app.gs-app body .lx .gs-btn.cheio, html.gs-app.gs-app.gs-app body
 .lx-depo-i { flex: 1 1 300px; max-width: 340px; }
 .lx-confianca .lx-nota-c { margin-top: 28px; }
 .lx-conf-i p { margin-top: 8px; }
+
+/* ---------- Painel: cartão do dia + fluxo, barra de renda, abas das contas, conquistas com barra ---------- */
+.rv-duo { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 14px; }
+@media (min-width: 900px) { .rv-duo { grid-template-columns: 1.7fr 1fr; align-items: stretch; } }
+.rv-duo > .rv-hoje { margin-bottom: 0 !important; }
+.rv-fluxo { padding: 18px; background: #fff; border: 1px solid #E3E0D6; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; }
+.rv-fluxo h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: #1B1812; }
+.rv-fluxo-v { margin: 0; font-size: 22px; font-weight: 700; color: #1B1812; } .rv-fluxo-v small { font-size: 12.5px; font-weight: 400; color: #8A8576; }
+.rv-fluxo svg { width: 100%; height: 96px; margin-top: 4px; display: block; }
+.rv-fluxo-vazio { margin: 10px 0; font-size: 13.5px; color: #8A8576; }
+.rv-fluxo-leg { color: #8A8576; font-size: 12px; margin-top: auto; }
+.rv-prog { margin: 12px 0 4px; display: grid; gap: 7px; }
+.rv-prog-t { font-size: 13px; color: #5C564A; } .rv-prog-t b { color: #1B1812; }
+.rv-prog i { display: block; height: 9px; border-radius: 99px; background: #ECE9DF; overflow: hidden; }
+.rv-prog u { display: block; height: 100%; border-radius: 99px; background: #C9972F; text-decoration: none; transition: width .6s ease; }
+.rv-prog u.alerta { background: linear-gradient(90deg, #C9972F, #D9822B); } .rv-prog u.estourou { background: linear-gradient(90deg, #D9822B, #C0392B); }
+.rv-selo-st { justify-self: start; font-style: normal; font-size: 12.5px; padding: 4px 11px; border-radius: 99px; }
+.rv-selo-st.ok { background: #E8F3EA; color: #2B6B3A; } .rv-selo-st.alerta { background: #FBF0D5; color: #8A5A0A; } .rv-selo-st.ruim { background: #FBE6E3; color: #A33426; }
+.rv-mes-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #E3E0D6; border-radius: 10px; background: #fff; font-size: 13.5px; font-weight: 600; color: #1B1812; }
+.rv-mes-pill svg { color: #8A5A0A; }
+.rv-abas { display: flex; gap: 4px; margin: 8px 0 10px; padding: 3px; background: #F4F3EF; border-radius: 10px; width: fit-content; max-width: 100%; overflow-x: auto; }
+.rv-abas button { border: 0; background: transparent; padding: 6px 12px; border-radius: 8px; font: inherit; font-size: 13px; color: #6B6556; cursor: pointer; white-space: nowrap; }
+.rv-abas button.on { background: #fff; color: #1B1812; font-weight: 600; box-shadow: 0 1px 2px rgba(27, 24, 18, .12); }
+.rv-conq h2 { justify-content: flex-start; } .rv-conq-n { margin-left: auto; font-weight: 400; font-size: 12.5px; color: #8A8576; }
+.rv-conq-barra { height: 8px; border-radius: 99px; background: #ECE9DF; margin: 0 0 12px; overflow: hidden; } .rv-conq-barra i { display: block; height: 100%; background: #C9972F; border-radius: 99px; }
+@media (max-width: 520px) { .rv-conq-n { display: none; } .rv-mes-pill { padding: 7px 11px; font-size: 13px; } }
+
+
+/* ---------- Mesmo padrão em todas as telas: cartões brancos, número colorido, sem degradê ---------- */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.ok, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.perigo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.aviso, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi:not(.ok):not(.perigo):not(.aviso) { background: #fff !important; border: 1px solid #E3E0D6 !important; box-shadow: none !important; border-radius: 14px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.perigo { box-shadow: inset 3px 0 0 #C0392B !important; } html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.ok { box-shadow: inset 3px 0 0 #2B8A5A !important; } html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.aviso { box-shadow: inset 3px 0 0 #D9822B !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra { background: #F6EFD9 !important; border: 1px solid #E0C77E !important; color: #3A3426 !important; box-shadow: none !important; border-radius: 12px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.fim { background: #E8F3EA !important; border-color: #A9D2B4 !important; color: #17503A !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.falta { background: #FBE6E3 !important; border-color: #EBB4AB !important; color: #8E2A1E !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje:not(.aperto) { background: #fff !important; border: 1px solid #E3E0D6 !important; border-left: 4px solid #2B8A5A !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ms-painel, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ms-agora, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-card { box-shadow: none !important; border: 1px solid #E3E0D6 !important; border-radius: 14px !important; }
+
+/* ---------- Topo do Início como na referência: saudação com data, avatar, busca e Novo ---------- */
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { display: flex; flex-direction: column; margin-right: auto; line-height: 1.25; min-width: 0; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola b { font-size: 18px; font-weight: 700; color: #1B1812; white-space: nowrap; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola small { font-size: 12.5px; color: #6B6556; white-space: nowrap; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-cam, html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-vivo { display: none !important; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-marca { display: none !important; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar { order: -1; background: #F6EFD9; border: 1px solid #E0C77E; color: #6B4506; font-weight: 700; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-ola { display: none !important; }
+@media (max-width: 899px) {
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio { flex-wrap: wrap; row-gap: 10px; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { flex: 1 1 auto; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .gl-busca { flex: 1 1 0; order: 5; min-width: 0; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-novo { order: 6; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .gl-busca kbd { display: none; }
+}
+html.gs-app.gs-app.gs-app.gs-app body .rv-hoje .rv-hoje-v, html.gs-app.gs-app.gs-app.gs-app body .rv-hoje b.pico { font-size: clamp(34px, 6vw, 44px); line-height: 1.05; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-casca:has(.pn) .cm-topo.cm-topo-inicio, html.gs-app.gs-app.gs-app.gs-app body .cm-casca .cm-topo.cm-topo-inicio { display: flex !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje b.rv-hoje-v { display: block; font-size: clamp(36px, 9vw, 46px) !important; line-height: 1.05 !important; font-weight: 700 !important; margin: 2px 0 4px; letter-spacing: -.02em; }
+@media (max-width: 520px) {
+  html.gs-app.gs-app.gs-app.gs-app body .pv-ph .pv-acoes { flex-wrap: nowrap; gap: 8px; width: 100%; }
+  html.gs-app.gs-app.gs-app.gs-app body .pv-ph .pv-acoes .rv-mes-pill { flex: 1 1 auto; justify-content: center; }
+  html.gs-app.gs-app.gs-app.gs-app body .pv-ph .pv-acoes .rv-mes-pill { white-space: nowrap; font-size: 12.5px; padding-inline: 9px; }
+}
+
+/* Barra de baixo (celular): reta, branca, largura total, como na referência */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { left: 0 !important; right: 0 !important; bottom: 0 !important; border-radius: 0 !important; border: 0 !important; border-top: 1px solid var(--pf-linha) !important; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important; box-shadow: 0 -6px 20px -14px rgba(27, 24, 18, .25) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a { border-radius: 12px !important; min-height: 50px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on { background: transparent !important; color: #8A6A1F !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on svg { color: #B8892B !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas .cm-mais { width: 52px !important; height: 52px !important; transform: translateY(-10px) !important; border: 3px solid #fff !important; box-shadow: 0 8px 18px -8px rgba(184, 137, 43, .6) !important; }
+
+/* ===== Celular: segue a referência (topo, cartões lado a lado, barra de 5) ===== */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { grid-template-columns: repeat(5, 1fr) !important; }
+@media (max-width: 899px) {
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .gl-busca, html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-sino, html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-novo { display: inline-flex !important; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-sino { order: 5; width: 40px; height: 40px; border-radius: 12px; background: #fff; align-items: center; justify-content: center; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .gl-busca { background: #fff; height: 42px; border-radius: 12px; flex: 1 1 100%; order: 7; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola small { font-size: 12px; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-novo { order: 6; height: 40px; border-radius: 12px; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { order: 0; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar { width: 40px; height: 40px; }
+  /* a barra "Pergunte ao Midas" sai do meio da tela: ela já está no topo */
+  html.gs-app.gs-app.gs-app.gs-app body .rv .rv-midas { display: none !important; }
+  /* conquistas em fileira que rola */
+  html.gs-app.gs-app.gs-app.gs-app body .rv-conq ul, html.gs-app.gs-app.gs-app.gs-app body .rv-conq .rv-conq-lista { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+  html.gs-app.gs-app.gs-app.gs-app body .rv-conq li { flex: none; white-space: nowrap; }
+}
+@media (max-width: 899px) {
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo:not(.cm-topo-inicio) .cm-novo { display: inline-flex !important; margin-left: auto; height: 38px; border-radius: 12px; }
+}
+@media (max-width: 899px) {
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { flex: 1 1 0 !important; min-width: 0; overflow: hidden; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola small { overflow: hidden; text-overflow: ellipsis; display: block; }
+}

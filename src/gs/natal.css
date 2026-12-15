@@ -297,3 +297,13 @@ html.nv-6 .lx .lx-hero2 .lx-h2-vis { min-height: 0; }
 @media (max-width: 900px) {
   html.nv-6 .lx .lx-hero2 { background: linear-gradient(180deg, rgba(74, 7, 15, 0) 0%, rgba(74, 7, 15, 0) 58%, rgba(74, 7, 15, .7) 88%, #4A070F 100%) top / 100% 100vw no-repeat, url('/natal/arte-natal.jpg') center top / 100% auto no-repeat, #4A070F !important; padding-top: clamp(350px, 94vw, 620px) !important; }
 }
+
+/* ===== Topo no computador: a arte é uma camada própria que some para a esquerda (sem emenda em tela larga) ===== */
+@media (min-width: 901px) {
+  html.nv-6 .lx .lx-hero2 { background: #4A070F !important; isolation: isolate; }
+  html.nv-6 .lx .lx-hero2::before {
+    content: ''; display: block !important; position: absolute; inset: 0 0 0 auto; width: auto; z-index: -1; aspect-ratio: 1 / 1; height: 100%; pointer-events: none; opacity: 1 !important; filter: none !important; transform: none !important;
+    background: url('/natal/arte-natal.jpg') center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .04) 10%, rgba(0, 0, 0, .16) 22%, rgba(0, 0, 0, .38) 36%, rgba(0, 0, 0, .66) 50%, rgba(0, 0, 0, .9) 64%, #000 78%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .04) 10%, rgba(0, 0, 0, .16) 22%, rgba(0, 0, 0, .38) 36%, rgba(0, 0, 0, .66) 50%, rgba(0, 0, 0, .9) 64%, #000 78%);
+  }
+}
