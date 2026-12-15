@@ -400,7 +400,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
             <h2>Como o seu mês fecha</h2>
             <ul>
               {f.passos.map((ps, n) => (
-                <li key={ps.id} className={n === f.passos.length - 1 ? 'fim' : ''}>
+                <li key={ps.id} className={`${n === f.passos.length - 1 ? 'fim' : ''} ${ps.valor < 0 ? 'neg' : n === 0 || (n === f.passos.length - 1 && ps.valor > 0) ? 'pos' : ''}`}>
                   <span>{n === 0 ? '' : n === f.passos.length - 1 ? '= ' : '− '}{ps.rotulo}</span>
                   <b>{m(brl0(ps.valor))}</b>
                 </li>

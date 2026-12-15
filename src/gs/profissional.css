@@ -236,7 +236,7 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec:hover, html
 /* "Usar a sobra", "Não devo essa" e afins: link-botão visível */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { color: #1B1812 !important; font-weight: 800 !important; text-decoration: none !important; border: 1.5px solid #8F7430 !important; background: #fff !important; border-radius: 999px !important; min-height: 40px; }
 /* passo recomendado: sai do cinza e ganha presença */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main [class*="passo"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-passo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-passo { background: #FBF8EE !important; border: 1px solid #E3D6A8 !important; border-left: 5px solid #B8821A !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-passo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-passo { background: #FBF8EE !important; border: 1px solid #E3D6A8 !important; border-left: 5px solid #B8821A !important; }
 /* valores e textos de apoio */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-grande, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ini-valor { font-weight: 800 !important; color: #1B1812 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-sub, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-mudo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-card p { color: #3F3A2E !important; font-size: 14.5px; }
@@ -372,3 +372,49 @@ html.gs-app.gs-app.gs-app.gs-app .ms-perfil i { background: #C9972B !important; 
 @media (max-width: 899px) { .ms-luxo .ms-paineis { display: none !important; } .ms-filtros { flex-wrap: nowrap !important; overflow-x: auto; } }
 html.gs-app.gs-app.gs-app.gs-app .ms-luxo .ms-linha i svg, html.gs-app.gs-app.gs-app.gs-app .ms-perfil i svg { color: #fff !important; stroke: #fff !important; }
 html.gs-app.gs-app.gs-app.gs-app .ms-luxo .ms-linha i, html.gs-app.gs-app.gs-app.gs-app .ms-perfil i { background: #A97B1C !important; }
+
+/* ===== Design: cores com significado (verde bom, vermelho ruim, amarelo atenção) ===== */
+/* Como o seu mês fecha */
+.rv-conta-mes ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.rv-conta-mes li { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid #EFE6CC; }
+.rv-conta-mes li span { color: #4A3F25 !important; font-weight: 600; }
+.rv-conta-mes li b { font-size: 18px; font-weight: 800; color: #1F1A0E; }
+.rv-conta-mes li.pos b { color: #1E7A46; }
+.rv-conta-mes li.neg b, .rv-conta-mes li.fim.neg b { color: #C0392B; }
+.rv-conta-mes li.fim { border-bottom: 0; margin-top: 4px; padding: 14px 14px; border-radius: 14px; background: #FBF1CF; }
+.rv-conta-mes li.fim.neg { background: #FBE4E0; }
+.rv-conta-mes li.fim.pos { background: #E4F4EA; }
+.rv-conta-mes li.fim span { color: #1F1A0E !important; font-weight: 800; font-size: 17px; }
+.rv-conta-mes li.fim b { font-size: 22px; }
+/* juros: alerta vermelho */
+.rv-juros { border-left: 6px solid #C0392B !important; background: #FFF6F4 !important; }
+.rv-juros .pv-lab { color: #9C2A1E !important; font-weight: 800; }
+.rv-juros > b { display: block; margin: 4px 0; font-size: 30px; font-weight: 800; color: #C0392B; }
+.rv-juros small { font-size: 15px; font-weight: 600; color: #3B2F0F; }
+.rv-juros small a { color: #9C2A1E; font-weight: 800; text-decoration: underline; }
+/* listas: nome forte, valor forte */
+.rv-lista li > span b { color: #1F1A0E !important; font-weight: 800; font-size: 16px; }
+.rv-lista li > span small { color: #5B4A1F; font-weight: 600; font-size: 13.5px; }
+.rv-lista li em { font-style: normal; font-weight: 800; font-size: 17px; color: #1F1A0E; }
+.rv-lista li button { min-height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: #1E7A46; color: #fff; font-weight: 800; }
+/* tudo pago: sucesso */
+.pv-vazio { color: #1E7A46 !important; font-weight: 800; background: #E4F4EA; padding: 12px 14px; border-radius: 12px; }
+.rv-abas button.on { background: #F6E3A8 !important; border: 2px solid #C9972B !important; color: #1F1A0E !important; font-weight: 800; }
+.rv-abas button { font-weight: 700; color: #4A3F25; }
+.rv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: #7A5B12; }
+/* ações rápidas: 3 botões iguais em linha */
+.pn-acoes { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+.pn-acoes .pn-acao { flex-direction: column !important; align-items: center !important; text-align: center; justify-content: center; min-height: 92px; padding: 12px 6px !important; border: 1.5px solid #E2D6B4 !important; background: #fff !important; border-radius: 16px !important; }
+.pn-acoes .pn-acao.forte { background: #C9972B !important; border-color: #8F7430 !important; }
+.pn-acoes .pn-acao i { width: 40px !important; height: 40px !important; }
+.pn-acoes .pn-acao b { font-size: 14px !important; font-weight: 800 !important; color: #1F1A0E !important; }
+.pn-acoes .pn-acao small { display: none !important; }
+/* Coach: passos com a mesma aparência */
+html.gs-app.gs-app.gs-app.gs-app .cm-passo { background: #fff !important; border: 1.5px solid #E2D6B4 !important; border-left: 6px solid #C9972B !important; border-radius: 16px !important; padding: 14px 14px 14px 16px !important; margin: 0 0 12px !important; overflow: hidden; box-sizing: border-box; }
+html.gs-app.gs-app.gs-app.gs-app .cm-passo-atual { background: #FBF1CF !important; border-color: #C9972B !important; margin: 0 0 12px !important; padding: 14px 14px 14px 16px !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-passo small { color: #4A3F25 !important; font-weight: 600; overflow-wrap: anywhere; }
+html.gs-app.gs-app.gs-app.gs-app .cm-passo b { font-weight: 800; color: #1F1A0E; }
+/* "Ver as 7 do seu plano · Todas as 18" */
+.gs-acoes .cm-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid #8F7430; border-radius: 12px; background: #fff; font-weight: 800; color: #5B4A1F; text-decoration: none; }
+.pn-acoes:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr) !important; }
+.pn-acoes:has(> :nth-child(4)) .pn-acao { flex-direction: row !important; text-align: left; justify-content: flex-start; min-height: 64px; padding: 10px 12px !important; }
