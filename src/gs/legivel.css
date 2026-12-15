@@ -117,11 +117,11 @@ html.gs-app body .rv-funil-det { margin-top: 12px; }
 html.gs-app body .rv-funil-det > summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font: 600 15px 'Inter', sans-serif; color: #8A6418; }
 
 /* ---- letra grande (Perfil → modo simples) ---- */
-html.gs-grande body { font-size: 18px; }
-html.gs-grande body .rv-lista b, html.gs-grande body .rv-lista em { font-size: 19px; }
-html.gs-grande body .rv-lista small { font-size: 15px; }
-html.gs-grande body button, html.gs-grande body a { min-height: 48px; }
-html.gs-grande body .rv-hoje-v { font-size: 52px; }
+html.gs-modo-letra-grande body { font-size: 18px; }
+html.gs-modo-letra-grande body .rv-lista b, html.gs-modo-letra-grande body .rv-lista em { font-size: 19px; }
+html.gs-modo-letra-grande body .rv-lista small { font-size: 15px; }
+html.gs-modo-letra-grande body button, html.gs-modo-letra-grande body a { min-height: 48px; }
+html.gs-modo-letra-grande body .rv-hoje-v { font-size: 52px; }
 
 /* Letra maior para todo mundo (v2): texto que se lê tem no mínimo 14px; rótulos pequenos, 13px.
    Só o tamanho muda: cores, ordem e funções ficam como estão. */

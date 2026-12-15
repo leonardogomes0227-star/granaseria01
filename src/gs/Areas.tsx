@@ -476,7 +476,7 @@ function PerfilNumeros() {
 const LETRA_GRANDE = 'gs-letra-grande';
 const lerGrande = () => { try { return localStorage.getItem(LETRA_GRANDE) === '1'; } catch { return false; } };
 /** Letra grande: guarda no aparelho e liga a classe no <html> (o CSS faz o resto). */
-export function aplicarLetraGrande() { document.documentElement.classList.toggle('gs-grande', lerGrande()); }
+export function aplicarLetraGrande() { document.documentElement.classList.toggle('gs-modo-letra-grande', lerGrande()); }
 
 export function Perfil() {
   const [grande, setGrande] = useState(lerGrande);
