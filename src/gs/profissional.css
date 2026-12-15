@@ -418,3 +418,9 @@ html.gs-app.gs-app.gs-app.gs-app .cm-passo b { font-weight: 800; color: #1F1A0E;
 .gs-acoes .cm-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid #8F7430; border-radius: 12px; background: #fff; font-weight: 800; color: #5B4A1F; text-decoration: none; }
 .pn-acoes:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr) !important; }
 .pn-acoes:has(> :nth-child(4)) .pn-acao { flex-direction: row !important; text-align: left; justify-content: flex-start; min-height: 64px; padding: 10px 12px !important; }
+
+/* Nada escuro: números de passo, "Continuar", ícones dos atalhos */
+html.gs-app.gs-app.gs-app.gs-app .cm-no.atual { background: #C9972B !important; color: #1F1A0E !important; border-color: #8F7430 !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-continuar { background: #F6E3A8 !important; color: #1F1A0E !important; border: 1.5px solid #C9972B !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app .ad-acao i, html.gs-app.gs-app.gs-app.gs-app a.ms-painel i, html.gs-app.gs-app.gs-app.gs-app .ini-linha i { background: #A97B1C !important; color: #fff !important; }
+html.gs-app.gs-app.gs-app.gs-app .ad-acao i svg, html.gs-app.gs-app.gs-app.gs-app a.ms-painel i svg { color: #fff !important; stroke: #fff !important; }
