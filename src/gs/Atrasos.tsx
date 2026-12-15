@@ -55,7 +55,7 @@ export function Atrasos() {
 
   return (
     <>
-      <Titulo titulo="Sair do atraso" sub="Ponha as contas em dia, um passo de cada vez." />
+      <Titulo titulo="Contas atrasadas" sub="Ponha as contas em dia, um passo de cada vez." />
       <RespostaFerramenta id="atrasos" />
 
       <section className={`gs-card ${tom === 'perigo' ? 'perigo' : 'destaque'}`}>
@@ -237,7 +237,7 @@ export function Atrasos() {
 function EmDia({ separado, onAnotar }: { separado: number; onAnotar: () => void }) {
   return (
     <>
-      <Titulo titulo="Sair do atraso" sub="Ponha as contas em dia, um passo de cada vez." />
+      <Titulo titulo="Contas atrasadas" sub="Ponha as contas em dia, um passo de cada vez." />
       <section className="gs-card destaque">
         <span className="gs-rotulo">Tudo em dia</span>
         <p className="gs-grande" style={{ margin: '4px 0' }}>Nenhuma conta atrasada</p>

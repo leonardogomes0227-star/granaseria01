@@ -237,7 +237,7 @@ export function AreaPagar() {
         <Link to="/plano/calendario"><i><CalendarDays size={22} aria-hidden="true" /></i><b>Calendário</b><small>O que vence antes do salário</small></Link>
         <Link to="/plano/cartao#importar"><i><FileText size={22} aria-hidden="true" /></i><b>Importar fatura</b><small>PDF, foto ou texto</small></Link>
         <Link to="/plano/atrasos?anotar=1"><i><CalendarClock size={22} aria-hidden="true" /></i><b>Anotar atraso</b><small>Conta de meses passados</small></Link>
-        <Link to="/plano/atrasos"><i><LifeBuoy size={22} aria-hidden="true" /></i><b>Sair do atraso</b><small>O que pagar primeiro</small></Link>
+        <Link to="/plano/atrasos"><i><LifeBuoy size={22} aria-hidden="true" /></i><b>Contas atrasadas</b><small>O que pagar primeiro</small></Link>
       </div>
 
       <details className="ms-mais">

@@ -291,3 +291,5 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa p, html.gs-app.gs-
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa b { color: #FFE9A8 !important; }
 /* fileiras de botões quebram em linhas em vez de cortar no lado */
 html.gs-app.gs-app.gs-app.gs-app body main .gs-chips, html.gs-app.gs-app.gs-app.gs-app body main .gs-acoes { flex-wrap: wrap !important; overflow: visible !important; }
+
+.ab-painel-dica { flex-basis: 100%; margin: 4px 2px 0; font-size: 13px; font-weight: 600; color: #5B4A1F; }

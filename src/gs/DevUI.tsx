@@ -35,7 +35,7 @@ export function DevUI() {
 
       <h2 className="cm-h2">ToolTile</h2>
       <ToolGrid>
-        <ToolTile titulo="Sair do atraso" resolve="Tô com conta atrasada. O que pago primeiro?" status="1 atrasada · em dia em fev/27" tom="perigo" rota="/dev/ui" continuar="Continuar (passo 2 de 3)" />
+        <ToolTile titulo="Contas atrasadas" resolve="Tô com conta atrasada. O que pago primeiro?" status="1 atrasada · em dia em fev/27" tom="perigo" rota="/dev/ui" continuar="Continuar (passo 2 de 3)" />
         <ToolTile titulo="Quitar dívidas" resolve="Quando eu saio das dívidas?" status="livre em ago/27" tom="aviso" rota="/dev/ui" />
         <ToolTile titulo="Reserva de emergência" resolve="Quanto já guardei?" status="R$ 300 de R$ 9.015" rota="/dev/ui" />
         <ToolTile titulo="Contas fixas" resolve="O que falta pagar este mês?" status="Tudo pago este mês" tom="ok" rota="/dev/ui" />
