@@ -254,7 +254,9 @@ export function FunilVidro({ titulo, sub, passos, segue, mascara }: { titulo: st
           const ultimo = n === passos.length - 1;
           return (
             <li key={p.rotulo} style={{ animationDelay: `${n * 0.09}s` }}>
-              {n > 0 && segue?.[n - 1] != null && <span className="pu-funil-segue">{Math.round(segue[n - 1] as number)}% seguiu</span>}
+              {n > 0 && segue?.[n - 1] != null && ((segue[n - 1] as number) <= 0
+                ? <span className="pu-funil-segue estouro">Aqui o dinheiro acabou</span>
+                : <span className="pu-funil-segue">{Math.round(segue[n - 1] as number)}% seguiu</span>)}
               <div className={`pu-funil-barra${falta ? ' falta' : ''}${ultimo ? ' fim' : ''}`} style={{ width: `${largura}%` }}>
                 <span>{p.rotulo}</span><b>{fmt(p.valor)}</b>
               </div>
