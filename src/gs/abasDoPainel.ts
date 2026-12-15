@@ -37,10 +37,12 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
     titulo: 'Dívidas',
     abas: [
       { id: 'quitar', rotulo: 'Quitar', rota: '/plano/dividas' },
-      { id: 'atrasos', rotulo: 'Atrasos', rota: '/plano/atrasos' },
+      { id: 'atrasos', rotulo: 'Sair do atraso', rota: '/plano/atrasos', sub: [
+        { id: 'atrasos', rotulo: 'Plano do atraso', rota: '/plano/atrasos' },
+        { id: 'recuperacao', rotulo: 'Sair do aperto', rota: '/recuperacao' },
+        { id: 'direitos', rotulo: 'Negociar com o banco', rota: '/ferramentas/seus-direitos' },
+      ] },
       { id: 'emprestimo', rotulo: 'Empréstimo', rota: '/plano/emprestimos' },
-      { id: 'direitos', rotulo: 'Direitos', rota: '/ferramentas/seus-direitos' },
-      { id: 'recuperacao', rotulo: 'Recuperação', rota: '/recuperacao' },
     ],
   },
   {
@@ -50,10 +52,20 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
       { id: 'resumo', rotulo: 'Resumo', rota: '/gastos' },
       { id: 'lancamentos', rotulo: 'Lançamentos', rota: '/lancamentos' },
       { id: 'orcamento', rotulo: 'Orçamento', rota: '/plano/orcamento' },
-      { id: 'cortar', rotulo: 'Onde cortar', rota: '/plano/cortar' },
-      { id: 'escondidos', rotulo: 'Gastos escondidos', rota: '/plano/assinaturas' },
-      { id: 'antes', rotulo: 'Antes de comprar', rota: '/plano/comprar', tambem: ['/plano/parcelado'] },
-      { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios', tambem: ['/evolucao', '/ferramentas/check-in-mensal'] },
+      { id: 'cortar', rotulo: 'Cortar gastos', rota: '/plano/cortar', sub: [
+        { id: 'cortar', rotulo: 'Onde cortar', rota: '/plano/cortar' },
+        { id: 'escondidos', rotulo: 'Gastos escondidos', rota: '/plano/assinaturas' },
+        { id: 'online', rotulo: 'Compras online', rota: '/plano/online' },
+      ] },
+      { id: 'antes', rotulo: 'Antes de comprar', rota: '/plano/comprar', sub: [
+        { id: 'comprar', rotulo: 'Posso comprar isso?', rota: '/plano/comprar' },
+        { id: 'parcelado', rotulo: 'À vista ou parcelado?', rota: '/plano/parcelado' },
+      ] },
+      { id: 'relatorios', rotulo: 'Como foi o mês', rota: '/relatorios', sub: [
+        { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios' },
+        { id: 'evolucao', rotulo: 'Evolução', rota: '/evolucao' },
+        { id: 'checkin', rotulo: 'Check-in do mês', rota: '/ferramentas/check-in-mensal' },
+      ] },
     ],
   },
   {
@@ -63,8 +75,9 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
       { id: 'resumo', rotulo: 'Reserva e metas', rota: '/guardar' },
       { id: 'reserva', rotulo: 'Reserva', rota: '/plano/reserva' },
       { id: 'extras', rotulo: 'Dinheiro extra', rota: '/plano/extras' },
-      { id: 'investir', rotulo: 'Investir', rota: '/investir' },
-      { id: 'renda', rotulo: 'Viver de renda', rota: '/plano/renda', sub: [
+      { id: 'investir', rotulo: 'Investir e render', rota: '/investir', sub: [
+        { id: 'investir', rotulo: 'Investir', rota: '/investir' },
+        { id: 'caixinha', rotulo: 'Caixinha', rota: '/plano/caixinha' },
         { id: 'renda', rotulo: 'Viver de renda', rota: '/plano/renda' },
         { id: 'simulador', rotulo: 'Simulador de longo prazo', rota: '/ferramentas/simulador-longo-prazo' },
         { id: 'placar', rotulo: 'Placar: o que rende × o que custa', rota: '/ferramentas/placar-pai-rico' },

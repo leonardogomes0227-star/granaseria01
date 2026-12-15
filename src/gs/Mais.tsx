@@ -4,7 +4,8 @@ import { ChevronRight, Landmark, LayoutGrid, Receipt, RotateCcw, Search, ShieldC
 import { salvarConfig } from './acoes';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
-import { FERRAMENTAS_VISIVEIS, type Ferramenta, type StatusFerramenta } from './registroFerramentas';
+import { FERRAMENTAS_VISIVEIS, type Area, type Ferramenta, type StatusFerramenta } from './registroFerramentas';
+import { ehPrincipal } from './ligacoes';
 import { ICONES } from './base';
 import { abrirResolver } from './Resolver';
 import { getName } from '../painel';
@@ -16,37 +17,25 @@ import { brl0 } from './datas';
 // "Planejar" ou "Acompanhar" cai em "Configurar", então uma ferramenta nova nunca fica sem lugar.
 // Dentro do grupo, o assunto (f.grupo) vira um título. O nome, a pergunta e o estado ficam sempre visíveis.
 
-export type GrupoMais = 'planejar' | 'acompanhar' | 'configurar';
+export type GrupoMais = Area;
 
-const PLANEJAR = ['metas', 'reserva', 'investir', 'renda', 'extras', 'orcamento', 'cortar', 'assinaturas', 'comprar', 'parcelado', 'emprestimos', 'longo-prazo', 'placar', 'recuperacao', 'atrasos', 'anotar-atraso', 'dividas', 'direitos', 'cartao', 'caminho', 'meu-plano', 'coach'];
-const ACOMPANHAR = ['relatorios', 'checkin', 'saude', 'lancamentos', 'carteiras', 'contas', 'calendario', 'fatura', 'selos'];
-
-export const grupoDaFerramenta = (id: string): GrupoMais => (PLANEJAR.includes(id) ? 'planejar' : ACOMPANHAR.includes(id) ? 'acompanhar' : 'configurar');
-
+/** Os grupos são as 5 áreas do app. Em cada uma, as principais aparecem primeiro e o resto fica em "Mais ferramentas". */
 const GRUPOS_MAIS: { id: GrupoMais; titulo: string; sub: string }[] = [
-  { id: 'planejar', titulo: 'Planejar', sub: 'Metas, reserva, investimentos e como sair do aperto' },
-  { id: 'acompanhar', titulo: 'Acompanhar', sub: 'Veja como você está indo e como fechou o mês' },
-  { id: 'configurar', titulo: 'Configurar', sub: 'Seus dados, lembretes, WhatsApp, planos e ajuda' },
+  { id: 'pagar', titulo: 'Contas e dívidas', sub: 'O que vence, o que está atrasado e como sair do vermelho' },
+  { id: 'gastos', titulo: 'Gastos', sub: 'Para onde vai o dinheiro e como gastar menos' },
+  { id: 'guardar', titulo: 'Guardar e render', sub: 'Reserva, metas, dinheiro extra e investimentos' },
+  { id: 'caminho', titulo: 'Coach e caminho', sub: 'Seu plano, passo a passo' },
+  { id: 'perfil', titulo: 'Conta e ajuda', sub: 'Seus dados, lembretes, WhatsApp e planos' },
 ];
 
-/** A ordem de cada grupo é a da lista acima (o que mais se usa primeiro); o que não está nela vem depois, na ordem do registro. */
-function ordenar(g: GrupoMais, fs: Ferramenta[]): Ferramenta[] {
-  const lista = g === 'planejar' ? PLANEJAR : g === 'acompanhar' ? ACOMPANHAR : [];
-  const pos = (id: string) => { const i = lista.indexOf(id); return i < 0 ? 999 : i; };
-  return [...fs].sort((a, b) => pos(a.id) - pos(b.id));
-}
+export const grupoDaFerramenta = (f: Ferramenta): GrupoMais => f.area;
+
+const ordenar = (g: GrupoMais, fs: Ferramenta[]): Ferramenta[] => {
+  const pos = (f: Ferramenta) => (ehPrincipal(g, f.id) ? 0 : 1);
+  return [...fs].sort((a, b) => pos(a) - pos(b));
+};
 
 type ItemMais = { f: Ferramenta; st: StatusFerramenta; cont: { passo: number; total: number; o: string } | null };
-
-function subgrupos(itens: ItemMais[]): { grupo: string; itens: ItemMais[] }[] {
-  const ordem: string[] = [];
-  const map = new Map<string, ItemMais[]>();
-  for (const item of itens) {
-    if (!map.has(item.f.grupo)) { map.set(item.f.grupo, []); ordem.push(item.f.grupo); }
-    map.get(item.f.grupo)!.push(item);
-  }
-  return ordem.map((grupo) => ({ grupo, itens: map.get(grupo)! }));
-}
 
 function Linha({ item, classe = 'ms-linha' }: { item: ItemMais; classe?: string }) {
   const { f, st, cont } = item;
@@ -73,7 +62,7 @@ function MaisCompleto() {
   const grupos = useMemo(
     () => GRUPOS_MAIS.map((g) => ({
       ...g,
-      itens: ordenar(g.id, FERRAMENTAS_VISIVEIS.filter((f) => grupoDaFerramenta(f.id) === g.id)).map((f) => ({ f, st: f.status(e, hoje), cont: f.continuar?.(e, hoje) ?? null })),
+      itens: ordenar(g.id, FERRAMENTAS_VISIVEIS.filter((f) => grupoDaFerramenta(f) === g.id)).map((f) => ({ f, st: f.status(e, hoje), cont: f.continuar?.(e, hoje) ?? null })),
     })),
     [e, hoje],
   );
@@ -125,15 +114,18 @@ function MaisCompleto() {
           <h2 id={`ms-${g.id}`}>{g.titulo}</h2>
           <p>{g.sub}</p>
           <div className="ms-subs">
-            {subgrupos(g.itens).map((s) => (
-              <div key={s.grupo} className="ms-sub-bloco">
-                <h3 className="ms-sub">{s.grupo}</h3>
+            <div className="ms-lista" role="list">
+              {g.itens.filter((i) => ehPrincipal(g.id, i.f.id)).map((item) => <Linha key={item.f.id} item={item} />)}
+            </div>
+            {g.itens.some((i) => !ehPrincipal(g.id, i.f.id)) && (
+              <details className="ms-mais ms-mais-ferr">
+                <summary>Mais ferramentas ({g.itens.filter((i) => !ehPrincipal(g.id, i.f.id)).length})</summary>
                 <div className="ms-lista" role="list">
-                  {s.itens.map((item) => <Linha key={item.f.id} item={item} />)}
+                  {g.itens.filter((i) => !ehPrincipal(g.id, i.f.id)).map((item) => <Linha key={item.f.id} item={item} />)}
                 </div>
-              </div>
-            ))}
-            {g.id === 'configurar' && (
+              </details>
+            )}
+            {g.id === 'perfil' && (
               <div className="ms-sub-bloco">
                 <h3 className="ms-sub">Ajustes</h3>
                 <div className="ms-lista" role="list">

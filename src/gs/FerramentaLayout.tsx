@@ -2,7 +2,9 @@
 // e o painel grande à direita com a ferramenta de verdade. Não mexe em nada do que a ferramenta faz.
 import { useMemo, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FERRAMENTAS, FERRAMENTAS_VISIVEIS, NOME_AREA, type Ferramenta } from './registroFerramentas';
+import { ArrowRight } from 'lucide-react';
+import { FERRAMENTAS, FERRAMENTAS_VISIVEIS, NOME_AREA, ferramenta, type Ferramenta } from './registroFerramentas';
+import { PROXIMOS } from './ligacoes';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
 import { tocar } from './sons';
@@ -10,6 +12,30 @@ import { painelDaTela } from './abasDoPainel';
 
 const semAncora = (r: string) => r.split(/[?#]/)[0];
 const AREAS_COM_LISTA = new Set(['/plano/', '/investir']);
+
+/** "Depois disso": o passo seguinte natural, para uma ferramenta puxar a outra. */
+function DepoisDisso({ atual }: { atual: Ferramenta }) {
+  const e = useEstado();
+  const hoje = useHoje();
+  const itens = (PROXIMOS[atual.id] ?? []).map((id) => ferramenta(id)).filter((f): f is Ferramenta => !!f && FERRAMENTAS_VISIVEIS.includes(f));
+  if (!itens.length) return null;
+  return (
+    <section className="rv-depois" aria-label="Depois disso">
+      <h2>Depois disso, faça isto</h2>
+      <div className="rv-depois-lista">
+        {itens.map((f) => {
+          const st = f.status(e, hoje);
+          return (
+            <Link key={f.id} to={f.rota} className={`rv-depois-item${st.tom ? ` ${st.tom}` : ''}`} onClick={() => tocar('tique')}>
+              <span><b>{f.titulo}</b><small>{f.resolve}</small>{st.texto && <em>{st.texto}</em>}</span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export function FerramentaLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -50,6 +76,7 @@ export function FerramentaLayout({ children }: { children: ReactNode }) {
           <span aria-current="page">{atual.titulo}</span></>}
         </nav>
         {children}
+        <DepoisDisso atual={atual} />
       </section>
     </div>
   );
