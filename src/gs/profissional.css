@@ -210,3 +210,15 @@ html.gs-app.gs-app.gs-app.gs-app body .pu-eixo.cada span { white-space: normal !
 @media (min-width: 1000px) { html.gs-app.gs-app.gs-app.gs-app body .pn-grade { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important; } }
 /* passos do Caminho não passam da coluna */
 html.gs-app.gs-app.gs-app.gs-app body main [class*="passo"], html.gs-app.gs-app.gs-app.gs-app body main [class*="cm-pass"] { max-width: 100%; box-sizing: border-box; }
+
+/* "Depois disso, faça isto": ferramentas se ligando, com destaque */
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois { margin-top: 22px; padding: 16px; border-radius: 16px; background: linear-gradient(135deg, #FFF3CF 0%, #FBE6AC 100%); border: 1px solid #E3BE5C; box-shadow: 0 14px 28px -20px rgba(150, 100, 10, .6); }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; color: #1B1812; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-lista { display: grid; gap: 8px; }
+@media (min-width: 900px) { html.gs-app.gs-app.gs-app.gs-app body .rv-depois-lista { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #E8D9A8; text-decoration: none; color: #1B1812; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item b { display: block; font-size: 15px; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item small { display: block; color: #4A4538; font-size: 13px; margin-top: 2px; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item em { display: block; font-style: normal; font-weight: 700; font-size: 12.5px; color: #7A5207; margin-top: 4px; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item.perigo em { color: #B3261E; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item svg { flex: none; color: #A87B1C; }
