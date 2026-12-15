@@ -152,3 +152,10 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje b.rv-hoje-v { displ
   html.gs-app.gs-app.gs-app.gs-app body .pv-ph .pv-acoes .rv-mes-pill { flex: 1 1 auto; justify-content: center; }
   html.gs-app.gs-app.gs-app.gs-app body .pv-ph .pv-acoes .rv-mes-pill { white-space: nowrap; font-size: 12.5px; padding-inline: 9px; }
 }
+
+/* Barra de baixo (celular): reta, branca, largura total, como na referência */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { left: 0 !important; right: 0 !important; bottom: 0 !important; border-radius: 0 !important; border: 0 !important; border-top: 1px solid var(--pf-linha) !important; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important; box-shadow: 0 -6px 20px -14px rgba(27, 24, 18, .25) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a { border-radius: 12px !important; min-height: 50px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on { background: transparent !important; color: #8A6A1F !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on svg { color: #B8892B !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas .cm-mais { width: 52px !important; height: 52px !important; transform: translateY(-10px) !important; border: 3px solid #fff !important; box-shadow: 0 8px 18px -8px rgba(184, 137, 43, .6) !important; }
