@@ -74,12 +74,14 @@ export function Assinaturas() {
       )}
 
       <details className="gs-card" open={r.total === 0} style={{ padding: '4px 20px' }}>
-        <summary style={{ minHeight: 52, display: 'flex', alignItems: 'center', cursor: 'pointer', fontWeight: 600 }}>{r.total > 0 ? 'Marcar outras que você paga' : 'Marque as que você paga (toque em "Eu pago")'}</summary>
+        <summary style={{ minHeight: 52, display: 'flex', alignItems: 'center', cursor: 'pointer', fontWeight: 600 }}>{r.total > 0 ? 'Marcar outras que você paga' : 'Marque as que você paga'}</summary>
+        <p className="as-total" aria-live="polite">{ativas.length === 0 ? 'Toque em "Eu pago" nas que você tem. Eu somo tudo.' : <><b>{ativas.length} marcada{ativas.length > 1 ? 's' : ''}</b> · {brl0(r.total)} por mês · <b>{brl0(r.anual)} por ano</b></>}</p>
         {SUGESTOES_ASSINATURAS.map((sug) => {
           const a = marcada(sug.nome);
           return (
             <div className="gs-linha" key={sug.nome}>
               <div className="gs-corpo"><b>{sug.nome}</b><small>{a ? `${brl(a.valor)} por mês${a.ativa ? '' : ' · cortada'}` : `cerca de ${brl0(sug.valor)}`}</small></div>
+              {a?.ativa ? <button type="button" className="as-ok" aria-label={`Tirar ${sug.nome}`} onClick={() => removerAssinatura(a.id)}>✓ Marcada</button> : null}
               {!a ? <button type="button" className="gs-btn pequeno" onClick={() => salvarAssinatura({ nome: sug.nome, valor: sug.valor, ativa: true, personalizada: false })}>Eu pago</button> : null}
             </div>
           );

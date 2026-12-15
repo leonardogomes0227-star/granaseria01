@@ -293,3 +293,7 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa b { color: #FFE9A8
 html.gs-app.gs-app.gs-app.gs-app body main .gs-chips, html.gs-app.gs-app.gs-app.gs-app body main .gs-acoes { flex-wrap: wrap !important; overflow: visible !important; }
 
 .ab-painel-dica { flex-basis: 100%; margin: 4px 2px 0; font-size: 13px; font-weight: 600; color: #5B4A1F; }
+
+.as-total { margin: 4px 0 10px; padding: 12px 14px; border-radius: 12px; background: #FBF3DC; border: 1.5px solid #E2C877; font-size: 15px; color: #3B2F0F; }
+.as-total b { font-weight: 800; }
+.as-ok { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #2E7D4F; background: #E7F4EC; color: #1E6B3F; font-weight: 800; font-size: 14px; white-space: nowrap; cursor: pointer; }
