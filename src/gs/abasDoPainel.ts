@@ -61,9 +61,8 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
         { id: 'comprar', rotulo: 'Posso comprar isso?', rota: '/plano/comprar' },
         { id: 'parcelado', rotulo: 'À vista ou parcelado?', rota: '/plano/parcelado' },
       ] },
-      { id: 'relatorios', rotulo: 'Como foi o mês', rota: '/relatorios', sub: [
+      { id: 'relatorios', rotulo: 'Como foi o mês', rota: '/relatorios', tambem: ['/evolucao'], sub: [
         { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios' },
-        { id: 'evolucao', rotulo: 'Evolução', rota: '/evolucao' },
         { id: 'checkin', rotulo: 'Check-in do mês', rota: '/ferramentas/check-in-mensal' },
       ] },
     ],
