@@ -11,11 +11,12 @@ import { ordenar, paraSim, saldoAtual, simular } from '../../src/gs/dividas.js';
 import type { Estado, GastoFixo } from '../../src/gs/tipos.js';
 import { detalheDisponivel } from '../../src/gs/selectores.js';
 import { mesclarDoServidor, type EntradaServidor } from '../../src/gs/mesclar.js';
+import { aplicarCompra } from '../../src/gs/cartaoLogica.js';
 import { LOJAS, classificar, resumoOnline, usoDoLimite } from '../../src/gs/comprasOnline.js';
 
 export const APP_KEY = 'grana-seria:v1';
 
-export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string } | { kind: 'limiteOnline'; valor: number | null } | { kind: 'criarMeta'; nome: string; valor: number | null };
+export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string } | { kind: 'limiteOnline'; valor: number | null } | { kind: 'criarMeta'; nome: string; valor: number | null } | { kind: 'cartao'; item: string; valor: number; parcelas: number };
 
 const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[!?.,]+$/g, '').replace(/\s+/g, ' ').trim();
 const FILLER = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'o', 'a', 'os', 'as', 'meu', 'minha', 'r$', 'reais', 'real', 'pro', 'pra', 'para', 'um', 'uma']);
@@ -72,6 +73,24 @@ function novaContaDe(texto: string): ComandoApp | null {
   return { kind: 'novaConta', nome: bonito, valor: v?.valor ?? null, dia };
 }
 
+
+/** "uber 20 no cartão", "tv 1200 em 6x no cartão de crédito", "mercado 80 no crédito". Só gasto novo: nunca "paguei a fatura" nem "cartão 4500" (dívida). */
+export function compraNoCartao(texto: string): ComandoApp | null {
+  let t = sem(texto);
+  if (/^(paguei|pago|pagar|quitei|pagamos|limite|cartao|fatura|meu cartao|nova divida|divida)\b/.test(t)) return null;
+  if (!/\b(?:no|pelo|com|na|via|em)\s+(?:o\s+|meu\s+)?(?:cartao|credito)\b/.test(t) && !/\bcartao de credito\b/.test(t)) return null;
+  let parcelas = 1;
+  const px = t.match(/\b(?:em\s+)?(\d{1,2})\s*(?:x|vezes|parcelas)\b/);
+  if (px) { parcelas = Number(px[1]); t = t.replace(px[0], ' '); }
+  if (!(parcelas >= 1 && parcelas <= 48)) return null;
+  const v = achaValor(t);
+  if (!v) return null;
+  const item = v.resto.split(' ').filter((w) => w && !FILLER.has(w) && !['cartao', 'credito', 'via', 'pelo', 'com', 'de', 'parcelado', 'parcelei', 'passei', 'comprei', 'gastei'].includes(w)).join(' ');
+  const original = new Map(texto.split(/\s+/).map((w) => [sem(w), w.replace(/[!?.,]+$/g, '')] as const));
+  const nome = item.split(' ').map((w) => original.get(w) ?? w).join(' ').trim();
+  return { kind: 'cartao', item: nome ? nome.charAt(0).toUpperCase() + nome.slice(1) : 'Compra no cartão', valor: v.valor, parcelas };
+}
+
 export function comandoApp(texto: string): ComandoApp | null {
   const t = sem(texto);
   const nc = novaContaDe(texto);
@@ -107,6 +126,9 @@ export function comandoApp(texto: string): ComandoApp | null {
     const bonito = nome ? nome.charAt(0).toUpperCase() + nome.slice(1) : '';
     return { kind: 'criarMeta', nome: bonito || 'Meta', valor: v?.valor ?? null };
   }
+  // "mercado 80 no cartão", "tv 1200 em 6x no cartão": entra na fatura do cartão cadastrado no app (sem cartão, segue como gasto comum)
+  const cartao = compraNoCartao(texto);
+  if (cartao) return cartao;
   const m = t.match(/^(?:paguei|pago|quitei|pagamos)\s+(.+)$/);
   if (!m) return null;
   // "paguei e não liberou" é suporte do app, não uma conta
@@ -219,6 +241,17 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
     if (eMeta.metas.length >= 20) return { reply: 'Você já tem 20 metas. Apague uma no app antes de criar outra. Não anotei nenhum gasto.' };
     const nova = { id: novoId('m'), nome: cmd.nome.slice(0, 40), alvo: arred(cmd.valor), criadaEm: hojeBRT(agora), guardados: [] as { data: string; valor: number }[] };
     return { reply: `✅ Meta criada: *${nova.nome}* de ${brl(nova.alvo)}. Isso não entrou como gasto.\nVeja em Metas (mande *painel*).`, perfil: guardar(perfil, { ...eMeta, metas: [...eMeta.metas, nova] }) };
+  }
+  if (cmd.kind === 'cartao') {
+    const ec = estadoDoPerfil(perfil);
+    if (!ec.cartao) return null; // sem cartão cadastrado no app: segue como gasto comum
+    if (cmd.valor > 1_000_000) return null;
+    const antes = ec.cartao;
+    const depois = aplicarCompra(antes, { descricao: cmd.item, valor: cmd.valor, parcelas: cmd.parcelas }, novoId('pc'));
+    const livre = Math.max(0, arred(depois.limite - depois.usado));
+    const parte = cmd.parcelas > 1 ? `${cmd.parcelas}x de ${brl(arred(cmd.valor / cmd.parcelas))}` : brl(cmd.valor);
+    const alerta = depois.limite > 0 && depois.usado / depois.limite >= 0.8 ? '\n⚠️ Você já usou mais de 80% do limite.' : '';
+    return { reply: `💳 Anotei no cartão: *${cmd.item}* (${parte}).\nFatura aberta: *${brl(depois.usado)}* · limite livre: *${brl(livre)}*.${alerta}\nIsso entra na fatura, não como gasto à parte.`, perfil: guardar(perfil, { ...ec, cartao: depois }) };
   }
   const e = lerApp(perfil);
   if (!e) {

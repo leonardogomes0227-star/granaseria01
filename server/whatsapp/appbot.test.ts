@@ -256,3 +256,37 @@ describe('limite de compras online pelo WhatsApp', () => {
     expect(comprasOnlineTexto({}, [g(1, 300, 'Shopee')], AGORA)).toContain('limite online 300');
   });
 });
+
+describe('compra no cartão pelo WhatsApp', () => {
+  const comCartao = (): Estado => ({ ...base(), cartao: { limite: 2000, usado: 500, fechaDia: 10, venceDia: 17 } });
+
+  it('entende "mercado 80 no cartão" e parcelado', () => {
+    expect(comandoApp('mercado 80 no cartão')).toEqual({ kind: 'cartao', item: 'Mercado', valor: 80, parcelas: 1 });
+    expect(comandoApp('Tv 1200 em 6x no cartão de crédito')).toEqual({ kind: 'cartao', item: 'Tv', valor: 1200, parcelas: 6 });
+    expect(comandoApp('tênis 300 em 3 vezes no crédito')).toEqual({ kind: 'cartao', item: 'Tênis', valor: 300, parcelas: 3 });
+  });
+
+  it('não confunde com pagar fatura, dívida do cartão nem gasto sem cartão', () => {
+    expect(comandoApp('paguei a fatura do cartão 500')?.kind).not.toBe('cartao');
+    expect(comandoApp('cartão nubank 4500')).toBeNull();
+    expect(comandoApp('mercado 80 no pix')).toBeNull();
+  });
+
+  it('abate do limite e mostra a fatura', () => {
+    const cmd = comandoApp('mercado 80 no cartão')!;
+    const r = rodarApp(cmd, perfil(comCartao()), AGORA)!;
+    expect(r.reply).toContain('Fatura aberta');
+    expect(estadoDe(r.perfil).cartao?.usado).toBe(580);
+  });
+
+  it('parcelado entra só a primeira parcela na fatura', () => {
+    const r = rodarApp(comandoApp('tv 1200 em 6x no cartão')!, perfil(comCartao()), AGORA)!;
+    const c = estadoDe(r.perfil).cartao!;
+    expect(c.usado).toBe(700);
+    expect(c.parcelados?.[0]).toMatchObject({ parcela: 200, restantes: 5 });
+  });
+
+  it('sem cartão cadastrado segue como gasto comum (não responde)', () => {
+    expect(rodarApp(comandoApp('mercado 80 no cartão')!, perfil(), AGORA)).toBeNull();
+  });
+});
