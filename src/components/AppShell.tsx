@@ -28,6 +28,14 @@ export const PAINEIS: [string, string, LucideIcon, string][] = [
   ['/coach', 'Coach', Sparkles, 'Conversar e decidir com ajuda'],
 ];
 /** A barra de baixo do celular cabe 4: os outros painéis ficam na página "Mais", em destaque. */
+/** Barra do celular: Home, Contas, Extrato, Metas e Mais (Dívidas e o resto ficam em Mais). */
+export const NAV_CEL: [string, string, LucideIcon, Area][] = [
+  ['/', 'Home', House, 'caminho'],
+  ['/pagar', 'Contas', Receipt, 'pagar'],
+  ['/gastos', 'Extrato', ChartPie, 'gastos'],
+  ['/guardar', 'Metas', PiggyBank, 'guardar'],
+  ['/mais', 'Mais', Menu, 'gastos'],
+];
 export const NAV: [string, string, LucideIcon, Area][] = [
   ['/', 'Início', House, 'caminho'],
   ['/pagar', 'Contas', Receipt, 'pagar'],
@@ -50,7 +58,7 @@ export function painelDaRota(pathname: string, search: string): string {
 /** Na barra do celular: o painel, ou "Mais" quando ele não tem lugar na barra. */
 function abaDaRota(pathname: string, search: string): string {
   const p = painelDaRota(pathname, search);
-  return NAV.some(([to]) => to === p) ? p : '/mais';
+  return NAV_CEL.some(([to]) => to === p) ? p : '/mais';
 }
 
 /** A área (aba acesa) de qualquer endereço do app: vem do registro de ferramentas, para as rotas antigas continuarem no lugar certo. */
@@ -107,7 +115,7 @@ function Casca({ children }: { children: ReactNode }) {
     if (!primeira.current) tocar('navegar');
     primeira.current = false;
   }, [pathname]);
-  const item = ([to, label, Icon]: (typeof NAV)[number]) => (
+  const item = ([to, label, Icon]: (typeof NAV_CEL)[number]) => (
     <NavLink key={to} to={to} end={to === '/'} className={() => (aba === to ? 'on' : '')} aria-current={aba === to ? 'page' : undefined} aria-label={to === '/pagar' && atrasada ? `${label}, tem conta atrasada` : label}>
       <em><Icon size={23} strokeWidth={1.75} aria-hidden="true" />{to === '/pagar' && atrasada && <i aria-hidden="true" />}</em><span>{label}</span>
     </NavLink>
@@ -145,7 +153,7 @@ function Casca({ children }: { children: ReactNode }) {
           <span className="cm-cam" aria-hidden="true"><i>Grana Séria</i><u>/</u><b>{TITULO_ROTA(pathname)}</b></span>
           <span className="cm-vivo" aria-label="Dados ao vivo"><i />Ao vivo</span>
           <Link to="/pagar" className="cm-sino" aria-label={urgentes ? `${urgentes} ${urgentes === 1 ? 'aviso' : 'avisos'} de contas` : 'Nenhum aviso de contas'} onClick={() => tocar('tique')}><Bell size={17} aria-hidden="true" />{urgentes > 0 && <b>{urgentes}</b>}</Link>
-          <button type="button" className="gl-busca" onClick={() => abrirResolver()} aria-label="Buscar no app"><Search size={15} aria-hidden="true" /><span>Buscar…</span><kbd>Ctrl K</kbd></button>
+          <button type="button" className="gl-busca" onClick={() => abrirResolver()} aria-label="Buscar no app"><Search size={15} aria-hidden="true" /><span>{ehInicio ? 'Pergunte ao Midas…' : 'Buscar…'}</span><kbd>Ctrl K</kbd></button>
           <button type="button" className="cm-novo" onClick={() => abrirMenuAdicionar()}><Plus size={14} aria-hidden="true" />Novo</button>
           <Link to="/perfil" className="cm-avatar" aria-label="Perfil">{inicialDo(nome)}</Link>
         </header>
@@ -153,9 +161,7 @@ function Casca({ children }: { children: ReactNode }) {
       </div>
       <i className="esm-carrega" key={pathname} aria-hidden="true" />
       <nav className="cm-abas" aria-label="Seções">
-        {NAV.slice(0, 2).map(item)}
-        <button type="button" className="cm-mais" onClick={() => abrirMenuAdicionar()} aria-label="Adicionar: gasto, conta, dívida, fatura"><Plus size={30} strokeWidth={2.25} aria-hidden="true" /></button>
-        {NAV.slice(2).map(item)}
+        {NAV_CEL.map(item)}
       </nav>
       <AdicionarMov />
       <MenuAdicionar />

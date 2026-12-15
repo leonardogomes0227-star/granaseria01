@@ -159,3 +159,27 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a 
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on { background: transparent !important; color: #8A6A1F !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on svg { color: #B8892B !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas .cm-mais { width: 52px !important; height: 52px !important; transform: translateY(-10px) !important; border: 3px solid #fff !important; box-shadow: 0 8px 18px -8px rgba(184, 137, 43, .6) !important; }
+
+/* ===== Celular: segue a referência (topo, cartões lado a lado, barra de 5) ===== */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { grid-template-columns: repeat(5, 1fr) !important; }
+@media (max-width: 899px) {
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .gl-busca, html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-sino, html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-novo { display: inline-flex !important; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-sino { order: 5; width: 40px; height: 40px; border-radius: 12px; background: #fff; align-items: center; justify-content: center; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .gl-busca { background: #fff; height: 42px; border-radius: 12px; flex: 1 1 100%; order: 7; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola small { font-size: 12px; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-novo { order: 6; height: 40px; border-radius: 12px; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { order: 0; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar { width: 40px; height: 40px; }
+  /* a barra "Pergunte ao Midas" sai do meio da tela: ela já está no topo */
+  html.gs-app.gs-app.gs-app.gs-app body .rv .rv-midas { display: none !important; }
+  /* conquistas em fileira que rola */
+  html.gs-app.gs-app.gs-app.gs-app body .rv-conq ul, html.gs-app.gs-app.gs-app.gs-app body .rv-conq .rv-conq-lista { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+  html.gs-app.gs-app.gs-app.gs-app body .rv-conq li { flex: none; white-space: nowrap; }
+}
+@media (max-width: 899px) {
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo:not(.cm-topo-inicio) .cm-novo { display: inline-flex !important; margin-left: auto; height: 38px; border-radius: 12px; }
+}
+@media (max-width: 899px) {
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { flex: 1 1 0 !important; min-width: 0; overflow: hidden; }
+  html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola small { overflow: hidden; text-overflow: ellipsis; display: block; }
+}
