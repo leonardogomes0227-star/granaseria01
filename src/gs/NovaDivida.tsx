@@ -120,7 +120,7 @@ export function NovaDividaSheet({ aberta, onFechar, onCompleto, tipoInicial }: {
             <button type="button" className="gs-btn cheio" onClick={zerar}>Adicionar outra dívida</button>
             <button type="button" className="gs-btn sec" onClick={fechar}>Concluir</button>
           </div>
-          <p className="gs-nota">Dívida em atraso (parcela que já venceu)? Anote em <b>Sair do atraso</b>: ela entra no plano de recuperação.</p>
+          <p className="gs-nota">Dívida em atraso (parcela que já venceu)? Anote em <b>Contas atrasadas</b>: ela entra no plano de recuperação.</p>
         </>
       )}
     </Folha>

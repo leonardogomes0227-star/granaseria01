@@ -7,6 +7,7 @@ import { ondeCortar, reduzivelDoMes } from './recuperacaoLogica';
 import { brl0, mesDe, mesCurto } from './datas';
 import { iconeDe } from './categorias';
 import { Titulo, Vazio } from './ui';
+import { gastosPorCategoria } from './evolucaoLogica';
 import { ImpactoNoCaminho } from './Impacto';
 import { mascarar, useOculto } from './privacidade';
 import { Flame, Repeat, Scissors, Wallet } from 'lucide-react';
@@ -28,11 +29,25 @@ export function Cortar() {
   const superfluos = red.gastos;
   const base = superfluos + corte.assinaturas.total;
   const vazio = base === 0 && recorrentes.length === 0;
+  const porCat = useMemo(() => gastosPorCategoria(e, mes).slice(0, 5), [e, mes]);
 
   return (
     <>
       <Titulo titulo="Onde cortar" sub={`O que dá para reduzir primeiro, em ${mesCurto(mes)}.`} />
-      {vazio ? (
+      {vazio && porCat.length > 0 ? (
+        <section className="gs-card" aria-label="Onde mais saiu dinheiro">
+          <span className="gs-rotulo">Onde mais saiu dinheiro em {mesCurto(mes)}</span>
+          {porCat.map((c) => { const I = iconeDe(c.categoria); return (
+            <div className="gs-linha" key={c.categoria}>
+              <span className="gs-ic-cat" aria-hidden="true"><I size={18} /></span>
+              <div className="gs-corpo"><b>{c.categoria}</b><small>{Math.round(c.pct)}% dos seus gastos</small></div>
+              <span className="gs-valor">{m(brl0(c.valor))}</span>
+            </div>
+          ); })}
+          <p className="gs-nota">Comece cortando o de cima da lista. Cadastre suas assinaturas para eu achar mais.</p>
+          <Link to="/plano/assinaturas" className="gs-btn link">Cadastrar assinaturas</Link>
+        </section>
+      ) : vazio ? (
         <Vazio titulo="Ainda não há o que mostrar" texto="Anote seus gastos e cadastre suas assinaturas. Eu mostro aqui o que mais pesa e o que se repete." acao="Cadastrar assinaturas" rota="/plano/assinaturas" avatar="gastos" />
       ) : (
         <>

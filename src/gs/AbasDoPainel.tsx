@@ -36,6 +36,7 @@ export function AbasDoPainel() {
           {abaAtual.sub.filter((x) => completo || !AVANCADAS.has(x.id) || x.id === sub).map((x) => (
             <Link key={x.id} to={x.rota} className={x.id === sub ? 'on' : ''} aria-current={x.id === sub ? 'page' : undefined} onClick={() => tocar('tique')}>{x.rotulo}</Link>
           ))}
+          {abaAtual.sub.find((x) => x.id === sub)?.dica && <p className="ab-painel-dica">{abaAtual.sub.find((x) => x.id === sub)?.dica}</p>}
         </div>
       )}
     </nav>

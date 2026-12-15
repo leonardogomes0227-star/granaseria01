@@ -334,7 +334,7 @@ function App() {
         <Route path="/meu-mes" element={<Pagina titulo="Meu mês" o="o seu mês"><MeuMes /></Pagina>} />
         <Route path="/plano" element={<PlanoRedirect />} />
         <Route path="/plano/dividas" element={<Pagina titulo="Dívidas" o="as suas dívidas"><Dividas /></Pagina>} />
-        <Route path="/plano/atrasos" element={<Pagina titulo="Sair do atraso" o="as contas atrasadas"><Atrasos /></Pagina>} />
+        <Route path="/plano/atrasos" element={<Pagina titulo="Contas atrasadas" o="as contas atrasadas"><Atrasos /></Pagina>} />
         <Route path="/plano/comprar" element={<Pagina titulo="Posso comprar isso?" o="a ferramenta"><PossoComprar /></Pagina>} />
         <Route path="/plano/online" element={<Pagina titulo="Compras online" o="as suas compras online"><ComprasOnline /></Pagina>} />
         <Route path="/plano/assinaturas" element={<Pagina titulo="Gastos escondidos" o="as suas assinaturas"><Assinaturas /></Pagina>} />

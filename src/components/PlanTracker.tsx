@@ -36,6 +36,11 @@ export function PlanTracker({ data, onStart, ...nav }: { data: WizardData; onSta
             Fazer diagnóstico pra montar o plano <ArrowRight size={16} className="arrow" />
           </button>
         )}
+        {!diag && (
+          <p className="wizard-sub" style={{ marginTop: 12 }}>
+            Sem tempo agora? <a href="/caminho">Siga os passos do Meu caminho</a>, que já usam os seus números, e volte aqui depois.
+          </p>
+        )}
       </ToolShell>
     );
   }

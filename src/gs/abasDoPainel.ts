@@ -5,6 +5,8 @@ export interface SubAba {
   id: string;
   rotulo: string;
   rota: string;
+  /** Uma linha: pra que serve (aparece com a sub-aba aberta). */
+  dica?: string;
 }
 export interface AbaDoPainel {
   id: string;
@@ -37,9 +39,9 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
     titulo: 'Dívidas',
     abas: [
       { id: 'quitar', rotulo: 'Quitar', rota: '/plano/dividas' },
-      { id: 'atrasos', rotulo: 'Sair do atraso', rota: '/plano/atrasos', sub: [
+      { id: 'atrasos', rotulo: 'Contas atrasadas', rota: '/plano/atrasos', sub: [
         { id: 'atrasos', rotulo: 'Plano do atraso', rota: '/plano/atrasos' },
-        { id: 'recuperacao', rotulo: 'Sair do aperto', rota: '/recuperacao' },
+        { id: 'recuperacao', rotulo: 'Mês no vermelho', rota: '/recuperacao' },
         { id: 'direitos', rotulo: 'Negociar com o banco', rota: '/ferramentas/seus-direitos' },
       ] },
       { id: 'emprestimo', rotulo: 'Empréstimo', rota: '/plano/emprestimos' },
@@ -61,9 +63,8 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
         { id: 'comprar', rotulo: 'Posso comprar isso?', rota: '/plano/comprar' },
         { id: 'parcelado', rotulo: 'À vista ou parcelado?', rota: '/plano/parcelado' },
       ] },
-      { id: 'relatorios', rotulo: 'Como foi o mês', rota: '/relatorios', sub: [
+      { id: 'relatorios', rotulo: 'Como foi o mês', rota: '/relatorios', tambem: ['/evolucao'], sub: [
         { id: 'relatorios', rotulo: 'Relatórios', rota: '/relatorios' },
-        { id: 'evolucao', rotulo: 'Evolução', rota: '/evolucao' },
         { id: 'checkin', rotulo: 'Check-in do mês', rota: '/ferramentas/check-in-mensal' },
       ] },
     ],
@@ -77,10 +78,10 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
       { id: 'extras', rotulo: 'Dinheiro extra', rota: '/plano/extras' },
       { id: 'investir', rotulo: 'Investir e render', rota: '/investir', sub: [
         { id: 'investir', rotulo: 'Investir', rota: '/investir' },
-        { id: 'caixinha', rotulo: 'Caixinha', rota: '/plano/caixinha' },
-        { id: 'renda', rotulo: 'Viver de renda', rota: '/plano/renda' },
-        { id: 'simulador', rotulo: 'Simulador de longo prazo', rota: '/ferramentas/simulador-longo-prazo' },
-        { id: 'placar', rotulo: 'Placar: o que rende × o que custa', rota: '/ferramentas/placar-pai-rico' },
+        { id: 'caixinha', rotulo: 'Caixinha', rota: '/plano/caixinha', dica: 'Quanto seu dinheiro parado rende por mês numa caixinha.' },
+        { id: 'renda', rotulo: 'Viver de renda', rota: '/plano/renda', dica: 'Quanto guardar para os rendimentos pagarem suas contas.' },
+        { id: 'simulador', rotulo: 'Simulador de longo prazo', rota: '/ferramentas/simulador-longo-prazo', dica: 'Quanto vira seu dinheiro em 5, 10 ou 20 anos guardando todo mês.' },
+        { id: 'placar', rotulo: 'Placar: o que rende × o que custa', rota: '/ferramentas/placar-pai-rico', dica: 'Separa o que põe dinheiro no seu bolso do que tira.' },
       ] },
     ],
   },
