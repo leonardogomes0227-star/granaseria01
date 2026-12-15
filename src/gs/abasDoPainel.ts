@@ -26,19 +26,13 @@ export interface PainelComAbas {
 export const PAINEIS_COM_ABAS: PainelComAbas[] = [
   {
     id: 'contas',
-    titulo: 'Contas',
+    titulo: 'Contas e dívidas',
     abas: [
       { id: 'resumo', rotulo: 'Resumo', rota: '/pagar' },
       { id: 'contas', rotulo: 'Contas', rota: '/lancamentos?aba=contas', tambem: ['/mes?aba=contas', '/meu-mes?aba=contas'] },
       { id: 'calendario', rotulo: 'Calendário', rota: '/plano/calendario' },
       { id: 'cartao', rotulo: 'Cartão e fatura', rota: '/plano/cartao' },
-    ],
-  },
-  {
-    id: 'dividas',
-    titulo: 'Dívidas',
-    abas: [
-      { id: 'quitar', rotulo: 'Quitar', rota: '/plano/dividas' },
+      { id: 'quitar', rotulo: 'Quitar dívidas', rota: '/plano/dividas' },
       { id: 'atrasos', rotulo: 'Contas atrasadas', rota: '/plano/atrasos', sub: [
         { id: 'atrasos', rotulo: 'Plano do atraso', rota: '/plano/atrasos' },
         { id: 'recuperacao', rotulo: 'Mês no vermelho', rota: '/recuperacao' },
