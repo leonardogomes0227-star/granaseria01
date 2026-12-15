@@ -289,3 +289,5 @@ html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-acoes .pv-b2 { display: inline
 /* faixa de Natal: texto claro sobre o vinho (a regra geral de textos escuros não vale aqui) */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa p, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa small, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa-t p { color: #F6E7D8 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa b { color: #FFE9A8 !important; }
+/* fileiras de botões quebram em linhas em vez de cortar no lado */
+html.gs-app.gs-app.gs-app.gs-app body main .gs-chips, html.gs-app.gs-app.gs-app.gs-app body main .gs-acoes { flex-wrap: wrap !important; overflow: visible !important; }
