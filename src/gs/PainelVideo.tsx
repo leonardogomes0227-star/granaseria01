@@ -7,13 +7,14 @@ import { FaixaNatal } from './Natal';
 import { reduzivelDoMes } from './recuperacaoLogica';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, Check, Lock, ArrowDownRight, ArrowUpRight, Eye, EyeOff, Flame, PiggyBank, Plus, Receipt, Share2, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
+import { Award, CalendarDays, Check, Lock, ArrowDownRight, ArrowUpRight, Eye, EyeOff, Flame, PiggyBank, Plus, Receipt, Share2, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
 import { brl0, mesDe, nomeMes } from './datas';
 import { useContagem } from './base';
 import { painelVidro } from './painelVidro';
 import { definirOculto, mascarar, useOculto } from './privacidade';
 import { saldoAtual } from './dividas';
-import { contasDoMes, detalheDisponivel, patrimonioGuardado, reservaMeta } from './selectores';
+import { compromissosDoMes, contasDoMes, detalheDisponivel, patrimonioGuardado, reservaMeta, totalVariaveis } from './selectores';
+import { FluxoMes } from './FluxoMes';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
 import { tocar } from './sons';
@@ -60,7 +61,7 @@ export function Abas<T extends string>({ itens, valor, onMudar, pequeno }: { ite
   const seguidor = '.55s cubic-bezier(.65, 0, .35, 1)';
   return (
     <div className={`rv-abas${pequeno ? ' peq' : ''}`} ref={caixa} role="tablist">
-      {p && <i className="rv-pilula" aria-hidden="true" style={{ left: p.l, right: p.r, transition: p.fwd ? `left ${seguidor}, right ${lider}` : `left ${lider}, right ${seguidor}` }} />}
+      {p && <i className="rv-selo-st" aria-hidden="true" style={{ left: p.l, right: p.r, transition: p.fwd ? `left ${seguidor}, right ${lider}` : `left ${lider}, right ${seguidor}` }} />}
       {itens.map(({ id, rotulo, Icone, n }) => (
         <button key={id} type="button" role="tab" aria-selected={id === valor} className={id === valor ? 'on' : ''} onClick={() => { if (id !== valor) { tocar('deslizar'); onMudar(id); } }}>
           {Icone && <Icone size={15} aria-hidden="true" />}{rotulo}{n ? <em>{n}</em> : null}
@@ -243,7 +244,12 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
   // ---------- título e subtítulo de cada página ----------
   const titulo = useEmbaralhar('Seu mês');
   const subtitulo = <>{saldo === null ? 'Conte quanto você ganha para ver quanto sobra' : <>Do que entrou neste mês, sobrou <b><N v={saldo} oculto={oculto} /></b> até agora</>}</>;
-  const proximas = [...abertas].sort((x, y) => x.dias - y.dias).slice(0, 3);
+  const [abaContas, setAbaContas] = useState<'todas' | 'atrasadas' | 'avencer'>('todas');
+  const nAtrasadas = abertas.filter((c) => c.estado === 'atrasada').length;
+  const proximas = [...abertas].filter((c) => abaContas === 'todas' || (abaContas === 'atrasadas' ? c.estado === 'atrasada' : c.estado !== 'atrasada')).sort((x, y) => x.dias - y.dias).slice(0, 3);
+  const nomeDoMes = nomeMes(mes).replace(/^./, (c) => c.toLocaleUpperCase('pt-BR'));
+  const rendaBase = e.config.renda > 0 ? e.config.renda : 0;
+  const comprometido = rendaBase > 0 ? Math.round(((compromissosDoMes(e, mes) + totalVariaveis(e, mes)) / rendaBase) * 100) : null;
   const ultimos = [...e.lancamentos].sort((x, y) => y.data.localeCompare(x.data) || (y.id > x.id ? 1 : y.id < x.id ? -1 : 0)).slice(0, 3);
   const jurosMes = e.dividas.reduce((t, d) => t + (saldoAtual(d) * d.jurosMensal) / 100, 0);
 
@@ -273,6 +279,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
           <p>{subtitulo}</p>
         </div>
         <div className="pv-acoes">
+          <span className="rv-mes-pill"><CalendarDays size={15} aria-hidden="true" />{nomeDoMes}</span>
           <button type="button" className="rv-olho" onClick={() => { definirOculto(!oculto); tocar('tique2'); }} aria-pressed={oculto} aria-label={oculto ? 'Mostrar valores' : 'Ocultar valores'}>{oculto ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}</button>
           <button type="button" className="pv-b2" onClick={() => { tocar('tique'); onCompartilhar(); }}><Share2 size={15} aria-hidden="true" />Compartilhar</button>
         </div>
@@ -293,6 +300,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
           </section>
         )}
             {gastarHoje !== null && (
+              <div className="rv-duo">
               <section className={`rv-hoje rv-card${disp.livre <= 0 ? ' aperto' : ''}`} aria-label="Quanto você pode gastar hoje">
                 <span className="rv-hoje-rot">{disp.livre > 0 ? 'Hoje você pode gastar' : 'Hoje o melhor é não gastar'}</span>
                 <b className={`rv-hoje-v${pico.fim ? ' pico' : ''}`}>{m(brl0(Math.max(0, pico.v)))}</b>
@@ -302,12 +310,21 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
                   return <p className={`rv-seq${sq.anotouHoje ? ' ok' : ''}`}>{sq.anotouHoje ? `${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'} anotando gastos.` : sq.dias > 0 ? `${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'} anotando. Anote algo hoje para manter.` : null}</p>;
                 })()}
                 {e.config.rendaVariavel && <p className="rv-seq">Usei o seu <b>mês fraco</b> ({m(brl0(e.config.renda))}) como renda. Entrou dinheiro? Toque em <b>Anotar ganho</b>.</p>}
+                {comprometido !== null && (
+                  <div className="rv-prog" role="img" aria-label={`${Math.min(100, comprometido)}% da renda comprometida`}>
+                    <span className="rv-prog-t"><b>{Math.min(999, comprometido)}%</b> da renda já comprometida (contas, gastos e parcelas)</span>
+                    <i><u className={comprometido >= 100 ? 'estourou' : comprometido >= 80 ? 'alerta' : ''} style={{ width: `${Math.min(100, Math.max(2, comprometido))}%` }} /></i>
+                    {disp.livre <= 0 ? <span className="rv-selo-st ruim">Evite gastos novos</span> : comprometido >= 80 ? <span className="rv-selo-st alerta">Perto do limite do mês</span> : <span className="rv-selo-st ok">No ritmo</span>}
+                  </div>
+                )}
                 <div className="rv-hoje-acoes">
                   <button type="button" className="rv-ouro" onClick={() => { tocar('tique'); abrirAdicionar(); }}><Plus size={15} aria-hidden="true" />Anotar gasto</button>
                   {e.config.rendaVariavel && <button type="button" className="pv-b2" onClick={() => { tocar('tique'); abrirAdicionar({ tipo: 'receita', receitaTipo: 'extra' }); }}>Anotar ganho</button>}
                   <button type="button" className="pv-b2" onClick={() => { tocar('tique'); onSaldo(); }}>Ver como foi calculado</button>
                 </div>
               </section>
+              <FluxoMes gastos={e.lancamentos} mes={mes} hoje={hoje} oculto={oculto} />
+              </div>
             )}
           {e.lancamentos.length > 0 && (() => {
             const sq = diasSeguidos(e, hoje).dias;
@@ -321,7 +338,8 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
             const feitas = lista.filter(([ok]) => ok).length;
             return (
               <section className="rv-conq" aria-label="Suas conquistas">
-                <h2><Award size={16} aria-hidden="true" /> Suas conquistas · {feitas} de {lista.length}</h2>
+                <h2><Award size={16} aria-hidden="true" /> Suas conquistas · {feitas} de {lista.length}<span className="rv-conq-n">{feitas} / {lista.length} concluídas</span></h2>
+                <div className="rv-conq-barra" aria-hidden="true"><i style={{ width: `${(feitas / lista.length) * 100}%` }} /></div>
                 <ul>{lista.map(([ok, t]) => <li key={t} className={ok ? 'ok' : ''}>{ok ? <Check size={14} aria-hidden="true" /> : <Lock size={13} aria-hidden="true" />}{t}</li>)}</ul>
               </section>
             );
@@ -340,7 +358,12 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
         <div className="pv-grade b rv-agora">
           <section className="pv-p rv-card" aria-label="Contas para pagar">
             <h2>Contas para pagar</h2>
-            {proximas.length === 0 ? <p className="pv-vazio">{contas.length === 0 ? <>Nenhuma conta cadastrada. <Link to="/pagar?nova=1">Cadastrar uma conta</Link></> : 'Tudo pago neste mês. 🎉'}</p> : (
+            <div className="rv-abas" role="tablist" aria-label="Filtrar contas">
+              {([['todas', 'Todas'], ['atrasadas', `Atrasadas${nAtrasadas ? ` (${nAtrasadas})` : ''}`], ['avencer', 'A vencer']] as const).map(([k, t]) => (
+                <button key={k} type="button" role="tab" aria-selected={abaContas === k} className={abaContas === k ? 'on' : ''} onClick={() => { tocar('tique'); setAbaContas(k); }}>{t}</button>
+              ))}
+            </div>
+            {proximas.length === 0 ? <p className="pv-vazio">{abertas.length > 0 ? 'Nenhuma conta nesta aba.' : contas.length === 0 ? <>Nenhuma conta cadastrada. <Link to="/pagar?nova=1">Cadastrar uma conta</Link></> : 'Tudo pago neste mês. 🎉'}</p> : (
               <ul className="rv-lista">
                 {proximas.map((c) => (
                   <li key={c.gasto.id}>
