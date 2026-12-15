@@ -351,3 +351,22 @@ html.gs-app.gs-app.gs-app.gs-app .selo-tile { background: #fff !important; borde
 html.gs-app.gs-app.gs-app.gs-app .selo-tile.locked { opacity: 1 !important; filter: none !important; }
 html.gs-app.gs-app.gs-app.gs-app .selo-tile-label { color: #1F1A0E !important; font-weight: 700; font-size: 14px; }
 html.gs-app.gs-app.gs-app.gs-app .selo-tile.earned { background: #FBF1CF !important; border: 2px solid #C9972B !important; }
+
+.gs-pulsa { animation: gsPulsa 0.6s ease-in-out 3; }
+@keyframes gsPulsa { 0%,100% { box-shadow: 0 0 0 0 rgba(201,151,43,.0); } 50% { box-shadow: 0 0 0 8px rgba(201,151,43,.45); } }
+
+/* Mais: cada ferramenta é um cartão (dá pra ver que é uma ferramenta) */
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-lista { background: transparent !important; border: 0 !important; box-shadow: none !important; gap: 10px !important; overflow: visible !important; border-radius: 0 !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha { background: #fff !important; border: 1.5px solid #E2D6B4 !important; border-left: 6px solid #C9972B !important; border-radius: 16px !important; box-shadow: 0 6px 16px -10px rgba(60,45,10,.35) !important; min-height: 78px; padding: 12px 14px !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha:active { transform: scale(.985); }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha i { background: #C9972B !important; color: #1F1A0E !important; border-radius: 14px !important; width: 46px; height: 46px; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha b { font-size: 17px; font-weight: 800; color: #1F1A0E; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha small { color: #4A3F25; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha > svg:last-child { color: #8F7430 !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha.perigo, html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-agora { border-left-color: #C0392B !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil { background: #fff !important; color: #1F1A0E !important; border: 1.5px solid #E2D6B4 !important; border-left: 6px solid #C9972B !important; box-shadow: none !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil small { color: #4A3F25 !important; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil b { color: #1F1A0E !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil svg:last-child { color: #8F7430 !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil i { background: #C9972B !important; color: #1F1A0E !important; }
+@media (max-width: 899px) { .ms-luxo .ms-paineis { display: none !important; } .ms-filtros { flex-wrap: nowrap !important; overflow-x: auto; } }
