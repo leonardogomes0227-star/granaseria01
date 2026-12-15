@@ -276,3 +276,16 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip.on, html.gs-ap
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.pequeno, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { white-space: nowrap; flex-shrink: 0; }
 /* sem sublinhado em botões e links-botão */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main button, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main a.gs-btn, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-link, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .rv-link { text-decoration: none !important; }
+
+/* Seu próximo passo (o coach no topo do Início) */
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo { margin: 12px 0 16px; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1.5px solid #CDBF8F; border-left: 7px solid #B8821A; box-shadow: 0 16px 30px -20px rgba(60, 45, 10, .6); }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-rot { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #6B4A06; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-rot em { margin-left: auto; font-style: normal; letter-spacing: 0; text-transform: none; font-size: 13px; color: #4A4538; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-t { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: clamp(20px, 5.4vw, 26px); line-height: 1.2; font-weight: 800; color: #1B1812; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-d { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #3F3A2E; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-acoes .rv-ouro { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; font-size: 16px; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-acoes .pv-b2 { display: inline-flex; align-items: center; min-height: 46px; }
+/* faixa de Natal: texto claro sobre o vinho (a regra geral de textos escuros não vale aqui) */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa p, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa small, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa-t p { color: #F6E7D8 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa b { color: #FFE9A8 !important; }

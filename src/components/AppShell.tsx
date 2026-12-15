@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Bell, ChartPie, House, Landmark, Menu, PiggyBank, Plus, Receipt, Search, Settings, Sparkles, UserRound, type LucideIcon } from 'lucide-react';
+import { Bell, ChartPie, House, Landmark, Menu, PiggyBank, Plus, Receipt, Search, Settings, Sparkles, type LucideIcon } from 'lucide-react';
 import { AdicionarMov } from '../gs/AdicionarMov';
 import { MenuAdicionar, abrirMenuAdicionar } from '../gs/MenuAdicionar';
 import { Resolver } from '../gs/Resolver';
@@ -28,12 +28,12 @@ export const PAINEIS: [string, string, LucideIcon, string][] = [
   ['/coach', 'Coach', Sparkles, 'Conversar e decidir com ajuda'],
 ];
 /** A barra de baixo do celular cabe 4: os outros painéis ficam na página "Mais", em destaque. */
-/** Barra do celular: Home, Contas, Extrato, Metas e Mais (Dívidas e o resto ficam em Mais). */
+/** Barra do celular: Home, Contas, Coach, Extrato e Mais (Dívidas, Guardar e o resto ficam em Mais). */
 export const NAV_CEL: [string, string, LucideIcon, Area][] = [
   ['/', 'Home', House, 'caminho'],
   ['/pagar', 'Contas', Receipt, 'pagar'],
+  ['/coach', 'Coach', Sparkles, 'caminho'],
   ['/gastos', 'Extrato', ChartPie, 'gastos'],
-  ['/guardar', 'Metas', PiggyBank, 'guardar'],
   ['/mais', 'Mais', Menu, 'gastos'],
 ];
 export const NAV: [string, string, LucideIcon, Area][] = [
@@ -115,7 +115,7 @@ function Casca({ children }: { children: ReactNode }) {
     primeira.current = false;
   }, [pathname]);
   const item = ([to, label, Icon]: (typeof NAV_CEL)[number]) => (
-    <NavLink key={to} to={to} end={to === '/'} className={() => (aba === to ? 'on' : '')} aria-current={aba === to ? 'page' : undefined} aria-label={to === '/pagar' && atrasada ? `${label}, tem conta atrasada` : label}>
+    <NavLink key={to} to={to === '/coach' ? '/caminho' : to} end={to === '/'} className={() => (aba === to ? 'on' : '')} aria-current={aba === to ? 'page' : undefined} aria-label={to === '/pagar' && atrasada ? `${label}, tem conta atrasada` : label}>
       <em><Icon size={23} strokeWidth={1.75} aria-hidden="true" />{to === '/pagar' && atrasada && <i aria-hidden="true" />}</em><span>{label}</span>
     </NavLink>
   );
@@ -134,7 +134,7 @@ function Casca({ children }: { children: ReactNode }) {
         {pilula && <i className="cm-pill" aria-hidden="true" style={{ top: pilula.t, bottom: pilula.b, transition: pilula.desce ? `top .55s cubic-bezier(.65, 0, .35, 1), bottom .36s cubic-bezier(.215, .61, .355, 1)` : `top .36s cubic-bezier(.215, .61, .355, 1), bottom .55s cubic-bezier(.65, 0, .35, 1)` }} />}
         <Link to="/" className="cm-marca" aria-label="Grana Séria, início"><Moeda tamanho={34} girar={false} /><span className="nome-marca">Grana <em>Séria</em></span></Link>
         {PAINEIS.map(([to, label, Icon]) => (
-          <Link key={to} to={to} className={`cm-item${painel === to ? ' on' : ''}`} aria-current={painel === to ? 'page' : undefined}><Icon size={20} strokeWidth={1.75} aria-hidden="true" /><span>{label}</span></Link>
+          <Link key={to} to={to === '/coach' ? '/caminho' : to} className={`cm-item${painel === to ? ' on' : ''}`} aria-current={painel === to ? 'page' : undefined}><Icon size={20} strokeWidth={1.75} aria-hidden="true" /><span>{label}</span></Link>
         ))}
         {pronto && <button type="button" className="gs-btn" onClick={() => abrirMenuAdicionar()}><Plus size={18} aria-hidden="true" /><span>Adicionar</span></button>}
         <hr />

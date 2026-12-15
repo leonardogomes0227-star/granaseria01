@@ -2,10 +2,15 @@ import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { painelDaTela } from './abasDoPainel';
 import { tocar } from './sons';
+import { useEstado } from './store';
+
+/** Ferramentas avançadas: só aparecem no modo completo (os links diretos continuam valendo). */
+const AVANCADAS = new Set(['simulador', 'placar', 'renda']);
 
 /** Faixa de abas do painel (Dívidas: Quitar · Atrasos · Empréstimo · Direitos · Recuperação). Some nas telas sem painel. */
 export function AbasDoPainel() {
   const { pathname, search } = useLocation();
+  const completo = useEstado().config.modoCompleto;
   const achou = painelDaTela(pathname, search);
   const lista = useRef<HTMLDivElement>(null);
   const ativaId = achou?.ativa;
@@ -28,7 +33,7 @@ export function AbasDoPainel() {
       </div>
       {abaAtual?.sub && (
         <div className="ab-painel-sub" role="group" aria-label={`Ferramentas de ${abaAtual.rotulo}`}>
-          {abaAtual.sub.map((x) => (
+          {abaAtual.sub.filter((x) => completo || !AVANCADAS.has(x.id) || x.id === sub).map((x) => (
             <Link key={x.id} to={x.rota} className={x.id === sub ? 'on' : ''} aria-current={x.id === sub ? 'page' : undefined} onClick={() => tocar('tique')}>{x.rotulo}</Link>
           ))}
         </div>

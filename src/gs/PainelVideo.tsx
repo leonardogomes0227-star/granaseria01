@@ -14,6 +14,7 @@ import { painelVidro } from './painelVidro';
 import { definirOculto, mascarar, useOculto } from './privacidade';
 import { saldoAtual } from './dividas';
 import { compromissosDoMes, contasDoMes, detalheDisponivel, patrimonioGuardado, reservaMeta, totalVariaveis } from './selectores';
+import { ProximoPasso } from './ProximoPasso';
 import { FluxoMes } from './FluxoMes';
 import { useEstado } from './store';
 import { useHoje } from './useHoje';
@@ -272,6 +273,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
       <i className="pv-halo" aria-hidden="true" /><i className="pv-halo b" aria-hidden="true" />
 
       <FaixaNatal nome={nome || undefined} />
+      <ProximoPasso />
       <div className="pv-ph">
         <div>
           {nome && <small className="rv-ola">Olá, {nome}</small>}

@@ -160,6 +160,7 @@ export function Mais() {
 const SIMPLES: { to: string; t: string; d: string; I: typeof Receipt }[] = [
   { to: '/pagar', t: 'Contas a pagar', d: 'O que vence e o que pagar primeiro', I: Receipt },
   { to: '/plano/dividas', t: 'Dívidas', d: 'Quanto você deve e quando fica livre', I: Landmark },
+  { to: '/guardar', t: 'Guardar', d: 'Reserva, metas e investimentos', I: Wallet },
   { to: '/lancamentos', t: 'Receitas e gastos', d: 'O que entrou e o que saiu', I: Wallet },
   { to: '/instalar', t: 'Baixar o app no celular', d: 'Passo a passo: ícone na tela inicial', I: Smartphone },
 ];
