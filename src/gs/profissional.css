@@ -234,7 +234,7 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-etiqueta.perigo { backgr
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.pequeno:not(.cheio):not(.link), html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main button.pv-b2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .btn-outline, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-acoes .gs-btn:not(:first-child):not(.link) { border: 1.5px solid #8F7430 !important; background: #fff !important; color: #1B1812 !important; font-weight: 800 !important; font-size: 14.5px !important; min-height: 42px; box-shadow: 0 1px 0 rgba(143, 116, 48, .25) !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec:hover, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.pequeno:not(.cheio):not(.link):hover { background: #FBF6E4 !important; }
 /* "Usar a sobra", "Não devo essa" e afins: link-botão visível */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { color: #6B4A06 !important; font-weight: 800 !important; text-decoration: underline; text-underline-offset: 3px; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { color: #1B1812 !important; font-weight: 800 !important; text-decoration: none !important; border: 1.5px solid #8F7430 !important; background: #fff !important; border-radius: 999px !important; min-height: 40px; }
 /* passo recomendado: sai do cinza e ganha presença */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main [class*="passo"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-passo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-passo { background: #FBF8EE !important; border: 1px solid #E3D6A8 !important; border-left: 5px solid #B8821A !important; }
 /* valores e textos de apoio */
@@ -268,3 +268,11 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input[type="search"], h
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input::placeholder { color: #6B6556 !important; opacity: 1; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-chip, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button { border: 1.5px solid #B9AE8C !important; font-weight: 800 !important; color: #1B1812 !important; background: #fff !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button[aria-pressed="true"] { background: #1B1812 !important; color: #fff !important; border-color: #1B1812 !important; }
+
+/* celular: o topo rola junto com a página (não cobre o conteúdo) e botões pequenos não quebram o texto */
+@media (max-width: 899px) {
+  html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-topo { position: static !important; background: #F4F3EF !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.pequeno, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { white-space: nowrap; flex-shrink: 0; }
+/* sem sublinhado em botões e links-botão */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main button, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main a.gs-btn, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-link, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .rv-link { text-decoration: none !important; }
