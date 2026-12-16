@@ -210,25 +210,36 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
     <div className="lx">
       <nav className="lx-volta"><Link to="/">← Voltar para a página inicial</Link></nav>
       {/* ===== abertura: o que muda, dito em uma frase ===== */}
-      <section className="lx-hero" id="topo-lx">
-        <div className="lx-hero-in">
-          <div className="lx-hero-txt">
-            <span className="lx-selo"><Sparkles size={14} aria-hidden="true" />Assine hoje e comece em minutos</span>
-            <h1>Seu dinheiro some todo mês. <em>Descubra para onde.</em></h1>
-            <p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p>
-            <ul className="lx-ganhos-hero">
-              <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Pare de se perguntar</b> “para onde foi?”</span></li>
-              <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Tenha uma data</b> para sair das dívidas</span></li>
-              <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Guarde dinheiro</b> sem depender de força de vontade</span></li>
-            </ul>
-            <div className="lx-acoes">
-              <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar agora <ArrowRight size={18} aria-hidden="true" /></button>
-              <button type="button" className="lx-btn claro" onClick={() => ir('teste-hoje')}>Fazer o teste grátis</button>
-            </div>
-            <p className="lx-escassez"><span className="lx-ponto" aria-hidden="true" />Acesso liberado logo após o pagamento.</p>
+      <section className="lx-hero lx-hero3" id="topo-lx">
+        <div className="lx-h3-topo">
+          <span className="lx-selo"><Sparkles size={14} aria-hidden="true" />Assine hoje e comece em minutos</span>
+          <h1>Seu dinheiro some todo mês. <em>Descubra para onde.</em></h1>
+          <p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p>
+          <div className="lx-acoes centro">
+            <button type="button" className="lx-btn ouro lx-pilula" onClick={() => ir('acesso')}>Quero assinar agora <ArrowRight size={18} aria-hidden="true" /></button>
+            <button type="button" className="lx-btn claro lx-pilula" onClick={() => ir('teste-hoje')}>Fazer o teste grátis</button>
           </div>
-          <div className="lx-hero-vis"><CelularesHero /></div>
+          <p className="lx-escassez"><span className="lx-ponto" aria-hidden="true" />Acesso liberado logo após o pagamento.</p>
         </div>
+        <div className="lx-painel">
+          <button type="button" className="lx-prompt" onClick={() => ir('teste-hoje')} aria-label="Fazer o teste: quanto posso gastar hoje">
+            <span className="lx-prompt-mais" aria-hidden="true">+</span>
+            <span className="lx-prompt-txt">Pergunte ao Midas: quanto posso gastar hoje?</span>
+            <span className="lx-prompt-mic" aria-hidden="true"><Mic size={18} /></span>
+            <span className="lx-prompt-env" aria-hidden="true"><ArrowRight size={18} /></span>
+          </button>
+          <div className="lx-sugestoes" role="group" aria-label="Sugestões">
+            <button type="button" onClick={() => ir('teste-hoje')}><Wallet size={16} aria-hidden="true" />Quanto posso gastar hoje?</button>
+            <button type="button" onClick={() => ir('como-funciona')}><Landmark size={16} aria-hidden="true" />Quando saio das dívidas?</button>
+            <button type="button" onClick={() => ir('como-funciona')}><CalendarClock size={16} aria-hidden="true" />O que pago primeiro?</button>
+          </div>
+          <div className="lx-h3-fones"><CelularesHero /></div>
+        </div>
+        <ul className="lx-ganhos-hero lx-h3-ganhos">
+          <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Pare de se perguntar</b> “para onde foi?”</span></li>
+          <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Tenha uma data</b> para sair das dívidas</span></li>
+          <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Guarde dinheiro</b> sem depender de força de vontade</span></li>
+        </ul>
       </section>
 
       {/* ===== como funciona + vídeo ===== */}
