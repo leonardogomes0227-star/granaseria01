@@ -480,3 +480,8 @@ html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-risco .rv-hoje-v { -webkit-text-fi
 @media print {
   html.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-casca .cm-topo.cm-topo-inicio, html.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-casca .cm-topo { display: none !important; }
 }
+
+/* Rosca: o valor do centro cabe dentro do anel */
+html.gs-app.gs-app body .pu-anel { width: 168px; height: 168px; }
+html.gs-app.gs-app body .pu-centro { inset: 24px; font-size: 17px !important; }
+html.gs-app.gs-app body .pu-centro small { font-size: 10px; margin-top: 2px; }
