@@ -424,3 +424,12 @@ html.gs-app.gs-app.gs-app.gs-app .cm-no.atual { background: #C9972B !important; 
 html.gs-app.gs-app.gs-app.gs-app .cm-continuar { background: #F6E3A8 !important; color: #1F1A0E !important; border: 1.5px solid #C9972B !important; font-weight: 800 !important; }
 html.gs-app.gs-app.gs-app.gs-app .ad-acao i, html.gs-app.gs-app.gs-app.gs-app a.ms-painel i, html.gs-app.gs-app.gs-app.gs-app .ini-linha i { background: #A97B1C !important; color: #fff !important; }
 html.gs-app.gs-app.gs-app.gs-app .ad-acao i svg, html.gs-app.gs-app.gs-app.gs-app a.ms-painel i svg { color: #fff !important; stroke: #fff !important; }
+
+/* Ritmo do mês (Gastos): verde = fecha no azul, dourado = pouca folga, vermelho = o dinheiro acaba antes */
+.gs-ritmo { display: grid; gap: 6px; margin: 12px 0; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid #E7E1D0; border-left: 6px solid #2E9B5A; }
+.gs-ritmo b { font-size: 16px; font-weight: 700; color: #1B1812; }
+.gs-ritmo span { font-size: 14.5px; line-height: 1.45; color: #5E5846; }
+.gs-ritmo.atencao { border-left-color: #C9972B; background: #FFF8E3; }
+.gs-ritmo.risco { border-left-color: #C23B2E; background: #FDEEEA; }
+.gs-ritmo.risco b { color: #A82C1F; }
+.gs-ritmo .gs-btn { justify-self: start; margin-top: 4px; }
