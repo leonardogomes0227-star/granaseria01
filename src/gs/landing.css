@@ -454,7 +454,7 @@ html.gs-app body .lx .lx-hero h1, html.gs-app body .lx .lx-fim h2, html.gs-app b
 @keyframes lx2-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 
 .lx-faixa2 { list-style: none; margin: 0; padding: 22px 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 10px; max-width: 1000px; margin-inline: auto; text-align: center; }
-@media (min-width: 720px) { .lx-faixa2 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 720px) { .lx-faixa2 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
 .lx-faixa2 b { display: block; font: 700 clamp(26px, 5vw, 34px) 'Outfit', 'Inter', sans-serif; color: #8A5A0A; }
 .lx-faixa2 span { font-size: 13.5px; color: var(--m); }
 

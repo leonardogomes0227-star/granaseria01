@@ -485,3 +485,6 @@ html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-risco .rv-hoje-v { -webkit-text-fi
 html.gs-app.gs-app body .pu-anel { width: 168px; height: 168px; }
 html.gs-app.gs-app body .pu-centro { inset: 24px; font-size: 17px !important; }
 html.gs-app.gs-app body .pu-centro small { font-size: 10px; margin-top: 2px; }
+
+/* Obrigado: garantia em destaque */
+html.gs-app body .ob-garantia { background: #EAF4EA; border: 1px solid #BFDCC0; color: #1F5B34; border-radius: 14px; padding: 12px 16px; margin: 10px 0 16px; font-size: 14.5px; line-height: 1.45; }

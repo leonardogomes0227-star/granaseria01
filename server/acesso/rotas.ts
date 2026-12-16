@@ -4,7 +4,8 @@
 //  - cakto:  aviso de pagamento (webhook), protegido por CAKTO_WEBHOOK_SECRET.
 //  - acesso: o app pergunta se a pessoa está liberada, assinando, no prazo ou sem acesso. Fechado por padrão (ACESSO_MODO=aberto desliga).
 
-import { assinanteExistente, assinarConvite, convidarProximos, conviteValido, entrarNaFila, gravarAcesso, normalizarFone, situacaoDe, totalNaFila } from './db.js';
+import { enviarEmail, emailBoasVindas } from '../email.js';
+import { acessoDe, assinanteExistente, assinarConvite, convidarProximos, conviteValido, entrarNaFila, gravarAcesso, normalizarFone, situacaoDe, totalNaFila } from './db.js';
 import { interpretarAviso, prazoAssinatura, type Plano } from './cakto.js';
 import { acessoLigado, decidirPara } from './portao.js';
 import { quemE } from './quem.js';
@@ -50,6 +51,13 @@ export async function rotaFilaGet(request: Request): Promise<Response> {
     const convite = (q.get('convite') ?? '').trim();
     if (convite) return jsonFila(await conviteValido(convite));
     if (q.get('total')) return jsonFila({ total: await totalNaFila() });
+    if (q.get('prova')) {
+      // número agregado e real para a página de vendas: quantos gastos já foram anotados (nunca dados de ninguém)
+      const r = await rest('expenses?select=id&limit=1', { headers: { Prefer: 'count=exact' } });
+      const total = Number((r.headers.get('content-range') ?? '').split('/')[1]);
+      const gastos = Number.isFinite(total) && total >= 500 ? Math.floor(total / 100) * 100 : null;
+      return Response.json({ gastos }, { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } });
+    }
     if (q.get('lista')) {
       if (!ehDono(request)) return jsonFila({ error: 'Não autorizado.' }, 401);
       const res = await rest(`fila_espera?${new URLSearchParams({ select: 'nome,whatsapp,codigo,status,convite_ate,criado_em,indicado_por', order: 'id.asc', limit: '5000' })}`);
@@ -171,6 +179,7 @@ export async function rotaCakto(request: Request): Promise<Response> {
   } catch (e) {
     console.warn('cakto: idempotência indisponível', resumoErro(e));
   }
+  const jaTinha = av.aprovado && email ? await acessoDe(fone, email).catch(() => null) : null;
   try {
     await gravarAcesso({ whatsapp: fone, email, plano, fundador, status: av.aprovado ? 'ativo' : 'cancelado', validoAte, ref: av.ref });
   } catch (e) {
@@ -180,6 +189,8 @@ export async function rotaCakto(request: Request): Promise<Response> {
   }
   // pagamento aprovado: o acesso já vai para o WhatsApp do comprador, sem ele precisar pedir
   if (av.aprovado && fone) await enviarAcesso(fone);
+  // primeira compra (não renovação): e-mail de boas-vindas com os 3 primeiros passos
+  if (av.aprovado && email && !jaTinha) await enviarEmail(email, emailBoasVindas(plano)).catch(() => false);
   return ok();
 }
 
