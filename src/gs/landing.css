@@ -721,3 +721,22 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .lx .lx-hero3 
 .rw-conta.urg { background: #FCE3DE !important; }
 html.gs-app body .lx .rw-txt > p { color: #6A5E40 !important; }
 html.gs-app body .lx .rw h2 { color: #1E1604 !important; }
+
+/* ---- Comparação (por que o Grana Séria) ---- */
+html.gs-app body .lx-vs-tab { max-width: 860px; margin: 28px auto 0; background: #FFFBEF; border: 1px solid #E8D9A8; border-radius: 22px; overflow: hidden; }
+html.gs-app body .lx-vs-tab > div { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.1fr; align-items: stretch; padding: 0; border-top: 1px solid #F0E4BC; font-size: 15px; color: #17130A; }
+html.gs-app body .lx-vs-tab > .lx-vs-cab { border-top: 0; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #6B5A2E; }
+html.gs-app body .lx-vs-tab span { display: flex; align-items: center; justify-content: center; text-align: center; padding: 15px 8px; background: transparent !important; margin: 0; border: 0; border-radius: 0; color: inherit; }
+html.gs-app body .lx-vs-tab span:first-child { justify-content: flex-start; text-align: left; font-weight: 600; padding-left: 20px; }
+html.gs-app body .lx-vs-tab .sim { color: #1F7A3E; font-weight: 800; font-size: 22px; }
+html.gs-app body .lx-vs-tab .nao { color: #B23A2E; font-weight: 700; font-size: 20px; }
+html.gs-app body .lx-vs-tab .meio { color: #A8761A; font-size: 26px; line-height: 1; }
+html.gs-app body .lx-vs-tab span.gs { background: #F8E9B6 !important; color: #5B4210; font-weight: 800; }
+html.gs-app body .lx-vs-tab span.gs.sim { color: #1F7A3E; }
+html.gs-app body .lx-vs-nota { max-width: 860px; margin: 14px auto 0; padding: 0 12px; font-size: 12.5px; color: #7A6A3E; text-align: center; }
+@media (max-width: 640px) {
+  html.gs-app body .lx-vs-tab > div { grid-template-columns: 1.5fr .8fr .8fr .9fr; font-size: 13px; }
+  html.gs-app body .lx-vs-tab span { padding: 12px 4px; }
+  html.gs-app body .lx-vs-tab span:first-child { padding-left: 12px; }
+  html.gs-app body .lx-vs-tab > .lx-vs-cab { font-size: 10px; letter-spacing: 0; }
+}
