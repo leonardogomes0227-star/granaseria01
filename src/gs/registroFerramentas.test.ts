@@ -20,7 +20,7 @@ describe('registro de ferramentas', () => {
   it('nenhuma ferramenta do app fica de fora', () => {
     const rotas = FERRAMENTAS.map((f) => f.rota.split(/[?#]/)[0]);
     for (const r of ['/plano/atrasos', '/plano/dividas', '/plano/emprestimos', '/plano/cartao', '/plano/calendario', '/recuperacao', '/lancamentos', '/plano/orcamento', '/plano/cortar', '/plano/assinaturas', '/plano/comprar', '/plano/parcelado', '/relatorios', '/plano/reserva', '/plano/extras', '/investir', '/plano/renda', '/coach', '/assistentes', '/guias', '/dados', '/planos', '/sobre', '/diagnostico']) expect(rotas, r).toContain(r);
-    for (const slug of ['seus-direitos', 'check-in-mensal', 'placar-pai-rico', 'frase-do-dia', 'simulador-longo-prazo', 'meu-plano', 'meus-selos']) expect(rotas).toContain(`/ferramentas/${slug}`);
+    for (const slug of ['seus-direitos', 'check-in-mensal', 'placar-pai-rico', 'simulador-longo-prazo', 'meu-plano', 'meus-selos']) expect(rotas).toContain(`/ferramentas/${slug}`);
   });
 
   it('as 14 perguntas levam a uma ferramenta que existe', () => {

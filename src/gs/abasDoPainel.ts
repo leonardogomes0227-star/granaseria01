@@ -88,7 +88,6 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
       { id: 'plano', rotulo: 'Meu plano', rota: '/ferramentas/meu-plano', sub: [
         { id: 'plano', rotulo: 'Acompanhar o plano', rota: '/ferramentas/meu-plano' },
         { id: 'selos', rotulo: 'Conquistas', rota: '/ferramentas/meus-selos' },
-        { id: 'frase', rotulo: 'Frase do dia', rota: '/ferramentas/frase-do-dia' },
       ] },
     ],
   },
