@@ -256,7 +256,7 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
             <li><b>2</b><span><strong>Diga quanto ganha e o que paga</strong>Leva 2 minutos. Eu monto o seu mês.</span></li>
             <li><b>3</b><span><strong>Mande os gastos pelo WhatsApp</strong>“mercado 35”. O painel atualiza e eu aviso as contas.</span></li>
           </ol>
-          <video className="lx-video" controls playsInline preload="none" poster="/video-venda-poster.jpg" src="/video-venda-grana-seria.mp4" aria-label="Vídeo: o Grana Séria em 36 segundos" />
+          <video className="lx-video" controls playsInline preload="none" poster="/video-venda-poster-v4.jpg" src="/video-venda-v4.mp4" aria-label="Vídeo: o Grana Séria em 30 segundos" />
         </div>
       </section>
 
@@ -529,11 +529,11 @@ function VideoVenda() {
   return (
     <div className="lx-vd">
       <div className="lx-fone lx-fone-claro lx-vd-fone">
-        <video ref={v} playsInline controls={tocando} preload="none" poster="/video-venda-poster.jpg" src="/video-venda-grana-seria.mp4" aria-label="Vídeo: o Grana Séria em 36 segundos" onEnded={() => setTocando(false)} />
+        <video ref={v} playsInline controls={tocando} preload="none" poster="/video-venda-poster-v4.jpg" src="/video-venda-v4.mp4" aria-label="Vídeo: o Grana Séria em 30 segundos" onEnded={() => setTocando(false)} />
         {!tocando && (
-          <button type="button" className="lx-vd-play" aria-label="Assistir ao vídeo de 36 segundos" onClick={() => { setTocando(true); void v.current?.play(); }}>
+          <button type="button" className="lx-vd-play" aria-label="Assistir ao vídeo de 30 segundos" onClick={() => { setTocando(true); void v.current?.play(); }}>
             <span><Play size={28} fill="currentColor" aria-hidden="true" /></span>
-            <b>Assistir (36 s)</b>
+            <b>Assistir (30 s)</b>
           </button>
         )}
       </div>
@@ -716,7 +716,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       <section className="lx-sec lx-video-sec" id="video">
         <div className="lx-duo">
           <Revela className="lx-duo-txt">
-            <span className="lx-eyebrow">Em 36 segundos</span>
+            <span className="lx-eyebrow">Em 30 segundos</span>
             <h2>Veja o Grana Séria <em>funcionando</em></h2>
             <p>Do primeiro gasto até a data em que as dívidas acabam. Sem planilha, sem complicação.</p>
             <ol className="lx-passos3">
