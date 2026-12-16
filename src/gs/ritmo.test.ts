@@ -42,3 +42,24 @@ describe('planilhaCsv', () => {
     expect(c).toContain('01/12/2026;Receita;Salário;;;3000,00');
   });
 });
+
+import { diaQueMaisGasta } from './ritmo.js';
+describe('diaQueMaisGasta', () => {
+  it('não inventa padrão sem histórico', () => {
+    expect(diaQueMaisGasta(base(), '2026-12-16')).toBeNull();
+  });
+  it('acha o dia com pico claro (sextas)', () => {
+    const e = base();
+    const l: Estado['lancamentos'] = [];
+    // sextas de outubro a dezembro de 2026 com gasto alto, outros dias com gasto baixo
+    for (let i = 0; i < 56; i++) {
+      const d = new Date(Date.UTC(2026, 11, 16) - i * 86400000);
+      const iso = d.toISOString().slice(0, 10);
+      l.push({ id: `x${i}`, descricao: 'x', valor: d.getUTCDay() === 5 ? 200 : 15, data: iso, categoria: 'Outros' });
+    }
+    e.lancamentos = l;
+    const r = diaQueMaisGasta(e, '2026-12-16');
+    expect(r?.dia).toBe('sexta');
+    expect(r!.pct).toBeGreaterThan(40);
+  });
+});

@@ -433,3 +433,6 @@ html.gs-app.gs-app.gs-app.gs-app .ad-acao i svg, html.gs-app.gs-app.gs-app.gs-ap
 .gs-ritmo.risco { border-left-color: #C23B2E; background: #FDEEEA; }
 .gs-ritmo.risco b { color: #A82C1F; }
 .gs-ritmo .gs-btn { justify-self: start; margin-top: 4px; }
+.gs-ritmo.info { border-left-color: #C9972B; background: #FFFBEF; }
+.gs-cat.nova { border-style: dashed !important; color: #8A5A0A; background: #FFF9E6; }
+.gs-nova-cat { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border-radius: 16px; background: #FFF9E6; border: 1px solid rgba(201,151,43,.35); }

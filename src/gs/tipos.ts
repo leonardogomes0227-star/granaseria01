@@ -25,6 +25,7 @@ export interface Config {
   objetivo?: string; // principal objetivo financeiro (onboarding)
   avisosDesligados?: string[]; // tipos de aviso que a pessoa desligou ('vencimento', 'orcamento', 'coach'...)
   checklistFeito?: string[]; // passos do checklist de configuração marcados como "agora não"
+  categoriasExtras?: string[]; // categorias de gasto criadas pela própria pessoa (aparecem ao anotar um gasto)
   adiados?: Record<string, string>; // aviso (chave) → 'AAAA-MM-DD' até quando fica escondido do Início ("Adiar")
 }
 

@@ -37,3 +37,35 @@ export function ritmoDoMes(e: Estado, hojeISO: string): Ritmo | null {
   const nivel = sobraNoFim >= 0 ? (livre > 0 && sobraNoFim < livre * 0.1 ? 'atencao' : 'ok') : 'risco';
   return { mediaDia: Math.round(mediaDia), porDiaPermitido: disp.porDia, diaQueAcaba, sobraNoFim, nivel };
 }
+
+const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const QUANDO = ['aos domingos', 'às segundas-feiras', 'às terças-feiras', 'às quartas-feiras', 'às quintas-feiras', 'às sextas-feiras', 'aos sábados'];
+
+export interface DiaDaSemana {
+  dia: string; // "sexta"
+  fimDeSemana: boolean;
+  quando: string; // "às sextas-feiras" / "aos sábados"
+  pct: number; // % dos gastos dos últimos 60 dias que caem nesse dia
+  media: number; // gasto médio nesse dia da semana
+}
+
+/** Em que dia da semana a pessoa mais gasta (últimos 60 dias). Só com histórico suficiente e uma diferença que vale mencionar. */
+export function diaQueMaisGasta(e: Estado, hojeISO: string): DiaDaSemana | null {
+  const desde = somaDias(hojeISO, -60);
+  const lanc = e.lancamentos.filter((l) => l.data > desde && l.data <= hojeISO);
+  if (lanc.length < 12) return null;
+  const dias = new Set(lanc.map((l) => l.data));
+  if (dias.size < 8) return null;
+  const total = new Array<number>(7).fill(0);
+  const ocorrencias = new Array<number>(7).fill(0);
+  for (let i = 0; i < 60; i++) ocorrencias[new Date(`${somaDias(hojeISO, -i)}T12:00:00Z`).getUTCDay()]++;
+  for (const l of lanc) total[new Date(`${l.data}T12:00:00Z`).getUTCDay()] += l.valor;
+  const soma = total.reduce((t, v) => t + v, 0);
+  if (soma <= 0) return null;
+  const media = total.map((v, i) => (ocorrencias[i] ? v / ocorrencias[i] : 0));
+  const mediaGeral = soma / 60;
+  let melhor = 0;
+  for (let i = 1; i < 7; i++) if (media[i] > media[melhor]) melhor = i;
+  if (media[melhor] < mediaGeral * 1.4) return null; // sem pico claro, não inventa padrão
+  return { dia: DIAS[melhor], quando: QUANDO[melhor], fimDeSemana: melhor === 0 || melhor === 6, pct: Math.round((total[melhor] / soma) * 100), media: Math.round(media[melhor]) };
+}
