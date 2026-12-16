@@ -468,3 +468,15 @@ html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-risco .rv-hoje-v { color: #B3261E 
 html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-ok .rv-hoje-v { -webkit-text-fill-color: #1F7A45 !important; }
 html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-atencao .rv-hoje-v { -webkit-text-fill-color: #A8761A !important; }
 html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-risco .rv-hoje-v { -webkit-text-fill-color: #B3261E !important; }
+
+/* Imprimir / salvar em PDF: só o conteúdo da tela, sem menus nem botões flutuantes */
+@media print {
+  html.gs-app nav, html.gs-app header, html.gs-app aside, html.gs-app [role="navigation"], html.gs-app .gs-sem-impressao,
+  html.gs-app body .cm-topo, html.gs-app body .cm-topo-inicio, html.gs-app body .gs-coluna > header, html.gs-app [class*="fab"], html.gs-app [class*="dock"], html.gs-app [class*="tabbar"], html.gs-app [class*="mascote"], html.gs-app [class*="midas"] { display: none !important; }
+  html.gs-app, html.gs-app body { background: #fff !important; }
+  html.gs-app * { box-shadow: none !important; animation: none !important; }
+  html.gs-app .gs-card, html.gs-app .pv-p, html.gs-app .rv-card { break-inside: avoid; }
+}
+@media print {
+  html.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-casca .cm-topo.cm-topo-inicio, html.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-casca .cm-topo { display: none !important; }
+}
