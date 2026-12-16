@@ -26,8 +26,7 @@ export function saudeFinanceira(e: Estado, mes: string, hoje: string): Saude {
   const gasto = gastoMensalMedio(e, mes);
   const meses = gasto > 0 ? patrimonioGuardado(e) / gasto : 0;
   const dividas = totalDividas(e.dividas);
-  const sobra = renda - totalFixos(e, mes) - totalVariaveis(e, mes);
-  const taxa = renda > 0 ? Math.max(0, (sobra + guardadoNoMes(e, mes)) / renda) : 0;
+  const taxa = renda > 0 ? Math.max(0, guardadoNoMes(e, mes) / renda) : 0; // só conta o que foi guardado de verdade, não o que apenas não foi gasto
   const atrasadas = contasDoMes(e, mes, hoje).filter((c) => c.estado === 'atrasada').length;
   const abertas = e.dividas.filter((d) => saldoAtual(d) > 0).length;
   const criterios: Criterio[] = [

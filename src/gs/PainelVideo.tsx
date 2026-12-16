@@ -251,7 +251,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
 
   // ---------- título e subtítulo de cada página ----------
   const titulo = useEmbaralhar('Seu mês');
-  const subtitulo = <>{saldo === null ? 'Conte quanto você ganha para ver quanto sobra' : <>Do que entrou neste mês, sobrou <b><N v={saldo} oculto={oculto} /></b> até agora</>}</>;
+  const subtitulo = <>{saldo === null ? 'Conte quanto você ganha para ver quanto sobra' : <>Livre neste mês, já separando as contas: <b><N v={saldo} oculto={oculto} /></b></>}</>;
   const [abaContas, setAbaContas] = useState<'todas' | 'atrasadas' | 'avencer'>('todas');
   const nAtrasadas = abertas.filter((c) => c.estado === 'atrasada').length;
   const proximas = [...abertas].filter((c) => abaContas === 'todas' || (abaContas === 'atrasadas' ? c.estado === 'atrasada' : c.estado !== 'atrasada')).sort((x, y) => x.dias - y.dias).slice(0, 3);
@@ -338,11 +338,12 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
               <FluxoMes gastos={e.lancamentos} mes={mes} hoje={hoje} oculto={oculto} />
               {serieAtual && serieAtual.receitas > 0 && (() => {
                 const sobra = serieAtual.receitas - serieAtual.despesas;
+                const emAberto = contas.filter((c) => c.estado !== 'paga').reduce((t, c) => t + c.valor, 0);
                 return (
                   <div className="rv-trio" role="group" aria-label="Receitas, despesas e saldo do mês">
                     <div className="in"><small>Entrou</small><b>{m(brl0(serieAtual.receitas))}</b>{serieAtual.receitaEstimada && <i>renda informada</i>}</div>
                     <div className="out"><small>Saiu</small><b>{m(brl0(serieAtual.despesas))}</b></div>
-                    <div className={sobra >= 0 ? 'in' : 'out'}><small>{sobra >= 0 ? 'Sobrou' : 'Faltou'}</small><b>{m(brl0(Math.abs(sobra)))}</b></div>
+                    <div className={sobra >= 0 ? 'in' : 'out'}><small>{sobra >= 0 ? 'Sobrou' : 'Faltou'}</small><b>{m(brl0(Math.abs(sobra)))}</b>{emAberto > 0 && <i>antes de {m(brl0(emAberto))} em contas a pagar</i>}</div>
                     {saude && <Link to="/perfil#saude" className={`saude ${saude.nota >= 70 ? 'ok' : saude.nota >= 40 ? 'med' : 'ruim'}`}><small>Saúde financeira</small><b>{saude.nota}<em>/100</em></b></Link>}
                   </div>
                 );
