@@ -290,3 +290,9 @@ describe('compra no cartão pelo WhatsApp', () => {
     expect(rodarApp(comandoApp('mercado 80 no cartão')!, perfil(), AGORA)).toBeNull();
   });
 });
+
+describe('resumo da semana pelo WhatsApp', () => {
+  it('reconhece os pedidos', () => {
+    for (const t of ['resumo da semana', 'Resumo semanal', 'como foi minha semana', 'semana']) expect(comandoApp(t)).toEqual({ kind: 'semana' });
+  });
+});

@@ -12,11 +12,12 @@ import type { Estado, GastoFixo } from '../../src/gs/tipos.js';
 import { detalheDisponivel } from '../../src/gs/selectores.js';
 import { mesclarDoServidor, type EntradaServidor } from '../../src/gs/mesclar.js';
 import { aplicarCompra } from '../../src/gs/cartaoLogica.js';
+import { resumoDaSemana } from '../../src/gs/insights.js';
 import { LOJAS, classificar, resumoOnline, usoDoLimite } from '../../src/gs/comprasOnline.js';
 
 export const APP_KEY = 'grana-seria:v1';
 
-export type ComandoApp = { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string } | { kind: 'limiteOnline'; valor: number | null } | { kind: 'criarMeta'; nome: string; valor: number | null } | { kind: 'cartao'; item: string; valor: number; parcelas: number };
+export type ComandoApp = { kind: 'semana' } | { kind: 'contas' } | { kind: 'dividas' } | { kind: 'pode' } | { kind: 'comprar'; item: string; valor: number } | { kind: 'pagou'; alvo: string; valor: number | null } | { kind: 'novaConta'; nome: string; valor: number | null; dia: number | null } | { kind: 'online'; loja?: string } | { kind: 'limiteOnline'; valor: number | null } | { kind: 'criarMeta'; nome: string; valor: number | null } | { kind: 'cartao'; item: string; valor: number; parcelas: number };
 
 const sem = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[!?.,]+$/g, '').replace(/\s+/g, ' ').trim();
 const FILLER = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'o', 'a', 'os', 'as', 'meu', 'minha', 'r$', 'reais', 'real', 'pro', 'pra', 'para', 'um', 'uma']);
@@ -95,6 +96,8 @@ export function comandoApp(texto: string): ComandoApp | null {
   const t = sem(texto);
   const nc = novaContaDe(texto);
   if (nc) return nc;
+  // "resumo da semana", "como foi minha semana"
+  if (/^(?:meu |o )?(?:resumo|balanco|relatorio)(?: semanal| da semana| dessa semana| desta semana| da minha semana)$|^como (?:foi|ta|esta) (?:a |minha )?(?:minha )?semana$|^(?:minha )?semana$|^resumo semanal$/.test(t)) return { kind: 'semana' };
   // "limite online 300", "meu limite de compras online é 300"
   const lim = t.match(/^(?:meu |definir |colocar |mudar |novo )?(?:limite|teto) (?:de |para |das |nas )?(?:compras )?online(?: (?:de|em|para|e|eh|ser|fica|ficar))? ?(.*)$/);
   if (lim) return { kind: 'limiteOnline', valor: achaValor(lim[1])?.valor ?? null };
@@ -261,7 +264,7 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
   }
   if (cmd.kind === 'contas') return { reply: listaContas(e, agora) };
   if (cmd.kind === 'dividas') return { reply: listaDividas(e) };
-  if (cmd.kind === 'pode' || cmd.kind === 'comprar' || cmd.kind === 'online') return null; // respondidos em api/whatsapp.ts (precisam dos lançamentos do banco)
+  if (cmd.kind === 'pode' || cmd.kind === 'comprar' || cmd.kind === 'online' || cmd.kind === 'semana') return null; // respondidos em api/whatsapp.ts (precisam dos lançamentos do banco)
 
   const alvo = sem(cmd.alvo);
   const hoje = hojeBRT(agora);
@@ -307,6 +310,19 @@ export function rodarApp(cmd: ComandoApp, perfil: StateSnapshot, agora: Date): R
 export function estadoDoPerfil(perfil: StateSnapshot): Estado {
   const bruto = perfil[APP_KEY];
   try { return migrar(typeof bruto === 'string' ? JSON.parse(bruto) : null); } catch { return migrar(null); }
+}
+
+/** "Resumo da semana": a MESMA conta da tela do app (segunda a domingo), com o que foi anotado no WhatsApp e no site. */
+export function resumoSemanaTexto(perfil: StateSnapshot, entradas: EntradaServidor[], agora: Date): string {
+  const e = mesclarDoServidor(estadoDoPerfil(perfil), entradas);
+  const r = resumoDaSemana(e, hojeBRT(agora));
+  const linhas = ['📅 *Sua semana (segunda a hoje)*'];
+  linhas.push(r.gasto > 0 ? `💸 Você gastou *${brl(r.gasto)}*.` : '💸 Nenhum gasto anotado nesta semana ainda.');
+  if (r.categoriaTop && r.gasto > 0) linhas.push(`🏷️ O que mais pesou: *${r.categoriaTop.nome}* (${brl(r.categoriaTop.valor)}).`);
+  if (r.contasPagas > 0) linhas.push(`✅ ${r.contasPagas} ${r.contasPagas === 1 ? 'conta paga' : 'contas pagas'} (${brl(r.valorContasPagas)}).`);
+  if (r.guardado > 0) linhas.push(`🐷 Guardado: *${brl(r.guardado)}*.`);
+  linhas.push(`\n💡 ${r.recomendacao}`);
+  return linhas.join('\n');
 }
 
 /** "Compras online": a MESMA conta da tela do app, com tudo o que foi anotado no WhatsApp e no site. */
