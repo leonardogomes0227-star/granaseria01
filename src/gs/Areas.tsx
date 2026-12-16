@@ -1,3 +1,4 @@
+import { diaQueMaisGasta, ritmoDoMes } from './ritmo';
 import { useEffect, useMemo, useState } from 'react';
 import { suporteLink } from '../config';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -263,6 +264,8 @@ export function AreaGastos() {
   const disp = useMemo(() => detalheDisponivel(e, mes, hoje), [e, mes, hoje]);
   const cats = useMemo(() => gastosPorCategoria(e, mes), [e, mes]);
   const total = totalVariaveis(e, mes);
+  const ritmo = useMemo(() => ritmoDoMes(e, hoje), [e, hoje]);
+  const diaSemana = useMemo(() => diaQueMaisGasta(e, hoje), [e, hoje]);
   const meses6 = useMemo(() => serieMensal(e, hoje).filter((x) => x.temDados || x.mes === mes).slice(-6), [e, hoje, mes]);
   const funil = useMemo(() => painelVidro(e, hoje).funil, [e, hoje]);
   const mapa = useMemo(() => matrizCategorias(e, meses6.map((x) => x.mes)), [e, meses6]);
@@ -281,6 +284,19 @@ export function AreaGastos() {
         </div>
         <AtalhoFerramentas area="gastos" />
       </section>
+      {ritmo && (
+        <section className={`gs-ritmo ${ritmo.nivel}`} aria-label="Ritmo do mês">
+          <b>{ritmo.nivel === 'risco' && ritmo.diaQueAcaba ? `No ritmo de hoje, o dinheiro livre acaba dia ${Number(ritmo.diaQueAcaba.slice(8, 10))}` : ritmo.nivel === 'atencao' ? 'No ritmo de hoje, sobra pouco no fim do mês' : 'No ritmo de hoje, o mês fecha no azul'}</b>
+          <span>{ritmo.nivel === 'risco' ? `Você gasta em média ${m(brl0(ritmo.mediaDia))} por dia e o limite é ${m(brl0(ritmo.porDiaPermitido))}. Faltariam ${m(brl0(-ritmo.sobraNoFim))} no fim do mês.` : `Média de ${m(brl0(ritmo.mediaDia))} por dia. Sobram cerca de ${m(brl0(ritmo.sobraNoFim))} no fim do mês.`}</span>
+          {ritmo.nivel === 'risco' && <Link to="/plano/cortar" className="gs-btn">Ver onde cortar</Link>}
+        </section>
+      )}
+      {diaSemana && (
+        <section className="gs-ritmo info" aria-label="Seu padrão de gastos">
+          <b>Você gasta mais {diaSemana.quando}</b>
+          <span>{diaSemana.pct}% dos seus gastos dos últimos 60 dias caem nesse dia, em média {m(brl0(diaSemana.media))}. Saber disso ajuda a se planejar antes.</span>
+        </section>
+      )}
 
 
       <FaixaKpis mascara={m} itens={[

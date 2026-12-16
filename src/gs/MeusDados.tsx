@@ -1,3 +1,4 @@
+import { planilhaCsv } from './planilha';
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apagarCopiaDoNumero, limparCopiaDoNumero, clearPainelToken, painelToken, startPainelSync, stopPainelSync } from '../painel';
@@ -48,6 +49,14 @@ export function MeusDados() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `grana-seria-${hoje()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  const baixarPlanilha = () => {
+    const blob = new Blob([planilhaCsv(getEstado())], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `grana-seria-planilha-${hoje()}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
@@ -106,7 +115,8 @@ export function MeusDados() {
         <summary>Backup, limpar tudo e apagar conta</summary>
       <section className="gs-card">
         <div className="gs-acoes" style={{ marginTop: 0 }}>
-          <button type="button" className="gs-btn sec" onClick={exportar}>Exportar (JSON)</button>
+          <button type="button" className="gs-btn" onClick={baixarPlanilha}>Baixar planilha (Excel)</button>
+          <button type="button" className="gs-btn sec" onClick={exportar}>Exportar cópia (JSON)</button>
           <button type="button" className="gs-btn sec" onClick={() => arquivo.current?.click()}>Importar</button>
           <input ref={arquivo} type="file" accept="application/json,.json" hidden onChange={(ev) => void importar(ev.target.files?.[0])} />
         </div>
@@ -121,7 +131,7 @@ export function MeusDados() {
           <li><b>No site:</b> renda, contas, gastos, receitas, dívidas, metas, cartão, histórico do coach e preferências, neste aparelho e na cópia da conta.</li>
           <li><b>No WhatsApp:</b> gastos e entradas anotados por mensagem, seu plano e a conversa com o assistente.</li>
         </ul>
-        <p className="gs-nota">Não dá pra desfazer. Se quiser guardar uma cópia antes, use "Exportar (JSON)" aqui em cima.</p>
+        <p className="gs-nota">Não dá pra desfazer. Se quiser guardar uma cópia antes, use "Exportar cópia (JSON)" aqui em cima.</p>
         <button type="button" className="gs-btn perigo" onClick={() => setLimpar(1)}>Limpar tudo</button>
       </section>
 

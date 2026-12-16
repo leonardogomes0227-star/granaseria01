@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRightLeft, Camera, Check, Copy } from 'lucide-react';
+import { ArrowLeft, ArrowRightLeft, Camera, Check, Copy, Plus } from 'lucide-react';
 import { painelToken } from '../painel';
-import { getEstado, useEstado } from './store';
+import { atualizar, getEstado, useEstado } from './store';
 import { atalhosFrequentes, sugerirCategoria, sugerirForma } from './sugestoes';
 import { comprarNoCartao, criarConta, removerLancamento, removerReceita, removerTransferencia, restaurarLancamento, restaurarReceita, restaurarTransferencia, salvarLancamento, salvarReceita, salvarTransferencia } from './acoes';
 import { CATEGORIAS_MOV, type Lancamento, type Receita, type Transferencia } from './tipos';
@@ -43,6 +43,8 @@ const guardarConta = (id: string) => { try { localStorage.setItem(CHAVE_CONTA, i
 
 export function AdicionarMov() {
   const e = useEstado();
+  const [novaCat, setNovaCat] = useState(false);
+  const [nomeCat, setNomeCat] = useState('');
   const nav = useNavigate();
   const [aberta, setAberta] = useState(false);
   const [passo, setPasso] = useState(1);
@@ -261,10 +263,25 @@ export function AdicionarMov() {
               <>
                 <Campo rotulo="O que foi? (opcional)" valor={desc} onChange={mudarDesc} placeholder="Ex.: mercado, uber, netflix" maxLength={80} />
                 <div className="gs-cats" role="group" aria-label="Categoria">
-                  {CATEGORIAS_MOV.map((c) => { const I = iconeDe(c); return (
+                  {[...CATEGORIAS_MOV.slice(0, -1), ...(e.config.categoriasExtras ?? []), 'Outros'].map((c) => { const I = iconeDe(c); return (
                     <button key={c} type="button" className={`gs-cat ${cat === c ? 'on' : ''}`} aria-pressed={cat === c} onClick={() => { setCat(c); if (!tudo) setPasso(3); }}><I size={22} aria-hidden="true" /><span>{c}</span></button>
                   ); })}
+                  <button type="button" className="gs-cat nova" onClick={() => setNovaCat(true)}><Plus size={22} aria-hidden="true" /><span>Nova</span></button>
                 </div>
+                {novaCat && (
+                  <div className="gs-nova-cat">
+                    <Campo rotulo="Nome da nova categoria" valor={nomeCat} onChange={setNomeCat} placeholder="Ex.: Pet, Academia, Igreja" maxLength={20} />
+                    <button type="button" className="gs-btn" disabled={nomeCat.trim().length < 2} onClick={() => {
+                      const nome = nomeCat.trim().replace(/\s+/g, ' ');
+                      const nome1 = nome.charAt(0).toUpperCase() + nome.slice(1);
+                      const todas = [...CATEGORIAS_MOV, ...(e.config.categoriasExtras ?? [])];
+                      const ja = todas.find((x) => x.toLowerCase() === nome1.toLowerCase());
+                      if (!ja) atualizar((st) => ({ ...st, config: { ...st.config, categoriasExtras: [...(st.config.categoriasExtras ?? []), nome1] } }));
+                      setCat(ja ?? nome1); setNovaCat(false); setNomeCat('');
+                      if (!tudo) setPasso(3);
+                    }}>Criar e usar</button>
+                  </div>
+                )}
               </>
             )}
             {tipo === 'receita' && (
