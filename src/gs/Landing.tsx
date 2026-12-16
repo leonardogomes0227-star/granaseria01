@@ -9,7 +9,6 @@ import { brl0 } from './datas';
 import { useContagem } from './base';
 import { FERRAMENTAS_VISIVEIS as FERRAMENTAS } from './registroFerramentas';
 import './landing.css';
-import { DecorHero, DecorVis, Enfeites, IntroNatal } from './Natal';
 import { NATAL } from '../temaSazonal';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
@@ -610,7 +609,6 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
   const ir = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <div className="lx lx-claro">
-      <IntroNatal />
       <HeroLimpo ir={ir} />
 
       <ul className="lx-faixa2" aria-label="Em números">
