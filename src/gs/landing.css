@@ -653,3 +653,20 @@ html.gs-app body .lx .lx-hero h1, html.gs-app body .lx .lx-fim h2, html.gs-app b
 .lx .lx-eyebrow, .lx .zp-sec .lx-eyebrow, .lx .cv-sec .lx-eyebrow { color: #A8761A !important; }
 .lx .cv-contas > div { font-size: 15px; }
 html.gs-app body .lx .cv h3 { font-size: clamp(26px, 2.5vw, 32px) !important; line-height: 1.1 !important; font-weight: 500 !important; letter-spacing: -.03em !important; margin: 0 !important; }
+
+/* ===== Resultado do teste e preços em destaque ===== */
+html.gs-app body .lx .lx-calc-res { padding: 22px 24px; border-radius: 22px; background: linear-gradient(160deg, #FFF3CF, #FFFBEE) !important; border: 1px solid rgba(201,151,43,.5) !important; gap: 6px; }
+html.gs-app body .lx .lx-calc-res > span:first-child { font-size: 15px; font-weight: 600; color: #6B5518; }
+html.gs-app body .lx .lx-calc-res b { font: 600 clamp(52px, 7vw, 72px)/1 'Outfit', sans-serif !important; letter-spacing: -.045em; color: #1F7A45 !important; }
+html.gs-app body .lx .lx-calc-res b.aperto { color: #B3261E !important; }
+html.gs-app body .lx .lx-calc-res span:last-child:not(:first-child) { font-size: 15px; color: #5E5846; }
+html.gs-app body .lx .gs-plano { border-radius: 30px !important; padding: clamp(24px, 3vw, 34px) !important; background: #fff !important; box-shadow: 0 30px 60px -40px rgba(90,60,10,.5) !important; border: 1px solid rgba(201,151,43,.25) !important; }
+html.gs-app body .lx .gs-plano.dest { background: linear-gradient(170deg, #FFF3CF, #fff 55%) !important; border: 2px solid #C9972B !important; transform: translateY(-6px); }
+html.gs-app body .lx .gs-plano-preco b { display: block; font: 600 clamp(50px, 6vw, 68px)/1 'Outfit', sans-serif !important; letter-spacing: -.045em; color: #17130A !important; }
+html.gs-app body .lx .gs-plano-preco small { display: block; margin-top: 6px; font-size: 15px; color: #6B6450; }
+html.gs-app body .lx .gs-plano h3 { font-size: 22px !important; font-weight: 600 !important; margin: 0 0 6px !important; }
+html.gs-app body .lx .gs-plano button, html.gs-app body .lx .gs-plano .gs-btn { border-radius: 999px !important; min-height: 54px; }
+/* depoimentos maiores */
+html.gs-app body .lx .lx-depo-i { border-radius: 26px !important; padding: 26px !important; background: #fff !important; box-shadow: 0 24px 50px -38px rgba(90,60,10,.5); }
+html.gs-app body .lx .lx-depo-i p { font-size: 19px !important; line-height: 1.45 !important; color: #17130A !important; }
+html.gs-app body .lx .lx-vit-abas button.on { background: linear-gradient(180deg, #E8C566, #C9972B) !important; color: #1E1604 !important; border-color: #C9972B !important; box-shadow: 0 10px 22px -12px rgba(201,151,43,.9) !important; }
