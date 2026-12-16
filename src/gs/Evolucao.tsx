@@ -11,7 +11,7 @@ import { Barra, Titulo, Vazio } from './ui';
 import { GraficoPeriodo } from './GraficoPeriodo';
 import { abrirAdicionar } from './AdicionarMov';
 import { JanelaArea } from './JanelaArea';
-import { ArrowDownRight, ArrowUpRight, PiggyBank, Scale } from 'lucide-react';
+import { Printer, ArrowDownRight, ArrowUpRight, PiggyBank, Scale } from 'lucide-react';
 import { FaixaKpis, GraficoLinha, Heatmap, Rosca } from './PainelUI';
 
 /* ---------- Evolução: cada gráfico responde uma pergunta. Sem dados suficientes, diz isso em vez de inventar. ---------- */
@@ -39,7 +39,7 @@ export function Evolucao() {
     );
 
   return (
-    <JanelaArea titulo="Relatórios" sub="Como seu dinheiro está mudando, mês a mês" abas={[{ id: 'resumo', rotulo: 'Resumo' }]}>
+    <JanelaArea titulo="Relatórios" sub="Como seu dinheiro está mudando, mês a mês" acoes={<button type="button" className="gs-btn gs-sem-impressao" onClick={() => window.print()}><Printer size={16} aria-hidden="true" /> Salvar em PDF</button>} abas={[{ id: 'resumo', rotulo: 'Resumo' }]}>
       {(aba) => (<>
       {aba && (<>
       {(() => {

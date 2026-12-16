@@ -7,7 +7,7 @@ import { analiseFatura, aplicarFatura, impactoCompra, parceladasDaFatura, totalF
 import { proximasFaturas } from './cartaoLogica';
 import { lerArquivoFatura, lerTextoDaFatura } from './lerArquivoFatura';
 import { folgaMensal } from './selectores';
-import { brl, brl0, mesCurto, mesDe, novoId, somaMes } from './datas';
+import { brl, brl0, diaRelativo, mesCurto, mesDe, novoId, somaMes } from './datas';
 import { iconeDe } from './categorias';
 import { Barra, Campo, CampoDinheiro, CampoNumero, Folha } from './ui';
 import { apagarComDesfazer, toast } from '../components/ui/Toast';
@@ -69,6 +69,18 @@ export function CartaoControle({ c }: { c: Cartao }) {
         )}
         {renda > 0 && <p className="gs-nota">A porcentagem é quanto da sua renda mensal já está comprometida só com parcelas.</p>}
       </section>
+
+      {(c.pagas?.length ?? 0) > 0 && (
+        <section className="gs-card" aria-label="Faturas pagas">
+          <span className="gs-rotulo">Faturas que você já pagou</span>
+          {[...(c.pagas ?? [])].sort((a, b) => b.data.localeCompare(a.data)).slice(0, 12).map((p, i) => (
+            <div key={`${p.data}-${i}`} className="gs-linha-pg" style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '6px 0', borderTop: i ? '1px solid var(--line, rgba(0,0,0,.08))' : 0 }}>
+              <span className="gs-mudo">{diaRelativo(p.data, hoje)}</span>
+              <b className="gs-tab" style={{ color: 'var(--success)' }}>{brl(p.valor)}</b>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section className="gs-card" aria-label="Limite do mês">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
