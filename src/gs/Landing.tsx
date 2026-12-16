@@ -256,7 +256,7 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
             <li><b>2</b><span><strong>Diga quanto ganha e o que paga</strong>Leva 2 minutos. Eu monto o seu mês.</span></li>
             <li><b>3</b><span><strong>Mande os gastos pelo WhatsApp</strong>“mercado 35”. O painel atualiza e eu aviso as contas.</span></li>
           </ol>
-          <video className="lx-video" controls playsInline preload="none" poster="/video-venda-poster-v4.jpg" src="/video-venda-v4.mp4" aria-label="Vídeo: o Grana Séria em 30 segundos" />
+          <video className="lx-video" controls playsInline preload="none" poster="/video-venda-poster-v5.jpg" src="/video-venda-v5.mp4" aria-label="Vídeo: o Grana Séria em 40 segundos" />
         </div>
       </section>
 
@@ -529,11 +529,11 @@ function VideoVenda() {
   return (
     <div className="lx-vd">
       <div className="lx-fone lx-fone-claro lx-vd-fone">
-        <video ref={v} playsInline controls={tocando} preload="none" poster="/video-venda-poster-v4.jpg" src="/video-venda-v4.mp4" aria-label="Vídeo: o Grana Séria em 30 segundos" onEnded={() => setTocando(false)} />
+        <video ref={v} playsInline controls={tocando} preload="none" poster="/video-venda-poster-v5.jpg" src="/video-venda-v5.mp4" aria-label="Vídeo: o Grana Séria em 40 segundos" onEnded={() => setTocando(false)} />
         {!tocando && (
-          <button type="button" className="lx-vd-play" aria-label="Assistir ao vídeo de 30 segundos" onClick={() => { setTocando(true); void v.current?.play(); }}>
+          <button type="button" className="lx-vd-play" aria-label="Assistir ao vídeo de 40 segundos" onClick={() => { setTocando(true); void v.current?.play(); }}>
             <span><Play size={28} fill="currentColor" aria-hidden="true" /></span>
-            <b>Assistir (30 s)</b>
+            <b>Assistir (40 s)</b>
           </button>
         )}
       </div>
@@ -646,6 +646,23 @@ function CartoesValor() {
   );
 }
 
+type PilulaRW = [typeof Wallet, string];
+/** Linha de recurso: título grande e leve de um lado, painel claro com a tela de exemplo do outro. */
+function LinhaRecurso({ id, sobre, titulo, texto, cta, aoClicar, pilulas, painel, inverte, calido }: { id?: string; sobre: string; titulo: ReactNode; texto: string; cta: string; aoClicar: () => void; pilulas: PilulaRW[]; painel: ReactNode; inverte?: boolean; calido?: boolean }) {
+  return (
+    <section className={`rw${inverte ? ' inv' : ''}`} id={id}>
+      <Revela className="rw-txt">
+        <span className="rw-sobre">{sobre}</span>
+        <h2>{titulo}</h2>
+        <p>{texto}</p>
+        <button type="button" className="rw-cta" onClick={aoClicar}>{cta} <ArrowRight size={18} aria-hidden="true" /></button>
+        <ul className="rw-pil">{pilulas.map(([Ic, t]) => <li key={t}><Ic size={16} aria-hidden="true" />{t}</li>)}</ul>
+      </Revela>
+      <Revela atraso={100} className={`rw-painel${calido ? ' calido' : ''}`}>{painel}</Revela>
+    </section>
+  );
+}
+
 function HeroLimpo({ ir }: { ir: (id: string) => void }) {
   return (
       <section className="lx-hero lx-hero3" id="topo-lx">
@@ -696,29 +713,51 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
         <li><b>7 dias</b><span>de garantia</span></li>
       </ul>
 
-      <section className="lx-sec zp-sec" id="whatsapp">
-        <div className="lx-duo">
-          <Revela className="lx-duo-txt">
-            <span className="lx-eyebrow">Pelo WhatsApp</span>
-            <h2>Anotou. <em>Está feito.</em></h2>
-            <p>Mande o gasto do jeito que você fala, em texto ou áudio. O Grana Séria anota, faz a conta e te responde na hora.</p>
-            <div className="zp-jeito" aria-label="Formas de mandar"><span><MessageCircle size={16} aria-hidden="true" />Texto</span><span><Mic size={16} aria-hidden="true" />Áudio</span></div>
-          </Revela>
-          <Revela atraso={100}><ZapAnimado /></Revela>
-        </div>
-      </section>
-
-      <section className="lx-sec cv-sec">
-        <Revela className="lx-centro"><span className="lx-eyebrow">O que ele resolve</span><h2>Três coisas que mudam <em>o seu mês</em></h2></Revela>
-        <CartoesValor />
-      </section>
+      <div className="rw-wrap">
+        <LinhaRecurso
+          id="whatsapp"
+          sobre="Pelo WhatsApp"
+          titulo={<>Anotou.<br />Está feito.</>}
+          texto="Mande o gasto do jeito que você fala, em texto ou áudio. O Grana Séria anota, faz a conta e responde na hora."
+          cta="Quero assinar" aoClicar={() => ir('acesso')}
+          pilulas={[[MessageCircle, 'Texto'], [Mic, 'Áudio'], [Bell, 'Avisos de conta'], [Wallet, 'Quanto sobra hoje']]}
+          painel={<ZapAnimado />}
+          calido
+        />
+        <LinhaRecurso
+          sobre="Todo dia"
+          titulo={<>Seu dinheiro,<br />sem os pontos<br />de interrogação.</>}
+          texto="O app desconta contas, parcelas e reserva e mostra um número só: quanto você pode gastar hoje. Sem fazer conta."
+          cta="Quero assinar" aoClicar={() => ir('acesso')}
+          pilulas={[[Wallet, 'Quanto pode gastar hoje'], [TrendingUp, 'Sobra do mês'], [Target, 'Metas']]}
+          painel={<div className="rw-card rw-grande"><small>Hoje você pode gastar</small><b><Numero v={82} /></b><i><u /></i><span>Exemplo com dados fictícios</span></div>}
+          inverte
+        />
+        <LinhaRecurso
+          sobre="Sem susto"
+          titulo={<>Conta chegando?<br />Você já sabia.</>}
+          texto="As contas do mês ficam em ordem de vencimento e o app avisa antes de vencer. Você não paga juros por esquecimento."
+          cta="Quero assinar" aoClicar={() => ir('acesso')}
+          pilulas={[[Bell, 'Aviso antes de vencer'], [CalendarClock, 'Calendário'], [CreditCard, 'Cartão e fatura']]}
+          painel={<div className="rw-card"><small>Contas do mês</small>{[['Luz', 'vence em 3 dias', true], ['Internet', 'vence em 8 dias', false], ['Cartão', 'vence em 12 dias', false]].map(([n, d, u]) => <div key={String(n)} className={`rw-conta${u ? ' urg' : ''}`}><span>{n}</span><em>{d}</em></div>)}</div>}
+        />
+        <LinhaRecurso
+          sobre="Dívidas"
+          titulo={<>Uma data para<br />sair do vermelho.</>}
+          texto="Cadastre o que deve e veja o mês em que você fica livre, quanto pagar por mês e em que ordem pagar para economizar mais."
+          cta="Quero assinar" aoClicar={() => ir('acesso')}
+          pilulas={[[Landmark, 'Ordem que mais economiza'], [Target, 'Mês livre'], [ShieldCheck, 'Ajuda para negociar']]}
+          painel={<div className="rw-card rw-grande"><small>Você fica livre das dívidas em</small><b className="esc">jan/2027</b><i><u /></i><span>Exemplo com dados fictícios</span></div>}
+          inverte
+        />
+      </div>
 
       <section className="lx-sec lx-video-sec" id="video">
         <div className="lx-duo">
           <Revela className="lx-duo-txt">
-            <span className="lx-eyebrow">Em 30 segundos</span>
-            <h2>Veja o Grana Séria <em>funcionando</em></h2>
-            <p>Do primeiro gasto até a data em que as dívidas acabam. Sem planilha, sem complicação.</p>
+            <span className="lx-eyebrow">Em 40 segundos</span>
+            <h2>Mesmo salário. <em>Dois meses bem diferentes.</em></h2>
+            <p>Veja, dia a dia, o que muda quando o dinheiro tem um plano. Sem planilha, sem complicação.</p>
             <ol className="lx-passos3">
               <li><b>1</b><span><strong>Assine e entre</strong>O acesso libera logo após o pagamento.</span></li>
               <li><b>2</b><span><strong>Diga quanto ganha e o que paga</strong>Leva 2 minutos. O app monta o seu mês.</span></li>

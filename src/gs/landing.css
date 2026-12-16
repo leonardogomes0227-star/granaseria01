@@ -670,3 +670,40 @@ html.gs-app body .lx .gs-plano button, html.gs-app body .lx .gs-plano .gs-btn { 
 html.gs-app body .lx .lx-depo-i { border-radius: 26px !important; padding: 26px !important; background: #fff !important; box-shadow: 0 24px 50px -38px rgba(90,60,10,.5); }
 html.gs-app body .lx .lx-depo-i p { font-size: 19px !important; line-height: 1.45 !important; color: #17130A !important; }
 html.gs-app body .lx .lx-vit-abas button.on { background: linear-gradient(180deg, #E8C566, #C9972B) !important; color: #1E1604 !important; border-color: #C9972B !important; box-shadow: 0 10px 22px -12px rgba(201,151,43,.9) !important; }
+
+/* ===== Linhas de recurso (estilo limpo: título grande e leve + painel claro) ===== */
+.rw-wrap { background: #F5F5F3; padding: clamp(24px, 5vw, 64px) 16px; }
+.rw { max-width: 1180px; margin: 0 auto; padding: clamp(40px, 7vw, 96px) 0; display: grid; gap: 32px; align-items: center; }
+@media (min-width: 900px) { .rw { grid-template-columns: 1fr 1.05fr; gap: 72px; } .rw.inv > :first-child { order: 2; } }
+.rw-sobre { display: inline-block; font: 600 13px 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #A8761A; }
+html.gs-app body .lx .rw h2 { margin: 14px 0 0 !important; font: 400 clamp(40px, 5.6vw, 68px)/1.03 'Outfit', sans-serif !important; letter-spacing: -.04em !important; color: #1A1814 !important; }
+html.gs-app body .lx .rw-txt > p { margin: 22px 0 0; max-width: 460px; font-size: 18px; line-height: 1.6; color: #6B6A64; }
+.rw-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 0; border: 0; background: none; font: 600 16px 'Inter', sans-serif; color: #1A1814; cursor: pointer; }
+.rw-cta svg { transition: transform .2s; } .rw-cta:hover svg { transform: translateX(5px); }
+.rw-pil { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+.rw-pil li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: #fff; color: #3A382F; font: 500 14px 'Inter', sans-serif; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.rw-pil li svg { color: #8A8678; }
+.rw-painel { min-height: clamp(340px, 42vw, 520px); border-radius: clamp(26px, 3vw, 40px); background: #EAE9E4; display: grid; place-items: center; padding: clamp(18px, 3vw, 40px); }
+.rw-painel.calido { background: radial-gradient(100% 90% at 10% 0%, #FBE7B0, rgba(251,231,176,0) 60%), radial-gradient(90% 80% at 100% 100%, #F6D7C8, rgba(246,215,200,0) 60%), #FBF3DC; }
+.rw-card { width: min(100%, 420px); padding: 26px; border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -34px rgba(0,0,0,.35); display: grid; gap: 8px; }
+.rw-card > small { color: #7A786F; font-size: 14.5px; font-weight: 500; }
+.rw-card b { font: 500 clamp(58px, 8vw, 88px)/1 'Outfit', sans-serif; letter-spacing: -.05em; color: #1F7A45; }
+.rw-card b.esc { color: #1A1814; }
+.rw-card > span { color: #9A988E; font-size: 12.5px; }
+.rw-card i { display: block; height: 8px; border-radius: 99px; background: #EEEDE8; overflow: hidden; }
+.rw-card i u { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #C9972B, #2E9B5A); --w: 68%; }
+.lx-rev.vis .rw-card i u { animation: cv-enche 1.6s .5s cubic-bezier(.2,.8,.2,1) forwards; }
+.rw-conta { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; background: #F5F5F3; font-weight: 600; color: #1A1814; }
+.rw-conta em { font-style: normal; font-size: 14px; color: #6B6A64; font-weight: 500; }
+.rw-conta.urg { background: #FCE3DE; } .rw-conta.urg em { color: #B3261E; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .rw-card i u { width: var(--w); animation: none !important; } }
+html.gs-app body .lx .rw h2 { font-weight: 300 !important; font-size: clamp(40px, 5.6vw, 68px) !important; line-height: 1.04 !important; letter-spacing: -.045em !important; }
+html.gs-app body .lx .rw-card b { font-size: clamp(64px, 9vw, 104px) !important; font-weight: 400 !important; line-height: 1 !important; letter-spacing: -.055em !important; }
+html.gs-app body .lx .rw-card { padding: clamp(24px, 3vw, 36px); gap: 10px; width: min(100%, 460px); }
+html.gs-app body .lx .rw-card > small { font-size: 15.5px; }
+html.gs-app body .lx .rw-conta { padding: 18px 20px; font-size: 17px; }
+html.gs-app body .lx .rw-conta span { font-weight: 600; }
+.lx-centro.lx-rev h2 { font-weight: 300 !important; }
+html.gs-app body .lx .lx-sec h2 { font-weight: 300 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .lx .rw h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .lx .lx-centro h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .lx .lx-duo-txt h2 { font-weight: 300 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .lx .lx-hero3 h1 { font-weight: 400 !important; letter-spacing: -.045em !important; }
