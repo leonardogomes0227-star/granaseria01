@@ -674,7 +674,7 @@ function HeroLimpo({ ir }: { ir: (id: string) => void }) {
           <p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p>
           <div className="lx-acoes centro">
             <button type="button" className="lx-btn ouro lx-pilula" onClick={() => ir('acesso')}>Quero assinar agora <ArrowRight size={18} aria-hidden="true" /></button>
-            <button type="button" className="lx-btn claro lx-pilula" onClick={() => ir('teste-hoje')}>Fazer o teste grátis</button>
+            <button type="button" className="lx-btn claro lx-pilula" onClick={() => ir('teste-hoje')}>Ver quanto posso gastar hoje</button>
           </div>
           <p className="lx-escassez"><span className="lx-ponto" aria-hidden="true" /><b>{brl0(PRECO_MENSAL)}</b>&nbsp;por mês · garantia de 7 dias · acesso liberado logo após o pagamento</p>
         </div>
@@ -773,12 +773,23 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       <section className="lx-sec lx-teste" id="teste-hoje">
         <div className="lx-duo">
           <Revela className="lx-duo-txt">
-            <span className="lx-eyebrow">Teste grátis</span>
+            <span className="lx-eyebrow">Simulador</span>
             <h2>Quanto você pode gastar <em>hoje</em>?</h2>
             <p>Coloque três números e veja. Nada é enviado nem guardado.</p>
           </Revela>
           <Revela atraso={80}><TestePodeGastar aoClicar={() => ir('acesso')} /></Revela>
         </div>
+      </section>
+
+      <section className="lx-sec lx-pra" id="pra-quem">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Para quem é</span><h2>Feito para quem <em>quer clareza</em></h2></Revela>
+        <Revela atraso={60}>
+          <div className="lx-pra-grid">
+            <div><b>Ganha salário fixo</b><p>Veja quanto sobra depois das contas e quanto pode gastar por dia sem estourar o mês.</p></div>
+            <div><b>Renda que varia</b><p>Autônomo, comissão ou bico: anote o que entrou e o app ajusta o que dá para gastar.</p></div>
+            <div><b>Quer sair das dívidas</b><p>Cadastre o que deve e veja a ordem de pagamento e a data de ficar livre.</p></div>
+          </div>
+        </Revela>
       </section>
 
       <section className="lx-sec lx-vs" id="por-que">
@@ -851,6 +862,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       <section className="lx-fim">
         <Revela>
           <h2>O próximo mês pode ser <em>diferente</em></h2>
+          <p className="lx-fim-p">R$ 30 por mês · garantia de 7 dias · cancele quando quiser</p>
           <div className="lx-acoes centro">
             <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar <ArrowRight size={18} aria-hidden="true" /></button>
           </div>

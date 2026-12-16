@@ -740,3 +740,11 @@ html.gs-app body .lx-vs-nota { max-width: 860px; margin: 14px auto 0; padding: 0
   html.gs-app body .lx-vs-tab span:first-child { padding-left: 12px; }
   html.gs-app body .lx-vs-tab > .lx-vs-cab { font-size: 10px; letter-spacing: 0; }
 }
+
+/* ---- Para quem é ---- */
+html.gs-app body .lx-pra-grid { max-width: 980px; margin: 28px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+html.gs-app body .lx-pra-grid > div { background: #FFFBEF; border: 1px solid #E8D9A8; border-radius: 20px; padding: 22px 22px 24px; border-top: 4px solid #C9972B; }
+html.gs-app body .lx-pra-grid b { display: block; font-size: 18px; font-weight: 700; color: #17130A; margin-bottom: 8px; }
+html.gs-app body .lx-pra-grid p { margin: 0; font-size: 15px; line-height: 1.5; color: #5A4C2A; }
+@media (max-width: 760px) { html.gs-app body .lx-pra-grid { grid-template-columns: 1fr; } }
+html.gs-app body .lx-fim-p { margin: 6px 0 18px; font-size: 15px; font-weight: 600; color: #6B5A2E; }

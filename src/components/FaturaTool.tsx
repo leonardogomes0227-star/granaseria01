@@ -123,7 +123,7 @@ export function FaturaTool({ data, ...nav }: { data: WizardData } & ToolNavProps
       ) : !session ? (
         <div className="result-card">
           <p className="plan-step-title"><Lock size={15} style={{ verticalAlign: '-2px' }} /> Entre na sua conta pra usar</p>
-          <p className="field-hint" style={{ marginTop: 4 }}>É grátis, sem senha: mandamos um link pro seu e-mail.</p>
+          <p className="field-hint" style={{ marginTop: 4 }}>Sem senha: mandamos um link pro seu e-mail.</p>
           <Link className="btn-primary" to="/conta" style={{ marginTop: 12 }}>
             Entrar <ArrowRight size={16} className="arrow" />
           </Link>

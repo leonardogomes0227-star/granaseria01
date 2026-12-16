@@ -105,7 +105,7 @@ export function ExtraMoneyTool({ data, onStart, ...nav }: { data: WizardData; on
             Faça o diagnóstico pra ver exatamente quanto vai em cada dívida e quantos meses antes você termina.
           </p>
           <button className="btn-primary" type="button" onClick={onStart}>
-            Fazer diagnóstico grátis <ArrowRight size={16} className="arrow" />
+            Fazer o diagnóstico <ArrowRight size={16} className="arrow" />
           </button>
         </div>
       )}
