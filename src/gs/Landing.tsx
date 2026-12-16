@@ -704,6 +704,13 @@ function HeroLimpo({ ir }: { ir: (id: string) => void }) {
 /** Página inicial: promessa, vídeo, o app por dentro, recursos, preço, garantia e dúvidas. */
 export function Landing({ resume, onStart, onResume }: { resume: number | null; onStart: () => void; onResume: () => void }) {
   const ir = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  // prova real: quantos gastos já foram anotados (só aparece se o servidor devolver um número verdadeiro)
+  const [gastosAnotados, setGastosAnotados] = useState<number | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    fetch('/api/fila?prova=1').then((r) => (r.ok ? r.json() : null)).then((j: { gastos?: number | null } | null) => { if (vivo && j && typeof j.gastos === 'number') setGastosAnotados(j.gastos); }).catch(() => undefined);
+    return () => { vivo = false; };
+  }, []);
   return (
     <div className="lx lx-claro">
       <HeroLimpo ir={ir} />
@@ -713,7 +720,24 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
         <li><b>3 s</b><span>para anotar um gasto</span></li>
         <li><b>0</b><span>senha de banco</span></li>
         <li><b>7 dias</b><span>de garantia</span></li>
+        {gastosAnotados !== null && <li><b>+{gastosAnotados.toLocaleString('pt-BR')}</b><span>gastos anotados por clientes</span></li>}
       </ul>
+
+      <section className="lx-sec lx-video-sec" id="video">
+        <div className="lx-duo">
+          <Revela className="lx-duo-txt">
+            <span className="lx-eyebrow">Em 40 segundos</span>
+            <h2>Mesmo salário. <em>Dois meses bem diferentes.</em></h2>
+            <p>Veja, dia a dia, o que muda quando o dinheiro tem um plano. Sem planilha, sem complicação.</p>
+            <ol className="lx-passos3">
+              <li><b>1</b><span><strong>Assine e entre</strong>O acesso libera logo após o pagamento.</span></li>
+              <li><b>2</b><span><strong>Diga quanto ganha e o que paga</strong>Leva 2 minutos. O app monta o seu mês.</span></li>
+              <li><b>3</b><span><strong>Anote pelo WhatsApp</strong>“mercado 35”. O painel atualiza e avisa as contas.</span></li>
+            </ol>
+          </Revela>
+          <Revela atraso={80}><VideoVenda /></Revela>
+        </div>
+      </section>
 
       <div className="rw-wrap">
         <LinhaRecurso
@@ -753,22 +777,6 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           inverte
         />
       </div>
-
-      <section className="lx-sec lx-video-sec" id="video">
-        <div className="lx-duo">
-          <Revela className="lx-duo-txt">
-            <span className="lx-eyebrow">Em 40 segundos</span>
-            <h2>Mesmo salário. <em>Dois meses bem diferentes.</em></h2>
-            <p>Veja, dia a dia, o que muda quando o dinheiro tem um plano. Sem planilha, sem complicação.</p>
-            <ol className="lx-passos3">
-              <li><b>1</b><span><strong>Assine e entre</strong>O acesso libera logo após o pagamento.</span></li>
-              <li><b>2</b><span><strong>Diga quanto ganha e o que paga</strong>Leva 2 minutos. O app monta o seu mês.</span></li>
-              <li><b>3</b><span><strong>Anote pelo WhatsApp</strong>“mercado 35”. O painel atualiza e avisa as contas.</span></li>
-            </ol>
-          </Revela>
-          <Revela atraso={80}><VideoVenda /></Revela>
-        </div>
-      </section>
 
       <section className="lx-sec lx-teste" id="teste-hoje">
         <div className="lx-duo">

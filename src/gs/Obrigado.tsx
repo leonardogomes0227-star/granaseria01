@@ -18,6 +18,7 @@ export const PASSOS_OBRIGADO: { titulo: string; texto: string; instalar?: boolea
   { titulo: 'Toque em Entrar com o e-mail da compra', texto: 'e use o mesmo e-mail que você colocou ao pagar. Mandamos um link, sem senha.' },
   { titulo: 'Toque no link do e-mail.', texto: 'O app abre com a sua conta. Se ainda disser que não tem acesso, espere a confirmação do pagamento e tente de novo.' },
   { titulo: 'Informe quanto você ganha.', texto: 'Em seguida você vê quanto pode gastar hoje.' },
+  { titulo: 'Anote o primeiro gasto pelo WhatsApp.', texto: 'Conecte o seu número no app e mande, por exemplo, “gastei 35 no mercado”. Leva 5 segundos e já aparece no painel.' },
   { titulo: 'Coloque o app na tela inicial', texto: 'com ícone, como um aplicativo.', instalar: true },
 ];
 
@@ -32,6 +33,7 @@ export function Obrigado() {
     <section className="ob" aria-label="Pagamento recebido">
       <Moeda tamanho={64} />
       <h1>Pagamento recebido. Bem-vindo ao Grana Séria.</h1>
+      <p className="ob-garantia"><b>7 dias de garantia:</b> se não fizer sentido para você, é só pedir o reembolso.</p>
       <p>{AVISO_OBRIGADO}</p>
       <ol>
         {PASSOS_OBRIGADO.map((passo) => (

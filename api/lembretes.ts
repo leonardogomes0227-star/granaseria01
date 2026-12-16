@@ -6,6 +6,8 @@ import { sendTemplate } from '../server/whatsapp/meta.js';
 import { readPlanState, tasksInline } from '../server/whatsapp/planbot.js';
 import { accountsConfigured, listReminderCandidates, updateUser } from '../server/account/db.js';
 import { combinadoParaHoje } from '../server/lembretesCoach.js';
+import { avisarRenovacoes, precisaDeEmpurrao, TEXTO_EMPURRAO, DIAS_SEM_ANOTAR } from '../server/acesso/renovacao.js';
+import { listExpensesSince } from '../server/whatsapp/db.js';
 import { mesmoSegredo } from '../server/segredo.js';
 import { contarLimiteDb, excedeuLimiteDb, ipDoCliente } from '../server/rede.js';
 
@@ -45,6 +47,20 @@ export async function GET(request: Request): Promise<Response> {
       }
       continue;
     }
+    // quem pediu lembretes e ficou dias sem anotar ganha um empurrãozinho (no máximo 1 por semana)
+    if (user.phone && precisaDeEmpurrao({ ultimaAtividade: user.updated_at, ultimoAviso: user.last_reminder, hojeISO: todayIso })) {
+      try {
+        const recentes = await listExpensesSince(user.phone, new Date(Date.now() - DIAS_SEM_ANOTAR * 86_400_000));
+        if (recentes.length === 0) {
+          await sendTemplate(user.phone, template, language, [TEXTO_EMPURRAO]);
+          await updateUser(user.user_id, { last_reminder: todayIso });
+          sent++;
+          continue;
+        }
+      } catch (err) {
+        console.error('Empurrão não enviado', user.user_id, err);
+      }
+    }
     const day = user.reminder_day ?? 0;
     // dia 31 em mês de 30 dias: lembra no último dia do mês
     const isToday = day === today || (day > lastDay && today === lastDay);
@@ -66,5 +82,6 @@ export async function GET(request: Request): Promise<Response> {
       console.error('Lembrete não enviado', user.user_id, err);
     }
   }
-  return Response.json({ sent, skipped });
+  const renovacoes = await avisarRenovacoes().catch((e) => { console.error('Renovações não avisadas', e instanceof Error ? e.message : e); return 0; });
+  return Response.json({ sent, skipped, renovacoes });
 }
