@@ -568,6 +568,84 @@ const COMPARA: [string, boolean, boolean, boolean][] = [
 ];
 
 
+const ZAP_ROTEIRO: { de: 'voce' | 'bot'; t: ReactNode }[] = [
+  { de: 'voce', t: 'gastei 35 no mercado' },
+  { de: 'bot', t: <>✅ Anotado em <b>Mercado</b>. Hoje ainda dá para gastar <b>R$ 82</b>.</> },
+  { de: 'voce', t: 'recebi 300 do freela' },
+  { de: 'bot', t: <>💰 Receita anotada. Seu mês subiu <b>R$ 300</b>.</> },
+  { de: 'bot', t: <>🔔 A conta de luz vence em <b>3 dias</b>. Quer que eu marque como paga quando você pagar?</> },
+];
+
+/** Conversa do WhatsApp que se escreve sozinha: mensagem por mensagem, com "digitando…". Recomeça ao terminar. */
+function ZapAnimado() {
+  const raiz = useRef<HTMLDivElement>(null);
+  const [n, setN] = useState(0);
+  const [digitando, setDigitando] = useState(false);
+  useEffect(() => {
+    const el = raiz.current;
+    if (!el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setN(ZAP_ROTEIRO.length); return; }
+    let vivo = true;
+    const ts: ReturnType<typeof setTimeout>[] = [];
+    const espera = (ms: number) => new Promise<void>((r) => { ts.push(setTimeout(r, ms)); });
+    const rodar = async () => {
+      while (vivo) {
+        setN(0);
+        await espera(700);
+        for (let i = 0; i < ZAP_ROTEIRO.length && vivo; i++) {
+          if (ZAP_ROTEIRO[i].de === 'bot') { setDigitando(true); await espera(1100); setDigitando(false); }
+          else await espera(500);
+          if (!vivo) return;
+          setN(i + 1);
+          await espera(900);
+        }
+        await espera(3600);
+      }
+    };
+    const off = observar(el, () => { void rodar(); });
+    return () => { vivo = false; off(); ts.forEach(clearTimeout); };
+  }, []);
+  return (
+    <div className="zp" ref={raiz} role="img" aria-label="Exemplo de conversa: você diz que gastou 35 no mercado e o Grana Séria anota e mostra quanto ainda dá para gastar hoje">
+      <div className="zp-topo"><Moeda tamanho={26} /><span><b>Grana Séria</b><small>{digitando ? 'digitando…' : 'online'}</small></span></div>
+      <div className="zp-msgs">
+        {ZAP_ROTEIRO.slice(0, n).map((m, i) => <div key={i} className={`zp-b ${m.de}`}>{m.t}</div>)}
+        {digitando && <div className="zp-b bot zp-dig"><i /><i /><i /></div>}
+      </div>
+      <div className="zp-barra"><span>Mensagem</span><Mic size={18} aria-hidden="true" /></div>
+    </div>
+  );
+}
+
+/** Três mini-telas de exemplo que se animam quando aparecem. */
+function CartoesValor() {
+  const contas: [string, string, boolean][] = [['Luz', 'vence em 3 dias', true], ['Internet', 'vence em 8 dias', false], ['Cartão', 'vence em 12 dias', false]];
+  return (
+    <div className="cv-grade">
+      <Revela className="cv cv-a">
+        <span className="cv-et">Todo dia</span>
+        <h3>Um número só: <em>quanto pode gastar hoje</em></h3>
+        <p>Sem fazer conta. O app desconta contas, parcelas e reserva e te mostra o que sobra por dia.</p>
+        <div className="cv-mock cv-num"><small>Hoje você pode gastar</small><b><Numero v={82} /></b><i><u /></i></div>
+      </Revela>
+      <Revela atraso={90} className="cv cv-b">
+        <span className="cv-et">Sem susto</span>
+        <h3>Avisa <em>antes</em> de a conta vencer</h3>
+        <p>Você não paga juros por esquecimento. As contas do mês ficam em ordem de vencimento.</p>
+        <div className="cv-mock cv-contas">
+          {contas.map(([n, d, u]) => <div key={n} className={u ? 'urg' : ''}><span>{n}</span><small>{d}</small></div>)}
+        </div>
+      </Revela>
+      <Revela atraso={180} className="cv cv-c">
+        <span className="cv-et">Dívidas</span>
+        <h3>Uma <em>data</em> para sair do vermelho</h3>
+        <p>Cadastre o que deve e veja o dia em que acaba, e quanto cada atalho economiza.</p>
+        <div className="cv-mock cv-div"><small>Livre das dívidas em</small><b>jan/2027</b><i><u /></i><span>Exemplo com dados fictícios</span></div>
+      </Revela>
+    </div>
+  );
+}
+
 function HeroLimpo({ ir }: { ir: (id: string) => void }) {
   return (
       <section className="lx-hero lx-hero3" id="topo-lx">
@@ -618,6 +696,23 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
         <li><b>7 dias</b><span>de garantia</span></li>
       </ul>
 
+      <section className="lx-sec zp-sec" id="whatsapp">
+        <div className="lx-duo">
+          <Revela className="lx-duo-txt">
+            <span className="lx-eyebrow">Pelo WhatsApp</span>
+            <h2>Anotou. <em>Está feito.</em></h2>
+            <p>Mande o gasto do jeito que você fala, em texto ou áudio. O Grana Séria anota, faz a conta e te responde na hora.</p>
+            <div className="zp-jeito" aria-label="Formas de mandar"><span><MessageCircle size={16} aria-hidden="true" />Texto</span><span><Mic size={16} aria-hidden="true" />Áudio</span></div>
+          </Revela>
+          <Revela atraso={100}><ZapAnimado /></Revela>
+        </div>
+      </section>
+
+      <section className="lx-sec cv-sec">
+        <Revela className="lx-centro"><span className="lx-eyebrow">O que ele resolve</span><h2>Três coisas que mudam <em>o seu mês</em></h2></Revela>
+        <CartoesValor />
+      </section>
+
       <section className="lx-sec lx-video-sec" id="video">
         <div className="lx-duo">
           <Revela className="lx-duo-txt">
@@ -663,42 +758,6 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           </Revela>
         </div>
         <p className="lx-mais">Está no Instagram ou no WhatsApp? Toque nos três pontinhos e escolha <b>Abrir no navegador</b> antes. <Link to="/instalar">Ver o passo a passo completo</Link></p>
-      </section>
-
-      <section className="lx-sec lx-recursos" id="recursos">
-        <Revela className="lx-centro"><span className="lx-eyebrow">O que vem no app</span><h2>Tudo para o seu dinheiro, <em>num só lugar</em></h2></Revela>
-        <div className="lx-rec-grade">
-          {RECURSOS.map((r, k) => (
-            <Revela key={r.t} atraso={(k % 4) * 60} className="lx-rec">
-              <span className="lx-rec-ic"><r.i size={22} aria-hidden="true" /></span>
-              <b>{r.t}</b>
-              <p>{r.d}</p>
-            </Revela>
-          ))}
-        </div>
-      </section>
-
-      <section className="lx-sec lx-publicos">
-        <Revela className="lx-centro"><span className="lx-eyebrow">Para qualquer renda</span><h2>Feito para quem ganha <em>de qualquer jeito</em></h2></Revela>
-        <div className="lx-pub-grade">
-          {PUBLICOS.map((x, k) => (
-            <Revela key={x.t} atraso={k * 70} className="lx-pub"><x.i size={26} aria-hidden="true" /><b>{x.t}</b><p>{x.d}</p></Revela>
-          ))}
-        </div>
-      </section>
-
-      <section className="lx-sec lx-compara">
-        <Revela className="lx-centro"><span className="lx-eyebrow">Por que o Grana Séria</span><h2>Planilha e app do banco <em>não respondem isso</em></h2></Revela>
-        <Revela atraso={60} className="lx-tabela" >
-          <div className="lx-tab-cab"><span /><b>Planilha</b><b>App do banco</b><b className="eu">Grana Séria</b></div>
-          {COMPARA.map(([l, a, b, c]) => (
-            <div className="lx-tab-lin" key={l}>
-              <span>{l}</span>
-              {[a, b, c].map((v, k) => <i key={k} className={`${v ? 'sim' : 'nao'}${k === 2 ? ' eu' : ''}`} aria-label={v ? 'Sim' : 'Não'}>{v ? <Check size={16} strokeWidth={3} aria-hidden="true" /> : <Minus size={16} aria-hidden="true" />}</i>)}
-            </div>
-          ))}
-        </Revela>
-        <p className="lx-nota-c">Comparação geral. Cada planilha e cada banco funcionam de um jeito.</p>
       </section>
 
       <section className="lx-sec lx-depo" id="quem-usa">
