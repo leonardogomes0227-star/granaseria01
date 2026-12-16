@@ -103,6 +103,26 @@ function CelularesHero() {
 }
 
 /** No celular, depois da primeira tela, um botão fixo leva à fila. Some quando a fila já está na tela. */
+const PERGUNTAS_HERO = ['quanto posso gastar hoje?', 'quando saio das dívidas?', 'o que pago primeiro?', 'para onde foi meu dinheiro?'];
+
+/** Escreve as perguntas na barra, uma por vez, como se alguém estivesse digitando. */
+function Digitando() {
+  const [txt, setTxt] = useState(PERGUNTAS_HERO[0]);
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0, n = 0, apaga = false;
+    let t: ReturnType<typeof setTimeout>;
+    const passo = () => {
+      const f = PERGUNTAS_HERO[i];
+      if (!apaga) { n++; setTxt(f.slice(0, n)); if (n >= f.length) { apaga = true; t = setTimeout(passo, 1800); return; } t = setTimeout(passo, 55); }
+      else { n -= 2; setTxt(f.slice(0, Math.max(0, n))); if (n <= 0) { apaga = false; n = 0; i = (i + 1) % PERGUNTAS_HERO.length; t = setTimeout(passo, 350); return; } t = setTimeout(passo, 22); }
+    };
+    n = 0; setTxt(''); t = setTimeout(passo, 600);
+    return () => clearTimeout(t);
+  }, []);
+  return <>Pergunte ao Midas: {txt}<span className="lx-cursor" aria-hidden="true" /></>;
+}
+
 function BarraFixa({ aoClicar }: { aoClicar: () => void }) {
   const [mostrar, setMostrar] = useState(false);
   useEffect(() => {
@@ -161,22 +181,38 @@ function TestePodeGastar({ aoClicar }: { aoClicar: () => void }) {
   const [renda, setRenda] = useState(0);
   const [fixas, setFixas] = useState(0);
   const [gasto, setGasto] = useState(0);
+  const [demo, setDemo] = useState(true);
+  const tocou = useRef(false);
+  const raiz = useRef<HTMLDivElement>(null);
+  const edita = (f: (v: number) => void) => (v: number) => { tocou.current = true; setDemo(false); f(v); };
+  useEffect(() => {
+    const el = raiz.current;
+    if (!el || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const ts: ReturnType<typeof setTimeout>[] = [];
+    const off = observar(el, () => {
+      [[setRenda, 4200, 0], [setFixas, 1800, 900], [setGasto, 650, 1800]].forEach(([f, v, d]) => {
+        ts.push(setTimeout(() => { if (!tocou.current) (f as (n: number) => void)(v as number); }, 500 + (d as number)));
+      });
+    });
+    return () => { off(); ts.forEach(clearTimeout); };
+  }, []);
   const agora = new Date();
   const ultimo = new Date(agora.getFullYear(), agora.getMonth() + 1, 0).getDate();
   const dias = Math.max(1, ultimo - agora.getDate() + 1);
   const livre = renda - fixas - gasto;
   const porDia = livre / dias;
   return (
-    <div className="lx-calc">
+    <div className="lx-calc" ref={raiz}>
       <div className="lx-calc-campos">
-        <CampoDinheiro rotulo="Quanto você ganha por mês?" valor={renda} onChange={setRenda} />
-        <CampoDinheiro rotulo="Contas fixas do mês (aluguel, luz, internet…)" valor={fixas} onChange={setFixas} />
-        <CampoDinheiro rotulo="Quanto já gastou neste mês?" valor={gasto} onChange={setGasto} />
+        <CampoDinheiro rotulo="Quanto você ganha por mês?" valor={renda} onChange={edita(setRenda)} />
+        <CampoDinheiro rotulo="Contas fixas do mês (aluguel, luz, internet…)" valor={fixas} onChange={edita(setFixas)} />
+        <CampoDinheiro rotulo="Quanto já gastou neste mês?" valor={gasto} onChange={edita(setGasto)} />
       </div>
+      {demo && renda > 0 && <p className="lx-demo-tag"><Sparkles size={13} aria-hidden="true" />Exemplo rodando. Troque pelos seus números.</p>}
       <div className="lx-calc-res" aria-live="polite">
         {renda > 0 ? (
           livre > 0 ? (
-            <><span>Hoje você pode gastar</span><b>{brl(Math.floor(porDia))}</b><span>Até o fim do mês sobram {brl(livre)} para {dias} {dias === 1 ? 'dia' : 'dias'}.</span></>
+            <><span>Hoje você pode gastar</span><b><Numero v={Math.floor(porDia)} /></b><span>Até o fim do mês sobram {brl(livre)} para {dias} {dias === 1 ? 'dia' : 'dias'}.</span></>
           ) : (
             <><span>Hoje o melhor é não gastar</span><b className="aperto">{brl(livre)}</b><span>Já saiu mais do que o mês comporta. O app mostra o que segurar e o que pagar primeiro.</span></>
           )
@@ -224,7 +260,7 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
         <div className="lx-painel">
           <button type="button" className="lx-prompt" onClick={() => ir('teste-hoje')} aria-label="Fazer o teste: quanto posso gastar hoje">
             <span className="lx-prompt-mais" aria-hidden="true">+</span>
-            <span className="lx-prompt-txt">Pergunte ao Midas: quanto posso gastar hoje?</span>
+            <span className="lx-prompt-txt"><Digitando /></span>
             <span className="lx-prompt-mic" aria-hidden="true"><Mic size={18} /></span>
             <span className="lx-prompt-env" aria-hidden="true"><ArrowRight size={18} /></span>
           </button>

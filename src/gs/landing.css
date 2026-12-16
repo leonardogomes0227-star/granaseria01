@@ -573,3 +573,29 @@ html.gs-app body .lx .lx-hero h1, html.gs-app body .lx .lx-fim h2, html.gs-app b
 .lx-sec h2 em { font-style: normal; color: #A8761A; }
 .lx-sec .lx-sub, .lx-sec .lx-duo-txt > p { font-size: clamp(16px, 1.8vw, 19px); color: #5E5846; }
 .lx-eyebrow { letter-spacing: .12em; }
+
+/* ===== Movimento ===== */
+.lx-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: #C9972B; animation: lx3-pisca 1s steps(1) infinite; }
+@keyframes lx3-pisca { 50% { opacity: 0; } }
+@keyframes lx3-sobe { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes lx3-pop { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes lx3-onda { 0% { background-position: 0% 0%, 100% 0%, 50% 100%; } 50% { background-position: 18% 14%, 82% 20%, 40% 86%; } 100% { background-position: 0% 0%, 100% 0%, 50% 100%; } }
+@keyframes lx3-brilho { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,151,43,.5); } 50% { box-shadow: 0 0 0 12px rgba(201,151,43,0); } }
+.lx-hero3 .lx-selo { animation: lx3-sobe .8s .05s both; }
+.lx-hero3 h1 { animation: lx3-sobe .9s .15s both; }
+.lx-hero3 .lx-h3-topo > p { animation: lx3-sobe .9s .3s both; }
+.lx-hero3 .lx-acoes { animation: lx3-sobe .9s .45s both; }
+.lx-hero3 .lx-painel { animation: lx3-sobe 1s .6s both, lx3-onda 14s 1.6s ease-in-out infinite; background-size: 200% 200%, 200% 200%, 200% 200%, 100% 100%; }
+.lx-hero3 .lx-prompt { animation: lx3-pop .7s .9s both; }
+.lx-hero3 .lx-prompt-env { animation: lx3-brilho 2.4s 1.6s infinite; }
+.lx-hero3 .lx-sugestoes button { animation: lx3-pop .6s both; transition: transform .2s; }
+.lx-hero3 .lx-sugestoes button:nth-child(1) { animation-delay: 1.1s; }
+.lx-hero3 .lx-sugestoes button:nth-child(2) { animation-delay: 1.25s; }
+.lx-hero3 .lx-sugestoes button:nth-child(3) { animation-delay: 1.4s; }
+.lx-hero3 .lx-sugestoes button:hover { transform: translateY(-3px); }
+.lx-hero3 .lx-h3-fones { animation: lx3-sobe 1.1s 1.2s both; }
+.lx-hero3 .lx-pilula { transition: transform .2s; }
+.lx-hero3 .lx-pilula:hover { transform: translateY(-2px); }
+.lx-demo-tag { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 6px 12px; border-radius: 999px; background: #FBF3DC; color: #8A5F10; font: 600 13px 'Inter', sans-serif; animation: lx3-pop .5s both; }
+.lx-calc-res b { transition: color .3s; }
+@media (prefers-reduced-motion: reduce) { .lx-hero3 *, .lx-cursor { animation: none !important; } }
