@@ -246,37 +246,7 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
     <div className="lx">
       <nav className="lx-volta"><Link to="/">← Voltar para a página inicial</Link></nav>
       {/* ===== abertura: o que muda, dito em uma frase ===== */}
-      <section className="lx-hero lx-hero3" id="topo-lx">
-        <div className="lx-h3-topo">
-          <span className="lx-selo"><Sparkles size={14} aria-hidden="true" />Assine hoje e comece em minutos</span>
-          <h1>Seu dinheiro some todo mês. <em>Descubra para onde.</em></h1>
-          <p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p>
-          <div className="lx-acoes centro">
-            <button type="button" className="lx-btn ouro lx-pilula" onClick={() => ir('acesso')}>Quero assinar agora <ArrowRight size={18} aria-hidden="true" /></button>
-            <button type="button" className="lx-btn claro lx-pilula" onClick={() => ir('teste-hoje')}>Fazer o teste grátis</button>
-          </div>
-          <p className="lx-escassez"><span className="lx-ponto" aria-hidden="true" />Acesso liberado logo após o pagamento.</p>
-        </div>
-        <div className="lx-painel">
-          <button type="button" className="lx-prompt" onClick={() => ir('teste-hoje')} aria-label="Fazer o teste: quanto posso gastar hoje">
-            <span className="lx-prompt-mais" aria-hidden="true">+</span>
-            <span className="lx-prompt-txt"><Digitando /></span>
-            <span className="lx-prompt-mic" aria-hidden="true"><Mic size={18} /></span>
-            <span className="lx-prompt-env" aria-hidden="true"><ArrowRight size={18} /></span>
-          </button>
-          <div className="lx-sugestoes" role="group" aria-label="Sugestões">
-            <button type="button" onClick={() => ir('teste-hoje')}><Wallet size={16} aria-hidden="true" />Quanto posso gastar hoje?</button>
-            <button type="button" onClick={() => ir('como-funciona')}><Landmark size={16} aria-hidden="true" />Quando saio das dívidas?</button>
-            <button type="button" onClick={() => ir('como-funciona')}><CalendarClock size={16} aria-hidden="true" />O que pago primeiro?</button>
-          </div>
-          <div className="lx-h3-fones"><CelularesHero /></div>
-        </div>
-        <ul className="lx-ganhos-hero lx-h3-ganhos">
-          <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Pare de se perguntar</b> “para onde foi?”</span></li>
-          <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Tenha uma data</b> para sair das dívidas</span></li>
-          <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Guarde dinheiro</b> sem depender de força de vontade</span></li>
-        </ul>
-      </section>
+      <HeroLimpo ir={ir} />
 
       {/* ===== como funciona + vídeo ===== */}
       <section className="lx-sec lx-como" id="como-funciona">
@@ -599,40 +569,49 @@ const COMPARA: [string, boolean, boolean, boolean][] = [
 ];
 
 
+function HeroLimpo({ ir }: { ir: (id: string) => void }) {
+  return (
+      <section className="lx-hero lx-hero3" id="topo-lx">
+        <div className="lx-h3-topo">
+          <span className="lx-selo"><Sparkles size={14} aria-hidden="true" />Assine hoje e comece em minutos</span>
+          <h1>Seu dinheiro some todo mês. <em>Descubra para onde.</em></h1>
+          <p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p>
+          <div className="lx-acoes centro">
+            <button type="button" className="lx-btn ouro lx-pilula" onClick={() => ir('acesso')}>Quero assinar agora <ArrowRight size={18} aria-hidden="true" /></button>
+            <button type="button" className="lx-btn claro lx-pilula" onClick={() => ir('teste-hoje')}>Fazer o teste grátis</button>
+          </div>
+          <p className="lx-escassez"><span className="lx-ponto" aria-hidden="true" /><b>{brl0(PRECO_MENSAL)}</b>&nbsp;por mês · garantia de 7 dias · acesso liberado logo após o pagamento</p>
+        </div>
+        <div className="lx-painel">
+          <button type="button" className="lx-prompt" onClick={() => ir('teste-hoje')} aria-label="Fazer o teste: quanto posso gastar hoje">
+            <span className="lx-prompt-mais" aria-hidden="true">+</span>
+            <span className="lx-prompt-txt"><Digitando /></span>
+            <span className="lx-prompt-mic" aria-hidden="true"><Mic size={18} /></span>
+            <span className="lx-prompt-env" aria-hidden="true"><ArrowRight size={18} /></span>
+          </button>
+          <div className="lx-sugestoes" role="group" aria-label="Sugestões">
+            <button type="button" onClick={() => ir('teste-hoje')}><Wallet size={16} aria-hidden="true" />Quanto posso gastar hoje?</button>
+            <button type="button" onClick={() => ir('como-funciona')}><Landmark size={16} aria-hidden="true" />Quando saio das dívidas?</button>
+            <button type="button" onClick={() => ir('como-funciona')}><CalendarClock size={16} aria-hidden="true" />O que pago primeiro?</button>
+          </div>
+          <div className="lx-h3-fones"><CelularesHero /></div>
+        </div>
+        <ul className="lx-ganhos-hero lx-h3-ganhos">
+          <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Pare de se perguntar</b> “para onde foi?”</span></li>
+          <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Tenha uma data</b> para sair das dívidas</span></li>
+          <li><Check size={18} strokeWidth={3} aria-hidden="true" /><span><b>Guarde dinheiro</b> sem depender de força de vontade</span></li>
+        </ul>
+      </section>
+  );
+}
+
 /** Página inicial: promessa, vídeo, o app por dentro, recursos, preço, garantia e dúvidas. */
 export function Landing({ resume, onStart, onResume }: { resume: number | null; onStart: () => void; onResume: () => void }) {
   const ir = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <div className="lx lx-claro">
       <IntroNatal />
-      <section className="lx-hero lx-hero2" id="topo-lx">
-        <Enfeites />
-        <DecorHero />
-        <div className="lx-hero-in">
-          <div className="lx-hero-txt">
-            <span className="lx-selo">{NATAL ? <>Boas festas · </> : <MessageCircle size={14} aria-hidden="true" />}App de controle financeiro</span>
-            <h1>Saiba quanto pode gastar hoje. <em>E o dia em que sai do vermelho.</em></h1>
-            <p>O Grana Séria é um app que organiza o seu mês sozinho: contas, gastos, cartão, dívidas e reserva em um lugar só. Você anota pelo WhatsApp, em texto ou áudio, e ele faz as contas.</p>
-            <div className="lx-preco-hero"><b>{brl0(PRECO_MENSAL)}</b><span>por mês · garantia de 7 dias</span></div>
-            <div className="lx-acoes">
-              <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar <ArrowRight size={18} aria-hidden="true" /></button>
-              <button type="button" className="lx-btn claro" onClick={() => ir('o-app')}>Ver o app por dentro</button>
-            </div>
-            <p className="lx-mini"><button type="button" onClick={() => ir('teste-hoje')}>Teste grátis: quanto posso gastar hoje?</button> · <button type="button" onClick={() => ir('instalar')}>Como baixar o app</button> · <Link to="/entrar">Já sou membro</Link></p>
-          </div>
-          <div className="lx-hero-vis lx-h2-vis" aria-hidden="false">
-            <DecorVis />
-            <div className="lx-h2-fone lx-fone lx-fone-claro"><img src="/telas/inicio.webp" width={600} height={1298} alt="Tela inicial do app Grana Séria mostrando quanto dá para gastar hoje" fetchPriority="high" decoding="async" /></div>
-            <div className="lx-h2-zap" role="img" aria-label="Exemplo de conversa com o Grana Séria no WhatsApp">
-              <div className="lx-zap-topo"><Moeda tamanho={22} /><b>Grana Séria</b><span>online</span></div>
-              <div className="b voce">gastei 35 no mercado</div>
-              <div className="b bot">✅ Anotado. Hoje ainda dá para gastar <b>R$ 82</b>.</div>
-            </div>
-            <div className="lx-h2-chip c1"><Target size={16} aria-hidden="true" /><span>Livre das dívidas em <b>jan/2027</b></span></div>
-            <div className="lx-h2-chip c2"><Bell size={16} aria-hidden="true" /><span>Luz vence em <b>3 dias</b></span></div>
-          </div>
-        </div>
-      </section>
+      <HeroLimpo ir={ir} />
 
       <ul className="lx-faixa2" aria-label="Em números">
         <li><b>2 min</b><span>para configurar</span></li>
