@@ -669,3 +669,4 @@ html.gs-app body .lx .gs-plano button, html.gs-app body .lx .gs-plano .gs-btn { 
 /* depoimentos maiores */
 html.gs-app body .lx .lx-depo-i { border-radius: 26px !important; padding: 26px !important; background: #fff !important; box-shadow: 0 24px 50px -38px rgba(90,60,10,.5); }
 html.gs-app body .lx .lx-depo-i p { font-size: 19px !important; line-height: 1.45 !important; color: #17130A !important; }
+html.gs-app body .lx .lx-vit-abas button.on { background: linear-gradient(180deg, #E8C566, #C9972B) !important; color: #1E1604 !important; border-color: #C9972B !important; box-shadow: 0 10px 22px -12px rgba(201,151,43,.9) !important; }
