@@ -436,3 +436,35 @@ html.gs-app.gs-app.gs-app.gs-app .ad-acao i svg, html.gs-app.gs-app.gs-app.gs-ap
 .gs-ritmo.info { border-left-color: #C9972B; background: #FFFBEF; }
 .gs-cat.nova { border-style: dashed !important; color: #8A5A0A; background: #FFF9E6; }
 .gs-nova-cat { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border-radius: 16px; background: #FFF9E6; border: 1px solid rgba(201,151,43,.35); }
+
+/* ===== Início: ritmo, comparação, trio entrou/saiu/sobrou e saúde ===== */
+.rv-ritmo { margin: 6px 0 0 !important; padding: 9px 12px; border-radius: 12px; font-size: 14.5px; line-height: 1.4; background: #E7F4EA; color: #14532D; }
+.rv-ritmo.atencao { background: #FFF3CF; color: #6B4A06; }
+.rv-ritmo.risco { background: #FCE3DE; color: #A82C1F; }
+.rv-vs { margin: 6px 0 0 !important; font-size: 13.5px; line-height: 1.4; color: #5E5846; }
+.rv-vs.ok { color: #1F7A45; } .rv-vs.aviso { color: #A8761A; }
+.rv-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+.rv-trio > div, .rv-trio > a { display: grid; gap: 3px; padding: 14px 14px; border-radius: 18px; background: #fff; border: 1px solid #E7E1D0; text-decoration: none; }
+.rv-trio small { font-size: 12.5px; font-weight: 600; color: #6B6450; }
+.rv-trio b { font: 700 clamp(18px, 5vw, 24px)/1.1 'Outfit', sans-serif; letter-spacing: -.02em; }
+.rv-trio i { font-style: normal; font-size: 11px; color: #8A8470; }
+.rv-trio .in { border-left: 5px solid #2E9B5A; } .rv-trio .in b { color: #1F7A45; }
+.rv-trio .out { border-left: 5px solid #C23B2E; } .rv-trio .out b { color: #B3261E; }
+.rv-trio .saude { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; border-left: 5px solid #C9972B; }
+.rv-trio .saude b em { font-style: normal; font-size: 13px; color: #8A8470; font-weight: 600; }
+.rv-trio .saude.ok { border-left-color: #2E9B5A; } .rv-trio .saude.ruim { border-left-color: #C23B2E; }
+.rv-det > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.rv-det > summary::-webkit-details-marker { display: none; }
+.rv-det > summary h2 { margin: 0 !important; }
+.rv-det > summary::after { content: '+'; font-size: 22px; color: #A8761A; }
+.rv-det[open] > summary::after { content: '–'; }
+@media (min-width: 900px) { .rv-trio { grid-template-columns: repeat(4, 1fr); } .rv-trio .saude { grid-column: auto; grid-template-columns: 1fr; } }
+.rv-duo > .rv-trio { margin: 0; }
+@media (max-width: 899px) { .rv-duo > .rv-hoje { order: 1; } .rv-duo > .rv-trio { order: 2; } .rv-duo > :not(.rv-hoje):not(.rv-trio) { order: 3; } }
+@media (min-width: 900px) { .rv-duo > .rv-trio { grid-column: 1 / -1; order: 3; } }
+html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-ok .rv-hoje-v { color: #1F7A45 !important; }
+html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-atencao .rv-hoje-v { color: #A8761A !important; }
+html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-risco .rv-hoje-v { color: #B3261E !important; }
+html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-ok .rv-hoje-v { -webkit-text-fill-color: #1F7A45 !important; }
+html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-atencao .rv-hoje-v { -webkit-text-fill-color: #A8761A !important; }
+html.gs-app.gs-app.gs-app body .rv-hoje.ritmo-risco .rv-hoje-v { -webkit-text-fill-color: #B3261E !important; }

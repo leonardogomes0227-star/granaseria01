@@ -13,6 +13,9 @@ import { useContagem } from './base';
 import { painelVidro } from './painelVidro';
 import { definirOculto, mascarar, useOculto } from './privacidade';
 import { saldoAtual } from './dividas';
+import { ritmoDoMes } from './ritmo';
+import { frasesDeEvolucao, serieMensal } from './evolucaoLogica';
+import { saudeFinanceira } from './saude';
 import { compromissosDoMes, contasDoMes, detalheDisponivel, patrimonioGuardado, reservaMeta, totalVariaveis } from './selectores';
 import { ProximoPasso } from './ProximoPasso';
 import { FluxoMes } from './FluxoMes';
@@ -137,6 +140,10 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
   const p = useMemo(() => painelVidro(e, hoje), [e, hoje]);
   const disp = useMemo(() => detalheDisponivel(e, mes, hoje), [e, mes, hoje]);
   const contas = useMemo(() => contasDoMes(e, mes, hoje), [e, mes, hoje]);
+  const ritmo = useMemo(() => ritmoDoMes(e, hoje), [e, hoje]);
+  const vsMesPassado = useMemo(() => frasesDeEvolucao(e, hoje).find((x) => x.id === 'mes-menos' || x.id === 'mes-mais') ?? null, [e, hoje]);
+  const serieAtual = useMemo(() => serieMensal(e, hoje, 1).find((x) => x.mes === mes) ?? null, [e, hoje, mes]);
+  const saude = useMemo(() => (e.config.renda > 0 ? saudeFinanceira(e, mes, hoje) : null), [e, mes, hoje]);
   const m = (t: string) => (oculto ? mascarar(t, oculto) : t);
   const funilId = 'mes';
   const [sel, setSel] = useState(0);
@@ -302,11 +309,14 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
           </section>
         )}
             {gastarHoje !== null && (
+              <>
               <div className="rv-duo">
-              <section className={`rv-hoje rv-card${disp.livre <= 0 ? ' aperto' : ''}`} aria-label="Quanto você pode gastar hoje">
+              <section className={`rv-hoje rv-card${disp.livre <= 0 ? ' aperto' : ''}${ritmo ? ` ritmo-${ritmo.nivel}` : ''}`} aria-label="Quanto você pode gastar hoje">
                 <span className="rv-hoje-rot">{disp.livre > 0 ? 'Hoje você pode gastar' : 'Hoje o melhor é não gastar'}</span>
                 <b className={`rv-hoje-v${pico.fim ? ' pico' : ''}`}>{m(brl0(Math.max(0, pico.v)))}</b>
                 <p>{disp.livre > 0 ? <>Até o fim do mês: <b>{m(brl0(disp.livre))}</b> para {disp.diasRestantes} {disp.diasRestantes === 1 ? 'dia' : 'dias'}.</> : <>Já saiu <b>{m(brl0(Math.abs(disp.livre)))}</b> a mais do que o mês comporta. Evite gastos novos e veja onde cortar.</>}</p>
+                {ritmo && <p className={`rv-ritmo ${ritmo.nivel}`}>{ritmo.nivel === 'risco' && ritmo.diaQueAcaba ? <>No ritmo de hoje o dinheiro livre <b>acaba dia {Number(ritmo.diaQueAcaba.slice(8, 10))}</b>.</> : ritmo.nivel === 'atencao' ? <>No ritmo de hoje, <b>sobra pouco</b> no fim do mês.</> : <>No ritmo de hoje, o mês <b>fecha no azul</b>.</>}</p>}
+                {vsMesPassado && <p className={`rv-vs ${vsMesPassado.tom}`}>{vsMesPassado.texto}</p>}
                 {(() => {
                   const sq = diasSeguidos(e, hoje);
                   return <p className={`rv-seq${sq.anotouHoje ? ' ok' : ''}`}>{sq.anotouHoje ? `${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'} anotando gastos.` : sq.dias > 0 ? `${sq.dias} ${sq.dias === 1 ? 'dia seguido' : 'dias seguidos'} anotando. Anote algo hoje para manter.` : null}</p>;
@@ -326,26 +336,20 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
                 </div>
               </section>
               <FluxoMes gastos={e.lancamentos} mes={mes} hoje={hoje} oculto={oculto} />
+              {serieAtual && serieAtual.receitas > 0 && (() => {
+                const sobra = serieAtual.receitas - serieAtual.despesas;
+                return (
+                  <div className="rv-trio" role="group" aria-label="Receitas, despesas e saldo do mês">
+                    <div className="in"><small>Entrou</small><b>{m(brl0(serieAtual.receitas))}</b>{serieAtual.receitaEstimada && <i>renda informada</i>}</div>
+                    <div className="out"><small>Saiu</small><b>{m(brl0(serieAtual.despesas))}</b></div>
+                    <div className={sobra >= 0 ? 'in' : 'out'}><small>{sobra >= 0 ? 'Sobrou' : 'Faltou'}</small><b>{m(brl0(Math.abs(sobra)))}</b></div>
+                    {saude && <Link to="/perfil#saude" className={`saude ${saude.nota >= 70 ? 'ok' : saude.nota >= 40 ? 'med' : 'ruim'}`}><small>Saúde financeira</small><b>{saude.nota}<em>/100</em></b></Link>}
+                  </div>
+                );
+              })()}
               </div>
+              </>
             )}
-          {e.lancamentos.length > 0 && (() => {
-            const sq = diasSeguidos(e, hoje).dias;
-            const lista: [boolean, string][] = [
-              [e.lancamentos.length >= 1, 'Primeiro gasto anotado'],
-              [e.gastosFixos.some((g) => Object.keys(g.pagamentos ?? {}).length > 0), 'Primeira conta paga'],
-              [sq >= 3, '3 dias seguidos'],
-              [sq >= 7, '7 dias seguidos'],
-              [e.lancamentos.length >= 30, '30 gastos anotados'],
-            ];
-            const feitas = lista.filter(([ok]) => ok).length;
-            return (
-              <section className="rv-conq" aria-label="Suas conquistas">
-                <h2><Award size={16} aria-hidden="true" /> Suas conquistas · {feitas} de {lista.length}<span className="rv-conq-n">{feitas} / {lista.length} concluídas</span></h2>
-                <div className="rv-conq-barra" aria-hidden="true"><i style={{ width: `${(feitas / lista.length) * 100}%` }} /></div>
-                <ul>{lista.map(([ok, t]) => <li key={t} className={ok ? 'ok' : ''}>{ok ? <Check size={14} aria-hidden="true" /> : <Lock size={13} aria-hidden="true" />}{t}</li>)}</ul>
-              </section>
-            );
-          })()}
           {!e.config.modoCompleto && e.gastosFixos.length === 0 && e.dividas.length === 0 && e.receitas.length === 0 && e.lancamentos.length === 0 && (
             <section className="pv-p rv-card rv-comece" aria-label="Comece por aqui">
               <h2>Comece por aqui</h2>
@@ -395,9 +399,27 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
             <small>São {m(brl0(jurosMes * 12))} em um ano se nada mudar. <Link to="/plano/dividas">Ver como sair</Link></small>
           </section>
         )}
+          {e.lancamentos.length > 0 && (() => {
+            const sq = diasSeguidos(e, hoje).dias;
+            const lista: [boolean, string][] = [
+              [e.lancamentos.length >= 1, 'Primeiro gasto anotado'],
+              [e.gastosFixos.some((g) => Object.keys(g.pagamentos ?? {}).length > 0), 'Primeira conta paga'],
+              [sq >= 3, '3 dias seguidos'],
+              [sq >= 7, '7 dias seguidos'],
+              [e.lancamentos.length >= 30, '30 gastos anotados'],
+            ];
+            const feitas = lista.filter(([ok]) => ok).length;
+            return (
+              <section className="rv-conq" aria-label="Suas conquistas">
+                <h2><Award size={16} aria-hidden="true" /> Suas conquistas · {feitas} de {lista.length}<span className="rv-conq-n">{feitas} / {lista.length} concluídas</span></h2>
+                <div className="rv-conq-barra" aria-hidden="true"><i style={{ width: `${(feitas / lista.length) * 100}%` }} /></div>
+                <ul>{lista.map(([ok, t]) => <li key={t} className={ok ? 'ok' : ''}>{ok ? <Check size={14} aria-hidden="true" /> : <Lock size={13} aria-hidden="true" />}{t}</li>)}</ul>
+              </section>
+            );
+          })()}
         {f && (
-          <section className="pv-p rv-card rv-conta-mes" aria-label="Como o seu mês fecha">
-            <h2>Como o seu mês fecha</h2>
+          <details className="pv-p rv-card rv-conta-mes rv-det" aria-label="Como o seu mês fecha">
+            <summary><h2>Ver como o seu mês fecha</h2></summary>
             <ul>
               {f.passos.map((ps, n) => (
                 <li key={ps.id} className={`${n === f.passos.length - 1 ? 'fim' : ''} ${ps.valor < 0 ? 'neg' : n === 0 || (n === f.passos.length - 1 && ps.valor > 0) ? 'pos' : ''}`}>
@@ -406,7 +428,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
                 </li>
               ))}
             </ul>
-          </section>
+          </details>
         )}
         {atual && e.config.modoCompleto && (
           <details className="rv-funil-det" open>
