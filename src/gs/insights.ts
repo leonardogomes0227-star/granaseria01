@@ -1,10 +1,10 @@
 // "Próximas ações" (Início) e "Resumo da semana": funções puras sobre o Estado. Textos com números reais.
 
-import { brl0, diaCurto, diasEntre, mesCurto, mesDe, somaDias } from './datas';
-import { situacaoAtrasos } from './atrasosLogica';
-import { contasDoMes, faltaPagar, gastoMensalMedio, guardadoNoMes, lancamentosDoMes, limiteDiario, livreParaGastar, patrimonioGuardado, quantoCortar, reservaMeta } from './selectores';
-import { maiorJuroMensal, paraSim, passoDoMes, saldoAtual } from './dividas';
-import type { Estado } from './tipos';
+import { brl0, diaCurto, diasEntre, mesCurto, mesDe, somaDias } from './datas.js';
+import { situacaoAtrasos } from './atrasosLogica.js';
+import { contasDoMes, faltaPagar, gastoMensalMedio, guardadoNoMes, lancamentosDoMes, limiteDiario, livreParaGastar, patrimonioGuardado, quantoCortar, reservaMeta } from './selectores.js';
+import { maiorJuroMensal, paraSim, passoDoMes, saldoAtual } from './dividas.js';
+import type { Estado } from './tipos.js';
 
 export const ATIVOS_PADRAO = ['contas', 'gastos', 'dividas', 'reserva', 'assinaturas'];
 export const assistenteAtivo = (e: Estado, id: string) => (e.agentes[id] ? e.agentes[id].ativo : ATIVOS_PADRAO.includes(id));
