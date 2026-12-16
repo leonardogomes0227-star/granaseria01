@@ -473,6 +473,8 @@ const FAQ_CURTO: [string, string][] = [
   ['Posso cancelar quando quiser?', 'Sim. Você tem 7 dias de garantia para pedir o reembolso, e depois pode cancelar a assinatura quando quiser, sem perder o que registrou.'],
   FAQ[4],
   FAQ[2],
+  ['Serve para quem ganha valor diferente todo mês?', 'Serve. Você informa o que entrou e o app mostra o que sobra e quanto dá para gastar por dia, mesmo com renda que muda.'],
+  FAQ[6],
 ];
 
 const VITRINE_TELAS: { id: string; aba: string; t: string; d: string; pontos: string[] }[] = [
@@ -672,7 +674,7 @@ function HeroLimpo({ ir }: { ir: (id: string) => void }) {
           <p>Em 2 minutos você descobre quanto pode gastar hoje, o que pagar primeiro e o dia em que sai das dívidas. Sem planilha, sem senha de banco.</p>
           <div className="lx-acoes centro">
             <button type="button" className="lx-btn ouro lx-pilula" onClick={() => ir('acesso')}>Quero assinar agora <ArrowRight size={18} aria-hidden="true" /></button>
-            <button type="button" className="lx-btn claro lx-pilula" onClick={() => ir('teste-hoje')}>Fazer o teste grátis</button>
+            <button type="button" className="lx-btn claro lx-pilula" onClick={() => ir('teste-hoje')}>Ver quanto posso gastar hoje</button>
           </div>
           <p className="lx-escassez"><span className="lx-ponto" aria-hidden="true" /><b>{brl0(PRECO_MENSAL)}</b>&nbsp;por mês · garantia de 7 dias · acesso liberado logo após o pagamento</p>
         </div>
@@ -771,12 +773,44 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       <section className="lx-sec lx-teste" id="teste-hoje">
         <div className="lx-duo">
           <Revela className="lx-duo-txt">
-            <span className="lx-eyebrow">Teste grátis</span>
+            <span className="lx-eyebrow">Simulador</span>
             <h2>Quanto você pode gastar <em>hoje</em>?</h2>
             <p>Coloque três números e veja. Nada é enviado nem guardado.</p>
           </Revela>
           <Revela atraso={80}><TestePodeGastar aoClicar={() => ir('acesso')} /></Revela>
         </div>
+      </section>
+
+      <section className="lx-sec lx-pra" id="pra-quem">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Para quem é</span><h2>Feito para quem <em>quer clareza</em></h2></Revela>
+        <Revela atraso={60}>
+          <div className="lx-pra-grid">
+            <div><b>Ganha salário fixo</b><p>Veja quanto sobra depois das contas e quanto pode gastar por dia sem estourar o mês.</p></div>
+            <div><b>Renda que varia</b><p>Autônomo, comissão ou bico: anote o que entrou e o app ajusta o que dá para gastar.</p></div>
+            <div><b>Quer sair das dívidas</b><p>Cadastre o que deve e veja a ordem de pagamento e a data de ficar livre.</p></div>
+          </div>
+        </Revela>
+      </section>
+
+      <section className="lx-sec lx-vs" id="por-que">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Por que o Grana Séria</span><h2>Planilha dá trabalho. <em>Banco só mostra o que já saiu.</em></h2>
+          <p className="lx-sub">O Grana Séria responde o que você realmente quer saber: quanto ainda dá para gastar.</p></Revela>
+        <Revela atraso={60}>
+          <div className="lx-vs-tab" role="table" aria-label="Comparação">
+            <div role="row" className="lx-vs-cab"><span role="columnheader" /><span role="columnheader">Planilha</span><span role="columnheader">App do banco</span><span role="columnheader" className="gs">Grana Séria</span></div>
+            {([
+              ['Diz quanto você pode gastar hoje', '✕', '✕', '✓'],
+              ['Anota por mensagem ou áudio', '✕', '✕', '✓'],
+              ['Avisa antes da conta vencer', '✕', '~', '✓'],
+              ['Mostra a data de sair das dívidas', '✕', '✕', '✓'],
+              ['Pronto em 2 minutos, sem montar nada', '✕', '✓', '✓'],
+              ['Funciona sem ligar sua conta do banco', '✓', '✕', '✓'],
+            ] as const).map((l) => (
+              <div role="row" key={l[0]}><span role="rowheader">{l[0]}</span>{l.slice(1).map((c, i) => <span role="cell" key={i} className={`${c === '✓' ? 'sim' : c === '✕' ? 'nao' : 'meio'}${i === 2 ? ' gs' : ''}`} aria-label={c === '✓' ? 'sim' : c === '✕' ? 'não' : 'em parte'}>{c === '~' ? '•' : c}</span>)}</div>
+            ))}
+          </div>
+          <p className="lx-vs-nota">Comparação geral: cada banco e cada planilha é diferente. O “em parte” indica que alguns bancos avisam vencimentos.</p>
+        </Revela>
       </section>
 
       <section className="lx-sec lx-planos-sec" id="acesso">
@@ -828,6 +862,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
       <section className="lx-fim">
         <Revela>
           <h2>O próximo mês pode ser <em>diferente</em></h2>
+          <p className="lx-fim-p">R$ 30 por mês · garantia de 7 dias · cancele quando quiser</p>
           <div className="lx-acoes centro">
             <button type="button" className="lx-btn ouro" onClick={() => ir('acesso')}>Quero assinar <ArrowRight size={18} aria-hidden="true" /></button>
           </div>
