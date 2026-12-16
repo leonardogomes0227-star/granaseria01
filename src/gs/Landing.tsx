@@ -768,58 +768,6 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
         </div>
       </section>
 
-      <section className="lx-sec lx-por-dentro2" id="o-app">
-        <Revela className="lx-centro"><span className="lx-eyebrow">O app por dentro</span><h2>Telas de verdade, <em>do jeito que você vai usar</em></h2></Revela>
-        <Revela atraso={60}><Vitrine /></Revela>
-      </section>
-
-      <section className="lx-sec lx-instalar" id="instalar">
-        <Revela className="lx-centro"><span className="lx-eyebrow">Baixe como aplicativo</span><h2>Instale em <em>20 segundos</em>, sem loja de apps</h2>
-          <p className="lx-sub">Depois de assinar, coloque o Grana Séria na tela inicial do celular. Fica com ícone, abre em tela cheia e entra direto na sua conta.</p></Revela>
-        <div className="lx-inst-grade">
-          <Revela className="lx-inst">
-            <h3>iPhone <small>pelo Safari</small></h3>
-            <ol>
-              <li><b>1</b><span>Abra o site no <strong>Safari</strong> (a bússola azul).</span></li>
-              <li><b>2</b><span>Toque em <strong>Compartilhar</strong> <Share size={15} aria-hidden="true" />, o quadrado com a seta para cima.</span></li>
-              <li><b>3</b><span>Toque em <strong>Adicionar à Tela de Início</strong> <PlusSquare size={15} aria-hidden="true" />.</span></li>
-              <li><b>4</b><span>Toque em <strong>Adicionar</strong>. O ícone aparece com os seus apps.</span></li>
-            </ol>
-          </Revela>
-          <Revela atraso={80} className="lx-inst">
-            <h3>Android <small>pelo Chrome</small></h3>
-            <ol>
-              <li><b>1</b><span>Abra o site no <strong>Chrome</strong>.</span></li>
-              <li><b>2</b><span>Toque nos <strong>três pontinhos</strong> <MoreVertical size={15} aria-hidden="true" /> no canto de cima.</span></li>
-              <li><b>3</b><span>Toque em <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</span></li>
-              <li><b>4</b><span>Confirme. O ícone aparece com os seus apps.</span></li>
-            </ol>
-          </Revela>
-        </div>
-        <p className="lx-mais">Está no Instagram ou no WhatsApp? Toque nos três pontinhos e escolha <b>Abrir no navegador</b> antes. <Link to="/instalar">Ver o passo a passo completo</Link></p>
-      </section>
-
-      <section className="lx-sec lx-depo" id="quem-usa">
-        <Revela className="lx-centro"><span className="lx-eyebrow">Quem já usa</span><h2>Mensagens de <em>clientes de verdade</em></h2>
-          <p className="lx-sub">Palavras deles, enviadas por WhatsApp. Sem nomes, para proteger a privacidade.</p></Revela>
-        <div className="lx-depo-grade">
-          {DEPOIMENTOS.map((t, k) => (
-            <Revela key={t} atraso={k * 60} className="lx-depo-i"><p>“{t}”</p><span>Cliente do Grana Séria</span></Revela>
-          ))}
-        </div>
-      </section>
-
-      <section className="lx-sec lx-confianca" id="confianca">
-        <Revela className="lx-centro"><span className="lx-eyebrow">Segurança e confiança</span><h2>Seu dinheiro é assunto sério. <em>Seus dados também.</em></h2>
-          <p className="lx-sub">O que fazemos, em português claro e sem letra miúda.</p></Revela>
-        <div className="lx-conf-grade">
-          {CONFIANCA.map(([Icone, t, d], k) => (
-            <Revela key={t} atraso={k * 60} className="lx-conf-i"><i aria-hidden="true"><Icone size={22} /></i><b>{t}</b><p>{d}</p></Revela>
-          ))}
-        </div>
-        <p className="lx-nota-c">Leia a <Link to="/politica-de-privacidade">política de privacidade</Link> e os <Link to="/termos-de-uso">termos de uso</Link>.</p>
-      </section>
-
       <section className="lx-sec lx-teste" id="teste-hoje">
         <div className="lx-duo">
           <Revela className="lx-duo-txt">
@@ -843,6 +791,32 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           </div>
         </Revela>
         <ul className="lx-conf lx-conf-claro"><li><Lock size={15} aria-hidden="true" />Sem senha de banco</li><li><ShieldCheck size={15} aria-hidden="true" />Seus dados são só seus</li><li><Smartphone size={15} aria-hidden="true" />Funciona no celular</li></ul>
+      </section>
+
+      <section className="lx-sec lx-por-dentro2" id="o-app">
+        <Revela className="lx-centro"><span className="lx-eyebrow">O app por dentro</span><h2>Telas de verdade, <em>do jeito que você vai usar</em></h2></Revela>
+        <Revela atraso={60}><Vitrine /></Revela>
+      </section>
+
+      <section className="lx-sec lx-depo" id="quem-usa">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Quem já usa</span><h2>Mensagens de <em>clientes de verdade</em></h2>
+          <p className="lx-sub">Palavras deles, enviadas por WhatsApp. Sem nomes, para proteger a privacidade.</p></Revela>
+        <div className="lx-depo-grade">
+          {DEPOIMENTOS.map((t, k) => (
+            <Revela key={t} atraso={k * 60} className="lx-depo-i"><p>“{t}”</p><span>Cliente do Grana Séria</span></Revela>
+          ))}
+        </div>
+      </section>
+
+      <section className="lx-sec lx-confianca" id="confianca">
+        <Revela className="lx-centro"><span className="lx-eyebrow">Segurança e confiança</span><h2>Seu dinheiro é assunto sério. <em>Seus dados também.</em></h2>
+          <p className="lx-sub">O que fazemos, em português claro e sem letra miúda.</p></Revela>
+        <div className="lx-conf-grade">
+          {CONFIANCA.map(([Icone, t, d], k) => (
+            <Revela key={t} atraso={k * 60} className="lx-conf-i"><i aria-hidden="true"><Icone size={22} /></i><b>{t}</b><p>{d}</p></Revela>
+          ))}
+        </div>
+        <p className="lx-nota-c">Leia a <Link to="/politica-de-privacidade">política de privacidade</Link> e os <Link to="/termos-de-uso">termos de uso</Link>.</p>
       </section>
 
       <section className="lx-sec estreita">
