@@ -75,7 +75,6 @@ export const PAINEIS_COM_ABAS: PainelComAbas[] = [
         { id: 'caixinha', rotulo: 'Caixinha', rota: '/plano/caixinha', dica: 'Quanto seu dinheiro parado rende por mês numa caixinha.' },
         { id: 'renda', rotulo: 'Viver de renda', rota: '/plano/renda', dica: 'Quanto guardar para os rendimentos pagarem suas contas.' },
         { id: 'simulador', rotulo: 'Simulador de longo prazo', rota: '/ferramentas/simulador-longo-prazo', dica: 'Quanto vira seu dinheiro em 5, 10 ou 20 anos guardando todo mês.' },
-        { id: 'placar', rotulo: 'Placar: o que rende × o que custa', rota: '/ferramentas/placar-pai-rico', dica: 'Separa o que põe dinheiro no seu bolso do que tira.' },
       ] },
     ],
   },

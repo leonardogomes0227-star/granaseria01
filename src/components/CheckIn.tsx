@@ -5,6 +5,10 @@ import { checkinActionPlan } from '../calculations';
 import { getCheckins, addCheckin } from '../config';
 import { ToolShell, ToolNavProps, MoneyField } from './Tools';
 import { CountUp, AnimatedFill } from './motion';
+import { getEstado } from '../gs/store';
+import { guardadoNoMes, totalFixos, totalVariaveis } from '../gs/selectores';
+import { totalDividas } from '../gs/dividas';
+import { mesDe, hoje as hojeApp } from '../gs/datas';
 
 function savingsRateOf(e: CheckinEntry): number {
   return e.monthlyIncome > 0 ? (e.currentSavings / e.monthlyIncome) * 100 : 0;
@@ -14,10 +18,18 @@ export function CheckInTool(nav: ToolNavProps) {
   const [entries, setEntries] = useState<CheckinEntry[]>(() => getCheckins());
   const [showForm, setShowForm] = useState(entries.length === 0);
 
-  const [income, setIncome] = useState(entries[entries.length - 1]?.monthlyIncome || 0);
-  const [savings, setSavings] = useState(0);
-  const [expenses, setExpenses] = useState(0);
-  const [debt, setDebt] = useState(entries[entries.length - 1]?.totalDebt || 0);
+  // já abre preenchido com o que o app sabe; a pessoa só confere
+  const [auto] = useState(() => {
+    try {
+      const e = getEstado();
+      const mes = mesDe(hojeApp());
+      return { renda: e.config.renda || 0, guardado: guardadoNoMes(e, mes), gastos: totalFixos(e, mes) + totalVariaveis(e, mes), divida: totalDividas(e.dividas) };
+    } catch { return { renda: 0, guardado: 0, gastos: 0, divida: 0 }; }
+  });
+  const [income, setIncome] = useState(auto.renda || entries[entries.length - 1]?.monthlyIncome || 0);
+  const [savings, setSavings] = useState(auto.guardado);
+  const [expenses, setExpenses] = useState(Math.round(auto.gastos));
+  const [debt, setDebt] = useState(Math.round(auto.divida) || entries[entries.length - 1]?.totalDebt || 0);
 
   const submit = () => {
     const entry: CheckinEntry = {
@@ -109,7 +121,7 @@ export function CheckInTool(nav: ToolNavProps) {
 
         {showForm && (
           <>
-            <p className="wizard-sub">Leva 1 minuto: só os números principais do mês.</p>
+            <p className="wizard-sub">Já preenchi com o que você anotou no app. Confira e toque em salvar.</p>
             <MoneyField label="Renda mensal" value={income} onChange={setIncome} autoFocus />
             <MoneyField label="Quanto guardou esse mês" value={savings} onChange={setSavings} />
             <MoneyField label="Total de gastos esse mês" value={expenses} onChange={setExpenses} />

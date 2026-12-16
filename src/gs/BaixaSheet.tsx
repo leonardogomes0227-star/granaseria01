@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Folha, CampoDinheiro } from './ui';
 import { useUmaVez } from './umaVez';
 import { darBaixa, desfazerBaixa } from './acoes';
+import { getEstado } from './store';
+import { faltaPagar } from './selectores';
 import { toast } from '../components/ui/Toast';
 import { brl, hoje, mesCurto, mesDe, somaMes } from './datas';
 import type { GastoFixo } from './tipos';
@@ -53,8 +55,10 @@ export function BaixaSheet({ gasto, mes, onFechar }: { gasto: GastoFixo | null; 
               if (!gasto || !darBaixa(gasto.id, mes, valor)) return false;
               const id = gasto.id;
               const duas = junto && podeJunto && darBaixa(id, proximo, valorProx);
+              const falta = adiantando ? 0 : faltaPagar(getEstado(), mes);
+              const resto = adiantando ? '' : falta > 0.005 ? ` · faltam ${brl(falta)} este mês` : ' · todas as contas do mês em dia 🎉';
               toast(
-                duas ? `${gasto.nome} paga: ${mesCurto(mes)} e ${mesCurto(proximo)} (${brl(total)})` : `${gasto.nome} ${adiantando ? `adiantada (${mesCurto(mes)})` : 'paga'}: ${brl(valor)}`,
+                (duas ? `${gasto.nome} paga: ${mesCurto(mes)} e ${mesCurto(proximo)} (${brl(total)})` : `${gasto.nome} ${adiantando ? `adiantada (${mesCurto(mes)})` : 'paga'}: ${brl(valor)}`) + resto,
                 { acao: { rotulo: 'Desfazer', onClick: () => { desfazerBaixa(id, mes); if (duas) desfazerBaixa(id, proximo); } } },
               );
               onFechar();
