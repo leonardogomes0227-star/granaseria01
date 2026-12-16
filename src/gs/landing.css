@@ -707,3 +707,17 @@ html.gs-app body .lx .rw-conta span { font-weight: 600; }
 html.gs-app body .lx .lx-sec h2 { font-weight: 300 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .lx .rw h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .lx .lx-centro h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .lx .lx-duo-txt h2 { font-weight: 300 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .lx .lx-hero3 h1 { font-weight: 400 !important; letter-spacing: -.045em !important; }
+
+/* ===== Cores da marca: creme e dourado no lugar do cinza ===== */
+.rw-wrap { background: linear-gradient(180deg, #FBF6E9, #F7EFD9 50%, #FBF6E9) !important; }
+.rw-painel { background: radial-gradient(110% 90% at 0% 0%, #F8E3A6 0%, rgba(248,227,166,0) 58%), radial-gradient(100% 90% at 100% 100%, #F3D9B4 0%, rgba(243,217,180,0) 60%), #FAF0D2 !important; box-shadow: inset 0 0 0 1px rgba(201,151,43,.22); }
+.rw-painel.calido { background: radial-gradient(110% 90% at 0% 0%, #F8E3A6 0%, rgba(248,227,166,0) 58%), radial-gradient(100% 90% at 100% 100%, #F3D9B4 0%, rgba(243,217,180,0) 60%), #FAF0D2 !important; }
+.rw-pil li { background: #FFF9E6 !important; border: 1px solid rgba(201,151,43,.35); color: #4A3A12 !important; }
+.rw-pil li svg { color: #B07E22 !important; }
+.rw-cta { color: #8A5A0A !important; }
+.rw-card { box-shadow: 0 24px 50px -30px rgba(120,80,10,.45), 0 0 0 1px rgba(201,151,43,.2) !important; }
+.rw-card i { background: #F3E7C4 !important; }
+.rw-conta { background: #FBF3DC !important; }
+.rw-conta.urg { background: #FCE3DE !important; }
+html.gs-app body .lx .rw-txt > p { color: #6A5E40 !important; }
+html.gs-app body .lx .rw h2 { color: #1E1604 !important; }
