@@ -3,7 +3,6 @@
 //  Contas = "Campaigns": quadro em colunas (Atrasadas, Vencem logo, Mais pra frente, Pagas) e a aba Resultados.
 //  Mapa   = "Cohorts": quatro cartões e a tabela de calor com a linha destacada.
 // A pílula das abas estica e desliza como no vídeo; o título embaralha; o conteúdo entra com desfoque, cartão por cartão.
-import { FaixaNatal } from './Natal';
 import { reduzivelDoMes } from './recuperacaoLogica';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'react';
 import { Link } from 'react-router-dom';
@@ -279,7 +278,6 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
     <div className="pv rv" onPointerMove={seguir}>
       <i className="pv-halo" aria-hidden="true" /><i className="pv-halo b" aria-hidden="true" />
 
-      <FaixaNatal nome={nome || undefined} />
       <ProximoPasso />
       <div className="pv-ph">
         <div>
@@ -373,7 +371,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
             {proximas.length === 0 ? <p className="pv-vazio">{abertas.length > 0 ? 'Nenhuma conta nesta aba.' : contas.length === 0 ? <>Nenhuma conta cadastrada. <Link to="/pagar?nova=1">Cadastrar uma conta</Link></> : 'Tudo pago neste mês. 🎉'}</p> : (
               <ul className="rv-lista">
                 {proximas.map((c) => (
-                  <li key={c.gasto.id}>
+                  <li key={c.gasto.id} className={c.estado === 'atrasada' ? 'atr' : undefined}>
                     <span><b>{c.gasto.nome}</b><small>{c.estado === 'atrasada' ? `atrasada há ${-c.dias} ${-c.dias === 1 ? 'dia' : 'dias'}` : c.dias === 0 ? 'vence hoje' : c.dias === 1 ? 'vence amanhã' : `vence em ${c.dias} dias`}</small></span>
                     <em>{m(brl0(c.valor))}</em>
                     <button type="button" onClick={() => { tocar('tique'); onPagar(c.gasto.id); }}>Paguei</button>
@@ -444,7 +442,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
                 {atual.id === 'mes' && cat.length > 0 && (
                   <div className="rv-chips" role="group" aria-label="Filtrar por categoria">
                     {[{ id: 'todas', nome: 'Todas' }, ...cat.slice(0, 5).map((c) => ({ id: c.categoria, nome: c.categoria }))].map((c, i) => (
-                      <button key={c.id} type="button" className={chip === c.id ? 'on' : ''} onClick={() => { setChip(c.id); tocar('tique2'); }}>{c.id !== 'todas' && <i style={{ background: ['#C99A3E', '#E08A4B', '#5FA487', '#B76E6E', '#8C7BB5'][i - 1] }} />}{c.nome}</button>
+                      <button key={c.id} type="button" className={chip === c.id ? 'on' : ''} onClick={() => { setChip(c.id); tocar('tique2'); }}>{c.id !== 'todas' && <i style={{ background: ['#373737', '#E08A4B', '#5FA487', '#B76E6E', '#8C7BB5'][i - 1] }} />}{c.nome}</button>
                     ))}
                   </div>
                 )}

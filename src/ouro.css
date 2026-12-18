@@ -162,7 +162,7 @@ html.ouro .btn-ghost {
   min-height: 48px;
 }
 html.ouro .btn-ghost { border-color: transparent !important; }
-@media (hover: hover) { html.ouro .btn-outline:hover, html.ouro .btn-ghost:hover { border-color: var(--fio-forte) !important; background: rgba(26, 24, 20, 0.03) !important; } }
+@media (hover: hover) { html.ouro .btn-outline:hover, html.ouro .btn-ghost:hover { border-color: var(--fio-forte) !important; background: rgba(14, 14, 14, 0.03) !important; } }
 html.ouro .btn-danger { border-radius: var(--raio-botao) !important; min-height: 48px; background: var(--estourou) !important; color: var(--linho) !important; }
 html.ouro .link-btn { color: var(--cofre-900); font-weight: 600; text-decoration: none; text-underline-offset: 3px; }
 @media (hover: hover) { html.ouro .link-btn:hover { text-decoration: underline; } }
@@ -172,7 +172,7 @@ html.ouro .link-btn { color: var(--cofre-900); font-weight: 600; text-decoration
   min-height: 52px; padding: 0 22px; border: 0; border-radius: var(--raio-botao);
   background: var(--ouro-foil); background-size: 220% 100%;
   color: var(--cofre-950); font: inherit; font-weight: 700; cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 16px -8px rgba(138, 100, 32, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 16px -8px rgba(36, 36, 36, 0.6);
   animation: ouro-brilho 4s var(--curva) infinite;
 }
 @keyframes ouro-brilho { 0%, 70% { background-position: 100% 0; } 85% { background-position: 0% 0; } 100% { background-position: 100% 0; } }
@@ -207,7 +207,7 @@ html.ouro .dialog {
 /* ---------- toast (seção 6.11): pílula escura com blur e barra de tempo ---------- */
 html.ouro .toast {
   overflow: hidden;
-  background: rgba(26, 24, 20, 0.92);
+  background: rgba(14, 14, 14, 0.92);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   color: var(--linho);
@@ -230,12 +230,12 @@ html.ouro .toast > span:first-child { flex: 1; min-width: 0; line-height: 1.4; }
 @keyframes toast-mola { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
 /* ---------- detalhes que fazem parecer caro (seção 9, os da base) ---------- */
-html.ouro ::selection { background: rgba(184, 137, 47, 0.3); color: inherit; }
+html.ouro ::selection { background: rgba(49, 49, 49, 0.3); color: inherit; }
 html.ouro :focus-visible { outline: 2px solid var(--ouro-300) !important; outline-offset: 2px; border-radius: 6px; }
 @media (min-width: 761px) {
-  html.ouro { scrollbar-width: thin; scrollbar-color: rgba(26, 24, 20, 0.18) transparent; }
+  html.ouro { scrollbar-width: thin; scrollbar-color: rgba(14, 14, 14, 0.18) transparent; }
   html.ouro ::-webkit-scrollbar { width: 10px; height: 10px; }
-  html.ouro ::-webkit-scrollbar-thumb { background: rgba(26, 24, 20, 0.16); border-radius: 10px; border: 3px solid var(--papel); }
+  html.ouro ::-webkit-scrollbar-thumb { background: rgba(14, 14, 14, 0.16); border-radius: 10px; border: 3px solid var(--papel); }
   html.ouro ::-webkit-scrollbar-track { background: transparent; }
 }
 
@@ -244,11 +244,11 @@ html.ouro[data-tema='escuro'] {
   --papel: #0E1411;
   --papel-escuro: #1B2520;
   --linho: #151D19;
-  --tinta: #EDE6D8;
-  --tinta-2: #C3BBAB;
+  --tinta: #f5f5f5;
+  --tinta-2: #575757;
   --tinta-3: #948D7E;
-  --fio: rgba(237, 230, 216, 0.1);
-  --fio-forte: rgba(237, 230, 216, 0.18);
+  --fio: rgba(245, 245, 245, 0.1);
+  --fio-forte: rgba(245, 245, 245, 0.18);
   --cofre-100: #1E3A2E;
   --sombra-linho: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
@@ -264,10 +264,10 @@ html.ouro[data-tema='escuro'] body::after { mix-blend-mode: screen; opacity: 0.0
    ========================================================================== */
 .brand-ouro { display: none; }
 html.ouro .brand-antiga { display: none; }
-html.ouro .brand-ouro { display: block; filter: drop-shadow(0 1px 1px rgba(138, 100, 32, 0.35)); }
+html.ouro .brand-ouro { display: block; filter: drop-shadow(0 1px 1px rgba(36, 36, 36, 0.35)); }
 
 html.ouro .shell-top {
-  background: rgba(246, 242, 234, 0.8);
+  background: rgba(251, 251, 251, 0.8);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--fio);
@@ -293,10 +293,10 @@ html.ouro .shell-login { background: var(--cofre-900); color: var(--linho); }
     padding: 6px;
     border: 1px solid var(--fio);
     border-radius: 24px;
-    background: rgba(255, 253, 248, 0.86);
+    background: rgba(251, 251, 251, 0.86);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
-    box-shadow: 0 12px 32px -12px rgba(26, 24, 20, 0.28), 0 2px 6px rgba(26, 24, 20, 0.06);
+    box-shadow: 0 12px 32px -12px rgba(14, 14, 14, 0.28), 0 2px 6px rgba(14, 14, 14, 0.06);
   }
   html.ouro .shell-bottom.flutuante a { min-height: 48px; justify-content: center; gap: 2px; padding: 6px 2px; border-radius: 18px; color: var(--tinta-3); }
   /* inativos só o ícone; o ativo mostra o rótulo */
@@ -335,7 +335,7 @@ html.ouro .shell-login { background: var(--cofre-900); color: var(--linho); }
   display: inline-flex;
   border-radius: 50%;
   background: var(--cor-agente, var(--cofre-800));
-  box-shadow: 0 0 0 1.5px var(--ouro-300), 0 0 0 3px var(--linho), 0 0 0 4px rgba(184, 137, 47, 0.55), 0 6px 14px -6px rgba(26, 24, 20, 0.45);
+  box-shadow: 0 0 0 1.5px var(--ouro-300), 0 0 0 3px var(--linho), 0 0 0 4px rgba(49, 49, 49, 0.55), 0 6px 14px -6px rgba(14, 14, 14, 0.45);
 }
 .medalhao-retrato { position: absolute; inset: 2px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), transparent 60%), var(--cor-agente, var(--cofre-800)); }
 .medalhao-retrato .agent-art { width: 100%; height: 100%; display: block; }
@@ -369,26 +369,26 @@ html.ouro .home-hero.cofre::before {
   pointer-events: none;
 }
 html.ouro .home-hero.cofre > :not(.guilloche) { position: relative; z-index: 1; }
-html.ouro .home-hero.cofre .home-hero-top .sobrelinha { color: rgba(217, 183, 106, 0.85); }
-html.ouro .home-hero.cofre .home-hero-more { color: rgba(255, 253, 248, 0.6); }
+html.ouro .home-hero.cofre .home-hero-top .sobrelinha { color: rgba(93, 93, 93, 0.85); }
+html.ouro .home-hero.cofre .home-hero-more { color: rgba(251, 251, 251, 0.6); }
 html.ouro .home-hero.cofre .home-hero-number { margin: 14px 0 6px; color: var(--linho); }
 html.ouro .home-hero.cofre .home-hero-number .valor .moeda { color: var(--ouro-300); }
-html.ouro .home-hero.cofre .home-hero-sub { color: rgba(255, 253, 248, 0.74); font-size: 15px; }
-.home-hero-barra { display: block; height: 3px; margin-top: 14px; border-radius: 3px; background: rgba(255, 253, 248, 0.12); overflow: hidden; }
+html.ouro .home-hero.cofre .home-hero-sub { color: rgba(251, 251, 251, 0.74); font-size: 15px; }
+.home-hero-barra { display: block; height: 3px; margin-top: 14px; border-radius: 3px; background: rgba(251, 251, 251, 0.12); overflow: hidden; }
 .home-hero-barra i { display: block; height: 100%; border-radius: 3px; background: var(--ouro-300); transition: width 0.8s var(--curva); }
-html.ouro .home-hero.cofre .quick-actions { border-top-color: rgba(217, 183, 106, 0.16); margin-top: 18px; }
-html.ouro .home-hero.cofre .qa-circle { background: rgba(255, 253, 248, 0.09); border: 1px solid rgba(255, 253, 248, 0.08); color: var(--linho); }
-@media (hover: hover) { html.ouro .home-hero.cofre .qa:hover .qa-circle { background: rgba(255, 253, 248, 0.16); } }
+html.ouro .home-hero.cofre .quick-actions { border-top-color: rgba(93, 93, 93, 0.16); margin-top: 18px; }
+html.ouro .home-hero.cofre .qa-circle { background: rgba(251, 251, 251, 0.09); border: 1px solid rgba(251, 251, 251, 0.08); color: var(--linho); }
+@media (hover: hover) { html.ouro .home-hero.cofre .qa:hover .qa-circle { background: rgba(251, 251, 251, 0.16); } }
 html.ouro .home-hero.cofre .qa.primary .qa-circle { background: var(--linho); color: var(--cofre-900); border-color: transparent; box-shadow: 0 0 0 1px var(--ouro-300), 0 6px 14px -6px rgba(0, 0, 0, 0.5); }
 html.ouro .home-hero.cofre .qa:active .qa-circle { transform: scale(0.94); }
 /* estourou: o cofre fica tijolo, sem alarme */
 html.ouro .home-hero.cofre.estourou { background: radial-gradient(120% 140% at 0% 0%, #8E4A2C 0%, #6E3420 50%, #4A2214 100%); box-shadow: 0 24px 48px -24px rgba(110, 52, 32, 0.6); }
-html.ouro .home-hero.cofre.estourou .guilloche { color: #F4D9B8; }
-html.ouro .home-hero.cofre .home-hero-nomasir { background: rgba(255, 253, 248, 0.08); border: 1px solid rgba(255, 253, 248, 0.08); border-radius: 18px; }
+html.ouro .home-hero.cofre.estourou .guilloche { color: #f0f0f0; }
+html.ouro .home-hero.cofre .home-hero-nomasir { background: rgba(251, 251, 251, 0.08); border: 1px solid rgba(251, 251, 251, 0.08); border-radius: 18px; }
 html.ouro .home-hero.cofre .home-hero-nomasir .btn-primary { background: var(--linho) !important; color: #6E3420 !important; min-height: 40px; }
 
 /* chip da sequência, ao lado do "Oi" */
-.chip-sequencia { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 7px 12px; border-radius: 999px; background: var(--linho); border: 1px solid rgba(184, 137, 47, 0.35); color: var(--ouro-700); font-size: 13px; font-weight: 700; box-shadow: var(--sombra-linho); white-space: nowrap; }
+.chip-sequencia { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 7px 12px; border-radius: 999px; background: var(--linho); border: 1px solid rgba(49, 49, 49, 0.35); color: var(--ouro-700); font-size: 13px; font-weight: 700; box-shadow: var(--sombra-linho); white-space: nowrap; }
 .chip-sequencia svg { color: var(--ouro-500); }
 html.ouro .page-head { align-items: center; }
 
@@ -405,8 +405,8 @@ html.ouro .hoje-flip { display: block; padding: 0; background: transparent; bord
 .hoje-face { grid-area: 1 / 1; position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: center; padding: 18px 18px 18px 22px; border-radius: 22px; background: var(--linho); border: 1px solid var(--fio); box-shadow: inset 4px 0 0 var(--cor-agente, var(--cofre-800)), var(--sombra-linho); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .hoje-face.verso { transform: rotateY(180deg); grid-template-columns: 1fr; justify-items: center; align-content: center; text-align: center; background: var(--fundo-cofre); color: var(--linho); border-color: transparent; box-shadow: var(--sombra-cofre); }
 .hoje-face.verso b { font-family: var(--fonte-display); font-size: 26px; font-weight: 500; }
-.hoje-face.verso .hoje-frase { border: 0; padding: 0; color: rgba(255, 253, 248, 0.78); }
-.hoje-check { width: 52px; height: 52px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--ouro-foil); color: var(--cofre-950); box-shadow: 0 0 0 4px rgba(217, 183, 106, 0.2); }
+.hoje-face.verso .hoje-frase { border: 0; padding: 0; color: rgba(251, 251, 251, 0.78); }
+.hoje-check { width: 52px; height: 52px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--ouro-foil); color: var(--cofre-950); box-shadow: 0 0 0 4px rgba(93, 93, 93, 0.2); }
 .hoje-flip.virado .hoje-inner { transform: rotateY(180deg); }
 @media (prefers-reduced-motion: reduce) {
   .hoje-inner { transition: none; transform: none !important; }
@@ -447,20 +447,20 @@ html.ouro .agent-live.create { padding-bottom: 12px; }
 .selos-link b { font-family: var(--fonte-display); font-weight: 500; font-size: 17px; }
 .selos-link small { color: var(--tinta-3); font-size: 13px; }
 .selos-link > svg:last-child { color: var(--tinta-3); }
-@media (hover: hover) { .selos-link:hover { border-color: rgba(184, 137, 47, 0.4); } }
+@media (hover: hover) { .selos-link:hover { border-color: rgba(49, 49, 49, 0.4); } }
 
 /* primeira vez: o convite com o Arkad (spec 12) */
 html.ouro .convite-novo { gap: 14px; padding: 24px 22px 20px; }
-html.ouro .convite-novo .sobrelinha { color: rgba(217, 183, 106, 0.85); }
+html.ouro .convite-novo .sobrelinha { color: rgba(93, 93, 93, 0.85); }
 .convite-novo-quem { display: flex; align-items: center; gap: 16px; }
 .convite-novo-quem > span { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .convite-novo-quem b { font-family: var(--fonte-display); font-size: 26px; line-height: 30px; font-weight: 500; letter-spacing: -0.01em; color: var(--linho); }
-.convite-novo-quem small { font-size: 15px; line-height: 22px; color: rgba(255, 253, 248, 0.76); }
+.convite-novo-quem small { font-size: 15px; line-height: 22px; color: rgba(251, 251, 251, 0.76); }
 .convite-novo-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .btn-linho, .btn-vidro { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: var(--raio-botao); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: transform 0.12s var(--curva), background 0.18s var(--curva); }
 .btn-linho { flex: 1 1 220px; border: 0; background: var(--linho); color: var(--cofre-900); box-shadow: 0 0 0 1px var(--ouro-300), 0 8px 18px -10px rgba(0, 0, 0, 0.6); }
-.btn-vidro { flex: 1 1 160px; border: 1px solid rgba(255, 253, 248, 0.16); background: rgba(255, 253, 248, 0.08); color: var(--linho); }
+.btn-vidro { flex: 1 1 160px; border: 1px solid rgba(251, 251, 251, 0.16); background: rgba(251, 251, 251, 0.08); color: var(--linho); }
 .btn-linho:active, .btn-vidro:active { transform: scale(0.97); }
-@media (hover: hover) { .btn-vidro:hover { background: rgba(255, 253, 248, 0.14); } }
-.convite-novo-outro { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: rgba(255, 253, 248, 0.7); font-size: 14px; font-weight: 600; text-decoration: none; }
+@media (hover: hover) { .btn-vidro:hover { background: rgba(251, 251, 251, 0.14); } }
+.convite-novo-outro { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: rgba(251, 251, 251, 0.7); font-size: 14px; font-weight: 600; text-decoration: none; }
 @media (hover: hover) { .convite-novo-outro:hover { color: var(--linho); } }

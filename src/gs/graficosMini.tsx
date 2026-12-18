@@ -40,7 +40,7 @@ export function Medidor({ pct, rotulo, legenda }: { pct: number; rotulo: string;
   return (
     <div className="gm-medidor" role="img" aria-label={`${rotulo}: ${Math.round(alvo)}%`}>
       <svg viewBox="0 0 100 56" aria-hidden="true">
-        <defs><linearGradient id={gid} x1="0" x2="1"><stop offset="0" stopColor="#E6C77A" /><stop offset="1" stopColor="#A9822E" /></linearGradient></defs>
+        <defs><linearGradient id={gid} x1="0" x2="1"><stop offset="0" stopColor="#595959" /><stop offset="1" stopColor="#2d2d2d" /></linearGradient></defs>
         <path d="M8 50 A42 42 0 0 1 92 50" className="trilha" />
         <path d="M8 50 A42 42 0 0 1 92 50" className="valor" stroke={`url(#${gid})`} strokeDasharray={c} strokeDashoffset={c * (1 - p / 100)} />
       </svg>
@@ -61,7 +61,7 @@ export function LinhaArea({ valores, ate, rotulo }: { valores: number[]; ate: nu
   const ult = pts[pts.length - 1];
   return (
     <svg className="gm-linha" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={rotulo} preserveAspectRatio="none">
-      <defs><linearGradient id="gm-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D9B45E" stopOpacity=".38" /><stop offset="1" stopColor="#D9B45E" stopOpacity="0" /></linearGradient></defs>
+      <defs><linearGradient id="gm-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5f5f5f" stopOpacity=".38" /><stop offset="1" stopColor="#5f5f5f" stopOpacity="0" /></linearGradient></defs>
       {[0.25, 0.5, 0.75].map((k) => <line key={k} x1={0} x2={W} y1={H * k} y2={H * k} className="grade" />)}
       {pts.length > 1 && <path d={`${linha} L${ult[0].toFixed(1)} ${H} L0 ${H} Z`} fill="url(#gm-area)" />}
       {pts.length > 1 && <path d={linha} className="traco" pathLength={1} vectorEffect="non-scaling-stroke" />}
@@ -89,7 +89,7 @@ export function LinhaDegraus({ valores, hoje, rotulo }: { valores: number[]; hoj
   const hi = Math.max(0, Math.min(valores.length - 1, hoje - 1));
   return (
     <svg className="gm-linha gm-degraus" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={rotulo} preserveAspectRatio="none">
-      <defs><linearGradient id="gm-area2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D9B45E" stopOpacity=".3" /><stop offset="1" stopColor="#D9B45E" stopOpacity="0" /></linearGradient></defs>
+      <defs><linearGradient id="gm-area2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5f5f5f" stopOpacity=".3" /><stop offset="1" stopColor="#5f5f5f" stopOpacity="0" /></linearGradient></defs>
       {[0.3, 0.55, 0.8].map((k) => <line key={k} x1={0} x2={W} y1={H * k} y2={H * k} className="grade" />)}
       <path d={`${d} V${H} H0 Z`} fill="url(#gm-area2)" />
       <path d={d} className="traco" pathLength={1} vectorEffect="non-scaling-stroke" />

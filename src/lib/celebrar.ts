@@ -2,7 +2,7 @@
 
 import confetti from 'canvas-confetti';
 
-const DOURADO = ['#C98A1E', '#E9B04C', '#F3D38A', '#1A382B', '#FFFFFF'];
+const DOURADO = ['#313131', '#5f5f5f', '#e8e8e8', '#1A382B', '#FFFFFF'];
 
 export const poucoMovimento = () => {
   try {

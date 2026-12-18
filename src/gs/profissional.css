@@ -1,8 +1,8 @@
 /* ===== Padrão visual profissional do app: fundo liso, cartões brancos com borda fina, botões planos, texto com contraste.
    Vem por último de propósito: uma regra só para todas as telas, em vez de cada tela de um jeito. ===== */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body {
-  --pf-fundo: #F4F3EF; --pf-cartao: #FFFFFF; --pf-linha: #E3E0D6; --pf-tinta: #1B1812; --pf-suave: #5E584B;
-  --pf-ouro: #C9972F; --pf-ouro-esc: #A87B1C; --pf-r: 14px;
+  --pf-fundo: #fbfbfb; --pf-cartao: #FFFFFF; --pf-linha: #f2f2f2; --pf-tinta: #0d0d0d; --pf-suave: #232323;
+  --pf-ouro: #343434; --pf-ouro-esc: #292929; --pf-r: 14px;
   background: var(--pf-fundo) !important; background-image: none !important; color: var(--pf-tinta);
 }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-halo { display: none !important; }
@@ -12,7 +12,7 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv.rv { backg
 /* cartões */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-fecha {
   background: var(--pf-cartao) !important; background-image: none !important; border: 1px solid var(--pf-linha) !important; border-radius: var(--pf-r) !important;
-  box-shadow: 0 1px 2px rgba(27, 24, 18, .05) !important; backdrop-filter: none !important; }
+  box-shadow: 0 1px 2px rgba(13, 13, 13, .05) !important; backdrop-filter: none !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje { border-left: 4px solid #1F7A4D !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.aperto { border-left-color: #B3202F !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje-v { color: var(--pf-tinta) !important; font-weight: 800 !important; letter-spacing: -.02em; }
@@ -30,21 +30,21 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-ph p, html
 /* botões: um só jeito, plano */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-ouro, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-primary, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn:not(.sec):not(.link),
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body aside.cm-lateral .gs-btn, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-novo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-mais {
-  background: var(--pf-ouro) !important; background-image: none !important; color: #1B1812 !important; border: 1px solid var(--pf-ouro-esc) !important;
+  background: var(--pf-ouro) !important; background-image: none !important; color: #0d0d0d !important; border: 1px solid var(--pf-ouro-esc) !important;
   border-radius: 10px !important; box-shadow: none !important; font-weight: 700 !important; text-shadow: none !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-ouro:hover, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-primary:hover, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn:not(.sec):not(.link):hover { background: #D6A53D !important; transform: none !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-ouro:hover, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-primary:hover, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn:not(.sec):not(.link):hover { background: #3a3a3a !important; transform: none !important; color: #FFFFFF; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn.sec, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-b2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-olho, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-outline {
   background: #fff !important; background-image: none !important; color: var(--pf-tinta) !important; border: 1px solid var(--pf-linha) !important; border-radius: 10px !important; box-shadow: none !important; }
 
 /* menu lateral: painel liso com item ativo marcado por uma barra */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body aside.cm-lateral { background: #fff !important; border: 1px solid var(--pf-linha) !important; border-radius: var(--pf-r) !important; box-shadow: none !important; backdrop-filter: none !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-lateral a.cm-item { border-radius: 10px !important; color: var(--pf-suave) !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-lateral a.cm-item.on { background: #F6EFD9 !important; color: var(--pf-tinta) !important; box-shadow: inset 3px 0 0 var(--pf-ouro); }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-lateral a.cm-item.on { background: #f6f6f6 !important; color: var(--pf-tinta) !important; box-shadow: inset 3px 0 0 var(--pf-ouro); }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-lateral a.cm-item.on svg { color: var(--pf-ouro-esc) !important; }
 
 /* abas de baixo e sub-abas: lisas */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { background: #fff !important; border: 1px solid var(--pf-linha) !important; box-shadow: 0 -1px 0 rgba(27, 24, 18, .04), 0 8px 24px -12px rgba(27, 24, 18, .25) !important; backdrop-filter: none !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-abas a.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ab-painel-lista a.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-abas a[aria-current="page"] { background: #F6EFD9 !important; color: var(--pf-tinta) !important; box-shadow: none !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { background: #fff !important; border: 1px solid var(--pf-linha) !important; box-shadow: 0 -1px 0 rgba(13, 13, 13, .04), 0 8px 24px -12px rgba(13, 13, 13, .25) !important; backdrop-filter: none !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-abas a.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ab-painel-lista a.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-abas a[aria-current="page"] { background: #f6f6f6 !important; color: var(--pf-tinta) !important; box-shadow: none !important; }
 
 /* barra "Pergunte ao Midas" e topo */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .as-barra { background: #fff !important; border: 1px solid var(--pf-linha) !important; box-shadow: none !important; border-radius: 12px !important; }
@@ -63,30 +63,30 @@ html.gs-app.gs-app.gs-app body .lx .lx-hero h1 { font-weight: 500 !important; le
 html.gs-app.gs-app.gs-app body .lx .lx-fim h2 { font-weight: 500 !important; letter-spacing: -.02em !important; }
 html.gs-app.gs-app.gs-app body .lx .lx-hero { padding-bottom: clamp(44px, 6vw, 80px) !important; }
 html.gs-app.gs-app.gs-app body .lx .lx-fim { padding-top: clamp(52px, 7vw, 84px) !important; padding-bottom: clamp(52px, 7vw, 84px) !important; }
-html.gs-app.gs-app.gs-app body .lx [class*="lx-"][class*="card"], html.gs-app.gs-app.gs-app body .lx .lx-pl, html.gs-app.gs-app.gs-app body .lx .lx-faq details { box-shadow: none !important; border: 1px solid #E3E0D6 !important; border-radius: 14px !important; }
+html.gs-app.gs-app.gs-app body .lx [class*="lx-"][class*="card"], html.gs-app.gs-app.gs-app body .lx .lx-pl, html.gs-app.gs-app.gs-app body .lx .lx-faq details { box-shadow: none !important; border: 1px solid #f2f2f2 !important; border-radius: 14px !important; }
 html.gs-app.gs-app.gs-app body .lx .gs-btn.cheio, html.gs-app.gs-app.gs-app body .lx .lx-hero .gs-btn:not(.sec) { box-shadow: none !important; }
 
 /* ---------- Segurança e confiança (página de venda) ---------- */
 .lx-conf-grade { max-width: 1040px; margin: 36px auto 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 700px) { .lx-conf-grade { grid-template-columns: repeat(3, 1fr); } }
-.lx-conf-i { padding: 22px; background: #fff; border: 1px solid #E3E0D6; border-radius: 14px; }
-.lx-conf-i i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #F6EFD9; color: #8A5A0A; }
-.lx-conf-i b { display: block; margin-top: 14px; font-size: 16px; color: #1B1812; }
-.lx-conf-i p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #5C564A; }
+.lx-conf-i { padding: 22px; background: #fff; border: 1px solid #f2f2f2; border-radius: 14px; }
+.lx-conf-i i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #f6f6f6; color: #1f1f1f; }
+.lx-conf-i b { display: block; margin-top: 14px; font-size: 16px; color: #0d0d0d; }
+.lx-conf-i p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #232323; }
 
 /* ---------- Conquistas no painel ---------- */
-.rv-conq { margin: 14px 0; padding: 16px 18px; background: #fff; border: 1px solid #E3E0D6; border-radius: 14px; }
-.rv-conq h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14.5px; font-weight: 700; color: #1B1812; }
-.rv-conq h2 svg { color: #8A5A0A; }
+.rv-conq { margin: 14px 0; padding: 16px 18px; background: #fff; border: 1px solid #f2f2f2; border-radius: 14px; }
+.rv-conq h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14.5px; font-weight: 700; color: #0d0d0d; }
+.rv-conq h2 svg { color: #1f1f1f; }
 .rv-conq ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.rv-conq li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 13px; background: #F4F3EF; color: #8A8576; border: 1px solid #E3E0D6; }
-.rv-conq li.ok { background: #F6EFD9; color: #6B4506; border-color: #E0C77E; font-weight: 600; }
+.rv-conq li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 13px; background: #fbfbfb; color: #8A8576; border: 1px solid #f2f2f2; }
+.rv-conq li.ok { background: #f6f6f6; color: #181818; border-color: #595959; font-weight: 600; }
 
 /* ---------- Depoimentos ---------- */
 .lx-depo-grade { max-width: 1040px; margin: 34px auto 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
 
-.lx-depo-i { padding: 22px; background: #fff; border: 1px solid #E3E0D6; border-left: 3px solid #C9972F; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-.lx-depo-i p { margin: 0; font-size: 16px; line-height: 1.55; color: #1B1812; }
+.lx-depo-i { padding: 22px; background: #fff; border: 1px solid #f2f2f2; border-left: 3px solid #343434; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.lx-depo-i p { margin: 0; font-size: 16px; line-height: 1.55; color: #0d0d0d; }
 .lx-depo-i span { font-size: 13px; color: #8A8576; }
 .lx-depo-grade { display: flex; flex-wrap: wrap; justify-content: center; }
 .lx-depo-i { flex: 1 1 300px; max-width: 340px; }
@@ -97,45 +97,45 @@ html.gs-app.gs-app.gs-app body .lx .gs-btn.cheio, html.gs-app.gs-app.gs-app body
 .rv-duo { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 14px; }
 @media (min-width: 900px) { .rv-duo { grid-template-columns: 1.7fr 1fr; align-items: stretch; } }
 .rv-duo > .rv-hoje { margin-bottom: 0 !important; }
-.rv-fluxo { padding: 18px; background: #fff; border: 1px solid #E3E0D6; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; }
-.rv-fluxo h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: #1B1812; }
-.rv-fluxo-v { margin: 0; font-size: 22px; font-weight: 700; color: #1B1812; } .rv-fluxo-v small { font-size: 12.5px; font-weight: 400; color: #8A8576; }
+.rv-fluxo { padding: 18px; background: #fff; border: 1px solid #f2f2f2; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; }
+.rv-fluxo h2 { margin: 0; font-size: 14.5px; font-weight: 700; color: #0d0d0d; }
+.rv-fluxo-v { margin: 0; font-size: 22px; font-weight: 700; color: #0d0d0d; } .rv-fluxo-v small { font-size: 12.5px; font-weight: 400; color: #8A8576; }
 .rv-fluxo svg { width: 100%; height: 96px; margin-top: 4px; display: block; }
 .rv-fluxo-vazio { margin: 10px 0; font-size: 13.5px; color: #8A8576; }
 .rv-fluxo-leg { color: #8A8576; font-size: 12px; margin-top: auto; }
 .rv-prog { margin: 12px 0 4px; display: grid; gap: 7px; }
-.rv-prog-t { font-size: 13px; color: #5C564A; } .rv-prog-t b { color: #1B1812; }
-.rv-prog i { display: block; height: 9px; border-radius: 99px; background: #ECE9DF; overflow: hidden; }
-.rv-prog u { display: block; height: 100%; border-radius: 99px; background: #C9972F; text-decoration: none; transition: width .6s ease; }
-.rv-prog u.alerta { background: linear-gradient(90deg, #C9972F, #D9822B); } .rv-prog u.estourou { background: linear-gradient(90deg, #D9822B, #C0392B); }
+.rv-prog-t { font-size: 13px; color: #232323; } .rv-prog-t b { color: #0d0d0d; }
+.rv-prog i { display: block; height: 9px; border-radius: 99px; background: #f6f6f6; overflow: hidden; }
+.rv-prog u { display: block; height: 100%; border-radius: 99px; background: #343434; text-decoration: none; transition: width .6s ease; }
+.rv-prog u.alerta { background: linear-gradient(90deg, #343434, #373737); } .rv-prog u.estourou { background: linear-gradient(90deg, #373737, #C0392B); color: #FFFFFF; }
 .rv-selo-st { justify-self: start; font-style: normal; font-size: 12.5px; padding: 4px 11px; border-radius: 99px; }
-.rv-selo-st.ok { background: #E8F3EA; color: #2B6B3A; } .rv-selo-st.alerta { background: #FBF0D5; color: #8A5A0A; } .rv-selo-st.ruim { background: #FBE6E3; color: #A33426; }
-.rv-mes-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #E3E0D6; border-radius: 10px; background: #fff; font-size: 13.5px; font-weight: 600; color: #1B1812; }
-.rv-mes-pill svg { color: #8A5A0A; }
-.rv-abas { display: flex; gap: 4px; margin: 8px 0 10px; padding: 3px; background: #F4F3EF; border-radius: 10px; width: fit-content; max-width: 100%; overflow-x: auto; }
-.rv-abas button { border: 0; background: transparent; padding: 6px 12px; border-radius: 8px; font: inherit; font-size: 13px; color: #6B6556; cursor: pointer; white-space: nowrap; }
-.rv-abas button.on { background: #fff; color: #1B1812; font-weight: 600; box-shadow: 0 1px 2px rgba(27, 24, 18, .12); }
+.rv-selo-st.ok { background: #E8F3EA; color: #2B6B3A; } .rv-selo-st.alerta { background: #f6f6f6; color: #1f1f1f; } .rv-selo-st.ruim { background: #FBE6E3; color: #A33426; }
+.rv-mes-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #f2f2f2; border-radius: 10px; background: #fff; font-size: 13.5px; font-weight: 600; color: #0d0d0d; }
+.rv-mes-pill svg { color: #1f1f1f; }
+.rv-abas { display: flex; gap: 4px; margin: 8px 0 10px; padding: 3px; background: #fbfbfb; border-radius: 10px; width: fit-content; max-width: 100%; overflow-x: auto; }
+.rv-abas button { border: 0; background: transparent; padding: 6px 12px; border-radius: 8px; font: inherit; font-size: 13px; color: #292929; cursor: pointer; white-space: nowrap; }
+.rv-abas button.on { background: #fff; color: #0d0d0d; font-weight: 600; box-shadow: 0 1px 2px rgba(13, 13, 13, .12); }
 .rv-conq h2 { justify-content: flex-start; } .rv-conq-n { margin-left: auto; font-weight: 400; font-size: 12.5px; color: #8A8576; }
-.rv-conq-barra { height: 8px; border-radius: 99px; background: #ECE9DF; margin: 0 0 12px; overflow: hidden; } .rv-conq-barra i { display: block; height: 100%; background: #C9972F; border-radius: 99px; }
+.rv-conq-barra { height: 8px; border-radius: 99px; background: #f6f6f6; margin: 0 0 12px; overflow: hidden; } .rv-conq-barra i { display: block; height: 100%; background: #343434; border-radius: 99px; }
 @media (max-width: 520px) { .rv-conq-n { display: none; } .rv-mes-pill { padding: 7px 11px; font-size: 13px; } }
 
 
 /* ---------- Mesmo padrão em todas as telas: cartões brancos, número colorido, sem degradê ---------- */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.ok, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.perigo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.aviso, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi:not(.ok):not(.perigo):not(.aviso) { background: #fff !important; border: 1px solid #E3E0D6 !important; box-shadow: none !important; border-radius: 14px !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.perigo { box-shadow: inset 3px 0 0 #C0392B !important; } html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.ok { box-shadow: inset 3px 0 0 #2B8A5A !important; } html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.aviso { box-shadow: inset 3px 0 0 #D9822B !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra { background: #F6EFD9 !important; border: 1px solid #E0C77E !important; color: #3A3426 !important; box-shadow: none !important; border-radius: 12px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra { background: #f6f6f6 !important; border: 1px solid #595959 !important; color: #1d1d1d !important; box-shadow: none !important; border-radius: 12px !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.fim { background: #E8F3EA !important; border-color: #A9D2B4 !important; color: #17503A !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.falta { background: #FBE6E3 !important; border-color: #EBB4AB !important; color: #8E2A1E !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje:not(.aperto) { background: #fff !important; border: 1px solid #E3E0D6 !important; border-left: 4px solid #2B8A5A !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ms-painel, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ms-agora, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-card { box-shadow: none !important; border: 1px solid #E3E0D6 !important; border-radius: 14px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje:not(.aperto) { background: #fff !important; border: 1px solid #f2f2f2 !important; border-left: 4px solid #2B8A5A !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ms-painel, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ms-agora, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-card { box-shadow: none !important; border: 1px solid #f2f2f2 !important; border-radius: 14px !important; }
 
 /* ---------- Topo do Início como na referência: saudação com data, avatar, busca e Novo ---------- */
 html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola { display: flex; flex-direction: column; margin-right: auto; line-height: 1.25; min-width: 0; }
-html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola b { font-size: 18px; font-weight: 700; color: #1B1812; white-space: nowrap; }
-html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola small { font-size: 12.5px; color: #6B6556; white-space: nowrap; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola b { font-size: 18px; font-weight: 700; color: #0d0d0d; white-space: nowrap; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-ola small { font-size: 12.5px; color: #292929; white-space: nowrap; }
 html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-cam, html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-vivo { display: none !important; }
 html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-marca { display: none !important; }
-html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar { order: -1; background: #F6EFD9; border: 1px solid #E0C77E; color: #6B4506; font-weight: 700; }
+html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar { order: -1; background: #f6f6f6; border: 1px solid #595959; color: #181818; font-weight: 700; }
 html.gs-app.gs-app.gs-app.gs-app body .rv-ola { display: none !important; }
 @media (max-width: 899px) {
   html.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio { flex-wrap: wrap; row-gap: 10px; }
@@ -154,11 +154,11 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje b.rv-hoje-v { displ
 }
 
 /* Barra de baixo (celular): reta, branca, largura total, como na referência */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { left: 0 !important; right: 0 !important; bottom: 0 !important; border-radius: 0 !important; border: 0 !important; border-top: 1px solid var(--pf-linha) !important; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important; box-shadow: 0 -6px 20px -14px rgba(27, 24, 18, .25) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { left: 0 !important; right: 0 !important; bottom: 0 !important; border-radius: 0 !important; border: 0 !important; border-top: 1px solid var(--pf-linha) !important; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important; box-shadow: 0 -6px 20px -14px rgba(13, 13, 13, .25) !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a { border-radius: 12px !important; min-height: 50px !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on { background: transparent !important; color: #8A6A1F !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on svg { color: #B8892B !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas .cm-mais { width: 52px !important; height: 52px !important; transform: translateY(-10px) !important; border: 3px solid #fff !important; box-shadow: 0 8px 18px -8px rgba(184, 137, 43, .6) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on { background: transparent !important; color: #232323 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas a.on svg { color: #303030 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas .cm-mais { width: 52px !important; height: 52px !important; transform: translateY(-10px) !important; border: 3px solid #fff !important; box-shadow: 0 8px 18px -8px rgba(48, 48, 48, .6) !important; }
 
 /* ===== Celular: segue a referência (topo, cartões lado a lado, barra de 5) ===== */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { grid-template-columns: repeat(5, 1fr) !important; }
@@ -188,21 +188,21 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body nav.cm-abas { 
 html.gs-app .gs-app2.cm-casca .gs-principal > div:not([class]) > *, html.gs-app .gs-app2.cm-casca .gs-principal .tool-screen { grid-column: 1 / -1 !important; min-width: 0; width: 100%; }
 
 /* ===== Mais presença: o que importa chama atenção (nada apagado) ===== */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app { --pf-suave: #4A4538; --pf-linha: #D9D3C2; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta { background: #fff !important; border: 1px solid #E3DFD0 !important; border-left: 6px solid #B8821A !important; border-radius: 16px !important; padding: 18px 20px !important; box-shadow: 0 10px 24px -18px rgba(60, 45, 10, .5) !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta b { font-size: clamp(18px, 4.6vw, 23px) !important; line-height: 1.3 !important; font-weight: 800 !important; color: #1B1812 !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta > :first-child { color: #7A5207 !important; font-weight: 800 !important; letter-spacing: .1em; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta .cm-link { color: #7A5207 !important; font-weight: 700 !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .card { border-color: var(--pf-linha) !important; box-shadow: 0 8px 22px -16px rgba(60, 45, 10, .45) !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi b, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi strong, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi [class*="valor"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi [class*="num"] { font-weight: 800 !important; font-size: 1.55em; letter-spacing: -.02em; color: #1B1812; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app { --pf-suave: #1b1b1b; --pf-linha: #ededed; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta { background: #fff !important; border: 1px solid #f1f1f1 !important; border-left: 6px solid #2c2c2c !important; border-radius: 16px !important; padding: 18px 20px !important; box-shadow: 0 10px 24px -18px rgba(21, 21, 21, .5) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta b { font-size: clamp(18px, 4.6vw, 23px) !important; line-height: 1.3 !important; font-weight: 800 !important; color: #0d0d0d !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta > :first-child { color: #1b1b1b !important; font-weight: 800 !important; letter-spacing: .1em; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-resposta .cm-link { color: #1b1b1b !important; font-weight: 700 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .card { border-color: var(--pf-linha) !important; box-shadow: 0 8px 22px -16px rgba(21, 21, 21, .45) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi b, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi strong, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi [class*="valor"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi [class*="num"] { font-weight: 800 !important; font-size: 1.55em; letter-spacing: -.02em; color: #0d0d0d; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi { background: #fff !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body h1, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .tool-top h1 { font-weight: 800 !important; color: #1B1812 !important; letter-spacing: -.02em; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-card h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body h3 { font-weight: 800 !important; color: #1B1812 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body h1, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .tool-top h1 { font-weight: 800 !important; color: #0d0d0d !important; letter-spacing: -.02em; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-card h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-card h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body h2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body h3 { font-weight: 800 !important; color: #0d0d0d !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main p, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main small, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main li { color: var(--pf-suave); }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-eyebrow, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-lab, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .section-label, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .diag-label { color: #7A5207 !important; font-weight: 800 !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-ouro, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn.cheio, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-primary, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-acoes .gs-btn:first-child { background: linear-gradient(180deg, #E8BE55 0%, #C9972F 100%) !important; color: #1B1204 !important; font-weight: 800 !important; border: 1px solid #A87B1C !important; box-shadow: 0 10px 20px -10px rgba(168, 123, 28, .8), inset 0 1px 0 rgba(255, 255, 255, .45) !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-b2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-outline, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn:not(.cheio) { border: 1.5px solid #CFC7B0 !important; font-weight: 700 !important; color: #1B1812 !important; background: #fff !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-abas a { color: #4A4538; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-eyebrow, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-lab, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .section-label, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .diag-label { color: #1b1b1b !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-ouro, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn.cheio, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-primary, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-acoes .gs-btn:first-child { background: linear-gradient(180deg, #5e5e5e 0%, #343434 100%) !important; color: #FFFFFF !important; font-weight: 800 !important; border: 1px solid #292929 !important; box-shadow: 0 10px 20px -10px rgba(41, 41, 41, .8), inset 0 1px 0 rgba(255, 255, 255, .45) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-b2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .btn-outline, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-btn:not(.cheio) { border: 1.5px solid #e8e8e8 !important; font-weight: 700 !important; color: #0d0d0d !important; background: #fff !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-abas a { color: #1b1b1b; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje b.rv-hoje-v { font-size: clamp(42px, 11vw, 54px) !important; font-weight: 800 !important; }
 
 /* Rótulos de gráfico inteiros (sem "Reserva d...") e cartões de atalho com largura útil */
@@ -212,117 +212,114 @@ html.gs-app.gs-app.gs-app.gs-app body .pu-eixo.cada span { white-space: normal !
 html.gs-app.gs-app.gs-app.gs-app body main [class*="passo"], html.gs-app.gs-app.gs-app.gs-app body main [class*="cm-pass"] { max-width: 100%; box-sizing: border-box; }
 
 /* "Depois disso, faça isto": ferramentas se ligando, com destaque */
-html.gs-app.gs-app.gs-app.gs-app body .rv-depois { margin-top: 22px; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #E3DFD0; border-left: 6px solid #B8821A; box-shadow: 0 10px 24px -18px rgba(60, 45, 10, .5); }
-html.gs-app.gs-app.gs-app.gs-app body .rv-depois h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; color: #1B1812; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois { margin-top: 22px; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #f1f1f1; border-left: 6px solid #2c2c2c; box-shadow: 0 10px 24px -18px rgba(21, 21, 21, .5); }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; color: #0d0d0d; }
 html.gs-app.gs-app.gs-app.gs-app body .rv-depois-lista { display: grid; gap: 8px; }
 @media (min-width: 900px) { html.gs-app.gs-app.gs-app.gs-app body .rv-depois-lista { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
-html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #FAF8F2; border: 1px solid #E3DFD0; text-decoration: none; color: #1B1812; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #fbfbfb; border: 1px solid #f1f1f1; text-decoration: none; color: #0d0d0d; }
 html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item b { display: block; font-size: 15px; font-weight: 800; }
-html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item small { display: block; color: #4A4538; font-size: 13px; margin-top: 2px; }
-html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item em { display: block; font-style: normal; font-weight: 700; font-size: 12.5px; color: #7A5207; margin-top: 4px; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item small { display: block; color: #1b1b1b; font-size: 13px; margin-top: 2px; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item em { display: block; font-style: normal; font-weight: 700; font-size: 12.5px; color: #1b1b1b; margin-top: 4px; }
 html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item.perigo em { color: #B3261E; }
-html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item svg { flex: none; color: #A87B1C; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-depois-item svg { flex: none; color: #292929; }
 
 /* ===== O importante não pode ficar apagado: rótulos, etiquetas, botões e valores ===== */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-rotulo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-lab { font-size: 12.5px !important; font-weight: 800 !important; color: #6B4A06 !important; letter-spacing: .09em; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card:has(> .gs-rotulo) { border-left: 5px solid #B8821A !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-rotulo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pv-lab { font-size: 12.5px !important; font-weight: 800 !important; color: #181818 !important; letter-spacing: .09em; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card:has(> .gs-rotulo) { border-left: 5px solid #2c2c2c !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-etiqueta { font-size: 13px !important; font-weight: 800 !important; padding: 4px 11px !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-etiqueta.ok { background: #CDEBD3 !important; color: #0B5A26 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-etiqueta.aviso, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-etiqueta.ouro { background: #F6D77C !important; color: #4F3300 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-etiqueta.perigo { background: #F8C9C3 !important; color: #8A1810 !important; }
 /* botões secundários: contorno firme e texto forte, nunca "fantasma" */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.pequeno:not(.cheio):not(.link), html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main button.pv-b2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .btn-outline, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-acoes .gs-btn:not(:first-child):not(.link) { border: 1.5px solid #8F7430 !important; background: #fff !important; color: #1B1812 !important; font-weight: 800 !important; font-size: 14.5px !important; min-height: 42px; box-shadow: 0 1px 0 rgba(143, 116, 48, .25) !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec:hover, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.pequeno:not(.cheio):not(.link):hover { background: #FBF6E4 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.pequeno:not(.cheio):not(.link), html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main button.pv-b2, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .btn-outline, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-acoes .gs-btn:not(:first-child):not(.link) { border: 1.5px solid #282828 !important; background: #fff !important; color: #0d0d0d !important; font-weight: 800 !important; font-size: 14.5px !important; min-height: 42px; box-shadow: 0 1px 0 rgba(40, 40, 40, .25) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec:hover, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.pequeno:not(.cheio):not(.link):hover { background: #fbfbfb !important; }
 /* "Usar a sobra", "Não devo essa" e afins: link-botão visível */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { color: #1B1812 !important; font-weight: 800 !important; text-decoration: none !important; border: 1.5px solid #8F7430 !important; background: #fff !important; border-radius: 999px !important; min-height: 40px; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { color: #0d0d0d !important; font-weight: 800 !important; text-decoration: none !important; border: 1.5px solid #282828 !important; background: #fff !important; border-radius: 999px !important; min-height: 40px; }
 /* passo recomendado: sai do cinza e ganha presença */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-passo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-passo { background: #FBF8EE !important; border: 1px solid #E3D6A8 !important; border-left: 5px solid #B8821A !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-passo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-passo { background: #fbfbfb !important; border: 1px solid #eaeaea !important; border-left: 5px solid #2c2c2c !important; }
 /* valores e textos de apoio */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-grande, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ini-valor { font-weight: 800 !important; color: #1B1812 !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-sub, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-mudo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-card p { color: #3F3A2E !important; font-size: 14.5px; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main small, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-dica { color: #4A4538 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-grande, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ini-valor { font-weight: 800 !important; color: #0d0d0d !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-sub, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-mudo, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-card p { color: #171717 !important; font-size: 14.5px; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main small, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-dica { color: #1b1b1b !important; }
 /* funil do mês: barras fortes, números legíveis, alerta claro quando acaba o dinheiro */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra { background: linear-gradient(180deg, #E7BD52, #C9972F) !important; border: 1px solid #A87B1C !important; color: #1B1204 !important; box-shadow: 0 8px 16px -10px rgba(168, 123, 28, .8) !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra span, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra b { color: #1B1204 !important; font-weight: 800 !important; font-size: 15px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra { background: linear-gradient(180deg, #5f5f5f, #343434) !important; border: 1px solid #292929 !important; color: #FFFFFF !important; box-shadow: 0 8px 16px -10px rgba(41, 41, 41, .8) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra span, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra b { color: #090909 !important; font-weight: 800 !important; font-size: 15px !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.falta { background: linear-gradient(180deg, #E5584D, #B3261E) !important; border-color: #8A1810 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.falta span, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.falta b { color: #fff !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-segue { color: #3F3A2E !important; font-weight: 800 !important; font-size: 13.5px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-segue { color: #171717 !important; font-weight: 800 !important; font-size: 13.5px !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-segue.estouro { color: #B3261E !important; }
 
 /* ===== Destaque forte: listas, valores, cartões recolhíveis, ajustadores ===== */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha { padding: 14px 4px !important; border-bottom: 1px solid #E4DEC9 !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha b { font-size: 16px !important; font-weight: 800 !important; color: #1B1812 !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha small { font-size: 13.5px !important; color: #4A4538 !important; font-weight: 600; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha > :last-child:not(.gs-corpo) { font-weight: 800 !important; font-size: 17px !important; color: #1B1812; font-variant-numeric: tabular-nums; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha :is(i, .gs-icone, .gs-ic, [class*="ic"]):first-child:has(svg) { background: #F5E7B8 !important; color: #6B4A06 !important; border-radius: 12px !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha :is(i, .gs-icone, .gs-ic, [class*="ic"]):first-child svg { color: #6B4A06 !important; stroke-width: 2.2; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link.pequeno { text-decoration: none !important; border: 1.5px solid #8F7430 !important; background: #fff !important; color: #1B1812 !important; min-height: 38px; min-width: 52px; border-radius: 999px !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha { padding: 14px 4px !important; border-bottom: 1px solid #f0f0f0 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha b { font-size: 16px !important; font-weight: 800 !important; color: #0d0d0d !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha small { font-size: 13.5px !important; color: #1b1b1b !important; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha > :last-child:not(.gs-corpo) { font-weight: 800 !important; font-size: 17px !important; color: #0d0d0d; font-variant-numeric: tabular-nums; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha :is(i, .gs-icone, .gs-ic, [class*="ic"]):first-child:has(svg) { background: #f0f0f0 !important; color: #181818 !important; border-radius: 12px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-linha :is(i, .gs-icone, .gs-ic, [class*="ic"]):first-child svg { color: #181818 !important; stroke-width: 2.2; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link.pequeno { text-decoration: none !important; border: 1.5px solid #282828 !important; background: #fff !important; color: #0d0d0d !important; min-height: 38px; min-width: 52px; border-radius: 999px !important; font-weight: 800 !important; }
 /* cartões recolhíveis ("De onde vem esse valor", "Como cheguei nisso") */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body details.gs-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body details.gs-aprende { border-left: 5px solid #B8821A !important; background: #fff !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body details.gs-card > summary, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body details.gs-aprende > summary { font-weight: 800 !important; font-size: 16px !important; color: #1B1812 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body details.gs-card, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body details.gs-aprende { border-left: 5px solid #2c2c2c !important; background: #fff !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body details.gs-card > summary, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body details.gs-aprende > summary { font-weight: 800 !important; font-size: 16px !important; color: #0d0d0d !important; }
 /* número grande da ferramenta e anel */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-grande { font-size: clamp(34px, 8vw, 46px) !important; line-height: 1.05; letter-spacing: -.02em; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card.destaque { border: 1.5px solid #CDBF8F !important; box-shadow: 0 14px 28px -20px rgba(60, 45, 10, .55) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-card.destaque { border: 1.5px solid #5a5a5a !important; box-shadow: 0 14px 28px -20px rgba(21, 21, 21, .55) !important; }
 /* campo de busca e filtros */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input[type="search"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input[type="text"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input:not([type]) { border: 1.5px solid #B9AE8C !important; background: #fff !important; color: #1B1812 !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input::placeholder { color: #6B6556 !important; opacity: 1; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-chip, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button { border: 1.5px solid #B9AE8C !important; font-weight: 800 !important; color: #1B1812 !important; background: #fff !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button[aria-pressed="true"] { background: #F6E3A8 !important; color: #1F1A0E !important; border: 2px solid #C9972B !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input[type="search"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input[type="text"], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input:not([type]) { border: 1.5px solid #5d5d5d !important; background: #fff !important; color: #0d0d0d !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main input::placeholder { color: #292929 !important; opacity: 1; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-chip, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button { border: 1.5px solid #5d5d5d !important; font-weight: 800 !important; color: #0d0d0d !important; background: #fff !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-chip.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button.on, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-chips button[aria-pressed="true"] { background: #eeeeee !important; color: #0d0d0d !important; border: 2px solid #333333 !important; font-weight: 800 !important; }
 
 /* celular: o topo rola junto com a página (não cobre o conteúdo) e botões pequenos não quebram o texto */
 @media (max-width: 899px) {
-  html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-topo { position: static !important; background: #F4F3EF !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-topo { position: static !important; background: #fbfbfb !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.pequeno, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.sec, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { white-space: nowrap; flex-shrink: 0; }
 /* sem sublinhado em botões e links-botão */
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main button, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main a.gs-btn, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .cm-link, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .rv-link { text-decoration: none !important; }
 
 /* Seu próximo passo (o coach no topo do Início) */
-html.gs-app.gs-app.gs-app.gs-app body .rv-proximo { margin: 12px 0 16px; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1.5px solid #CDBF8F; border-left: 7px solid #B8821A; box-shadow: 0 16px 30px -20px rgba(60, 45, 10, .6); }
-html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-rot { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #6B4A06; }
-html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-rot em { margin-left: auto; font-style: normal; letter-spacing: 0; text-transform: none; font-size: 13px; color: #4A4538; }
-html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-t { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: clamp(20px, 5.4vw, 26px); line-height: 1.2; font-weight: 800; color: #1B1812; }
-html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-d { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #3F3A2E; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo { margin: 12px 0 16px; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1.5px solid #5a5a5a; border-left: 7px solid #2c2c2c; box-shadow: 0 16px 30px -20px rgba(21, 21, 21, .6); }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-rot { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #181818; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-rot em { margin-left: auto; font-style: normal; letter-spacing: 0; text-transform: none; font-size: 13px; color: #1b1b1b; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-t { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: clamp(20px, 5.4vw, 26px); line-height: 1.2; font-weight: 800; color: #0d0d0d; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-d { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #171717; }
 html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-acoes .rv-ouro { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; font-size: 16px; }
 html.gs-app.gs-app.gs-app.gs-app body .rv-proximo-acoes .pv-b2 { display: inline-flex; align-items: center; min-height: 46px; }
-/* faixa de Natal: texto claro sobre o vinho (a regra geral de textos escuros não vale aqui) */
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa p, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa small, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa-t p { color: #F6E7D8 !important; }
-html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .nt-faixa b { color: #FFE9A8 !important; }
 /* fileiras de botões quebram em linhas em vez de cortar no lado */
 html.gs-app.gs-app.gs-app.gs-app body main .gs-chips, html.gs-app.gs-app.gs-app.gs-app body main .gs-acoes { flex-wrap: wrap !important; overflow: visible !important; }
 
-.ab-painel-dica { flex-basis: 100%; margin: 4px 2px 0; font-size: 13px; font-weight: 600; color: #5B4A1F; }
+.ab-painel-dica { flex-basis: 100%; margin: 4px 2px 0; font-size: 13px; font-weight: 600; color: #1a1a1a; }
 
-.as-total { margin: 4px 0 10px; padding: 12px 14px; border-radius: 12px; background: #FBF3DC; border: 1.5px solid #E2C877; font-size: 15px; color: #3B2F0F; }
+.as-total { margin: 4px 0 10px; padding: 12px 14px; border-radius: 12px; background: #f8f8f8; border: 1.5px solid #5a5a5a; font-size: 15px; color: #161616; }
 .as-total b { font-weight: 800; }
 .as-ok { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #2E7D4F; background: #E7F4EC; color: #1E6B3F; font-weight: 800; font-size: 14px; white-space: nowrap; cursor: pointer; }
 
 /* Bem-vindo de volta: cartão claro, texto forte (nada escuro) */
-html.gs-app.gs-app.gs-app.gs-app .cm-volta { background: #FFFFFF !important; color: #1F1A0E !important; border: 1px solid #E8DFC8; border-left: 6px solid #C9972B; box-shadow: 0 8px 22px -14px rgba(60,45,10,.35) !important; }
-html.gs-app.gs-app.gs-app.gs-app .cm-volta .cm-eyebrow { color: #7A5B12 !important; font-weight: 800; }
-html.gs-app.gs-app.gs-app.gs-app .cm-volta p { color: #2B2414 !important; font-size: 16px; font-weight: 600; }
-html.gs-app.gs-app.gs-app.gs-app .cm-volta p b { color: #1F1A0E !important; font-weight: 800; }
-html.gs-app.gs-app.gs-app.gs-app .cm-volta .cm-fechar { color: #5B4A1F; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta { background: #FFFFFF !important; color: #0d0d0d !important; border: 1px solid #f1f1f1; border-left: 6px solid #333333; box-shadow: 0 8px 22px -14px rgba(21, 21, 21,.35) !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta .cm-eyebrow { color: #1d1d1d !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta p { color: #131313 !important; font-size: 16px; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta p b { color: #0d0d0d !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app .cm-volta .cm-fechar { color: #1a1a1a; }
 
 /* Meu plano */
 .pt-inicio { display: grid; gap: 14px; }
-.pt-lead { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.3; color: #1F1A0E; }
+.pt-lead { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.3; color: #0d0d0d; }
 .pt-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.pt-passos li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid #E8DFC8; border-left: 5px solid #C9972B; }
-.pt-passos li > span { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #C9972B; color: #1F1A0E; font-weight: 800; display: grid; place-items: center; }
-.pt-passos b { display: block; font-size: 16px; color: #1F1A0E; }
-.pt-passos small { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: #4A3F25; line-height: 1.4; }
+.pt-passos li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid #f1f1f1; border-left: 5px solid #333333; }
+.pt-passos li > span { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #333333; color: #FFFFFF; font-weight: 800; display: grid; place-items: center; }
+.pt-passos b { display: block; font-size: 16px; color: #0d0d0d; }
+.pt-passos small { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: #171717; line-height: 1.4; }
 .pt-btn { width: 100%; justify-content: center; text-align: center; min-height: 52px; font-weight: 800; }
 .pt-sec { display: inline-flex; align-items: center; text-decoration: none; }
 html.gs-app.gs-app.gs-app.gs-app .tk-status { font-size: 16px; font-weight: 800; border-left-width: 6px; }
-html.gs-app.gs-app.gs-app.gs-app .tk-month { background: #fff !important; border: 1px solid #E8DFC8 !important; }
-html.gs-app.gs-app.gs-app.gs-app .tk-q { color: #1F1A0E !important; font-weight: 800; }
-html.gs-app.gs-app.gs-app.gs-app .tk-from, html.gs-app.gs-app.gs-app.gs-app .tk-month .field-hint { color: #4A3F25 !important; font-weight: 600; }
-html.gs-app.gs-app.gs-app.gs-app .tk-task-head { color: #1F1A0E !important; font-size: 17px; }
-html.gs-app.gs-app.gs-app.gs-app .tk-task-head span { color: #7A5B12; font-size: 18px; }
-html.gs-app.gs-app.gs-app.gs-app .tk-choices button { background: #fff !important; border: 1.5px solid #8F7430 !important; color: #1F1A0E !important; font-weight: 700; min-height: 48px; }
-html.gs-app.gs-app.gs-app.gs-app .tk-choices button.on { background: #C9972B !important; border-color: #8F7430 !important; color: #1F1A0E !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app .tk-month { background: #fff !important; border: 1px solid #f1f1f1 !important; }
+html.gs-app.gs-app.gs-app.gs-app .tk-q { color: #0d0d0d !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app .tk-from, html.gs-app.gs-app.gs-app.gs-app .tk-month .field-hint { color: #171717 !important; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app .tk-task-head { color: #0d0d0d !important; font-size: 17px; }
+html.gs-app.gs-app.gs-app.gs-app .tk-task-head span { color: #1d1d1d; font-size: 18px; }
+html.gs-app.gs-app.gs-app.gs-app .tk-choices button { background: #fff !important; border: 1.5px solid #282828 !important; color: #0d0d0d !important; font-weight: 700; min-height: 48px; }
+html.gs-app.gs-app.gs-app.gs-app .tk-choices button.on { background: #333333 !important; border-color: #282828 !important; color: #FFFFFF !important; font-weight: 800; }
 
 /* Configure no seu ritmo: título em cima, botões embaixo */
 .ck-linha { flex-wrap: wrap; align-items: center; }
@@ -332,131 +329,131 @@ html.gs-app.gs-app.gs-app.gs-app .tk-choices button.on { background: #C9972B !im
 .ck-linha .gs-btn + .gs-btn { margin-left: 0; }
 
 /* Coach: escolhas marcadas em dourado (nada escuro), texto legível */
-html.gs-app.gs-app.gs-app.gs-app .cm-chip.on { background: #F6E3A8 !important; border: 2px solid #C9972B !important; color: #1F1A0E !important; }
-html.gs-app.gs-app.gs-app.gs-app .cm-chip.on * , html.gs-app.gs-app.gs-app.gs-app .cm-chip.on small { color: #3B2F0F !important; opacity: 1 !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-chip.on { background: #eeeeee !important; border: 2px solid #333333 !important; color: #0d0d0d !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-chip.on * , html.gs-app.gs-app.gs-app.gs-app .cm-chip.on small { color: #161616 !important; opacity: 1 !important; }
 html.gs-app.gs-app.gs-app.gs-app .cm-chip { font-weight: 700; min-height: 48px; }
-html.gs-app.gs-app.gs-app.gs-app .cm-chip small { font-size: 13.5px; font-weight: 600 !important; color: #4A3F25; display: block; }
+html.gs-app.gs-app.gs-app.gs-app .cm-chip small { font-size: 13.5px; font-weight: 600 !important; color: #171717; display: block; }
 .cm-chips { display: grid; gap: 10px; }
 .cm-chips .cm-chip { width: 100%; text-align: left; flex: none !important; }
 
 /* Guardar: barra de progresso no lugar do anel vazio (celular) */
 .gu-prog { margin: 8px 0 6px; }
-.gu-prog-barra { height: 14px; border-radius: 999px; background: #EADFC2; overflow: hidden; }
-.gu-prog-barra i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #D9B45E, #B8851C); }
-.gu-prog b { display: block; margin-top: 6px; font-size: 15px; color: #1F1A0E; }
+.gu-prog-barra { height: 14px; border-radius: 999px; background: #f0f0f0; overflow: hidden; }
+.gu-prog-barra i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #5f5f5f, #2d2d2d); }
+.gu-prog b { display: block; margin-top: 6px; font-size: 15px; color: #0d0d0d; }
 @media (max-width: 899px) { .cm-topo-area .cm-anel { display: none; } .cm-topo-area .cm-num { font-size: 44px; font-weight: 800; } }
 
 /* Selos / conquistas: bloqueados legíveis, ganhos em destaque */
-html.gs-app.gs-app.gs-app.gs-app .selo-tile { background: #fff !important; border: 1.5px solid #E2D6B4 !important; }
+html.gs-app.gs-app.gs-app.gs-app .selo-tile { background: #fff !important; border: 1.5px solid #ececec !important; }
 html.gs-app.gs-app.gs-app.gs-app .selo-tile.locked { opacity: 1 !important; filter: none !important; }
-html.gs-app.gs-app.gs-app.gs-app .selo-tile-label { color: #1F1A0E !important; font-weight: 700; font-size: 14px; }
-html.gs-app.gs-app.gs-app.gs-app .selo-tile.earned { background: #FBF1CF !important; border: 2px solid #C9972B !important; }
+html.gs-app.gs-app.gs-app.gs-app .selo-tile-label { color: #0d0d0d !important; font-weight: 700; font-size: 14px; }
+html.gs-app.gs-app.gs-app.gs-app .selo-tile.earned { background: #f5f5f5 !important; border: 2px solid #333333 !important; }
 
 .gs-pulsa { animation: gsPulsa 0.6s ease-in-out 3; }
-@keyframes gsPulsa { 0%,100% { box-shadow: 0 0 0 0 rgba(201,151,43,.0); } 50% { box-shadow: 0 0 0 8px rgba(201,151,43,.45); } }
+@keyframes gsPulsa { 0%,100% { box-shadow: 0 0 0 0 rgba(51, 51, 51,.0); } 50% { box-shadow: 0 0 0 8px rgba(51, 51, 51,.45); } }
 
 /* Mais: cada ferramenta é um cartão (dá pra ver que é uma ferramenta) */
 html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-lista { background: transparent !important; border: 0 !important; box-shadow: none !important; gap: 10px !important; overflow: visible !important; border-radius: 0 !important; }
-html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha { background: #fff !important; border: 1.5px solid #E2D6B4 !important; border-left: 6px solid #C9972B !important; border-radius: 16px !important; box-shadow: 0 6px 16px -10px rgba(60,45,10,.35) !important; min-height: 78px; padding: 12px 14px !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha { background: #fff !important; border: 1.5px solid #ececec !important; border-left: 6px solid #333333 !important; border-radius: 16px !important; box-shadow: 0 6px 16px -10px rgba(21, 21, 21,.35) !important; min-height: 78px; padding: 12px 14px !important; }
 html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha:active { transform: scale(.985); }
-html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha i { background: #C9972B !important; color: #1F1A0E !important; border-radius: 14px !important; width: 46px; height: 46px; }
-html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha b { font-size: 17px; font-weight: 800; color: #1F1A0E; }
-html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha small { color: #4A3F25; font-weight: 600; }
-html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha > svg:last-child { color: #8F7430 !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha i { background: #333333 !important; color: #FFFFFF !important; border-radius: 14px !important; width: 46px; height: 46px; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha b { font-size: 17px; font-weight: 800; color: #0d0d0d; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha small { color: #171717; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha > svg:last-child { color: #282828 !important; }
 html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-linha.perigo, html.gs-app.gs-app.gs-app.gs-app .ms-luxo:not(.ms-simples) .ms-agora { border-left-color: #C0392B !important; }
-html.gs-app.gs-app.gs-app.gs-app .ms-perfil { background: #fff !important; color: #1F1A0E !important; border: 1.5px solid #E2D6B4 !important; border-left: 6px solid #C9972B !important; box-shadow: none !important; }
-html.gs-app.gs-app.gs-app.gs-app .ms-perfil small { color: #4A3F25 !important; font-weight: 600; }
-html.gs-app.gs-app.gs-app.gs-app .ms-perfil b { color: #1F1A0E !important; }
-html.gs-app.gs-app.gs-app.gs-app .ms-perfil svg:last-child { color: #8F7430 !important; }
-html.gs-app.gs-app.gs-app.gs-app .ms-perfil i { background: #C9972B !important; color: #1F1A0E !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil { background: #fff !important; color: #0d0d0d !important; border: 1.5px solid #ececec !important; border-left: 6px solid #333333 !important; box-shadow: none !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil small { color: #171717 !important; font-weight: 600; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil b { color: #0d0d0d !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil svg:last-child { color: #282828 !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-perfil i { background: #333333 !important; color: #FFFFFF !important; }
 @media (max-width: 899px) { .ms-luxo .ms-paineis { display: none !important; } .ms-filtros { flex-wrap: nowrap !important; overflow-x: auto; } }
 html.gs-app.gs-app.gs-app.gs-app .ms-luxo .ms-linha i svg, html.gs-app.gs-app.gs-app.gs-app .ms-perfil i svg { color: #fff !important; stroke: #fff !important; }
-html.gs-app.gs-app.gs-app.gs-app .ms-luxo .ms-linha i, html.gs-app.gs-app.gs-app.gs-app .ms-perfil i { background: #A97B1C !important; }
+html.gs-app.gs-app.gs-app.gs-app .ms-luxo .ms-linha i, html.gs-app.gs-app.gs-app.gs-app .ms-perfil i { background: #292929 !important; }
 
 /* ===== Design: cores com significado (verde bom, vermelho ruim, amarelo atenção) ===== */
 /* Como o seu mês fecha */
 .rv-conta-mes ul { list-style: none; margin: 8px 0 0; padding: 0; }
-.rv-conta-mes li { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid #EFE6CC; }
-.rv-conta-mes li span { color: #4A3F25 !important; font-weight: 600; }
-.rv-conta-mes li b { font-size: 18px; font-weight: 800; color: #1F1A0E; }
+.rv-conta-mes li { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid #f3f3f3; }
+.rv-conta-mes li span { color: #171717 !important; font-weight: 600; }
+.rv-conta-mes li b { font-size: 18px; font-weight: 800; color: #0d0d0d; }
 .rv-conta-mes li.pos b { color: #1E7A46; }
 .rv-conta-mes li.neg b, .rv-conta-mes li.fim.neg b { color: #C0392B; }
-.rv-conta-mes li.fim { border-bottom: 0; margin-top: 4px; padding: 14px 14px; border-radius: 14px; background: #FBF1CF; }
+.rv-conta-mes li.fim { border-bottom: 0; margin-top: 4px; padding: 14px 14px; border-radius: 14px; background: #f5f5f5; }
 .rv-conta-mes li.fim.neg { background: #FBE4E0; }
 .rv-conta-mes li.fim.pos { background: #E4F4EA; }
-.rv-conta-mes li.fim span { color: #1F1A0E !important; font-weight: 800; font-size: 17px; }
+.rv-conta-mes li.fim span { color: #0d0d0d !important; font-weight: 800; font-size: 17px; }
 .rv-conta-mes li.fim b { font-size: 22px; }
 /* juros: alerta vermelho */
 .rv-juros { border-left: 6px solid #C0392B !important; background: #FFF6F4 !important; }
 .rv-juros .pv-lab { color: #9C2A1E !important; font-weight: 800; }
 .rv-juros > b { display: block; margin: 4px 0; font-size: 30px; font-weight: 800; color: #C0392B; }
-.rv-juros small { font-size: 15px; font-weight: 600; color: #3B2F0F; }
+.rv-juros small { font-size: 15px; font-weight: 600; color: #161616; }
 .rv-juros small a { color: #9C2A1E; font-weight: 800; text-decoration: underline; }
 /* listas: nome forte, valor forte */
-.rv-lista li > span b { color: #1F1A0E !important; font-weight: 800; font-size: 16px; }
-.rv-lista li > span small { color: #5B4A1F; font-weight: 600; font-size: 13.5px; }
-.rv-lista li em { font-style: normal; font-weight: 800; font-size: 17px; color: #1F1A0E; }
+.rv-lista li > span b { color: #0d0d0d !important; font-weight: 800; font-size: 16px; }
+.rv-lista li > span small { color: #1a1a1a; font-weight: 600; font-size: 13.5px; }
+.rv-lista li em { font-style: normal; font-weight: 800; font-size: 17px; color: #0d0d0d; }
 .rv-lista li button { min-height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: #1E7A46; color: #fff; font-weight: 800; }
 /* tudo pago: sucesso */
 .pv-vazio { color: #1E7A46 !important; font-weight: 800; background: #E4F4EA; padding: 12px 14px; border-radius: 12px; }
-.rv-abas button.on { background: #F6E3A8 !important; border: 2px solid #C9972B !important; color: #1F1A0E !important; font-weight: 800; }
-.rv-abas button { font-weight: 700; color: #4A3F25; }
-.rv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: #7A5B12; }
+.rv-abas button.on { background: #eeeeee !important; border: 2px solid #333333 !important; color: #0d0d0d !important; font-weight: 800; }
+.rv-abas button { font-weight: 700; color: #171717; }
+.rv-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: #1d1d1d; }
 /* ações rápidas: 3 botões iguais em linha */
 .pn-acoes { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
-.pn-acoes .pn-acao { flex-direction: column !important; align-items: center !important; text-align: center; justify-content: center; min-height: 92px; padding: 12px 6px !important; border: 1.5px solid #E2D6B4 !important; background: #fff !important; border-radius: 16px !important; }
-.pn-acoes .pn-acao.forte { background: #C9972B !important; border-color: #8F7430 !important; }
+.pn-acoes .pn-acao { flex-direction: column !important; align-items: center !important; text-align: center; justify-content: center; min-height: 92px; padding: 12px 6px !important; border: 1.5px solid #ececec !important; background: #fff !important; border-radius: 16px !important; }
+.pn-acoes .pn-acao.forte { background: #333333 !important; border-color: #282828 !important; }
 .pn-acoes .pn-acao i { width: 40px !important; height: 40px !important; }
-.pn-acoes .pn-acao b { font-size: 14px !important; font-weight: 800 !important; color: #1F1A0E !important; }
+.pn-acoes .pn-acao b { font-size: 14px !important; font-weight: 800 !important; color: #0d0d0d !important; }
 .pn-acoes .pn-acao small { display: none !important; }
 /* Coach: passos com a mesma aparência */
-html.gs-app.gs-app.gs-app.gs-app .cm-passo { background: #fff !important; border: 1.5px solid #E2D6B4 !important; border-left: 6px solid #C9972B !important; border-radius: 16px !important; padding: 14px 14px 14px 16px !important; margin: 0 0 12px !important; overflow: hidden; box-sizing: border-box; }
-html.gs-app.gs-app.gs-app.gs-app .cm-passo-atual { background: #FBF1CF !important; border-color: #C9972B !important; margin: 0 0 12px !important; padding: 14px 14px 14px 16px !important; }
-html.gs-app.gs-app.gs-app.gs-app .cm-passo small { color: #4A3F25 !important; font-weight: 600; overflow-wrap: anywhere; }
-html.gs-app.gs-app.gs-app.gs-app .cm-passo b { font-weight: 800; color: #1F1A0E; }
+html.gs-app.gs-app.gs-app.gs-app .cm-passo { background: #fff !important; border: 1.5px solid #ececec !important; border-left: 6px solid #333333 !important; border-radius: 16px !important; padding: 14px 14px 14px 16px !important; margin: 0 0 12px !important; overflow: hidden; box-sizing: border-box; }
+html.gs-app.gs-app.gs-app.gs-app .cm-passo-atual { background: #f5f5f5 !important; border-color: #333333 !important; margin: 0 0 12px !important; padding: 14px 14px 14px 16px !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-passo small { color: #171717 !important; font-weight: 600; overflow-wrap: anywhere; }
+html.gs-app.gs-app.gs-app.gs-app .cm-passo b { font-weight: 800; color: #0d0d0d; }
 /* "Ver as 7 do seu plano · Todas as 18" */
-.gs-acoes .cm-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid #8F7430; border-radius: 12px; background: #fff; font-weight: 800; color: #5B4A1F; text-decoration: none; }
+.gs-acoes .cm-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid #282828; border-radius: 12px; background: #fff; font-weight: 800; color: #1a1a1a; text-decoration: none; }
 .pn-acoes:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr) !important; }
 .pn-acoes:has(> :nth-child(4)) .pn-acao { flex-direction: row !important; text-align: left; justify-content: flex-start; min-height: 64px; padding: 10px 12px !important; }
 
 /* Nada escuro: números de passo, "Continuar", ícones dos atalhos */
-html.gs-app.gs-app.gs-app.gs-app .cm-no.atual { background: #C9972B !important; color: #1F1A0E !important; border-color: #8F7430 !important; }
-html.gs-app.gs-app.gs-app.gs-app .cm-continuar { background: #F6E3A8 !important; color: #1F1A0E !important; border: 1.5px solid #C9972B !important; font-weight: 800 !important; }
-html.gs-app.gs-app.gs-app.gs-app .ad-acao i, html.gs-app.gs-app.gs-app.gs-app a.ms-painel i, html.gs-app.gs-app.gs-app.gs-app .ini-linha i { background: #A97B1C !important; color: #fff !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-no.atual { background: #333333 !important; color: #FFFFFF !important; border-color: #282828 !important; }
+html.gs-app.gs-app.gs-app.gs-app .cm-continuar { background: #eeeeee !important; color: #0d0d0d !important; border: 1.5px solid #333333 !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app .ad-acao i, html.gs-app.gs-app.gs-app.gs-app a.ms-painel i, html.gs-app.gs-app.gs-app.gs-app .ini-linha i { background: #292929 !important; color: #FFFFFF !important; }
 html.gs-app.gs-app.gs-app.gs-app .ad-acao i svg, html.gs-app.gs-app.gs-app.gs-app a.ms-painel i svg { color: #fff !important; stroke: #fff !important; }
 
 /* Ritmo do mês (Gastos): verde = fecha no azul, dourado = pouca folga, vermelho = o dinheiro acaba antes */
-.gs-ritmo { display: grid; gap: 6px; margin: 12px 0; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid #E7E1D0; border-left: 6px solid #2E9B5A; }
-.gs-ritmo b { font-size: 16px; font-weight: 700; color: #1B1812; }
-.gs-ritmo span { font-size: 14.5px; line-height: 1.45; color: #5E5846; }
+.gs-ritmo { display: grid; gap: 6px; margin: 12px 0; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid #f2f2f2; border-left: 6px solid #2E9B5A; }
+.gs-ritmo b { font-size: 16px; font-weight: 700; color: #0d0d0d; }
+.gs-ritmo span { font-size: 14.5px; line-height: 1.45; color: #222222; }
 .gs-ritmo.atencao { border-left-color: #C9972B; background: #FFF8E3; }
 .gs-ritmo.risco { border-left-color: #C23B2E; background: #FDEEEA; }
 .gs-ritmo.risco b { color: #A82C1F; }
 .gs-ritmo .gs-btn { justify-self: start; margin-top: 4px; }
-.gs-ritmo.info { border-left-color: #C9972B; background: #FFFBEF; }
-.gs-cat.nova { border-style: dashed !important; color: #8A5A0A; background: #FFF9E6; }
-.gs-nova-cat { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border-radius: 16px; background: #FFF9E6; border: 1px solid rgba(201,151,43,.35); }
+.gs-ritmo.info { border-left-color: #333333; background: #fbfbfb; }
+.gs-cat.nova { border-style: dashed !important; color: #1f1f1f; background: #fbfbfb; }
+.gs-nova-cat { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border-radius: 16px; background: #fbfbfb; border: 1px solid rgba(51, 51, 51,.35); }
 
 /* ===== Início: ritmo, comparação, trio entrou/saiu/sobrou e saúde ===== */
 .rv-ritmo { margin: 6px 0 0 !important; padding: 9px 12px; border-radius: 12px; font-size: 14.5px; line-height: 1.4; background: #E7F4EA; color: #14532D; }
 .rv-ritmo.atencao { background: #FFF3CF; color: #6B4A06; }
 .rv-ritmo.risco { background: #FCE3DE; color: #A82C1F; }
-.rv-vs { margin: 6px 0 0 !important; font-size: 13.5px; line-height: 1.4; color: #5E5846; }
+.rv-vs { margin: 6px 0 0 !important; font-size: 13.5px; line-height: 1.4; color: #222222; }
 .rv-vs.ok { color: #1F7A45; } .rv-vs.aviso { color: #A8761A; }
 .rv-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
-.rv-trio > div, .rv-trio > a { display: grid; gap: 3px; padding: 14px 14px; border-radius: 18px; background: #fff; border: 1px solid #E7E1D0; text-decoration: none; }
-.rv-trio small { font-size: 12.5px; font-weight: 600; color: #6B6450; }
+.rv-trio > div, .rv-trio > a { display: grid; gap: 3px; padding: 14px 14px; border-radius: 18px; background: #fff; border: 1px solid #f2f2f2; text-decoration: none; }
+.rv-trio small { font-size: 12.5px; font-weight: 600; color: #272727; }
 .rv-trio b { font: 700 clamp(18px, 5vw, 24px)/1.1 'Outfit', sans-serif; letter-spacing: -.02em; }
-.rv-trio i { font-style: normal; font-size: 11px; color: #8A8470; }
+.rv-trio i { font-style: normal; font-size: 11px; color: #353535; }
 .rv-trio .in { border-left: 5px solid #2E9B5A; } .rv-trio .in b { color: #1F7A45; }
 .rv-trio .out { border-left: 5px solid #C23B2E; } .rv-trio .out b { color: #B3261E; }
-.rv-trio .saude { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; border-left: 5px solid #C9972B; }
-.rv-trio .saude b em { font-style: normal; font-size: 13px; color: #8A8470; font-weight: 600; }
+.rv-trio .saude { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; border-left: 5px solid #333333; }
+.rv-trio .saude b em { font-style: normal; font-size: 13px; color: #353535; font-weight: 600; }
 .rv-trio .saude.ok { border-left-color: #2E9B5A; } .rv-trio .saude.ruim { border-left-color: #C23B2E; }
 .rv-det > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
 .rv-det > summary::-webkit-details-marker { display: none; }
 .rv-det > summary h2 { margin: 0 !important; }
-.rv-det > summary::after { content: '+'; font-size: 22px; color: #A8761A; }
+.rv-det > summary::after { content: '+'; font-size: 22px; color: #292929; }
 .rv-det[open] > summary::after { content: '–'; }
 @media (min-width: 900px) { .rv-trio { grid-template-columns: repeat(4, 1fr); } .rv-trio .saude { grid-column: auto; grid-template-columns: 1fr; } }
 .rv-duo > .rv-trio { margin: 0; }
@@ -488,3 +485,33 @@ html.gs-app.gs-app body .pu-centro small { font-size: 10px; margin-top: 2px; }
 
 /* Obrigado: garantia em destaque */
 html.gs-app body .ob-garantia { background: #EAF4EA; border: 1px solid #BFDCC0; color: #1F5B34; border-radius: 14px; padding: 12px 16px; margin: 10px 0 16px; font-size: 14.5px; line-height: 1.45; }
+
+/* identidade preto e branco: botão principal = preto com texto branco, sempre legível */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-novo, .rv-ouro, .btn-primary, .gs-btn:not(.sec):not(.link):not(.ghost)),
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body a.gs-btn:not(.sec):not(.link) { background: #111111 !important; color: #FFFFFF !important; border: 1px solid #111111 !important; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .55) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-novo, .rv-ouro, .btn-primary, .gs-btn:not(.sec):not(.link)) :is(span, svg, b, i, strong) { color: #FFFFFF !important; stroke: currentColor; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-novo, .rv-ouro, .btn-primary, .gs-btn:not(.sec):not(.link)):hover { background: #2a2a2a !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.pn-acao.forte, .gs-fase.atual .gs-fase-no) { background: #111111 !important; color: #FFFFFF !important; border-color: #111111 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pn-acao.forte :is(span, b, svg, i) { color: #FFFFFF !important; }
+.pu-cel { color: rgb(clamp(17, calc(17 + (var(--k, 0) - .4) * 9999), 255), clamp(17, calc(17 + (var(--k, 0) - .4) * 9999), 255), clamp(17, calc(17 + (var(--k, 0) - .4) * 9999), 255)) !important; }
+
+/* hierarquia: o que importa grita, o resto fica quieto */
+html.gs-app.gs-app.gs-app.gs-app body .rv-hoje { border: 2px solid #111111 !important; box-shadow: 0 18px 36px -22px rgba(0, 0, 0, .45) !important; padding-top: 20px !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-hoje-rot { font-size: 13px !important; font-weight: 800 !important; letter-spacing: .08em !important; text-transform: uppercase !important; color: #111111 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-hoje-v { font-size: clamp(60px, 18vw, 84px) !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: -.04em !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-ritmo.risco { background: #B3261E !important; color: #FFFFFF !important; font-weight: 700 !important; font-size: 15px !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-ritmo.risco b { color: #FFFFFF !important; text-decoration: underline; text-underline-offset: 3px; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-ritmo.atencao { background: #FFE9A8 !important; color: #4A3200 !important; font-weight: 700 !important; border: 1px solid #E0B341; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-trio > div b { font-size: clamp(24px, 6.4vw, 30px) !important; font-weight: 800 !important; letter-spacing: -.02em !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-trio > div small { font-size: 12.5px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .06em; color: #4A4A4A !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-lista li.atr { background: #FDECEA; border-radius: 12px; padding-left: 10px; padding-right: 10px; box-shadow: inset 4px 0 0 #B3261E; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-lista li.atr small { color: #B3261E !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-lista li em { font-size: 17px !important; font-weight: 800 !important; font-style: normal; color: #111111 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-lista li b { font-size: 16px !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-juros .pv-lab + * { font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .pv-lab { font-weight: 800 !important; color: #3A3A3A !important; }
+/* texto de apoio mais legível e cartões secundários mais discretos */
+html.gs-app.gs-app.gs-app.gs-app body :is(.rv-card small, .rv-lista small) { color: #4F4F4F; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-card:not(.rv-hoje):not(.rv-proximo) { border-color: #E6E6E6 !important; box-shadow: none !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body b.rv-hoje-v { font: 800 clamp(60px, 18vw, 84px)/1 'Inter', sans-serif !important; letter-spacing: -.04em !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-trio > div b { font-size: clamp(19px, 5.2vw, 26px) !important; white-space: nowrap; }

@@ -14,7 +14,7 @@ export interface Quitada {
   desfazer: () => void; // foi sem querer: tira o pagamento
 }
 
-const CONFETES = Array.from({ length: 26 }, (_, i) => ({ esq: (i * 37) % 100, atraso: (i % 7) * 0.12, cor: ['#D8B060', '#B8860B', '#4F7A4A', '#A34A3A'][i % 4], gira: (i * 53) % 360 }));
+const CONFETES = Array.from({ length: 26 }, (_, i) => ({ esq: (i * 37) % 100, atraso: (i % 7) * 0.12, cor: ['#5f5f5f', '#292929', '#4F7A4A', '#A34A3A'][i % 4], gira: (i * 53) % 360 }));
 
 export function FestaQuitou({ quitada, onFechar }: { quitada: Quitada | null; onFechar: () => void }) {
   const e = useEstado();

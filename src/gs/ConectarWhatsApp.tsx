@@ -70,7 +70,7 @@ export function ConectarWhatsApp({ destaque = false }: { destaque?: boolean }) {
   }
   const link = codigoValido && linha.link_code && WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`VINCULAR ${linha.link_code}`)}` : null;
   return (
-    <div style={destaque ? { margin: '0 0 18px', padding: '16px 18px', borderRadius: 20, border: '1px solid #C5A059', background: '#FFF8E6' } : { margin: '0 0 16px' }}>
+    <div style={destaque ? { margin: '0 0 18px', padding: '16px 18px', borderRadius: 20, border: '1px solid #636363', background: '#fbfbfb' } : { margin: '0 0 16px' }}>
       <p className="cm-mudo" style={{ margin: '0 0 8px' }}><b>Conecte o seu WhatsApp</b> a este painel para anotar gastos por mensagem e receber os lembretes.</p>
       {codigoValido && linha.link_code ? (
         <>

@@ -145,7 +145,7 @@ export function ProgressRing({ pct, tamanho = 132, espessura = 12, rotulo, child
   return (
     <div className="cm-anel" style={{ width: tamanho, height: tamanho }} role="img" aria-label={`${rotulo}: ${Math.round(p)}%`}>
       <svg width={tamanho} height={tamanho} aria-hidden="true">
-        <defs><linearGradient id={`${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#D9B45E" /><stop offset="1" stopColor="#9C7524" /></linearGradient></defs>
+        <defs><linearGradient id={`${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5f5f5f" /><stop offset="1" stopColor="#282828" /></linearGradient></defs>
         <circle className="trilha" cx={tamanho / 2} cy={tamanho / 2} r={r} strokeWidth={espessura} />
         <circle className="valor" cx={tamanho / 2} cy={tamanho / 2} r={r} strokeWidth={espessura} stroke={`url(#${id})`} strokeDasharray={c} strokeDashoffset={c * (1 - p / 100)} style={{ stroke: `url(#${id})` }} />
       </svg>

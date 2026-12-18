@@ -23,9 +23,9 @@ import { track } from '../analytics';
 function SealMini({ numeral }: { numeral: string }) {
   return (
     <svg width="30" height="30" viewBox="0 0 30 30">
-      <circle cx="15" cy="15" r="14" fill="#C6842A" />
-      <circle cx="15" cy="15" r="14" fill="none" stroke="#7A5311" strokeWidth="1" />
-      <text x="15" y="20" textAnchor="middle" fontFamily="Cinzel, serif" fontSize="12" fill="#3A2506">
+      <circle cx="15" cy="15" r="14" fill="#323232" />
+      <circle cx="15" cy="15" r="14" fill="none" stroke="#1d1d1d" strokeWidth="1" />
+      <text x="15" y="20" textAnchor="middle" fontFamily="Cinzel, serif" fontSize="12" fill="#131313">
         {numeral}
       </text>
     </svg>
@@ -696,7 +696,7 @@ function ScoreHero({ health }: { health: ReturnType<typeof calculateHealthScore>
     const id = requestAnimationFrame(() => setShown(health.score));
     return () => cancelAnimationFrame(id);
   }, [health.score]);
-  const color = health.tone === 'good' ? '#4F7A5A' : health.tone === 'warn' ? '#BD7E1E' : '#9C4C2A';
+  const color = health.tone === 'good' ? '#4F7A5A' : health.tone === 'warn' ? '#2e2e2e' : '#9C4C2A';
   return (
     <div className={`score-hero anim-in`}>
       <div className="score-ring" role="img" aria-label={`Nota ${health.score} de 100: ${health.label}`}>

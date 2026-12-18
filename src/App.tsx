@@ -1,5 +1,4 @@
 import { FerramentaLayout } from './gs/FerramentaLayout';
-import { Neve } from './gs/Natal';
 import { AbasDoPainel } from './gs/AbasDoPainel';
 import { useState, useEffect, useRef, lazy, Suspense, ReactNode } from 'react';
 import { flushSync } from 'react-dom';
@@ -382,7 +381,6 @@ function App() {
         <Route path="*" element={<Titled title="Página não encontrada"><AppShell><Suspense fallback={null}><NotFoundPage /></Suspense></AppShell></Titled>} />
       </Routes>
       {/* O Midas fica fora das rotas: cada página tem a sua casca, e remontar o guia no meio do passo fazia ele piscar. */}
-      <Neve />
       <Assistente />
       <OuvirSons />
       <Toaster />

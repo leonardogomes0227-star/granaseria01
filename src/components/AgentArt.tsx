@@ -16,11 +16,11 @@ interface Look {
 }
 
 const LOOKS: Record<string, Look> = {
-  dabasir: { skin: '#B07A52', hair: '#2B1D14', beard: 'short', hat: 'turban', hatColor: '#E9E2D0', robe: '#6B3A2A', prop: 'camel' },
+  dabasir: { skin: '#B07A52', hair: '#2B1D14', beard: 'short', hat: 'turban', hatColor: '#f2f2f2', robe: '#6B3A2A', prop: 'camel' },
   bansir: { skin: '#C8956B', hair: '#4A3426', beard: 'short', hat: 'band', hatColor: '#8C5A2B', robe: '#4E5B3A', prop: 'wheel' },
-  arkad: { skin: '#C8956B', hair: '#E4DED3', beard: 'long', hat: 'crown', hatColor: '#D3962F', robe: '#5B2A6E', prop: 'coins' },
+  arkad: { skin: '#C8956B', hair: '#f2f2f2', beard: 'long', hat: 'crown', hatColor: '#363636', robe: '#5B2A6E', prop: 'coins' },
   nomasir: { skin: '#D9A77E', hair: '#2B1D14', beard: 'none', hat: 'band', hatColor: '#2E5E8C', robe: '#23384F', prop: 'lens' },
-  mathon: { skin: '#9C6A45', hair: '#CFC7BA', beard: 'long', hat: 'cap', hatColor: '#3B2F5E', robe: '#2D2440', prop: 'scale' },
+  mathon: { skin: '#9C6A45', hair: '#eaeaea', beard: 'long', hat: 'cap', hatColor: '#3B2F5E', robe: '#2D2440', prop: 'scale' },
   rodan: { skin: '#B07A52', hair: '#3A2A1E', beard: 'short', hat: 'band', hatColor: '#7A2E22', robe: '#3E4A2A', prop: 'spear' },
   sharru: { skin: '#C8956B', hair: '#2B1D14', beard: 'long', hat: 'turban', hatColor: '#1F6F64', robe: '#1C4A44', prop: 'sprout' },
 };
@@ -34,22 +34,22 @@ function HatShape({ hat, color, hair }: { hat: Hat; color: string; hair: string 
       <g>
         <path d="M81 57 C76 34 124 34 119 57 C113 51 87 51 81 57 Z" fill={color} />
         <path d="M84 50 C92 44 108 44 116 50" stroke="rgba(0,0,0,0.18)" strokeWidth="2" fill="none" />
-        <circle cx="100" cy="46" r="3" fill="#D3962F" />
+        <circle cx="100" cy="46" r="3" fill="#363636" />
       </g>
     );
   if (hat === 'cap')
     return (
       <g>
         <path d="M83 55 L86 33 L114 33 L117 55 Z" fill={color} />
-        <rect x="83" y="49" width="34" height="5" fill="#D3962F" opacity="0.85" />
+        <rect x="83" y="49" width="34" height="5" fill="#363636" opacity="0.85" />
       </g>
     );
   if (hat === 'crown')
     return (
       <g>
         <path d="M82 55 L84 29 L116 29 L118 55 Z" fill={color} />
-        <path d="M83.5 36 H116.5 M83 43 H117 M82.5 50 H117.5" stroke="#8A5A14" strokeWidth="2" />
-        <circle cx="100" cy="32" r="2.4" fill="#F3EEE5" />
+        <path d="M83.5 36 H116.5 M83 43 H117 M82.5 50 H117.5" stroke="#212121" strokeWidth="2" />
+        <circle cx="100" cy="32" r="2.4" fill="#f8f8f8" />
       </g>
     );
   return (
@@ -95,7 +95,7 @@ function PropShape({ prop }: { prop: Prop }) {
       );
     case 'coins':
       return (
-        <g fill="#E9B04C" stroke="#8A5A14" strokeWidth="1.2">
+        <g fill="#5f5f5f" stroke="#212121" strokeWidth="1.2">
           {[0, 1, 2, 3].map((i) => (
             <ellipse key={`a${i}`} cx="158" cy={118 - i * 6} rx="12" ry="4.5" />
           ))}
@@ -111,7 +111,7 @@ function PropShape({ prop }: { prop: Prop }) {
         <g transform="translate(164 94)" stroke={PROP} strokeWidth="3.4" fill="rgba(255,238,205,0.12)" strokeLinecap="round">
           <circle r="13" />
           <line x1="9.5" y1="9.5" x2="22" y2="22" strokeWidth="5" />
-          <circle cx="0" cy="0" r="3" fill="#E9B04C" stroke="none" />
+          <circle cx="0" cy="0" r="3" fill="#5f5f5f" stroke="none" />
         </g>
       );
     case 'scale':
@@ -135,8 +135,8 @@ function PropShape({ prop }: { prop: Prop }) {
     case 'sprout':
       return (
         <g>
-          <ellipse cx="168" cy="120" rx="16" ry="5.5" fill="#E9B04C" stroke="#8A5A14" strokeWidth="1.2" />
-          <ellipse cx="168" cy="114" rx="16" ry="5.5" fill="#E9B04C" stroke="#8A5A14" strokeWidth="1.2" />
+          <ellipse cx="168" cy="120" rx="16" ry="5.5" fill="#5f5f5f" stroke="#212121" strokeWidth="1.2" />
+          <ellipse cx="168" cy="114" rx="16" ry="5.5" fill="#5f5f5f" stroke="#212121" strokeWidth="1.2" />
           <path d="M168 110 C168 98 168 90 168 80" stroke="#7FCB8F" strokeWidth="3" strokeLinecap="round" fill="none" />
           <path d="M168 92 C156 92 152 84 152 78 C162 78 168 84 168 92 Z" fill="#7FCB8F" />
           <path d="M168 86 C180 86 186 78 186 70 C174 70 168 78 168 86 Z" fill="#9EDCAA" />
@@ -177,14 +177,14 @@ export function AgentArt({ id, hue, variant = 'cover' }: { id: string; hue: numb
       )}
       {/* busto */}
       <path d="M52 130 C56 101 74 93 100 93 C126 93 144 101 148 130 Z" fill={look.robe} />
-      <path d="M87 94 L100 114 L113 94" stroke="#D3962F" strokeWidth="2.4" fill="none" />
+      <path d="M87 94 L100 114 L113 94" stroke="#363636" strokeWidth="2.4" fill="none" />
       <rect x="93" y="78" width="14" height="16" fill={look.skin} />
       <rect x="93" y="78" width="14" height="16" fill="rgba(0,0,0,0.15)" />
       <ellipse cx="100" cy="64" rx="17" ry="19" fill={look.skin} />
       <ellipse cx="82.5" cy="66" rx="2.6" ry="4" fill={look.skin} />
       <ellipse cx="117.5" cy="66" rx="2.6" ry="4" fill={look.skin} />
       <BeardShape beard={look.beard} hair={look.hair} />
-      <path d="M90 58 H97 M103 58 H110" stroke={look.hair === '#E4DED3' || look.hair === '#CFC7BA' ? '#9C948A' : look.hair} strokeWidth="2" strokeLinecap="round" />
+      <path d="M90 58 H97 M103 58 H110" stroke={look.hair === '#f2f2f2' || look.hair === '#eaeaea' ? '#9C948A' : look.hair} strokeWidth="2" strokeLinecap="round" />
       <circle cx="94" cy="63" r="1.7" fill={INK} />
       <circle cx="106" cy="63" r="1.7" fill={INK} />
       <path d="M100 64 L98 71 L101 71" stroke="rgba(0,0,0,0.25)" strokeWidth="1.3" fill="none" strokeLinecap="round" />

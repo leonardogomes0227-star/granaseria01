@@ -107,7 +107,7 @@ export function Reserva() {
             {completa ? (
               <>
                 <span className="gs-rotulo">Todas as fases completas</span>
-                <p className="gs-grande" style={{ margin: '4px 0' }}><Trophy size={30} style={{ verticalAlign: '-4px', marginRight: 8, color: '#D8B060' }} />Reserva completa</p>
+                <p className="gs-grande" style={{ margin: '4px 0' }}><Trophy size={30} style={{ verticalAlign: '-4px', marginRight: 8, color: '#5f5f5f' }} />Reserva completa</p>
                 <p className="gs-sub" style={{ margin: 0 }}>{brl0(guardado)} guardados. Você aguenta {fmt1(protegido)} meses sem renda.</p>
               </>
             ) : (

@@ -2,21 +2,21 @@
 
 export const COR_CATEGORIA: Record<string, string> = {
   Assinaturas: '#6B5B8A',
-  Casa: '#8F6A0E',
+  Casa: '#212121',
   Mercado: '#3F7A4A',
-  Comida: '#B8832B',
+  Comida: '#303030',
   Transporte: '#5C7A99',
   Lazer: '#7A6A8A',
   Saúde: '#9A3F31',
   Compras: '#B0574A',
-  Alimentação: '#D08A2E',
-  Moradia: '#8F6A0E',
+  Alimentação: '#353535',
+  Moradia: '#212121',
   Educação: '#4F7C8A',
   Dívidas: '#9A3F31',
   Pets: '#6F8F4E',
-  Outros: '#A59A85',
+  Outros: '#616161',
 };
-const PALETA = ['#C9972B', '#3F7A4A', '#B0574A', '#5C7A99', '#8A6BA8', '#D08A2E', '#4F7C8A', '#6F8F4E'];
+const PALETA = ['#333333', '#3F7A4A', '#B0574A', '#5C7A99', '#8A6BA8', '#353535', '#4F7C8A', '#6F8F4E'];
 export const corDe = (c: string) => COR_CATEGORIA[c] ?? PALETA[[...c].reduce((t, ch) => t + ch.charCodeAt(0), 0) % PALETA.length];
 
 /** Parte da renda sugerida pra cada categoria (soma ~ 45%, o resto é fixo, guardar e imprevisto). */
