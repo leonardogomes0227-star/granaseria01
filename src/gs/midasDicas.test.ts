@@ -110,7 +110,7 @@ describe('dicas do Midas', () => {
     expect(tomDaRegra('meta')).toBe('ok');
     expect(tomDaRegra('sequencia')).toBe('ok');
     expect(tomDaRegra('decimo')).toBe('neutro');
-    expect(dicasDoMidas(ESTADO_INICIAL(), HOJE)[0].icone).toBe('💡');
+    expect(dicasDoMidas(ESTADO_INICIAL(), HOJE)[0].icone).toBe('');
   });
 
   it('a frase da regra fica se a resposta da IA apagar o número ou for longa demais', () => {

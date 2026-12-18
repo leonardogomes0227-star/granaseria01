@@ -368,7 +368,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
                 <button key={k} type="button" role="tab" aria-selected={abaContas === k} className={abaContas === k ? 'on' : ''} onClick={() => { tocar('tique'); setAbaContas(k); }}>{t}</button>
               ))}
             </div>
-            {proximas.length === 0 ? <p className="pv-vazio">{abertas.length > 0 ? 'Nenhuma conta nesta aba.' : contas.length === 0 ? <>Nenhuma conta cadastrada. <Link to="/pagar?nova=1">Cadastrar uma conta</Link></> : 'Tudo pago neste mês. 🎉'}</p> : (
+            {proximas.length === 0 ? <p className="pv-vazio">{abertas.length > 0 ? 'Nenhuma conta nesta aba.' : contas.length === 0 ? <>Nenhuma conta cadastrada. <Link to="/pagar?nova=1">Cadastrar uma conta</Link></> : 'Tudo pago neste mês.'}</p> : (
               <ul className="rv-lista">
                 {proximas.map((c) => (
                   <li key={c.gasto.id} className={c.estado === 'atrasada' ? 'atr' : undefined}>
