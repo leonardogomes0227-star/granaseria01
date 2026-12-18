@@ -15,13 +15,13 @@ interface QuotePalette {
 }
 
 export const QUOTE_THEMES: Record<QuoteTheme, QuotePalette> = {
-  minimal: { label: 'Minimal', bg: ['#f5f8f7', '#e5ece9'], fg: '#161f1c', accent: '#447764', muted: '#7d746a', line: 'rgba(31,27,22,0.14)' },
-  salvia: { label: 'Sálvia', bg: ['#c9d3c0', '#9faf97'], fg: '#22301f', accent: '#f0f7f4', muted: '#3f5139', line: 'rgba(34,48,31,0.2)' },
-  rose: { label: 'Rosé', bg: ['#f3dfd6', '#e2bfb2'], fg: '#4a2a22', accent: '#a65a47', muted: '#7a5045', line: 'rgba(74,42,34,0.18)' },
-  ouro: { label: 'Noite dourada', bg: ['#132e24', '#060f0c'], fg: '#f0f7f4', accent: '#30bf8a', muted: '#67b196', line: 'rgba(224,176,74,0.28)' },
-  areia: { label: 'Areia', bg: ['#d9f2e9', '#a1d7c3'], fg: '#241a0f', accent: '#166749', muted: '#375349', line: 'rgba(122,83,17,0.22)' },
-  lapis: { label: 'Lápis-lazúli', bg: ['#1f5a82', '#0a2133'], fg: '#e2eee8', accent: '#30d296', muted: '#afc6da', line: 'rgba(232,194,90,0.26)' },
-  terracota: { label: 'Terracota', bg: ['#d88a69', '#7c3a24'], fg: '#fff6ec', accent: '#b9eeda', muted: '#f6d2c0', line: 'rgba(255,224,168,0.3)' },
+  minimal: { label: 'Minimal', bg: ['#fbfbfb', '#f7f7f7'], fg: '#101010', accent: '#313131', muted: '#7D746A', line: 'rgba(31,27,22,0.14)' },
+  salvia: { label: 'Sálvia', bg: ['#C9D3C0', '#9FAF97'], fg: '#22301F', accent: '#fbfbfb', muted: '#3F5139', line: 'rgba(34,48,31,0.2)' },
+  rose: { label: 'Rosé', bg: ['#F3DFD6', '#E2BFB2'], fg: '#4A2A22', accent: '#A65A47', muted: '#7A5045', line: 'rgba(74,42,34,0.18)' },
+  ouro: { label: 'Noite dourada', bg: ['#131313', '#060606'], fg: '#fbfbfb', accent: '#616161', muted: '#595959', line: 'rgba(224,176,74,0.28)' },
+  areia: { label: 'Areia', bg: ['#f6f6f6', '#e7e7e7'], fg: '#241A0F', accent: '#212121', muted: '#242424', line: 'rgba(122,83,17,0.22)' },
+  lapis: { label: 'Lápis-lazúli', bg: ['#1F5A82', '#0A2133'], fg: '#f6f6f6', accent: '#5d5d5d', muted: '#AFC6DA', line: 'rgba(232,194,90,0.26)' },
+  terracota: { label: 'Terracota', bg: ['#D88A69', '#7C3A24'], fg: '#FFF6EC', accent: '#efefef', muted: '#F6D2C0', line: 'rgba(255,224,168,0.3)' },
 };
 
 export const QUOTE_SIZES: Record<QuoteFormat, { w: number; h: number; label: string }> = {

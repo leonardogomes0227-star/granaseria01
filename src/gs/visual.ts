@@ -1,6 +1,5 @@
 // O visual novo (areia e dourado) vale só dentro do app: a landing e as páginas públicas ficam como estão.
 
-import { NATAL } from '../temaSazonal';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -52,7 +51,7 @@ export function useVisualDoApp(forcar?: boolean) {
     try { el.classList.toggle('gs-modo-letra-grande', on && localStorage.getItem('gs-letra-grande') === '1'); } catch { /* sem armazenamento */ }
     const icone = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     const antes = icone?.getAttribute('href');
-    if (on && icone) icone.setAttribute('href', NATAL ? '/favicon-48-v4.png' : '/moeda.svg');
+    if (on && icone) icone.setAttribute('href', '/moeda.svg');
     el.style.setProperty('color-scheme', on ? 'light' : '');
     return () => {
       el.classList.remove('gs-app', 'gs-modo-letra-grande');

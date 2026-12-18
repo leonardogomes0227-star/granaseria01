@@ -9,7 +9,6 @@ import { brl0 } from './datas';
 import { useContagem } from './base';
 import { FERRAMENTAS_VISIVEIS as FERRAMENTAS } from './registroFerramentas';
 import './landing.css';
-import { NATAL } from '../temaSazonal';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
 
@@ -256,7 +255,7 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
             <li><b>2</b><span><strong>Diga quanto ganha e o que paga</strong>Leva 2 minutos. Eu monto o seu mês.</span></li>
             <li><b>3</b><span><strong>Mande os gastos pelo WhatsApp</strong>“mercado 35”. O painel atualiza e eu aviso as contas.</span></li>
           </ol>
-          <video className="lx-video" controls playsInline preload="none" poster="/video-venda-poster-v6.jpg" src="/video-venda-v6.mp4" aria-label="Vídeo: o Grana Séria em 40 segundos" />
+          <video className="lx-video" controls playsInline preload="none" poster="/video-venda-poster-v7.jpg" src="/video-venda-v7.mp4" aria-label="Vídeo: o Grana Séria em 40 segundos" />
         </div>
       </section>
 
@@ -531,7 +530,7 @@ function VideoVenda() {
   return (
     <div className="lx-vd">
       <div className="lx-fone lx-fone-claro lx-vd-fone">
-        <video ref={v} playsInline controls={tocando} preload="none" poster="/video-venda-poster-v6.jpg" src="/video-venda-v6.mp4" aria-label="Vídeo: o Grana Séria em 40 segundos" onEnded={() => setTocando(false)} />
+        <video ref={v} playsInline controls={tocando} preload="none" poster="/video-venda-poster-v7.jpg" src="/video-venda-v7.mp4" aria-label="Vídeo: o Grana Séria em 40 segundos" onEnded={() => setTocando(false)} />
         {!tocando && (
           <button type="button" className="lx-vd-play" aria-label="Assistir ao vídeo de 40 segundos" onClick={() => { setTocando(true); void v.current?.play(); }}>
             <span><Play size={28} fill="currentColor" aria-hidden="true" /></span>

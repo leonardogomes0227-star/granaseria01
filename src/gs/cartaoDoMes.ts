@@ -19,7 +19,7 @@ export async function desenharCartaoMes(d: DadosCartaoMes): Promise<HTMLCanvasEl
   c.width = STORY_W; c.height = STORY_H;
   const x = c.getContext('2d')!;
   const bg = x.createLinearGradient(0, 0, 0, STORY_H);
-  bg.addColorStop(0, '#0c1512'); bg.addColorStop(1, '#050807');
+  bg.addColorStop(0, '#0C1512'); bg.addColorStop(1, '#050807');
   x.fillStyle = bg; x.fillRect(0, 0, STORY_W, STORY_H);
   const l1 = x.createRadialGradient(220, 80, 10, 220, 80, 900); l1.addColorStop(0, 'rgba(230,199,122,.30)'); l1.addColorStop(1, 'rgba(230,199,122,0)');
   x.fillStyle = l1; x.fillRect(0, 0, STORY_W, STORY_H);
@@ -27,16 +27,16 @@ export async function desenharCartaoMes(d: DadosCartaoMes): Promise<HTMLCanvasEl
   x.fillStyle = l2; x.fillRect(0, 0, STORY_W, STORY_H);
 
   x.textAlign = 'center';
-  x.fillStyle = '#99ddc4'; x.font = '700 34px "Plus Jakarta Sans", system-ui, sans-serif';
+  x.fillStyle = '#e7e7e7'; x.font = '700 34px "Plus Jakarta Sans", system-ui, sans-serif';
   const marca = 'G R A N A   S É R I A'; x.fillText(marca, STORY_W / 2, 170);
   x.fillStyle = 'rgba(246,241,228,.65)'; x.font = '500 38px "Plus Jakarta Sans", system-ui, sans-serif';
   x.fillText(d.mes, STORY_W / 2, 236);
 
   const grande = d.sobraPct === null ? '—' : d.sobraPct >= 0 ? `${d.sobraPct}%` : 'Apertado';
-  const g = x.createLinearGradient(0, 330, 0, 620); g.addColorStop(0, '#e6f1ec'); g.addColorStop(1, '#36c18e');
+  const g = x.createLinearGradient(0, 330, 0, 620); g.addColorStop(0, '#f8f8f8'); g.addColorStop(1, '#606060');
   x.fillStyle = g; x.font = '500 330px Fraunces, Georgia, serif';
   x.fillText(grande, STORY_W / 2, 590);
-  x.fillStyle = '#e8f2ed'; x.font = '600 52px "Plus Jakarta Sans", system-ui, sans-serif';
+  x.fillStyle = '#f8f8f8'; x.font = '600 52px "Plus Jakarta Sans", system-ui, sans-serif';
   x.fillText(d.sobraPct === null ? 'comecei a anotar meu dinheiro' : d.sobraPct >= 0 ? 'da minha renda sobrou este mês' : 'mas anotei cada gasto', STORY_W / 2, 700);
 
   const chips: string[] = [];
@@ -49,7 +49,7 @@ export async function desenharCartaoMes(d: DadosCartaoMes): Promise<HTMLCanvasEl
   chips.forEach((t, i) => {
     x.fillStyle = 'rgba(235,207,139,.12)'; roundRect(x, cx, 790, lg[i], 86, 43); x.fill();
     x.strokeStyle = 'rgba(235,207,139,.55)'; x.lineWidth = 2; roundRect(x, cx, 790, lg[i], 86, 43); x.stroke();
-    x.fillStyle = '#e8f2ed'; x.fillText(t, cx + lg[i] / 2, 846); cx += lg[i] + 14;
+    x.fillStyle = '#f8f8f8'; x.fillText(t, cx + lg[i] / 2, 846); cx += lg[i] + 14;
   });
 
   // cartão de ouro inclinado
@@ -57,14 +57,14 @@ export async function desenharCartaoMes(d: DadosCartaoMes): Promise<HTMLCanvasEl
   const W = 800; const H = 440;
   x.shadowColor = 'rgba(0,0,0,.85)'; x.shadowBlur = 80; x.shadowOffsetY = 50;
   const ouro = x.createLinearGradient(-W / 2, -H / 2, W / 2, H / 2);
-  [[0, '#c3f0e0'], [0.2, '#34c691'], [0.42, '#267d5d'], [0.6, '#a9e8d1'], [0.78, '#39a87f'], [1, '#e2efe9']].forEach(([o, col]) => ouro.addColorStop(o as number, col as string));
+  [[0, '#f1f1f1'], [0.2, '#5f5f5f'], [0.42, '#2b2b2b'], [0.6, '#ebebeb'], [0.78, '#646464'], [1, '#f7f7f7']].forEach(([o, col]) => ouro.addColorStop(o as number, col as string));
   x.fillStyle = ouro; roundRect(x, -W / 2, -H / 2, W, H, 50); x.fill();
   x.shadowColor = 'transparent';
   const brilho = x.createLinearGradient(-W / 2, 0, W / 2, 0); brilho.addColorStop(0.3, 'rgba(255,255,255,0)'); brilho.addColorStop(0.5, 'rgba(255,255,255,.45)'); brilho.addColorStop(0.7, 'rgba(255,255,255,0)');
   x.save(); roundRect(x, -W / 2, -H / 2, W, H, 50); x.clip(); x.fillStyle = brilho; x.fillRect(-W / 2, -H / 2, W, H);
   x.strokeStyle = 'rgba(110,74,12,.22)'; x.lineWidth = 2;
   for (let r = 40; r < 340; r += 26) { x.beginPath(); x.arc(W / 2 - 80, -H / 2 + 80, r, 0, Math.PI * 2); x.stroke(); } x.restore();
-  x.textAlign = 'left'; x.fillStyle = '#0f523a'; x.font = '700 30px "Plus Jakarta Sans", sans-serif'; x.fillText('G R A N A   S É R I A', -W / 2 + 56, -H / 2 + 80);
+  x.textAlign = 'left'; x.fillStyle = '#1a1a1a'; x.font = '700 30px "Plus Jakarta Sans", sans-serif'; x.fillText('G R A N A   S É R I A', -W / 2 + 56, -H / 2 + 80);
   x.font = '500 76px Fraunces, Georgia, serif'; x.fillText('Meu mês em dia', -W / 2 + 56, 40);
   x.font = '700 26px "Plus Jakarta Sans", sans-serif'; x.fillText(`MEMBRO ${new Date().getFullYear()}`, -W / 2 + 56, H / 2 - 50);
   x.restore();
@@ -72,7 +72,7 @@ export async function desenharCartaoMes(d: DadosCartaoMes): Promise<HTMLCanvasEl
   x.textAlign = 'center';
   x.fillStyle = 'rgba(246,241,228,.6)'; x.font = '500 36px "Plus Jakarta Sans", system-ui, sans-serif';
   x.fillText('Organize seu dinheiro sem complicar', STORY_W / 2, 1700);
-  x.fillStyle = '#99ddc4'; x.font = '700 46px "Plus Jakarta Sans", system-ui, sans-serif';
+  x.fillStyle = '#e7e7e7'; x.font = '700 46px "Plus Jakarta Sans", system-ui, sans-serif';
   x.fillText('granaseria.com.br', STORY_W / 2, 1772);
   return c;
 }

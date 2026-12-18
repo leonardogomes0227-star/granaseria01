@@ -32,10 +32,10 @@ function PainelCarregando() {
 /** Enquanto o resto da página inicial baixa, já aparece a abertura escura com a frase principal (estilo no próprio elemento: o CSS da página ainda não chegou). */
 function AberturaRapida() {
   return (
-    <section role="status" aria-label="Carregando" style={{ marginInline: 'calc(50% - 50vw)', padding: 'clamp(56px, 10vw, 120px) 20px', minHeight: '78vh', background: 'radial-gradient(900px 520px at 88% -8%, rgba(217,174,85,.30), transparent 70%), #0c1411', color: '#ebf3ef' }}>
+    <section role="status" aria-label="Carregando" style={{ marginInline: 'calc(50% - 50vw)', padding: 'clamp(56px, 10vw, 120px) 20px', minHeight: '78vh', background: 'radial-gradient(900px 520px at 88% -8%, rgba(217,174,85,.30), transparent 70%), #0a0a0a', color: '#fbfbfb' }}>
       <div style={{ maxWidth: 1180, margin: '0 auto' }}>
-        <h1 style={{ margin: 0, maxWidth: 760, font: '300 clamp(40px, 7vw, 84px)/1 Outfit, Inter, sans-serif', letterSpacing: '-.025em', color: '#ebf3ef' }}>
-          Seu dinheiro some todo mês. <span style={{ color: '#41d29d' }}>Descubra para onde.</span>
+        <h1 style={{ margin: 0, maxWidth: 760, font: '300 clamp(40px, 7vw, 84px)/1 Outfit, Inter, sans-serif', letterSpacing: '-.025em', color: '#fbfbfb' }}>
+          Seu dinheiro some todo mês. <span style={{ color: '#5a5a5a' }}>Descubra para onde.</span>
         </h1>
       </div>
     </section>

@@ -25,10 +25,10 @@ export function FluxoMes({ gastos, mes, hoje, oculto }: { gastos: { data: string
       <p className="rv-fluxo-v">{oculto ? 'R$ ••••' : brl0(total)} <small>gastos até hoje</small></p>
       {total > 0 ? (
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Gastos acumulados no mês: ${brl0(total)}`} preserveAspectRatio="none">
-          <defs><linearGradient id={`g${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2f9871" stopOpacity=".35" /><stop offset="100%" stopColor="#2f9871" stopOpacity="0" /></linearGradient></defs>
+          <defs><linearGradient id={`g${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#343434" stopOpacity=".35" /><stop offset="100%" stopColor="#343434" stopOpacity="0" /></linearGradient></defs>
           <path d={area} fill={`url(#g${id})`} />
-          <path d={linha} fill="none" stroke="#238a64" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-          <circle cx={x(dias - 1)} cy={y(ultimo)} r="3.5" fill="#fff" stroke="#238a64" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          <path d={linha} fill="none" stroke="#2d2d2d" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <circle cx={x(dias - 1)} cy={y(ultimo)} r="3.5" fill="#fff" stroke="#2d2d2d" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
       ) : <p className="rv-fluxo-vazio">Anote o primeiro gasto e a linha aparece aqui.</p>}
       <small className="rv-fluxo-leg">Do dia 1 ao dia {dias}</small>

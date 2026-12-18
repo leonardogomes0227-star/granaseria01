@@ -34,12 +34,12 @@ html.gs-app body :is(.ms-sub-bloco, .ms-sub, .ms-lista) { max-width: 100%; min-w
 html.gs-app body .ms-lista > * { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 
 /* Início: o número principal, grande e claro */
-html.gs-app body .rv-hoje { display: grid; gap: 6px; padding: 20px; margin: 0 2px 14px; border-radius: 20px !important; background: linear-gradient(160deg, #eff6f3, #cbefe2) !important; border: 1px solid rgba(44, 140, 105, .35) !important; }
-html.gs-app body .rv-hoje.aperto { background: linear-gradient(160deg, #fff1ee, #f8ddd7) !important; border-color: rgba(154, 59, 48, .3) !important; }
-html.gs-app body .rv-hoje-rot { font: 600 15px 'Inter', sans-serif; color: #1e513e; }
-html.gs-app body .rv-hoje-v { font: 700 clamp(38px, 11vw, 52px)/1.05 'Inter', sans-serif; letter-spacing: -.03em; color: #141c19; font-variant-numeric: tabular-nums; }
-html.gs-app body .rv-hoje.aperto .rv-hoje-v { color: #9a3b30; }
-html.gs-app body .rv-hoje p { margin: 2px 0 6px; font-size: 15px; line-height: 1.45; color: #2d3e38; }
+html.gs-app body .rv-hoje { display: grid; gap: 6px; padding: 20px; margin: 0 2px 14px; border-radius: 20px !important; background: linear-gradient(160deg, #fbfbfb, #f3f3f3) !important; border: 1px solid rgba(48, 48, 48, .35) !important; }
+html.gs-app body .rv-hoje.aperto { background: linear-gradient(160deg, #FFF1EE, #F8DDD7) !important; border-color: rgba(154, 59, 48, .3) !important; }
+html.gs-app body .rv-hoje-rot { font: 600 15px 'Inter', sans-serif; color: #1d1d1d; }
+html.gs-app body .rv-hoje-v { font: 700 clamp(38px, 11vw, 52px)/1.05 'Inter', sans-serif; letter-spacing: -.03em; color: #0e0e0e; font-variant-numeric: tabular-nums; }
+html.gs-app body .rv-hoje.aperto .rv-hoje-v { color: #9A3B30; }
+html.gs-app body .rv-hoje p { margin: 2px 0 6px; font-size: 15px; line-height: 1.45; color: #1c1c1c; }
 html.gs-app body .rv-hoje-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
 html.gs-app body .rv-hoje-acoes > * { min-height: 44px; }
 
@@ -48,31 +48,31 @@ html.gs-app body .rv-hoje-acoes > * { min-height: 44px; }
 
 /* "O que você quer fazer?" */
 html.gs-app body .rv-precisa { padding: 18px; margin: 0 2px 14px; }
-html.gs-app body .rv-precisa h2 { margin: 0 0 12px; font: 700 18px 'Inter', sans-serif; color: #141c19; }
+html.gs-app body .rv-precisa h2 { margin: 0 0 12px; font: 700 18px 'Inter', sans-serif; color: #0e0e0e; }
 html.gs-app body .rv-precisa-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 900px) { html.gs-app body .rv-precisa-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-html.gs-app body .rv-precisa-grade > * { display: grid; gap: 4px; align-content: start; min-height: 104px; padding: 14px; border-radius: 16px; border: 1px solid rgba(20, 28, 25, .1); background: #ffffff; color: #141c19; text-align: left; text-decoration: none; font: inherit; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
-html.gs-app body .rv-precisa-grade > *:hover { transform: translateY(-2px); border-color: rgba(44, 140, 105, .5); box-shadow: 0 10px 22px -16px rgba(15, 75, 53, .5); }
-html.gs-app body .rv-precisa-grade i { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 4px; border-radius: 12px; background: #cbefe2; color: #1a684b; }
+html.gs-app body .rv-precisa-grade > * { display: grid; gap: 4px; align-content: start; min-height: 104px; padding: 14px; border-radius: 16px; border: 1px solid rgba(14, 14, 14, .1); background: #fff; color: #0e0e0e; text-align: left; text-decoration: none; font: inherit; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
+html.gs-app body .rv-precisa-grade > *:hover { transform: translateY(-2px); border-color: rgba(48, 48, 48, .5); box-shadow: 0 10px 22px -16px rgba(24, 24, 24, .5); }
+html.gs-app body .rv-precisa-grade i { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 4px; border-radius: 12px; background: #f3f3f3; color: #222222; }
 html.gs-app body .rv-precisa-grade b { font: 700 15px/1.25 'Inter', sans-serif; }
-html.gs-app body .rv-precisa-grade small { font-size: 12.5px; line-height: 1.35; color: #45544f; }
-html.gs-app body .rv-precisa-guia { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px dashed rgba(44, 140, 105, .6); background: transparent; color: #1a684b; font: 600 14px 'Inter', sans-serif; cursor: pointer; }
+html.gs-app body .rv-precisa-grade small { font-size: 12.5px; line-height: 1.35; color: #282828; }
+html.gs-app body .rv-precisa-guia { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px dashed rgba(48, 48, 48, .6); background: transparent; color: #222222; font: 600 14px 'Inter', sans-serif; cursor: pointer; }
 
 /* Instalar como aplicativo */
-.in-cartao { position: relative; display: grid; gap: 8px; margin: 0 2px 14px; padding: 16px 18px; border-radius: 18px; background: #ffffff; border: 1.5px solid rgba(44, 140, 105, .45); }
-.in-cartao > b { display: flex; align-items: center; gap: 8px; font: 700 16px 'Inter', sans-serif; color: #141c19; padding-right: 30px; }
-.in-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #e7f0ec; color: #2d3e38; cursor: pointer; }
-.in-passos { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; color: #212d29; }
+.in-cartao { position: relative; display: grid; gap: 8px; margin: 0 2px 14px; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1.5px solid rgba(48, 48, 48, .45); }
+.in-cartao > b { display: flex; align-items: center; gap: 8px; font: 700 16px 'Inter', sans-serif; color: #0e0e0e; padding-right: 30px; }
+.in-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #f8f8f8; color: #1c1c1c; cursor: pointer; }
+.in-passos { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; color: #1d1d1d; }
 .in-passos p { margin: 0 0 10px; }
-.in-passos svg { vertical-align: -3px; color: #1a684b; }
+.in-passos svg { vertical-align: -3px; color: #222222; }
 div.in-passos { padding-left: 0; }
-.in-ok { display: flex; gap: 8px; align-items: center; margin: 6px 0 0; font-size: 15px; color: #246b45; }
+.in-ok { display: flex; gap: 8px; align-items: center; margin: 6px 0 0; font-size: 15px; color: #246B45; }
 .in-pagina { max-width: 620px; margin: 0 auto; padding: 24px 18px 40px; }
 .in-pagina h1 { font: 600 clamp(26px, 6vw, 34px)/1.15 'Inter', sans-serif; margin: 6px 0 10px; }
-.in-pagina > p { font-size: 16px; line-height: 1.55; color: #2d3e38; margin: 0 0 16px; }
+.in-pagina > p { font-size: 16px; line-height: 1.55; color: #1c1c1c; margin: 0 0 16px; }
 html.gs-app body ol.in-passos, ol.in-passos { list-style: decimal !important; padding-left: 22px !important; }
 ol.in-passos li { display: list-item !important; padding-left: 2px; }
-ol.in-passos li::marker { font-weight: 700; color: #1a684b; }
+ol.in-passos li::marker { font-weight: 700; color: #222222; }
 .in-passos svg { display: inline-block !important; vertical-align: -3px; margin: 0 2px; }
 
 /* Rolagem leve no celular: animação de entrada em blocos enormes (a página inteira) mantinha camadas de ~3000px
@@ -97,24 +97,24 @@ ol.in-passos li::marker { font-weight: 700; color: #1a684b; }
 html body .as-orb-btn.tem-aviso::after, html body .as-orb-btn::after, html body .as-orbe::after { animation: none !important; }
 
 /* Sequência de dias e "Ver todas" */
-html.gs-app body .rv-seq { margin: 0 0 6px; font-size: 14px; line-height: 1.4; color: #1e513e; }
-html.gs-app body .rv-seq.ok { color: #246b45; font-weight: 600; }
-html.gs-app body .ms-todas { display: block; width: 100%; min-height: 48px; margin-top: 12px; border-radius: 14px; border: 1.5px dashed rgba(44, 140, 105, .6); background: transparent; color: #1a684b; font: 600 15px 'Inter', sans-serif; cursor: pointer; }
+html.gs-app body .rv-seq { margin: 0 0 6px; font-size: 14px; line-height: 1.4; color: #1d1d1d; }
+html.gs-app body .rv-seq.ok { color: #246B45; font-weight: 600; }
+html.gs-app body .ms-todas { display: block; width: 100%; min-height: 48px; margin-top: 12px; border-radius: 14px; border: 1.5px dashed rgba(48, 48, 48, .6); background: transparent; color: #222222; font: 600 15px 'Inter', sans-serif; cursor: pointer; }
 
 /* ---- início simples: contas a pagar, últimos gastos, juros, funil recolhido ---- */
 html.gs-app body .rv-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
-html.gs-app body .rv-lista li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 0; border-bottom: 1px solid rgba(44, 92, 74, .14); }
+html.gs-app body .rv-lista li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 0; border-bottom: 1px solid rgba(36, 36, 36, .14); }
 html.gs-app body .rv-lista li:last-child { border-bottom: 0; }
 html.gs-app body .rv-lista li > span { flex: 1; min-width: 0; display: grid; }
 html.gs-app body .rv-lista b { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html.gs-app body .rv-lista small { font-size: 13px; opacity: .75; }
 html.gs-app body .rv-lista em { font-style: normal; font-weight: 700; font-size: 16px; white-space: nowrap; }
-html.gs-app body .rv-lista button { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid rgba(44, 140, 105, .6); background: transparent; color: #1a684b; font: 600 14px 'Inter', sans-serif; cursor: pointer; }
+html.gs-app body .rv-lista button { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid rgba(48, 48, 48, .6); background: transparent; color: #222222; font: 600 14px 'Inter', sans-serif; cursor: pointer; }
 html.gs-app body .rv-agora h2 { font-size: 18px; margin: 0; }
 html.gs-app body .rv-juros b { display: block; font-size: 26px; margin: 4px 0; }
 html.gs-app body .rv-juros small { font-size: 14px; }
 html.gs-app body .rv-funil-det { margin-top: 12px; }
-html.gs-app body .rv-funil-det > summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font: 600 15px 'Inter', sans-serif; color: #1a684b; }
+html.gs-app body .rv-funil-det > summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font: 600 15px 'Inter', sans-serif; color: #222222; }
 
 /* ---- letra grande (Perfil → modo simples) ---- */
 html.gs-modo-letra-grande body { font-size: 18px; }
@@ -154,13 +154,13 @@ html.gs-app body .gs-abas a span { font-size: 12.5px !important; }
 }
 
 /* Compras online: entradas fáceis de achar + lojas em uma linha rolável no celular */
-html.gs-app body .rv-precisa-online, html.gs-app body .gs-atalho-online { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 14px; margin-top: 10px; border-radius: 16px; border: 1px solid rgba(44, 140, 105, .45); background: #e7f2ed; color: #141c19; text-decoration: none; }
+html.gs-app body .rv-precisa-online, html.gs-app body .gs-atalho-online { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 14px; margin-top: 10px; border-radius: 16px; border: 1px solid rgba(48, 48, 48, .45); background: #f8f8f8; color: #0e0e0e; text-decoration: none; }
 html.gs-app body .gs-atalho-online { margin: 0 2px 14px; }
-html.gs-app body .rv-precisa-online > i { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: #cbefe2; color: #1a684b; }
+html.gs-app body .rv-precisa-online > i { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: #f3f3f3; color: #222222; }
 html.gs-app body .rv-precisa-online > span, html.gs-app body .gs-atalho-online > span { display: grid; gap: 2px; flex: 1; min-width: 0; }
 html.gs-app body .rv-precisa-online b, html.gs-app body .gs-atalho-online b { font: 700 15px/1.25 'Inter', sans-serif; }
-html.gs-app body .rv-precisa-online small, html.gs-app body .gs-atalho-online small { font-size: 12.5px; line-height: 1.35; color: #45544f; }
-html.gs-app body .gs-atalho-online > svg:first-child { color: #1a684b; flex: none; }
+html.gs-app body .rv-precisa-online small, html.gs-app body .gs-atalho-online small { font-size: 12.5px; line-height: 1.35; color: #282828; }
+html.gs-app body .gs-atalho-online > svg:first-child { color: #222222; flex: none; }
 html.gs-app body .on-lojas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 @media (max-width: 700px) {
   html.gs-app body .on-lojas { flex-wrap: nowrap; overflow-x: auto; margin-inline: -4px; padding: 2px 4px 6px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
@@ -171,11 +171,11 @@ html.gs-app body .on-lojas { display: flex; flex-wrap: wrap; gap: 8px; margin-to
   html.gs-app body .on-kpis .pu-kpis > :nth-child(n+3) { display: none; }
 }
 html.gs-app body .rv-zap-mais { margin-top: 8px; }
-html.gs-app body .rv-zap-mais summary { cursor: pointer; padding: 10px 2px; font-weight: 600; font-size: 13.5px; color: #1a684b; min-height: 44px; display: flex; align-items: center; }
+html.gs-app body .rv-zap-mais summary { cursor: pointer; padding: 10px 2px; font-weight: 600; font-size: 13.5px; color: #222222; min-height: 44px; display: flex; align-items: center; }
 html.gs-app body .rv-conta-mes { display: none; }
 html.gs-app body .rv-conta-mes h2 { margin: 0 0 8px; }
 html.gs-app body .rv-conta-mes ul { list-style: none; margin: 0; padding: 0; }
-html.gs-app body .rv-conta-mes li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(20, 28, 25, .08); font-size: 15px; }
+html.gs-app body .rv-conta-mes li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(14, 14, 14, .08); font-size: 15px; }
 html.gs-app body .rv-conta-mes li.fim { border-bottom: 0; font-weight: 700; font-size: 16px; }
 @media (max-width: 700px) {
   html.gs-app body .rv-conta-mes { display: block; }
@@ -200,27 +200,27 @@ html.gs-app body .ms-luxo .ms-linha { min-height: 64px; }
 html.gs-app body .rv-dia { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .6); font-size: 14.5px; line-height: 1.5; }
 @media all {
   html.gs-app body .ms-luxo .ms-lista { display: flex !important; flex-direction: column !important; grid-template-columns: none !important; gap: 0 !important; padding: 0 !important; }
-  html.gs-app body .ms-luxo .ms-lista .ms-linha { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 12px !important; width: 100% !important; min-height: 64px !important; padding: 10px 14px !important; border: 0 !important; border-bottom: 1px solid rgba(20, 28, 25, .08) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; }
+  html.gs-app body .ms-luxo .ms-lista .ms-linha { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 12px !important; width: 100% !important; min-height: 64px !important; padding: 10px 14px !important; border: 0 !important; border-bottom: 1px solid rgba(14, 14, 14, .08) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important; }
   html.gs-app body .ms-luxo .ms-lista .ms-linha:last-child { border-bottom: 0 !important; }
   html.gs-app body .ms-luxo .ms-lista .ms-linha > i { flex: none !important; width: 40px !important; height: 40px !important; margin: 0 !important; }
   html.gs-app body .ms-luxo .ms-lista .ms-linha > span { flex: 1 !important; min-width: 0 !important; display: flex !important; flex-direction: column !important; gap: 2px !important; text-align: left !important; }
   html.gs-app body .ms-luxo .ms-lista .ms-linha > svg:last-child { display: block !important; flex: none !important; }
   html.gs-app body .ms-luxo .ms-lista .ms-linha b { font-size: 15.5px !important; hyphens: none !important; }
   html.gs-app body .ms-luxo .ms-lista .ms-linha small { font-size: 13px !important; hyphens: none !important; }
-  html.gs-app body .ms-luxo .ms-sub { margin: 14px 2px 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #1a684b; }
+  html.gs-app body .ms-luxo .ms-sub { margin: 14px 2px 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #222222; }
   html.gs-app body .ms-luxo .ms-subs { gap: 4px !important; }
 }
 
 /* Cores com significado: verde = bom/sobrou/pago · vermelho = atrasado/falta · amarelo = atenção · o resto fica neutro */
-html.gs-app:not([data-tema="escuro"]) body .pu-kpi.ok { background: linear-gradient(160deg, #f4fbf6, #e4f4ea) !important; border-color: rgba(31, 138, 91, .28) !important; }
-html.gs-app:not([data-tema="escuro"]) body .pu-kpi.ok b { color: #17724b !important; }
+html.gs-app:not([data-tema="escuro"]) body .pu-kpi.ok { background: linear-gradient(160deg, #F4FBF6, #E4F4EA) !important; border-color: rgba(31, 138, 91, .28) !important; }
+html.gs-app:not([data-tema="escuro"]) body .pu-kpi.ok b { color: #17724B !important; }
 html.gs-app:not([data-tema="escuro"]) body .pu-kpi.perigo { background: linear-gradient(160deg, #FFF4F1, #FADFD9) !important; border-color: rgba(194, 73, 58, .32) !important; }
 html.gs-app:not([data-tema="escuro"]) body .pu-kpi.perigo b { color: #B23A2E !important; }
 html.gs-app:not([data-tema="escuro"]) body .pu-kpi.aviso { background: linear-gradient(160deg, #FFF9EA, #FBEBC6) !important; border-color: rgba(201, 138, 42, .4) !important; }
 html.gs-app:not([data-tema="escuro"]) body .pu-kpi.aviso b { color: #A5640B !important; }
 html.gs-app:not([data-tema="escuro"]) body .pu-kpi:not(.ok):not(.perigo):not(.aviso) { background: #fff !important; }
-html.gs-app:not([data-tema="escuro"]) body .rv-hoje:not(.aperto) { background: linear-gradient(160deg, #f4fbf6, #dcf0e4) !important; border-color: rgba(31, 138, 91, .3) !important; }
-html.gs-app:not([data-tema="escuro"]) body .rv-hoje:not(.aperto) .rv-hoje-v { color: #17724b; }
+html.gs-app:not([data-tema="escuro"]) body .rv-hoje:not(.aperto) { background: linear-gradient(160deg, #F4FBF6, #DCF0E4) !important; border-color: rgba(31, 138, 91, .3) !important; }
+html.gs-app:not([data-tema="escuro"]) body .rv-hoje:not(.aperto) .rv-hoje-v { color: #17724B; }
 html.gs-app:not([data-tema="escuro"]) body .rv-hoje:not(.aperto) .rv-hoje-rot { color: #2c5e47; }
 
 /* Abas internas: nunca quebram a palavra no meio; se faltar espaço, a fileira rola de lado */
@@ -234,9 +234,9 @@ html.gs-travado, html.gs-travado body { overflow: hidden !important; overscroll-
 .gs-folha, .as-painel { overscroll-behavior: contain; }
 .as-painel, .as-painel * { -webkit-overflow-scrolling: touch; }
 @media (max-width: 899px) {
-  html.gs-app body .cm-topo { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(242, 248, 245, .97) !important; }
-  html.gs-app body .cm-abas { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(251, 252, 252, .97) !important; }
-  html.gs-app body .gs-folha { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #f4f9f7 !important; }
+  html.gs-app body .cm-topo { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(251, 251, 251, .97) !important; }
+  html.gs-app body .cm-abas { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(251, 251, 251, .97) !important; }
+  html.gs-app body .gs-folha { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #fbfbfb !important; }
   html.gs-app body :is(.as-fundo, .gs-fundo) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   html.gs-app body .gs-principal { contain: layout style; }
   html.gs-app body :is(.gs-card, .pu-kpi, .cm-card) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -249,23 +249,23 @@ html.gs-travado, html.gs-travado body { overflow: hidden !important; overscroll-
 
 /* Início de quem acabou de chegar: três passos em vez de uma tela de zeros */
 .rv-comece h2 { margin: 0 0 4px; }
-.rv-comece p { margin: 0 0 12px; color: #3b4b45; font-size: 14.5px; }
+.rv-comece p { margin: 0 0 12px; color: #232323; font-size: 14.5px; }
 .rv-comece ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.rv-comece li > a, .rv-comece li > button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(55, 156, 119, .4); background: #f5faf8; color: inherit; text-align: left; font: inherit; cursor: pointer; text-decoration: none; }
-.rv-comece li b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #99ddc4, #379c77); color: #0a1b15; }
+.rv-comece li > a, .rv-comece li > button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(55, 55, 55, .4); background: #fbfbfb; color: inherit; text-align: left; font: inherit; cursor: pointer; text-decoration: none; }
+.rv-comece li b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #111111; color: #FFFFFF; }
 .rv-comece li span { display: flex; flex-direction: column; font-weight: 700; font-size: 15.5px; }
-.rv-comece li small { font-weight: 500; font-size: 13px; color: #3b4b45; }
+.rv-comece li small { font-weight: 500; font-size: 13px; color: #232323; }
 /* pico: o número do dia dá um "pulo" dourado ao chegar no valor */
 html.gs-app body .rv-hoje-v.pico { animation: rv-pico 1.2s ease-out; }
-@keyframes rv-pico { 0% { transform: scale(1); text-shadow: none; } 30% { transform: scale(1.14); text-shadow: 0 0 22px rgba(44, 199, 142, .9); } 100% { transform: scale(1); text-shadow: none; } }
+@keyframes rv-pico { 0% { transform: scale(1); text-shadow: none; } 30% { transform: scale(1.14); text-shadow: 0 0 22px rgba(96, 96, 96, .9); } 100% { transform: scale(1); text-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { html.gs-app body .rv-hoje-v.pico { animation: none; } }
 /* final do mês: cartão de conquista */
-html.gs-app body .rv-fecha { position: relative; display: grid; gap: 6px; justify-items: start; margin: 0 2px 16px; padding: 20px 20px 18px; border-radius: 22px; background: linear-gradient(150deg, #e6f1ec, #9de4ca 55%, #2cc78e); border: 1px solid rgba(44, 140, 105, .6); box-shadow: 0 18px 34px -20px rgba(16, 112, 77, .7); overflow: hidden; }
-html.gs-app body .rv-fecha small { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 11.5px; color: #0b4f36; }
-html.gs-app body .rv-fecha-n { font: 800 clamp(44px, 13vw, 62px)/1 'Outfit', system-ui, sans-serif; color: #194233; text-shadow: 0 2px 0 rgba(255, 255, 255, .6); animation: rv-pico 1.4s ease-out; }
-html.gs-app body .rv-fecha p { margin: 0; color: #143629; font-weight: 600; }
+html.gs-app body .rv-fecha { position: relative; display: grid; gap: 6px; justify-items: start; margin: 0 2px 16px; padding: 20px 20px 18px; border-radius: 22px; background: #111111; border: 1px solid rgba(48, 48, 48, .6); box-shadow: 0 18px 34px -20px rgba(34, 34, 34, .7); overflow: hidden; }
+html.gs-app body .rv-fecha small { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 11.5px; color: #181818; }
+html.gs-app body .rv-fecha-n { font: 800 clamp(44px, 13vw, 62px)/1 'Outfit', system-ui, sans-serif; color: #1b1b1b; text-shadow: 0 2px 0 rgba(255, 255, 255, .6); animation: rv-pico 1.4s ease-out; }
+html.gs-app body .rv-fecha p { margin: 0; color: #161616; font-weight: 600; }
 html.gs-app body .rv-fecha-sel { position: absolute; top: 14px; right: 16px; font-size: 38px; animation: rv-flutua-sel 3s ease-in-out infinite; }
 @keyframes rv-flutua-sel { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
 @media (prefers-reduced-motion: reduce) { html.gs-app body .rv-fecha-n, html.gs-app body .rv-fecha-sel { animation: none; } }
-html.gs-app body .rv-fecha .rv-fecha-n { display: block; font-size: clamp(48px, 14vw, 64px) !important; line-height: 1 !important; font-weight: 800 !important; color: #194233 !important; }
+html.gs-app body .rv-fecha .rv-fecha-n { display: block; font-size: clamp(48px, 14vw, 64px) !important; line-height: 1 !important; font-weight: 800 !important; color: #1b1b1b !important; }
 html.gs-app body .rv-fecha small { padding-right: 52px; }

@@ -26,9 +26,9 @@ export function SelosPanel({ onStart, ...nav }: { onStart: () => void } & ToolNa
         {ALL_SELOS.map((s, i) => (
           <div className={`selo-tile ${earned ? 'earned' : 'locked'}`} key={s.numeral} style={{ animation: `rise 0.5s var(--ease-out) both ${i * 0.1}s` }}>
             <svg width="52" height="52" viewBox="0 0 48 48" style={{ animationDelay: `${0.2 + i * 0.12}s` }}>
-              <circle cx="24" cy="24" r="21" fill={earned ? '#2b956e' : '#bce1d3'} />
-              <circle cx="24" cy="24" r="21" fill="none" stroke={earned ? '#145b41' : '#a1d2c0'} strokeWidth="1.5" />
-              <text x="24" y="31" textAnchor="middle" fontFamily="Cinzel, serif" fontSize="17" fill={earned ? '#122e24' : '#599881'}>
+              <circle cx="24" cy="24" r="21" fill={earned ? '#323232' : '#eeeeee'} />
+              <circle cx="24" cy="24" r="21" fill="none" stroke={earned ? '#1d1d1d' : '#e6e6e6'} strokeWidth="1.5" />
+              <text x="24" y="31" textAnchor="middle" fontFamily="Cinzel, serif" fontSize="17" fill={earned ? '#131313' : '#616161'}>
                 {s.numeral}
               </text>
             </svg>

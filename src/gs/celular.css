@@ -54,10 +54,10 @@
 
 /* "Mais": os painéis do app em destaque, cada um com a sua função */
 .ms-paineis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
-.ms-painel { display: grid; gap: 3px; align-content: start; padding: 14px; border-radius: 18px; border: 1px solid rgba(20, 28, 25, .1); background: #ffffff; color: #141c19; text-decoration: none; }
-.ms-painel i { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 4px; border-radius: 12px; background: #cbefe2; color: #1a684b; }
+.ms-painel { display: grid; gap: 3px; align-content: start; padding: 14px; border-radius: 18px; border: 1px solid rgba(14, 14, 14, .1); background: #fff; color: #0e0e0e; text-decoration: none; }
+.ms-painel i { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 4px; border-radius: 12px; background: #f3f3f3; color: #222222; }
 .ms-painel b { font: 700 15px/1.25 'Inter', sans-serif; }
-.ms-painel small { font-size: 12.5px; line-height: 1.35; color: #45544f; }
+.ms-painel small { font-size: 12.5px; line-height: 1.35; color: #282828; }
 .ms-filtros { padding-inline-end: 18px; scroll-padding-inline-end: 18px; }
 .ms-filtros > button { flex: 0 0 auto; }
 @media (max-width: 420px) {
@@ -73,8 +73,8 @@
   html.gs-app .cm-lateral .cm-marca { margin: 4px 6px 16px; }
   html.gs-app .cm-lateral .cm-marca span { display: inline; }
   html.gs-app .cm-lateral a.cm-item { width: auto; min-height: 46px; padding: 0 14px; gap: 12px; justify-content: flex-start; border-radius: 999px; }
-  html.gs-app .cm-lateral a.cm-item.on { background: #141414; color: #ffffff; }
-  html.gs-app .cm-lateral a.cm-item.on svg { color: #4acf9e; }
+  html.gs-app .cm-lateral a.cm-item.on { background: #141414; color: #fff; }
+  html.gs-app .cm-lateral a.cm-item.on svg { color: #595959; }
   html.gs-app .cm-lateral a.cm-item span,
   html.gs-app .cm-lateral .gs-btn span { position: static; transform: none; padding: 0; background: none; color: inherit; font: 700 14.5px var(--cm-sans); opacity: 1; pointer-events: auto; }
   html.gs-app .cm-lateral .gs-btn { width: auto; min-height: 46px; padding: 0 14px; gap: 10px; border-radius: 999px; justify-content: center; }
@@ -82,12 +82,12 @@
 
 /* Abas do painel (ex.: Dívidas: Quitar · Atrasos · Empréstimo · Direitos · Recuperação) */
 .ab-painel { margin: 0 0 14px; }
-.ab-painel-nome { display: block; margin: 0 2px 8px; font: 800 12px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #1a684b; }
-.ab-painel-lista { display: flex; gap: 6px; overflow-x: auto; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .85); border: 1px solid rgba(20, 28, 25, .08); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ab-painel-nome { display: block; margin: 0 2px 8px; font: 800 12px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #222222; }
+.ab-painel-lista { display: flex; gap: 6px; overflow-x: auto; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .85); border: 1px solid rgba(14, 14, 14, .08); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .ab-painel-lista::-webkit-scrollbar { display: none; }
-.ab-painel-lista a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 700 14px 'Inter', sans-serif; color: #394842; text-decoration: none; white-space: nowrap; }
-.ab-painel-lista a.on { background: linear-gradient(180deg, #41d29d, #379c77); color: #0a1914; }
-.ab-painel-lista a:not(.on):hover { background: rgba(44, 140, 105, .12); }
+.ab-painel-lista a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 700 14px 'Inter', sans-serif; color: #222222; text-decoration: none; white-space: nowrap; }
+.ab-painel-lista a.on { background: linear-gradient(180deg, #5a5a5a, #373737); color: #FFFFFF; }
+.ab-painel-lista a:not(.on):hover { background: rgba(48, 48, 48, .12); }
 
 /* Computador: com as abas no topo, a ferramenta ocupa a largura toda e a faixa quebra em linhas em vez de rolar */
 @media (min-width: 900px) {
@@ -97,6 +97,6 @@
 
 /* Segunda fileira: ferramentas do mesmo fim juntas numa aba (ex.: Antes de comprar: Posso comprar? · À vista ou parcelado) */
 .ab-painel-sub { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 2px 0; }
-.ab-painel-sub a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(20, 28, 25, .14); background: transparent; font: 600 13.5px 'Inter', sans-serif; color: #394842; text-decoration: none; }
-.ab-painel-sub a.on { border-color: #2c8c69; background: rgba(44, 140, 105, .14); color: #0a1914; }
-.ab-painel-sub a:not(.on):hover { background: rgba(44, 140, 105, .08); }
+.ab-painel-sub a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(14, 14, 14, .14); background: transparent; font: 600 13.5px 'Inter', sans-serif; color: #222222; text-decoration: none; }
+.ab-painel-sub a.on { border-color: #303030; background: rgba(48, 48, 48, .14); color: #0b0b0b; }
+.ab-painel-sub a:not(.on):hover { background: rgba(48, 48, 48, .08); }
