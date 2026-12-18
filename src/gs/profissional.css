@@ -494,3 +494,24 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body 
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.pn-acao.forte, .gs-fase.atual .gs-fase-no) { background: #111111 !important; color: #FFFFFF !important; border-color: #111111 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pn-acao.forte :is(span, b, svg, i) { color: #FFFFFF !important; }
 .pu-cel { color: rgb(clamp(17, calc(17 + (var(--k, 0) - .4) * 9999), 255), clamp(17, calc(17 + (var(--k, 0) - .4) * 9999), 255), clamp(17, calc(17 + (var(--k, 0) - .4) * 9999), 255)) !important; }
+
+/* hierarquia: o que importa grita, o resto fica quieto */
+html.gs-app.gs-app.gs-app.gs-app body .rv-hoje { border: 2px solid #111111 !important; box-shadow: 0 18px 36px -22px rgba(0, 0, 0, .45) !important; padding-top: 20px !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-hoje-rot { font-size: 13px !important; font-weight: 800 !important; letter-spacing: .08em !important; text-transform: uppercase !important; color: #111111 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-hoje-v { font-size: clamp(60px, 18vw, 84px) !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: -.04em !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-ritmo.risco { background: #B3261E !important; color: #FFFFFF !important; font-weight: 700 !important; font-size: 15px !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-ritmo.risco b { color: #FFFFFF !important; text-decoration: underline; text-underline-offset: 3px; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-ritmo.atencao { background: #FFE9A8 !important; color: #4A3200 !important; font-weight: 700 !important; border: 1px solid #E0B341; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-trio > div b { font-size: clamp(24px, 6.4vw, 30px) !important; font-weight: 800 !important; letter-spacing: -.02em !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-trio > div small { font-size: 12.5px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .06em; color: #4A4A4A !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-lista li.atr { background: #FDECEA; border-radius: 12px; padding-left: 10px; padding-right: 10px; box-shadow: inset 4px 0 0 #B3261E; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-lista li.atr small { color: #B3261E !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-lista li em { font-size: 17px !important; font-weight: 800 !important; font-style: normal; color: #111111 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-lista li b { font-size: 16px !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-juros .pv-lab + * { font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app body .pv-lab { font-weight: 800 !important; color: #3A3A3A !important; }
+/* texto de apoio mais legível e cartões secundários mais discretos */
+html.gs-app.gs-app.gs-app.gs-app body :is(.rv-card small, .rv-lista small) { color: #4F4F4F; }
+html.gs-app.gs-app.gs-app.gs-app body .rv-card:not(.rv-hoje):not(.rv-proximo) { border-color: #E6E6E6 !important; box-shadow: none !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body b.rv-hoje-v { font: 800 clamp(60px, 18vw, 84px)/1 'Inter', sans-serif !important; letter-spacing: -.04em !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-trio > div b { font-size: clamp(19px, 5.2vw, 26px) !important; white-space: nowrap; }
