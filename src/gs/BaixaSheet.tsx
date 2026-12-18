@@ -5,6 +5,7 @@ import { darBaixa, desfazerBaixa } from './acoes';
 import { getEstado } from './store';
 import { faltaPagar } from './selectores';
 import { toast } from '../components/ui/Toast';
+import { confete, vibrar } from '../lib/celebrar';
 import { brl, hoje, mesCurto, mesDe, somaMes } from './datas';
 import type { GastoFixo } from './tipos';
 
@@ -61,6 +62,7 @@ export function BaixaSheet({ gasto, mes, onFechar }: { gasto: GastoFixo | null; 
                 (duas ? `${gasto.nome} paga: ${mesCurto(mes)} e ${mesCurto(proximo)} (${brl(total)})` : `${gasto.nome} ${adiantando ? `adiantada (${mesCurto(mes)})` : 'paga'}: ${brl(valor)}`) + resto,
                 { acao: { rotulo: 'Desfazer', onClick: () => { desfazerBaixa(id, mes); if (duas) desfazerBaixa(id, proximo); } } },
               );
+              if (!adiantando) { vibrar(falta > 0.005 ? 25 : 60); confete(falta > 0.005 ? 'pequeno' : 'grande'); }
               onFechar();
               return true;
             });

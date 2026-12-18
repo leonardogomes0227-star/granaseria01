@@ -5,6 +5,7 @@ import { Moeda } from '../components/ui/Moeda';
 import { waLink } from '../whatsapp';
 import { suporteLink } from '../config';
 import { esquecerAcesso } from './acesso';
+import { confete, vibrar } from '../lib/celebrar';
 import { OutroAcessoComSessao } from './OutroAcessoForm';
 
 /* ---------- Depois do pagamento na Cakto: explica como entrar. Esta página NÃO libera acesso. ---------- */
@@ -28,7 +29,7 @@ export function acessoLiberadoPelaPagina(_busca: string): false {
 }
 
 export function Obrigado() {
-  useEffect(() => { esquecerAcesso(); }, []); // a próxima abertura pergunta de novo e já vê a assinatura
+  useEffect(() => { esquecerAcesso(); confete('grande'); vibrar(60); }, []); // a próxima abertura pergunta de novo e já vê a assinatura
   return (
     <section className="ob" aria-label="Pagamento recebido">
       <Moeda tamanho={64} />

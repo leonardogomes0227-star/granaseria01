@@ -93,7 +93,7 @@ html.gs-app .gs-cofre p { color: var(--ink-muted); }
 html.gs-app .gs-cofre .gs-cofre-como { color: var(--gold-texto); }
 html.gs-app .gs-cofre .gs-acoes .gs-btn.sec { color: var(--ink); border-color: var(--line-strong); background: var(--surface); }
 html.gs-app .gs-card.destaque:has(.gs-grande, svg[role="img"]) {
-  --ink: #1e1e1e; --ink-muted: #414141; --bg-2: #f8f8f8; --line: rgba(30, 30, 30, .1); --gold-strong: #292929; --success: #4F7A4A; --danger: #585858;
+  --ink: #1e1e1e; --ink-muted: #414141; --bg-2: #f8f8f8; --line: rgba(30, 30, 30, .1); --gold-strong: #292929; --success: #1E7A46; --danger: #B3261E;
   background: var(--ivory); border: 1px solid var(--line); border-top: 3px solid var(--ds-ouro); box-shadow: var(--ds-sombra); color: var(--ink);
 }
 html.gs-app .gs-card.destaque:has(.gs-grande, svg[role="img"]) .gs-rotulo { color: var(--gold-texto); }

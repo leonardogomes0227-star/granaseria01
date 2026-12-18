@@ -1,7 +1,7 @@
 // Service worker simples: deixa o app abrir rápido e funcionar sem rede, mas NUNCA segura uma versão velha.
 // Páginas, ícones e logos: sempre a rede primeiro (a cópia guardada só serve se estiver sem internet).
 // Arquivos com hash em /assets/ e as fontes em /fonts/ nunca mudam de conteúdo, então esses vêm direto da cópia. NUNCA mexe em /api.
-const VERSAO = 'gs-v7';
+const VERSAO = 'gs-v8';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(['/'])).then(() => self.skipWaiting()));
 });

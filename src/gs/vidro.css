@@ -155,7 +155,7 @@
 .vd-trilha i { display: block; height: 100%; width: 0; border-radius: inherit; background: #636363; animation: vd-enche .8s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes vd-enche { from { transform: scaleX(0); transform-origin: left; } to { transform: none; } }
 .vd-cat.aviso .vd-trilha i { background: #D7A24A; }
-.vd-cat.perigo .vd-trilha i, .vd-trilha.divida i { background: #6e6e6e; }
+.vd-cat.perigo .vd-trilha i, .vd-trilha.divida i { background: #B3261E; }
 .vd-cat small { display: block; margin-top: 8px; }
 
 .vd-passos { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
