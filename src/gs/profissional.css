@@ -571,3 +571,8 @@ html.gs-app.gs-app.gs-app.gs-app body main :is(.valor, .pu-kpi b, .rv-lista em, 
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.ritmo-ok b.rv-hoje-v { color: #137A3F !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.ritmo-atencao b.rv-hoje-v { color: #A8650A !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.ritmo-risco b.rv-hoje-v, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.aperto b.rv-hoje-v { color: #B3261E !important; }
+/* números em destaque (destaqueNumeros.ts): mais pesados, na cor do significado, sem fundo */
+::highlight(gs-num-neu) { color: #000000; -webkit-text-fill-color: #000000; text-shadow: .45px 0 0 #000000, -.45px 0 0 #000000, 0 .2px 0 #000000; }
+::highlight(gs-num-neg) { color: #B3261E; -webkit-text-fill-color: #B3261E; text-shadow: .45px 0 0 #B3261E, -.45px 0 0 #B3261E, 0 .2px 0 #B3261E; }
+::highlight(gs-num-pos) { color: #137A3F; -webkit-text-fill-color: #137A3F; text-shadow: .45px 0 0 #137A3F, -.45px 0 0 #137A3F, 0 .2px 0 #137A3F; }
+::highlight(gs-num-aviso) { color: #8A5A00; -webkit-text-fill-color: #8A5A00; text-shadow: .45px 0 0 #8A5A00, -.45px 0 0 #8A5A00, 0 .2px 0 #8A5A00; }
