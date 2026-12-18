@@ -7,6 +7,20 @@ const NEG = /atras|deve\b|devo|falta|juros|d[ií]vida|multa|venc|perig|risco|sai
 const POS = /sobr|livre|guard|pag[ou]|receb|entrou|econom|meta|reserva|ganh|lucro|renda/i;
 const LIMITE = 4000;
 
+/** Fundo escuro ou bem colorido (faixa vermelha, botão preto): ali o número fica como o CSS da própria faixa manda. */
+function fundoForte(el: Element): boolean {
+  let e: Element | null = el;
+  for (let i = 0; e && i < 6; i++, e = e.parentElement) {
+    const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+    if (!m || m.length < 3 || (m.length > 3 && Number(m[3]) < 0.5)) continue;
+    const [r, g, b] = [Number(m[0]), Number(m[1]), Number(m[2])];
+    if (0.299 * r + 0.587 * g + 0.114 * b < 125) return true;
+    if (r > 150 && g < 90 && b < 90) return true;
+    return false; // achou o primeiro fundo visível e ele é claro
+  }
+  return false;
+}
+
 type Balde = 'neg' | 'pos' | 'aviso' | 'neu';
 function baldeDaCor(cor: string): Balde | null {
   const m = cor.match(/\d+(\.\d+)?/g);
@@ -41,6 +55,7 @@ export function iniciarDestaqueNumeros() {
         if (total >= LIMITE) break;
         const junto = nos.map((x) => x.nodeValue ?? '').join('');
         if (!/\d/.test(junto)) continue;
+        if (fundoForte(pai)) continue;
         NUM.lastIndex = 0;
         let m = NUM.exec(junto);
         if (!m) continue;

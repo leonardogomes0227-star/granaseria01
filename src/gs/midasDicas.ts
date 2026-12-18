@@ -45,18 +45,9 @@ export function humorDaRegra(regra: string): HumorMidas {
   return 'feliz';
 }
 
-export function iconeDaRegra(regra: string): string {
-  if (regra.startsWith('conta') || regra === 'conta-atrasada') return '📅';
-  if (regra === 'orcamento-estouro' || regra === 'orcamento-ritmo' || regra === 'pico') return '📊';
-  if (regra === 'dias-dinheiro') return '⏳';
-  if (regra === 'divida-progresso' || regra === 'divida-sem-plano') return '💳';
-  if (regra === 'meta') return '🎯';
-  if (regra === 'sequencia' || regra === 'calmo') return '✨';
-  if (regra === 'pode-hoje') return '💰';
-  if (regra === 'sem-reserva') return '🌱';
-  if (regra === 'decimo') return '🎁';
-  if (regra === 'nada-hoje') return '✏️';
-  return '💡';
+/** Sem emoji: o chip da dica mostra só a cor do tom (verde, âmbar, vermelho). */
+export function iconeDaRegra(_regra: string): string {
+  return '';
 }
 
 const dica = (parcial: Omit<Dica, 'tom' | 'humor' | 'icone'>): Dica => ({

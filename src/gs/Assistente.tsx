@@ -638,7 +638,7 @@ function Mascote({ oculto, onAbrir }: { oculto: boolean; onAbrir: () => void }) 
       </div>
       {fala && !min && !oculto && (
         <div key={fala.id ?? fala.texto} ref={falaEl} className={`as-fala${miuda ? ' miuda' : ''}${apertada ? ' as-apertada' : ''} ${fala.tom ?? (fala.modo === 'festa' ? 'ok' : 'neutro')}${ancora && ancora.t > 36 ? ' cauda-cima' : ' cauda-baixo'}`} role={fala.modo === 'festa' ? 'status' : 'dialog'} aria-live="polite" aria-label={fala.texto} style={ancora ? { left: ancora.l, top: ancora.t } : { visibility: 'hidden' }}>
-          <p className={reduz ? undefined : 'as-revela'}>{(fala.icone || fala.tom) && <span className={`as-chip ${fala.tom ?? 'neutro'}`} aria-hidden="true">{fala.icone ?? '💡'}</span>}<FraseDica texto={fala.texto} /></p>
+          <p className={reduz ? undefined : 'as-revela'}>{(fala.icone || fala.tom) && <span className={`as-chip ${fala.tom ?? 'neutro'}`} aria-hidden="true">{fala.icone ?? ''}</span>}<FraseDica texto={fala.texto} /></p>
           {typeof fala.total === 'number' && fala.total > 1 && (
             <span className="as-pontos" aria-label={`Dica ${(fala.indice ?? 0) + 1} de ${fala.total}`}>
               {Array.from({ length: Math.min(fala.total, 6) }, (_, i) => <i key={i} className={i === (fala.total! <= 6 ? fala.indice : (fala.indice ?? 0) % 6) ? 'on' : ''} />)}

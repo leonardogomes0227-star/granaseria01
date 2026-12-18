@@ -57,7 +57,7 @@ export function BaixaSheet({ gasto, mes, onFechar }: { gasto: GastoFixo | null; 
               const id = gasto.id;
               const duas = junto && podeJunto && darBaixa(id, proximo, valorProx);
               const falta = adiantando ? 0 : faltaPagar(getEstado(), mes);
-              const resto = adiantando ? '' : falta > 0.005 ? ` · faltam ${brl(falta)} este mês` : ' · todas as contas do mês em dia 🎉';
+              const resto = adiantando ? '' : falta > 0.005 ? ` · faltam ${brl(falta)} este mês` : ' · todas as contas do mês em dia';
               toast(
                 (duas ? `${gasto.nome} paga: ${mesCurto(mes)} e ${mesCurto(proximo)} (${brl(total)})` : `${gasto.nome} ${adiantando ? `adiantada (${mesCurto(mes)})` : 'paga'}: ${brl(valor)}`) + resto,
                 { acao: { rotulo: 'Desfazer', onClick: () => { desfazerBaixa(id, mes); if (duas) desfazerBaixa(id, proximo); } } },

@@ -145,7 +145,7 @@ function Casca({ children }: { children: ReactNode }) {
           <Link to="/" className="cm-marca" aria-label="Grana Séria, início"><Moeda tamanho={32} girar={false} /><span className="nome-marca">Grana <em>Séria</em></span></Link>
           {(
             <span className="cm-ola">
-              <b>Olá, {nome || 'tudo bem'} <span aria-hidden="true">👋</span></b>
+              <b>Olá, {nome || 'tudo bem'}</b>
               <small>{saudacaoDoDia()} · {dataPorExtenso(hoje)}</small>
             </span>
           )}

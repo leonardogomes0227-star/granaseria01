@@ -44,7 +44,7 @@ export function Metas({ compacto = false }: { compacto?: boolean }) {
                 <Barra pct={p.pct} tom={p.pct >= 100 ? 'ok' : ''} rotulo={`Meta ${m.nome}`} />
                 {!compacto && (
                   <div className="gs-acoes">
-                    <button type="button" className="gs-btn sec pequeno" onClick={() => setGuardando(m)}>{p.pct >= 100 ? 'Meta atingida 🎉' : 'Guardar para esta meta'}</button>
+                    <button type="button" className="gs-btn sec pequeno" onClick={() => setGuardando(m)}>{p.pct >= 100 ? 'Meta atingida' : 'Guardar para esta meta'}</button>
                     <button type="button" className="gs-btn link" onClick={() => setApagar(m)}>Excluir</button>
                   </div>
                 )}

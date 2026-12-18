@@ -576,3 +576,34 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body 
 ::highlight(gs-num-neg) { color: #B3261E; -webkit-text-fill-color: #B3261E; text-shadow: .45px 0 0 #B3261E, -.45px 0 0 #B3261E, 0 .2px 0 #B3261E; }
 ::highlight(gs-num-pos) { color: #137A3F; -webkit-text-fill-color: #137A3F; text-shadow: .45px 0 0 #137A3F, -.45px 0 0 #137A3F, 0 .2px 0 #137A3F; }
 ::highlight(gs-num-aviso) { color: #8A5A00; -webkit-text-fill-color: #8A5A00; text-shadow: .45px 0 0 #8A5A00, -.45px 0 0 #8A5A00, 0 .2px 0 #8A5A00; }
+
+/* ===== correções de leitura e mais força visual ===== */
+/* funil "Da renda até o que sobrou": cada degrau com faixa lateral, número grande e cor do significado */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra { background: #FFFFFF !important; border: 1.5px solid #111111 !important; box-shadow: inset 7px 0 0 #111111, 0 10px 20px -14px rgba(0, 0, 0, .5) !important; padding: 14px 18px 14px 24px !important; border-radius: 14px !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra span { font-size: 15px !important; font-weight: 800 !important; color: #111111 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra b { font-size: 20px !important; font-weight: 800 !important; color: #111111 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil li:first-child .pu-funil-barra, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.fim:not(.falta) { background: #EAF6EE !important; border-color: #1E7A46 !important; box-shadow: inset 7px 0 0 #1E7A46, 0 10px 20px -14px rgba(30, 122, 70, .6) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil li:first-child .pu-funil-barra b, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.fim:not(.falta) b { color: #137A3F !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.falta { background: #B3261E !important; border-color: #8E1B14 !important; box-shadow: 0 12px 24px -12px rgba(179, 38, 30, .75) !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra.falta :is(span, b) { color: #FFFFFF !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-segue { font-size: 13px !important; }
+/* botão "Abrir" / links em forma de botão nas listas: retângulo firme, não bolinha */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-item-lista, .cm-lista, .gs-card) .gs-btn.link { display: inline-flex !important; align-items: center; justify-content: center; min-height: 40px !important; padding: 0 20px !important; border-radius: 12px !important; border: 1.5px solid #111111 !important; background: #FFFFFF !important; color: #111111 !important; font-weight: 800 !important; font-size: 14.5px !important; box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .5) !important; text-decoration: none !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-item-lista, .cm-lista, .gs-card) .gs-btn.link:hover { background: #111111 !important; color: #FFFFFF !important; }
+/* cartões das ferramentas: faixa de cor no topo, rótulo forte, valores maiores */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal .gs-card:not(.destaque) { border-top: 4px solid #111111 !important; padding-top: 16px; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal .gs-card[aria-label*="pagas" i] { border-top-color: #1E7A46 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal .gs-card[aria-label*="Limite" i] { border-top-color: #D49A00 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal .gs-card[aria-label*="atras" i], html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal .gs-card[aria-label*="Juros" i] { border-top-color: #B3261E !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal .gs-rotulo { font-size: 13px !important; font-weight: 800 !important; letter-spacing: .07em !important; color: #111111 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal .gs-card .gs-tab { font-size: 18px !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal .gs-card :is(.gs-mudo, .gs-nota) { color: #3D3D3D !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal details.gs-card > summary { font-weight: 800 !important; font-size: 16px; list-style: none; justify-content: space-between; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal details.gs-card > summary::after { content: '+'; font-size: 24px; font-weight: 700; line-height: 1; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal details.gs-card[open] > summary::after { content: '–'; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal details.gs-card > summary::-webkit-details-marker { display: none; }
+/* chip do Midas sem emoji: só a cor do tom */
+.as-chip:empty { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: #111; }
+.as-chip.perigo:empty { background: #B3261E; } .as-chip.aviso:empty { background: #D49A00; } .as-chip.ok:empty { background: #1E7A46; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { display: inline-flex !important; align-items: center; justify-content: center; min-height: 40px !important; padding: 0 20px !important; border-radius: 12px !important; border: 1.5px solid #111111 !important; background: #FFFFFF !important; color: #111111 !important; font-weight: 800 !important; font-size: 14.5px !important; text-decoration: none !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra { min-width: min(100%, 250px) !important; gap: 12px; white-space: nowrap; }
