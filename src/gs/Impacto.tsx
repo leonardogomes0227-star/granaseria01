@@ -1,3 +1,4 @@
+import { destacarValores } from './destaque';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
@@ -65,7 +66,7 @@ export function Resposta({ rotulo = 'A resposta', frase, porque, children }: { r
   return (
     <section className="cm-resposta" aria-label={rotulo}>
       <Eyebrow>{rotulo}</Eyebrow>
-      <b>{frase}</b>
+      <b>{typeof frase === 'string' ? destacarValores(frase) : frase}</b>
       {children && <div className="gs-acoes" style={{ marginTop: 12 }}>{children}</div>}
       {porque && (
         <>

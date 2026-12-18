@@ -532,3 +532,35 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-trio { display: grid !important
 html.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-trio > div { min-width: 0 !important; width: auto !important; padding-left: 10px !important; padding-right: 8px !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-trio > a.saude { grid-column: 1 / -1; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-trio > div b { font-size: clamp(17px, 4.9vw, 24px) !important; }
+
+/* cores com significado: verde = bom, vermelho = ruim/atrasado, âmbar = atenção */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.ok { background: #EAF6EE !important; border-color: #9BCFB0 !important; box-shadow: inset 4px 0 0 #1E7A46 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.perigo { background: #FDECEA !important; border-color: #EDA9A3 !important; box-shadow: inset 4px 0 0 #B3261E !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.aviso { background: #FFF4D6 !important; border-color: #E8C566 !important; box-shadow: inset 4px 0 0 #D49A00 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.ok b { color: #137A3F !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.perigo b { color: #B3261E !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi.aviso b { color: #8A5A00 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-kpi :is(b, strong) { font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-faixa.perigo { background: #B3261E !important; color: #FFFFFF !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-faixa.aviso { background: #FFE9A8 !important; color: #5A3C00 !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-faixa.ok { background: #D9F0E1 !important; color: #137A3F !important; font-weight: 800; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-item-lista:has(.cm-faixa.perigo) .valor { color: #B3261E !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-item-lista:has(.cm-faixa.aviso) .valor { color: #8A5A00 !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-item-lista:has(.cm-faixa.ok) .valor { color: #137A3F !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-item-lista .valor { font-weight: 800; font-size: 16px; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-etiqueta.perigo { background: #B3261E !important; color: #FFFFFF !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-etiqueta.aviso { background: #FFE9A8 !important; color: #5A3C00 !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-etiqueta.ok { background: #D9F0E1 !important; color: #137A3F !important; font-weight: 800 !important; }
+/* dinheiro que falta / dívida = vermelho; guardado / pago / livre = verde */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ini-destaque .ini-valor { color: #B3261E !important; font-size: clamp(34px, 10vw, 44px) !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-card .dv-saldo { color: #B3261E !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-hero .gs-grande { color: #137A3F !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-hero small, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-hero p b { font-weight: 700; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-prog i, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-prog span i { background: #1E7A46 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .dv-card :is(.dv-barra i, .gs-barra i) { background: #B3261E !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ini-destaque b.ini-valor { color: #B3261E !important; font-size: clamp(36px, 10.5vw, 46px) !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .ini-destaque b.ini-valor ~ p { color: #B3261E !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-item-lista:has(.cm-faixa.perigo) .corpo small.cm-mudo { color: #B3261E !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-item-lista:has(.cm-faixa.aviso) .corpo small.cm-mudo { color: #8A5A00 !important; font-weight: 700 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-destino, .cm-resposta) b.v-neg { color: #B3261E !important; font-weight: 800 !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-destino, .cm-resposta) b.v-pos { color: #137A3F !important; font-weight: 800 !important; }

@@ -1,5 +1,6 @@
 // Componentes base do visual "O Caminho" (estilos em caminho.css). Só mostram: nenhum deles calcula dinheiro.
 
+import { destacarValores } from './destaque';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, ArrowLeft, Award, Banknote, BookOpen, CalendarClock, CalendarDays, ChartColumn, ChartLine, ChartPie, Check, CheckCheck, ChevronRight, Compass, CreditCard, Crown, Delete, FileText, Flag, Gift, Info, Landmark, LifeBuoy, Map, MessageCircle, PiggyBank, Plus, Quote, Receipt, ArrowRightLeft, Scale, Scissors, Search, Shield, Smartphone, Sparkles, Sprout, Sun, Target, Timer, UserRound, Bell, Swords, Wallet, type LucideIcon } from 'lucide-react';
@@ -49,7 +50,7 @@ export function CartaoDestino({ rotulo, antes, data, texto, progresso, pe, child
     <section className="cm-destino" aria-label="Seu destino">
       <div className="cm-destino-topo"><Moeda tamanho={46} /><Eyebrow>{rotulo}</Eyebrow></div>
       <h2>{antes}{data && <b className="cm-ouro-folha">{data}</b>}</h2>
-      {texto && <p>{texto}</p>}
+      {texto && <p>{destacarValores(texto)}</p>}
       {progresso !== undefined && <div className="cm-prog" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progresso)} aria-label="Progresso até o destino"><i style={{ width: `${Math.max(0, Math.min(100, progresso))}%` }} /></div>}
       {pe && <div className="cm-destino-pe">{pe}</div>}
       {children}

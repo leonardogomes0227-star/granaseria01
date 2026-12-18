@@ -13,9 +13,9 @@ html.gs-app {
   --gold-texto: #1f1f1f; /* dourado pra texto sobre fundo claro: 4,6:1 ou mais (o --gold-strong dá só 3:1) */
   --ink: #1e1e1e;
   --ink-muted: #414141; /* mais escuro: o cinza antigo (#4c4c4c) deixava os textos apagados no fundo areia */
-  --success: #4F7A4A;
-  --warning: #B8860B;
-  --danger: #585858;
+  --success: #1E7A46;
+  --warning: #A66300;
+  --danger: #B3261E;
   --line: rgba(30, 30, 30, 0.1);
   --line-strong: rgba(30, 30, 30, 0.2);
   --sombra: 0 1px 2px rgba(30, 30, 30, 0.04), 0 10px 28px -14px rgba(30, 30, 30, 0.14);
