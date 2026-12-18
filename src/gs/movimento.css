@@ -379,7 +379,7 @@ html.gs-app .as-fala.ok { border-color: rgba(125, 206, 160, .85); box-shadow: 0 
 html.gs-app .as-fala p { color: #f8f8f8; margin-bottom: 6px; font-size: 13.5px; }
 html.gs-app .as-fala strong { color: #efefef; font-weight: 800; }
 html.gs-app .as-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; margin: 0 6px 0 0; padding: 0 4px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: 12px; vertical-align: -3px; }
-html.gs-app .as-chip.perigo { background: #5C2A22; }
+html.gs-app .as-chip.perigo { background: #323232; }
 html.gs-app .as-chip.aviso { background: #5C4816; }
 html.gs-app .as-chip.ok { background: #1E4634; }
 html.gs-app .as-pontos { display: flex; gap: 5px; margin: 0 0 8px; }
@@ -454,7 +454,7 @@ html.gs-app[data-tema="escuro"] .as-fala { background: rgba(10, 10, 10, .96); co
 }
 
 /* pontinho de aviso no Midas: chama a atenção sem abrir balão nem andar pela tela */
-.as-orb-btn.tem-aviso::after { content: ''; position: absolute; top: 6px; right: 6px; width: 13px; height: 13px; border-radius: 50%; background: #E0604F; border: 2px solid #1B1915; box-shadow: 0 0 0 0 rgba(224, 96, 79, .6); animation: as-aviso 2.2s ease-out infinite; }
+.as-orb-btn.tem-aviso::after { content: ''; position: absolute; top: 6px; right: 6px; width: 13px; height: 13px; border-radius: 50%; background: #E0604F; border: 2px solid #131313; box-shadow: 0 0 0 0 rgba(224, 96, 79, .6); animation: as-aviso 2.2s ease-out infinite; }
 @keyframes as-aviso { 70% { box-shadow: 0 0 0 9px rgba(224, 96, 79, 0); } 100% { box-shadow: 0 0 0 0 rgba(224, 96, 79, 0); } }
 @media (prefers-reduced-motion: reduce) { .as-orb-btn.tem-aviso::after { animation: none; } }
 
@@ -463,7 +463,7 @@ html.gs-app[data-tema="escuro"] .as-fala { background: rgba(10, 10, 10, .96); co
 .as-agora small { display: block; margin-bottom: 4px; font: 700 11.5px var(--cm-sans, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-texto, #1f1f1f); }
 .as-agora b { display: block; font: 650 15.5px/1.35 var(--cm-sans, inherit); }
 .as-agora a { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font: 700 14px var(--cm-sans, inherit); color: var(--gold-texto, #1f1f1f); text-decoration: none; }
-.as-agora.perigo { background: rgba(196, 92, 80, .13); border-color: rgba(196, 92, 80, .4); }
+.as-agora.perigo { background: rgba(110, 110, 110, .13); border-color: rgba(110, 110, 110, .4); }
 .as-agora.aviso { background: rgba(215, 162, 74, .15); }
 .as-sugestoes.anotar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .as-sugestoes.anotar > span { font: 700 12.5px var(--cm-sans, inherit); color: var(--ink-muted, #282828); margin-right: 2px; }

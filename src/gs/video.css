@@ -31,7 +31,7 @@ html.gs-app :is(.gs-card, .cm-card, a.cm-card, .ms-lista a) { transition: transf
 html.gs-app :is(a.gs-card, a.cm-card):hover { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { html.gs-app * { animation-duration: .01ms !important; } }
 /* barra do topo */
-html.gs-app .cm-cam { display: none; align-items: center; gap: 8px; margin-right: auto; margin-left: 14px; font: 500 13px 'Inter', sans-serif; color: #7A7366; }
+html.gs-app .cm-cam { display: none; align-items: center; gap: 8px; margin-right: auto; margin-left: 14px; font: 500 13px 'Inter', sans-serif; color: #5a5a5a; }
 html.gs-app .cm-cam b { color: #0b0b0b; font-weight: 600; } html.gs-app .cm-cam u { text-decoration: none; opacity: .5; } html.gs-app .cm-cam i { font-style: normal; }
 html.gs-app .cm-vivo { display: none; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 99px; background: rgba(255, 255, 255, .8); border: 1px solid rgba(14, 14, 14, .08); font: 600 12px 'Inter', sans-serif; color: #1F8A5B; }
 html.gs-app .cm-vivo i { width: 7px; height: 7px; border-radius: 50%; background: #1F8A5B; animation: pv-pulsa 1.8s infinite; }
@@ -47,24 +47,24 @@ html.gs-app.gs-app body :is(.ini-valor, .cm-eyebrow, .cm-num, [class*="valor"], 
 /* versão simples: destaque vira cartão claro com faixa dourada, sem bloco dourado grande nem brilho */
 html.gs-app :is(.vd-hero, .ini-destaque, .cm-topo-area, .gs-card.destaque, .dv-hero):not(:has(input, select, textarea)) { background: linear-gradient(180deg, #fff, #fbfbfb) !important; color: #0b0b0b; border: 1px solid rgba(255, 255, 255, .95) !important; box-shadow: inset 4px 0 0 #373737, 0 1px 2px rgba(14, 14, 14, .05), 0 22px 34px -26px rgba(23, 23, 23, .4) !important; }
 html.gs-app :is(.vd-hero, .ini-destaque, .cm-topo-area, .gs-card.destaque, .dv-hero)::after { display: none !important; }
-html.gs-app :is(.vd-hero, .ini-destaque, .cm-topo-area, .gs-card.destaque, .dv-hero):not(:has(input, select, textarea)) :is(p, small, span, em, .cm-eyebrow, .gs-rotulo) { color: #7A7366 !important; }
+html.gs-app :is(.vd-hero, .ini-destaque, .cm-topo-area, .gs-card.destaque, .dv-hero):not(:has(input, select, textarea)) :is(p, small, span, em, .cm-eyebrow, .gs-rotulo) { color: #5a5a5a !important; }
 html.gs-app :is(.vd-hero, .ini-destaque, .cm-topo-area, .gs-card.destaque, .dv-hero):not(:has(input, select, textarea)) :is(b, strong, h1, h2, h3, .cm-num, .ini-valor, .gs-grande) { color: #0b0b0b !important; }
 html.gs-app :is(.vd-hero, .ini-destaque, .cm-topo-area, .gs-card.destaque, .dv-hero):not(:has(input, select, textarea)) a:not(.gs-btn) { color: #222222 !important; }
 html.gs-app, html.gs-app body, html.gs-app .gs-casca { --tit: 'Inter', system-ui, sans-serif; --txt: 'Inter', system-ui, sans-serif; --cm-serif: 'Inter', system-ui, sans-serif; --cm-sans: 'Inter', system-ui, sans-serif; --serif: 'Inter', system-ui, sans-serif; --sans: 'Inter', system-ui, sans-serif; }
 /* ===== ORDEM: uma escala só de texto, cartões planos, espaço igual, dourado só no que é ação ===== */
 html.gs-app .gs-principal { font-size: 15px; line-height: 1.5; color: #0b0b0b; }
 html.gs-app .gs-principal :is(p, li, small, span, label) { font-size: inherit; line-height: 1.5; }
-html.gs-app .gs-principal :is(small, .cm-mudo, .gs-sub) { font-size: 13px !important; color: #7A7366; }
+html.gs-app .gs-principal :is(small, .cm-mudo, .gs-sub) { font-size: 13px !important; color: #5a5a5a; }
 html.gs-app .gs-principal h1 { font-size: 28px !important; margin: 4px 0 14px !important; }
 html.gs-app .gs-principal :is(h2, h3, .gs-h2, .cm-h2) { font-size: 17px !important; line-height: 1.3 !important; margin: 22px 0 10px !important; }
-html.gs-app .gs-principal :is(.cm-eyebrow, .gs-rotulo, [class*="rotulo"], .pv-lab) { font-size: 11px !important; letter-spacing: .08em !important; text-transform: uppercase; color: #7A7366 !important; font-weight: 600 !important; }
+html.gs-app .gs-principal :is(.cm-eyebrow, .gs-rotulo, [class*="rotulo"], .pv-lab) { font-size: 11px !important; letter-spacing: .08em !important; text-transform: uppercase; color: #5a5a5a !important; font-weight: 600 !important; }
 html.gs-app .gs-principal :is(.cm-num, .ini-valor, .gs-grande, .gs-dinheiro, .oh-saldo, .vd-kpi b, .vd-hero b) { font-size: clamp(26px, 7vw, 34px) !important; line-height: 1.1 !important; }
 html.gs-app :is(.gs-card, .cm-card, .vd-kpi, .pu-vidro, .ini-config, .ms-lista, .ms-perfil, .ad-acao, .cm-lista, .pv-p, .pv-kpi) { border-radius: 14px !important; background: #fff !important; border: 1px solid rgba(14, 14, 14, .08) !important; box-shadow: 0 1px 2px rgba(14, 14, 14, .04) !important; padding: 18px; margin-bottom: 12px; }
 html.gs-app :is(.vd-hero, .ini-destaque, .cm-topo-area, .gs-card.destaque, .dv-hero, .pv-kpi.ouro):not(:has(input, select, textarea)) { background: #fff !important; border: 1px solid rgba(14, 14, 14, .08) !important; box-shadow: inset 4px 0 0 #373737, 0 1px 2px rgba(14, 14, 14, .04) !important; border-radius: 14px !important; }
 html.gs-app :is(a.gs-card, a.cm-card, .pv-kpi):hover { transform: none; }
 html.gs-app .pv-kpi.ouro::after, html.gs-app .pv-kpi .lin { animation: none; }
 html.gs-app .pv-kpi.ouro::after { display: none; }
-html.gs-app .pv-kpi.ouro .pv-lab, html.gs-app .pv-kpi.ouro > em, html.gs-app .pv-kpi.ouro > em small { color: #7A7366; }
+html.gs-app .pv-kpi.ouro .pv-lab, html.gs-app .pv-kpi.ouro > em, html.gs-app .pv-kpi.ouro > em small { color: #5a5a5a; }
 html.gs-app .pv-kpi.ouro > b { color: #0b0b0b; }
 html.gs-app .gs-principal :is(.gs-btn, button.gs-btn) { min-height: 44px; font-size: 15px; }
 html.gs-app .gs-principal * { text-shadow: none !important; }

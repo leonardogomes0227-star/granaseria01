@@ -1,5 +1,5 @@
 /* Painel do Início no estilo do vídeo, em areia e dourado. Inter, cartões de vidro, barras hachuradas e tudo em movimento. */
-.pv { --t: #0b0b0b; --m: #7A7366; --fio: rgba(14, 14, 14, .09); --ouro: #303030; --ouro2: #606060; --bom: #1F8A5B; --ruim: #C2493A; font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--t); }
+.pv { --t: #0b0b0b; --m: #5a5a5a; --fio: rgba(14, 14, 14, .09); --ouro: #303030; --ouro2: #606060; --bom: #1F8A5B; --ruim: #C2493A; font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--t); }
 .pv * { font-family: inherit; }
 .pv-ph { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 6px 2px 14px; }
 .pv-ph h1 { font: 600 clamp(26px, 7vw, 32px)/1.1 'Inter', sans-serif !important; letter-spacing: -.025em !important; text-shadow: none !important; animation: pv-rev .7s cubic-bezier(.2, .8, .2, 1) both; }

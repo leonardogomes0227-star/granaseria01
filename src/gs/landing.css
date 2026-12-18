@@ -89,11 +89,11 @@ html.gs-app body .lx .lx-cartao h3 { margin: 14px 0 0 !important; font-size: 23p
 /* ----- antes e depois ----- */
 .lx-vs { margin-top: 44px; border-radius: 24px; overflow: hidden; border: 1px solid var(--fio); background: #fff; box-shadow: 0 24px 50px -34px rgba(24, 24, 24, .45); }
 .lx-vs-cab, .lx-vs-lin { display: grid; grid-template-columns: 1fr 1fr; }
-.lx-vs-cab span { padding: 16px 22px; font: 700 12px 'Inter', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #7a7366; background: #f7f7f7; }
+.lx-vs-cab span { padding: 16px 22px; font: 700 12px 'Inter', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #5a5a5a; background: #f7f7f7; }
 .lx-vs-cab span:last-child { background: #111111; color: #FFFFFF; }
 .lx-vs-lin { border-top: 1px solid var(--fio); }
 .lx-vs-lin p { display: flex; gap: 12px; align-items: flex-start; padding: 20px 22px; font-size: 15px; line-height: 1.45; }
-.lx-vs-lin .nao { color: #7a7366; background: #fbfbfb; } .lx-vs-lin .nao svg { flex: none; margin-top: 2px; color: #C2493A; }
+.lx-vs-lin .nao { color: #5a5a5a; background: #fbfbfb; } .lx-vs-lin .nao svg { flex: none; margin-top: 2px; color: #C2493A; }
 .lx-vs-lin .sim { font-weight: 600; background: rgba(235, 235, 235, .16); } .lx-vs-lin .sim svg { flex: none; margin-top: 2px; color: #1F8A5B; }
 @media (max-width: 640px) { .lx-vs-lin p { padding: 16px 14px; font-size: 14px; } .lx-vs-cab span { padding: 14px; font-size: 11px; } }
 
@@ -682,14 +682,14 @@ html.gs-app body .lx .rw-txt > p { margin: 22px 0 0; max-width: 460px; font-size
 .rw-cta svg { transition: transform .2s; } .rw-cta:hover svg { transform: translateX(5px); }
 .rw-pil { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
 .rw-pil li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: #fff; color: #161616; font: 500 14px 'Inter', sans-serif; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-.rw-pil li svg { color: #8A8678; }
+.rw-pil li svg { color: #676767; }
 .rw-painel { min-height: clamp(340px, 42vw, 520px); border-radius: clamp(26px, 3vw, 40px); background: #f6f6f6; display: grid; place-items: center; padding: clamp(18px, 3vw, 40px); }
 .rw-painel.calido { background: radial-gradient(100% 90% at 10% 0%, #f0f0f0, rgba(240, 240, 240,0) 60%), radial-gradient(90% 80% at 100% 100%, #F6D7C8, rgba(246,215,200,0) 60%), #f8f8f8; }
 .rw-card { width: min(100%, 420px); padding: 26px; border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -34px rgba(0,0,0,.35); display: grid; gap: 8px; }
-.rw-card > small { color: #7A786F; font-size: 14.5px; font-weight: 500; }
+.rw-card > small { color: #5d5d5d; font-size: 14.5px; font-weight: 500; }
 .rw-card b { font: 500 clamp(58px, 8vw, 88px)/1 'Outfit', sans-serif; letter-spacing: -.05em; color: #1F7A45; }
 .rw-card b.esc { color: #0e0e0e; }
-.rw-card > span { color: #9A988E; font-size: 12.5px; }
+.rw-card > span { color: #767676; font-size: 12.5px; }
 .rw-card i { display: block; height: 8px; border-radius: 99px; background: #f7f7f7; overflow: hidden; }
 .rw-card i u { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #333333, #2E9B5A); --w: 68%; }
 .lx-rev.vis .rw-card i u { animation: cv-enche 1.6s .5s cubic-bezier(.2,.8,.2,1) forwards; }

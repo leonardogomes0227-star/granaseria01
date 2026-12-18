@@ -15,11 +15,11 @@ interface QuotePalette {
 }
 
 export const QUOTE_THEMES: Record<QuoteTheme, QuotePalette> = {
-  minimal: { label: 'Minimal', bg: ['#fbfbfb', '#f7f7f7'], fg: '#101010', accent: '#313131', muted: '#7D746A', line: 'rgba(31,27,22,0.14)' },
+  minimal: { label: 'Minimal', bg: ['#fbfbfb', '#f7f7f7'], fg: '#101010', accent: '#313131', muted: '#5c5c5c', line: 'rgba(21, 21, 21,0.14)' },
   salvia: { label: 'Sálvia', bg: ['#C9D3C0', '#9FAF97'], fg: '#22301F', accent: '#fbfbfb', muted: '#3F5139', line: 'rgba(34,48,31,0.2)' },
-  rose: { label: 'Rosé', bg: ['#F3DFD6', '#E2BFB2'], fg: '#4A2A22', accent: '#A65A47', muted: '#7A5045', line: 'rgba(74,42,34,0.18)' },
+  rose: { label: 'Rosé', bg: ['#F3DFD6', '#cacaca'], fg: '#2b2b2b', accent: '#5f5f5f', muted: '#4c4c4c', line: 'rgba(43, 43, 43,0.18)' },
   ouro: { label: 'Noite dourada', bg: ['#131313', '#060606'], fg: '#fbfbfb', accent: '#616161', muted: '#595959', line: 'rgba(224,176,74,0.28)' },
-  areia: { label: 'Areia', bg: ['#f6f6f6', '#e7e7e7'], fg: '#241A0F', accent: '#212121', muted: '#242424', line: 'rgba(122,83,17,0.22)' },
+  areia: { label: 'Areia', bg: ['#f6f6f6', '#e7e7e7'], fg: '#141414', accent: '#212121', muted: '#242424', line: 'rgba(122,83,17,0.22)' },
   lapis: { label: 'Lápis-lazúli', bg: ['#1F5A82', '#0A2133'], fg: '#f6f6f6', accent: '#5d5d5d', muted: '#AFC6DA', line: 'rgba(232,194,90,0.26)' },
   terracota: { label: 'Terracota', bg: ['#D88A69', '#7C3A24'], fg: '#FFF6EC', accent: '#efefef', muted: '#F6D2C0', line: 'rgba(255,224,168,0.3)' },
 };

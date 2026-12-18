@@ -30,7 +30,7 @@ export const STORY_THEMES: Record<StoryTheme, Palette> = {
   areia: {
     label: 'Areia',
     bg: ['#f6f6f6', '#e7e7e7'],
-    fg: '#241A0F',
+    fg: '#141414',
     accent: '#212121',
     muted: '#242424',
     line: 'rgba(122,83,17,0.22)',

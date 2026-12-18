@@ -115,7 +115,7 @@ html.gs-app .pn.pn-v2 .pn-hero .gm-minilinha path { stroke: #efefef; stroke-widt
 html.gs-app .pn.pn-v2 .pn-hero.apertado {
   background:
     radial-gradient(90% 80% at 100% 0%, rgba(224, 140, 110, .4), transparent 50%),
-    linear-gradient(155deg, #3A2420 0%, #1A1210 50%, #070707 100%);
+    linear-gradient(155deg, #242424 0%, #111111 50%, #070707 100%);
 }
 html.gs-app .pn.pn-v2 .pn-hero:active { transform: scale(.985); }
 html.gs-app .pn.pn-v2 .pn-hero:focus-visible { outline: 2px solid #595959; outline-offset: 3px; }
@@ -160,7 +160,7 @@ html.gs-app .pn.pn-v2 .pn-acao.forte i {
 }
 html.gs-app .pn.pn-v2 .pn-acao b { font-size: 14px; white-space: normal; }
 html.gs-app .pn.pn-v2 .pn-acao small { font-size: 12px; white-space: normal; color: var(--cm-tinta-2); }
-html.gs-app .pn.pn-v2 .pn-acao.forte small { color: #A8473A; font-weight: 800; }
+html.gs-app .pn.pn-v2 .pn-acao.forte small { color: #5a5a5a; font-weight: 800; }
 html.gs-app .pn.pn-v2 .pn-acao:active { transform: scale(.98); }
 
 /* ---------- números ---------- */
@@ -262,8 +262,8 @@ html.gs-app .pn.pn-v2 .pn-ftile > i {
   background: #f5f5f5;
   color: #222222;
 }
-html.gs-app .pn.pn-v2 .pn-ftile.perigo { box-shadow: inset 0 0 0 1.5px rgba(168, 71, 58, .45), 0 14px 28px -20px rgba(168, 71, 58, .45); }
-html.gs-app .pn.pn-v2 .pn-ftile.perigo > i { background: #F8E3DF; color: #A8473A; }
+html.gs-app .pn.pn-v2 .pn-ftile.perigo { box-shadow: inset 0 0 0 1.5px rgba(90, 90, 90, .45), 0 14px 28px -20px rgba(90, 90, 90, .45); }
+html.gs-app .pn.pn-v2 .pn-ftile.perigo > i { background: #F8E3DF; color: #5a5a5a; }
 html.gs-app .pn.pn-v2 .pn-ftile.aviso > i { background: #F8EBD2; color: #8F6410; }
 html.gs-app .pn.pn-v2 .pn-ftile.ok > i { background: #E3F2E9; color: #2F6B49; }
 html.gs-app .pn.pn-v2 .pn-ftile > span { gap: 3px; }
@@ -390,13 +390,13 @@ html.gs-app .ms-luxo .ms-agora i {
   color: #222222;
 }
 html.gs-app .ms-luxo .ms-linha.perigo i,
-html.gs-app .ms-luxo .ms-agora.perigo i { background: #F8E3DF; color: #A8473A; }
+html.gs-app .ms-luxo .ms-agora.perigo i { background: #F8E3DF; color: #5a5a5a; }
 html.gs-app .ms-luxo .ms-linha.aviso i,
 html.gs-app .ms-luxo .ms-agora.aviso i { background: #F8EBD2; color: #8F6410; }
 html.gs-app .ms-luxo .ms-linha.ok i { background: #E3F2E9; color: #2F6B49; }
-html.gs-app .ms-luxo .ms-linha.perigo { box-shadow: inset 3px 0 0 #C4523A, 0 12px 24px -18px rgba(168, 71, 58, .4); }
+html.gs-app .ms-luxo .ms-linha.perigo { box-shadow: inset 3px 0 0 #C4523A, 0 12px 24px -18px rgba(90, 90, 90, .4); }
 html.gs-app .ms-luxo .ms-linha.aviso { box-shadow: inset 3px 0 0 #C4892A, 0 12px 24px -18px rgba(48, 34, 8, .35); }
-html.gs-app .ms-luxo .ms-agora.perigo { box-shadow: inset 3px 0 0 #C4523A, 0 12px 24px -18px rgba(168, 71, 58, .4); }
+html.gs-app .ms-luxo .ms-agora.perigo { box-shadow: inset 3px 0 0 #C4523A, 0 12px 24px -18px rgba(90, 90, 90, .4); }
 html.gs-app .ms-luxo .ms-estado {
   align-self: flex-start;
   width: fit-content;
@@ -447,9 +447,9 @@ html.gs-app[data-tema="escuro"] .ms-luxo .ms-agora i { background: #1c1c1c; colo
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-acao.forte i { background: #111111; color: #FFFFFF; }
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-ftile.perigo > i,
 html.gs-app[data-tema="escuro"] .ms-luxo .ms-linha.perigo i,
-html.gs-app[data-tema="escuro"] .ms-luxo .ms-agora.perigo i { background: #3A2420; color: #E7A090; }
+html.gs-app[data-tema="escuro"] .ms-luxo .ms-agora.perigo i { background: #242424; color: #E7A090; }
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-ftile.aviso > i,
-html.gs-app[data-tema="escuro"] .ms-luxo .ms-linha.aviso i { background: #3A3220; color: #E6C77A; }
+html.gs-app[data-tema="escuro"] .ms-luxo .ms-linha.aviso i { background: #242424; color: #E6C77A; }
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-ftile.ok > i,
 html.gs-app[data-tema="escuro"] .ms-luxo .ms-linha.ok i { background: #1C3328; color: #8FCBAA; }
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-uso,
@@ -457,7 +457,7 @@ html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-barra { background: #161616; }
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-fst,
 html.gs-app[data-tema="escuro"] .ms-luxo .ms-estado { background: #161616; color: #FFFFFF; }
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-fst.perigo,
-html.gs-app[data-tema="escuro"] .ms-luxo .ms-estado.perigo { background: #3A2420; color: #E7A090; }
+html.gs-app[data-tema="escuro"] .ms-luxo .ms-estado.perigo { background: #242424; color: #E7A090; }
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-fst.ok,
 html.gs-app[data-tema="escuro"] .ms-luxo .ms-estado.ok { background: #1C3328; color: #8FCBAA; }
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-metricas > span { background: #0f0f0f; }
@@ -571,7 +571,7 @@ html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-acao.forte {
   color: #0b0b0b;
 }
 html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-acao small { color: #282828; }
-html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-acao.forte small { color: #A8473A; }
+html.gs-app[data-tema="escuro"] .pn.pn-v2 .pn-acao.forte small { color: #5a5a5a; }
 
 @media (prefers-reduced-motion: reduce) {
   html.gs-app .pn.pn-v2 .pn-hero,

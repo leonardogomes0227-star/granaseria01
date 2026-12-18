@@ -16,16 +16,16 @@ interface Look {
 }
 
 const LOOKS: Record<string, Look> = {
-  dabasir: { skin: '#B07A52', hair: '#2B1D14', beard: 'short', hat: 'turban', hatColor: '#f2f2f2', robe: '#6B3A2A', prop: 'camel' },
-  bansir: { skin: '#C8956B', hair: '#4A3426', beard: 'short', hat: 'band', hatColor: '#8C5A2B', robe: '#4E5B3A', prop: 'wheel' },
-  arkad: { skin: '#C8956B', hair: '#f2f2f2', beard: 'long', hat: 'crown', hatColor: '#363636', robe: '#5B2A6E', prop: 'coins' },
-  nomasir: { skin: '#D9A77E', hair: '#2B1D14', beard: 'none', hat: 'band', hatColor: '#2E5E8C', robe: '#23384F', prop: 'lens' },
-  mathon: { skin: '#9C6A45', hair: '#eaeaea', beard: 'long', hat: 'cap', hatColor: '#3B2F5E', robe: '#2D2440', prop: 'scale' },
-  rodan: { skin: '#B07A52', hair: '#3A2A1E', beard: 'short', hat: 'band', hatColor: '#7A2E22', robe: '#3E4A2A', prop: 'spear' },
-  sharru: { skin: '#C8956B', hair: '#2B1D14', beard: 'long', hat: 'turban', hatColor: '#1F6F64', robe: '#1C4A44', prop: 'sprout' },
+  dabasir: { skin: '#676767', hair: '#191919', beard: 'short', hat: 'turban', hatColor: '#f2f2f2', robe: '#3c3c3c', prop: 'camel' },
+  bansir: { skin: '#7b7b7b', hair: '#2d2d2d', beard: 'short', hat: 'band', hatColor: '#8C5A2B', robe: '#4E5B3A', prop: 'wheel' },
+  arkad: { skin: '#7b7b7b', hair: '#f2f2f2', beard: 'long', hat: 'crown', hatColor: '#363636', robe: '#5B2A6E', prop: 'coins' },
+  nomasir: { skin: '#D9A77E', hair: '#191919', beard: 'none', hat: 'band', hatColor: '#2E5E8C', robe: '#23384F', prop: 'lens' },
+  mathon: { skin: '#5a5a5a', hair: '#eaeaea', beard: 'long', hat: 'cap', hatColor: '#3B2F5E', robe: '#2D2440', prop: 'scale' },
+  rodan: { skin: '#676767', hair: '#232323', beard: 'short', hat: 'band', hatColor: '#7A2E22', robe: '#3E4A2A', prop: 'spear' },
+  sharru: { skin: '#7b7b7b', hair: '#191919', beard: 'long', hat: 'turban', hatColor: '#1F6F64', robe: '#1C4A44', prop: 'sprout' },
 };
 
-const INK = '#2A1A10';
+const INK = '#171717';
 const PROP = 'rgba(255, 238, 205, 0.92)';
 
 function HatShape({ hat, color, hair }: { hat: Hat; color: string; hair: string }) {
@@ -184,7 +184,7 @@ export function AgentArt({ id, hue, variant = 'cover' }: { id: string; hue: numb
       <ellipse cx="82.5" cy="66" rx="2.6" ry="4" fill={look.skin} />
       <ellipse cx="117.5" cy="66" rx="2.6" ry="4" fill={look.skin} />
       <BeardShape beard={look.beard} hair={look.hair} />
-      <path d="M90 58 H97 M103 58 H110" stroke={look.hair === '#f2f2f2' || look.hair === '#eaeaea' ? '#9C948A' : look.hair} strokeWidth="2" strokeLinecap="round" />
+      <path d="M90 58 H97 M103 58 H110" stroke={look.hair === '#f2f2f2' || look.hair === '#eaeaea' ? '#767676' : look.hair} strokeWidth="2" strokeLinecap="round" />
       <circle cx="94" cy="63" r="1.7" fill={INK} />
       <circle cx="106" cy="63" r="1.7" fill={INK} />
       <path d="M100 64 L98 71 L101 71" stroke="rgba(0,0,0,0.25)" strokeWidth="1.3" fill="none" strokeLinecap="round" />
