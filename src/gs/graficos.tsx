@@ -11,7 +11,7 @@ export function Linha({ serie, fim, rotulo }: { serie: number[]; fim: string; ro
   const l = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
   return (
     <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', marginTop: 8 }} role="img" aria-label={rotulo}>
-      <path d={`${l} L${W - 4},${H - 16} L4,${H - 16}Z`} fill="rgba(197,160,89,0.22)" />
+      <path d={`${l} L${W - 4},${H - 16} L4,${H - 16}Z`} fill="rgba(114, 114, 114,0.22)" />
       <path d={l} fill="none" stroke="var(--gold-strong)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
       <text x="4" y={H - 3} fontSize="10" fill="var(--ink-muted)">hoje</text>
       <text x={W - 4} y={H - 3} fontSize="10" textAnchor="end" fill="var(--ink-muted)">{fim}</text>

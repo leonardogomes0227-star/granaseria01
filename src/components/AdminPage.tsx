@@ -355,7 +355,7 @@ function DadosDasPessoas({ secret }: { secret: string }) {
       {estado === 'erro' && <p className="field-error">Não consegui conferir agora. <button type="button" className="btn-ghost" onClick={() => void conferir()}>Tentar de novo</button></p>}
       {a && estado !== 'carregando' && estado !== 'erro' && (
         <>
-          <div className="admin-value" style={{ color: a.perderam.length ? '#A8473A' : undefined }}>{a.perderam.length === 0 ? 'Ninguém com perda detectada' : `${a.perderam.length} conta(s) com perda de dados`}</div>
+          <div className="admin-value" style={{ color: a.perderam.length ? '#5a5a5a' : undefined }}>{a.perderam.length === 0 ? 'Ninguém com perda detectada' : `${a.perderam.length} conta(s) com perda de dados`}</div>
           <p className="admin-note">
             {a.total} contas guardadas: {a.comDados} com dados, {a.emBranco} em branco, {a.comCopia} com cópia de segurança. Conta com perda = existe uma cópia guardada com mais que o dobro dos registros de agora.
             Só enxerga perdas depois de 10/11 às 23:54 (quando as cópias começaram); antes disso não ficou rastro.

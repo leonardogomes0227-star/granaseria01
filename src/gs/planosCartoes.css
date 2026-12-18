@@ -21,4 +21,4 @@ html.gs-app body .ob h1, .ob h1 { margin: 18px 0 10px !important; font: 300 clam
 .ob li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #fbfbfb; font-size: 14.5px; line-height: 1.5; }
 .ob li svg { flex: none; margin-top: 2px; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: #111111; color: #FFFFFF; }
 .ob-acoes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; } .ob-acoes .gs-btn { text-decoration: none; }
-.ob small { display: block; margin-top: 20px; color: #7a7366; font-size: 12.5px; }
+.ob small { display: block; margin-top: 20px; color: #5a5a5a; font-size: 12.5px; }

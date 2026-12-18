@@ -11,14 +11,14 @@ html.gs-app {
   --gold-strong: #292929;
   --gold-soft: #fbfbfb; /* fundo das dicas e do "Pra entender" (antes não existia e elas ficavam sem fundo) */
   --gold-texto: #1f1f1f; /* dourado pra texto sobre fundo claro: 4,6:1 ou mais (o --gold-strong dá só 3:1) */
-  --ink: #2C221E;
-  --ink-muted: #5C4F47; /* mais escuro: o cinza antigo (#6B5D54) deixava os textos apagados no fundo areia */
+  --ink: #1e1e1e;
+  --ink-muted: #414141; /* mais escuro: o cinza antigo (#4c4c4c) deixava os textos apagados no fundo areia */
   --success: #4F7A4A;
   --warning: #B8860B;
-  --danger: #A34A3A;
-  --line: rgba(44, 34, 30, 0.1);
-  --line-strong: rgba(44, 34, 30, 0.2);
-  --sombra: 0 1px 2px rgba(44, 34, 30, 0.04), 0 10px 28px -14px rgba(44, 34, 30, 0.14);
+  --danger: #585858;
+  --line: rgba(30, 30, 30, 0.1);
+  --line-strong: rgba(30, 30, 30, 0.2);
+  --sombra: 0 1px 2px rgba(30, 30, 30, 0.04), 0 10px 28px -14px rgba(30, 30, 30, 0.14);
   --raio: 22px;
   --serif: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; /* títulos e números: Inter grossa (antes era Fraunces) */
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -78,7 +78,7 @@ html.gs-app :focus-visible { outline: 3px solid var(--gold-strong) !important; o
 .gs-card.ivory { background: var(--ivory); }
 .gs-card.destaque { border-color: rgba(99, 99, 99, 0.5); background: linear-gradient(180deg, var(--ivory), var(--surface)); }
 .gs-card.aviso { background: #FBF3E6; border-color: rgba(184, 134, 11, 0.35); }
-.gs-card.perigo { background: #FAEFEC; border-color: rgba(163, 74, 58, 0.35); }
+.gs-card.perigo { background: #FAEFEC; border-color: rgba(88, 88, 88, 0.35); }
 .gs-linha { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .gs-linha:last-child { border-bottom: 0; }
 .gs-linha > .gs-corpo { flex: 1; min-width: 0; }
@@ -92,11 +92,11 @@ html.gs-app :focus-visible { outline: 3px solid var(--gold-strong) !important; o
 .gs-tres b { display: block; font-family: var(--serif); font-weight: 500; font-size: clamp(15px, 4.6vw, 18px); margin-top: 2px; white-space: nowrap; }
 
 /* ---------- botões, campos, chips ---------- */
-.gs-pular { position: absolute; left: 12px; top: -48px; z-index: 80; background: #fff; color: #2C221E; padding: 10px 14px; border-radius: 12px; }
+.gs-pular { position: absolute; left: 12px; top: -48px; z-index: 80; background: #fff; color: #1e1e1e; padding: 10px 14px; border-radius: 12px; }
 .gs-pular:focus { top: 12px; }
-.gs-migalhas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; font-size: 14px; color: var(--ink-muted, #5C4F47); }
+.gs-migalhas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; font-size: 14px; color: var(--ink-muted, #414141); }
 .gs-migalhas a { color: inherit; font-weight: 700; }
-.gs-faq-item { border-bottom: 1px solid rgba(44, 34, 30, 0.12); padding: 12px 0; }
+.gs-faq-item { border-bottom: 1px solid rgba(30, 30, 30, 0.12); padding: 12px 0; }
 .gs-faq-item summary { cursor: pointer; font-weight: 700; font-size: 17px; min-height: 44px; display: flex; align-items: center; }
 .gs-faq-item p { margin: 8px 0 4px; line-height: 1.5; }
 .gs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 16px; border: 1px solid transparent; background: var(--gold); color: var(--ink); font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; transition: transform 0.12s var(--curva), background 0.18s; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px -10px rgba(41, 41, 41, 0.7); }
@@ -154,7 +154,7 @@ html.gs-app :focus-visible { outline: 3px solid var(--gold-strong) !important; o
 .gs-legenda small { color: var(--ink-muted); width: 44px; text-align: right; }
 
 /* ---------- folha e diálogo ---------- */
-.gs-fundo { position: fixed; inset: 0; z-index: 90; background: rgba(44, 34, 30, 0.45); display: flex; align-items: flex-end; justify-content: center; animation: gs-fade 0.2s ease; }
+.gs-fundo { position: fixed; inset: 0; z-index: 90; background: rgba(30, 30, 30, 0.45); display: flex; align-items: flex-end; justify-content: center; animation: gs-fade 0.2s ease; }
 .gs-folha { width: 100%; max-width: 520px; max-height: 92dvh; overflow: auto; background: var(--ivory); border-radius: 26px 26px 0 0; padding: 12px 20px calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, 0.4); animation: gs-sobe 0.28s var(--curva); }
 .gs-folha::before { content: ''; display: block; width: 44px; height: 5px; border-radius: 5px; background: var(--line-strong); margin: 0 auto 14px; }
 .gs-folha h2 { margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 24px; }
@@ -188,7 +188,7 @@ html.gs-app :focus-visible { outline: 3px solid var(--gold-strong) !important; o
 }
 
 /* ---------- toast (usa o componente de sempre, no visual novo) ---------- */
-html.gs-app .toast { position: fixed; left: 16px; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 120; display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto; padding: 12px 14px 14px 18px; border-radius: 18px; background: var(--ink); color: var(--ivory); box-shadow: 0 16px 40px -12px rgba(44, 34, 30, 0.5); overflow: hidden; transform: none; width: auto; }
+html.gs-app .toast { position: fixed; left: 16px; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 120; display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto; padding: 12px 14px 14px 18px; border-radius: 18px; background: var(--ink); color: var(--ivory); box-shadow: 0 16px 40px -12px rgba(30, 30, 30, 0.5); overflow: hidden; transform: none; width: auto; }
 html.gs-app .toast > span:first-child { flex: 1; font-size: 14.5px; line-height: 20px; }
 html.gs-app .toast button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: rgba(99, 99, 99, 0.2); color: var(--gold); font: inherit; font-weight: 700; cursor: pointer; }
 html.gs-app .toast-tempo { position: absolute; left: 16px; right: 16px; bottom: 5px; height: 2px; background: rgba(255, 255, 255, 0.14); }
@@ -263,7 +263,7 @@ html.gs-app .gs-landing h1 { font-weight: 500; }
 
 /* ---------- capa (landing): estilo forte, preto e dourado, letra Inter Black ---------- */
 body:has(.lp) { overflow-x: clip; }
-.lp { --lp-preto: #120E0C; --lp-preto2: #1E1714; --lp-ouro: #5f5f5f; --lp-ouroE: #2d2d2d; --lp-creme: #fbfbfb; --lp-verde: #3FD17A; --lp-verm: #FF5A4A; font-family: var(--sans); }
+.lp { --lp-preto: #0c0c0c; --lp-preto2: #141414; --lp-ouro: #5f5f5f; --lp-ouroE: #2d2d2d; --lp-creme: #fbfbfb; --lp-verde: #3FD17A; --lp-verm: #FF5A4A; font-family: var(--sans); }
 .lp-full { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: max(16px, calc(50vw - 360px)); padding-right: max(16px, calc(50vw - 360px)); }
 html.gs-app .lp h1, html.gs-app .lp h2, html.gs-app .lp h3, .lp .lp-t { font-family: var(--sans) !important; font-weight: 900 !important; letter-spacing: -0.04em; text-transform: uppercase; margin: 0; }
 .lp-hero { position: relative; overflow: hidden; margin-top: -20px; padding-top: 44px; padding-bottom: 40px; background: radial-gradient(700px 520px at 50% 0%, #1a1a1a 0%, var(--lp-preto) 70%); color: #FFFFFF; text-align: center; }
@@ -344,13 +344,13 @@ html.gs-app h1, html.gs-app h2, html.gs-app h3 { font-weight: 800; letter-spacin
 }
 
 /* ---------- Dentro do app: mesmo jeito da capa (preto, dourado, letra grossa) ---------- */
-.gs-cofre { position: relative; overflow: hidden; margin-bottom: 16px; padding: 22px 20px 20px; border-radius: 26px; color: #FFFFFF; background: radial-gradient(420px 260px at 50% -20%, #161616 0%, #120E0C 70%); box-shadow: 0 18px 40px -18px rgba(18, 14, 12, .55); }
+.gs-cofre { position: relative; overflow: hidden; margin-bottom: 16px; padding: 22px 20px 20px; border-radius: 26px; color: #FFFFFF; background: radial-gradient(420px 260px at 50% -20%, #161616 0%, #0c0c0c 70%); box-shadow: 0 18px 40px -18px rgba(12, 12, 12, .55); }
 .gs-cofre span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5f5f5f; }
 .gs-cofre b { display: block; margin: 6px 0 4px; font-weight: 900; letter-spacing: -0.045em; font-size: clamp(44px, 14vw, 64px); line-height: 1; font-variant-numeric: tabular-nums; }
 .gs-cofre p { margin: 0; font-size: 14px; color: rgba(251, 251, 251, .7); }
 .gs-titulo { font-weight: 900 !important; letter-spacing: -0.04em !important; font-size: clamp(32px, 9vw, 40px) !important; line-height: 1.02 !important; }
 .gs-card.destaque { border-top: 3px solid #5f5f5f; }
-.gs-ferr .ic { background: #120E0C; color: #5f5f5f; border-radius: 14px; }
+.gs-ferr .ic { background: #0c0c0c; color: #5f5f5f; border-radius: 14px; }
 .gs-ferr { transition: background .2s var(--curva); }
 @media (hover: hover) {
   .gs-ferr:hover { background: var(--gold-soft); }
@@ -367,14 +367,14 @@ html.gs-app h1, html.gs-app h2, html.gs-app h3 { font-weight: 800; letter-spacin
 /* O cartão de topo de cada ferramenta (anel + número grande) vira escuro, igual ao do Início. As cores do texto vêm das variáveis, então tudo dentro acompanha. */
 .gs-card.destaque:has(.gs-grande, svg[role="img"]) {
   --ink: #fbfbfb; --ink-muted: rgba(251, 251, 251, .72); --bg-2: rgba(251, 251, 251, .14); --line: rgba(251, 251, 251, .16); --gold-strong: #5f5f5f; --success: #3FD17A; --danger: #FF7A6A;
-  color: #FFFFFF; border: 0; background: radial-gradient(420px 260px at 50% -20%, #161616 0%, #120E0C 70%); box-shadow: 0 18px 40px -18px rgba(18, 14, 12, .55);
+  color: #FFFFFF; border: 0; background: radial-gradient(420px 260px at 50% -20%, #161616 0%, #0c0c0c 70%); box-shadow: 0 18px 40px -18px rgba(12, 12, 12, .55);
 }
 .gs-card.destaque:has(.gs-grande, svg[role="img"]) .gs-rotulo { color: #5f5f5f; }
 html.gs-app input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; }
-html.gs-app input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: rgba(44, 34, 30, .14); }
-html.gs-app input[type="range"]::-moz-range-track { height: 6px; border-radius: 6px; background: rgba(44, 34, 30, .14); }
-html.gs-app input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #292929; border: 3px solid #fbfbfb; box-shadow: 0 2px 8px rgba(44, 34, 30, .3); }
-html.gs-app input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #292929; border: 3px solid #fbfbfb; box-shadow: 0 2px 8px rgba(44, 34, 30, .3); }
+html.gs-app input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: rgba(30, 30, 30, .14); }
+html.gs-app input[type="range"]::-moz-range-track { height: 6px; border-radius: 6px; background: rgba(30, 30, 30, .14); }
+html.gs-app input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #292929; border: 3px solid #fbfbfb; box-shadow: 0 2px 8px rgba(30, 30, 30, .3); }
+html.gs-app input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #292929; border: 3px solid #fbfbfb; box-shadow: 0 2px 8px rgba(30, 30, 30, .3); }
 
 /* Barra de baixo: aba ativa com um fundo suave e um ponto dourado */
 .gs-abas a { position: relative; transition: color .2s var(--curva), background .2s var(--curva); }
@@ -389,7 +389,7 @@ html.gs-app input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; b
 @media (prefers-reduced-motion: reduce) { .gs-confete { display: none; } }
 
 /* botões dentro do cartão escuro: texto escuro sobre o dourado (a variável --ink ali é clara) */
-.gs-card.destaque:has(.gs-grande, svg[role="img"]) .gs-btn:not(.link):not(.sec) { color: #120E0C; }
+.gs-card.destaque:has(.gs-grande, svg[role="img"]) .gs-btn:not(.link):not(.sec) { color: #0c0c0c; }
 .gs-card.destaque:has(.gs-grande, svg[role="img"]) .gs-btn.sec { background: transparent; color: #fbfbfb; border: 1.5px solid rgba(251, 251, 251, .45); box-shadow: none; }
 
 /* ---------- Planos: três cartões, o anual em destaque ---------- */
@@ -408,11 +408,11 @@ html.gs-app input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; b
 .gs-plano li em { font-style: normal; font-size: 12.5px; }
 .gs-plano .lp-btn { min-height: 52px; }
 .gs-plano .lp-btn.vazio { color: var(--ink); border-color: var(--line-strong); }
-.gs-plano .lp-btn.ouro { background: #5f5f5f; color: #120E0C; }
-.gs-plano.dest { background: radial-gradient(420px 260px at 50% -20%, #161616 0%, #120E0C 70%); color: #FFFFFF; border: 0; box-shadow: 0 18px 40px -18px rgba(18, 14, 12, .55); }
+.gs-plano .lp-btn.ouro { background: #5f5f5f; color: #0c0c0c; }
+.gs-plano.dest { background: radial-gradient(420px 260px at 50% -20%, #161616 0%, #0c0c0c 70%); color: #FFFFFF; border: 0; box-shadow: 0 18px 40px -18px rgba(12, 12, 12, .55); }
 .gs-plano.dest .gs-plano-preco small, .gs-plano.dest li.breve { color: rgba(251, 251, 251, .72); }
 .gs-plano.dest li svg { color: #5f5f5f; }
-.gs-plano-selo { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #5f5f5f; color: #120E0C; font-size: 12px; font-weight: 800; }
+.gs-plano-selo { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #5f5f5f; color: #0c0c0c; font-size: 12px; font-weight: 800; }
 .gs-plano.dest h3 { color: #fbfbfb; }
 .gs-marca span { white-space: nowrap; }
 @media (max-width: 760px) {
@@ -463,7 +463,7 @@ html.gs-app input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; b
 .gs-env { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-align: left; font: inherit; color: inherit; cursor: pointer; box-shadow: var(--sombra); transition: transform .12s var(--curva); }
 .gs-env:active { transform: scale(0.98); }
 .gs-env.aviso { border-color: rgba(184, 134, 11, 0.55); }
-.gs-env.perigo { border-color: rgba(163, 74, 58, 0.55); background: #FDF5F2; }
+.gs-env.perigo { border-color: rgba(88, 88, 88, 0.55); background: #FDF5F2; }
 .gs-env-topo { display: flex; align-items: center; gap: 8px; }
 .gs-env-topo b { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gs-env-cor { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; }
@@ -532,7 +532,7 @@ html.gs-app input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; b
 .gs-rumo-item .gs-corpo { flex: 1; min-width: 0; }
 .gs-rumo-item b { display: block; font-size: 15px; }
 .gs-rumo-item small { display: block; color: var(--ink-muted); font-size: 13px; line-height: 18px; margin-top: 2px; }
-.gs-rumo-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 14px; background: #120E0C; color: #5f5f5f; }
+.gs-rumo-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 14px; background: #0c0c0c; color: #5f5f5f; }
 .gs-rumo-item.atraso .gs-rumo-ic, .gs-rumo-item.separar-atraso .gs-rumo-ic { background: #F6E2DD; color: var(--danger); }
 .gs-rumo-item.divida .gs-rumo-ic { background: #f7f7f7; color: var(--gold-texto); }
 .gs-rumo-item.reserva .gs-rumo-ic { background: #E8F0E4; color: var(--success); }
@@ -555,7 +555,7 @@ html.gs-app input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; b
 .gs-veredito.aperta .gs-carimbo { color: var(--gold-texto); }
 .gs-veredito.nao-cabe .gs-carimbo { color: var(--danger); }
 @keyframes gs-carimbo { from { opacity: 0; transform: rotate(-4deg) scale(2.2); } }
-.gs-medidor { height: 12px; border-radius: 999px; background: rgba(44, 34, 30, .08); overflow: hidden; margin-top: 8px; }
+.gs-medidor { height: 12px; border-radius: 999px; background: rgba(30, 30, 30, .08); overflow: hidden; margin-top: 8px; }
 .gs-medidor i { display: block; height: 100%; border-radius: 999px; animation: gs-xp-entra 1s var(--curva) both; }
 .gs-veredito.cabe .gs-medidor i { background: var(--success); }
 .gs-veredito.aperta .gs-medidor i { background: var(--gold-strong); }
