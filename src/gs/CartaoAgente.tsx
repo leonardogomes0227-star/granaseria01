@@ -26,7 +26,7 @@ export function CartaoAgente({ agente, hoje }: { agente: AgenteCustom; hoje: str
     const depois = situacaoDoAgente({ ...agente, progresso: [...agente.progresso, { data: hoje, valor: valorBase ? valor : 1 }] }, hoje);
     if (!antes && depois.concluido) {
       atualizarAgente(agente.id, (a) => ({ ...a, concluidoEm: hoje }));
-      if (!poucoMovimento()) void confetti({ particleCount: 60, spread: 60, origin: { y: 0.7 }, colors: ['#C5A059', '#B8860B', '#F9F6F0'] });
+      if (!poucoMovimento()) void confetti({ particleCount: 60, spread: 60, origin: { y: 0.7 }, colors: ['#44a17f', '#13895e', '#f2f7f5'] });
       toast(`${agente.nome}: meta batida. Parabéns!`, { duracao: 6000 });
     }
   };

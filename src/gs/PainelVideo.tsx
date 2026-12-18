@@ -444,7 +444,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
                 {atual.id === 'mes' && cat.length > 0 && (
                   <div className="rv-chips" role="group" aria-label="Filtrar por categoria">
                     {[{ id: 'todas', nome: 'Todas' }, ...cat.slice(0, 5).map((c) => ({ id: c.categoria, nome: c.categoria }))].map((c, i) => (
-                      <button key={c.id} type="button" className={chip === c.id ? 'on' : ''} onClick={() => { setChip(c.id); tocar('tique2'); }}>{c.id !== 'todas' && <i style={{ background: ['#C99A3E', '#E08A4B', '#5FA487', '#B76E6E', '#8C7BB5'][i - 1] }} />}{c.nome}</button>
+                      <button key={c.id} type="button" className={chip === c.id ? 'on' : ''} onClick={() => { setChip(c.id); tocar('tique2'); }}>{c.id !== 'todas' && <i style={{ background: ['#379c77', '#e08a4b', '#5fa487', '#b76e6e', '#8c7bb5'][i - 1] }} />}{c.nome}</button>
                     ))}
                   </div>
                 )}

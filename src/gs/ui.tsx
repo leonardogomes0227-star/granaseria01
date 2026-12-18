@@ -123,7 +123,7 @@ export function AvatarAssistente({ id, inicial, cor, tamanho = 44 }: { id?: stri
   const a = id ? assistentePorId(id) : undefined;
   const Icone = !inicial && id ? ICONE_ASSISTENTE[id] : undefined;
   return (
-    <span className="gs-avatar" style={Icone ? { width: tamanho, height: tamanho, color: '#D8B060', background: '#120E0C', borderColor: '#120E0C' } : { width: tamanho, height: tamanho, fontSize: tamanho * 0.42, color: cor ?? a?.cor ?? 'var(--ink)', background: 'var(--bg-2)' }} aria-hidden="true">
+    <span className="gs-avatar" style={Icone ? { width: tamanho, height: tamanho, color: '#3dbd8e', background: '#120e0c', borderColor: '#120e0c' } : { width: tamanho, height: tamanho, fontSize: tamanho * 0.42, color: cor ?? a?.cor ?? 'var(--ink)', background: 'var(--bg-2)' }} aria-hidden="true">
       {Icone ? <Icone size={Math.round(tamanho * 0.46)} strokeWidth={2} /> : inicial ?? a?.inicial ?? '•'}
     </span>
   );

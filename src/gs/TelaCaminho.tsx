@@ -258,7 +258,7 @@ function FestaMarco({ marcos, proximo }: { marcos: TMarco[]; proximo: TMarco | n
   const fechar = () => comemorarMarcos(marcos.map((x) => x.id));
   useEffect(() => {
     if (!mc || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    void import('canvas-confetti').then((c) => c.default({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors: ['#D9B45E', '#A9822E', '#F3E8CF', '#3C7253'] })).catch(() => undefined);
+    void import('canvas-confetti').then((c) => c.default({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors: ['#3bbe8e', '#2c8061', '#d4eee4', '#3c7253'] })).catch(() => undefined);
   }, [mc?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- uma vez por marco
   if (!mc) return null;
   const prox = proximo ? fraseDoMarco(proximo) : null;
