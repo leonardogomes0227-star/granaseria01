@@ -1,0 +1,37 @@
+/* Estratégia do pico e do fim: transições suaves no meio, pico no número principal, fecho em cada conclusão. */
+@media (prefers-reduced-motion: no-preference) {
+  /* revelar ao rolar (só depois que o JS marcou o elemento, então sem JS nada some) */
+  html.pf-on .pf-rev:not(.pf-visto) { opacity: 0; translate: 0 16px; }
+  html.pf-on .pf-rev { transition: opacity .55s cubic-bezier(.2, .7, .2, 1), translate .55s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--pf-i, 0) * 70ms); }
+  html.pf-on .pf-rev.pf-visto { opacity: 1; translate: 0 0; }
+
+  /* entrada da página a cada troca de tela */
+  @keyframes pf-pagina { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+  html.pf-on .gs-principal.pf-rota { animation: pf-pagina .4s cubic-bezier(.2, .7, .2, 1) both; }
+
+  /* o pico: o número principal brilha uma vez ao chegar */
+  @keyframes pf-brilho { 0% { filter: none; transform: scale(1); } 40% { filter: drop-shadow(0 0 14px rgba(255, 214, 90, .75)); transform: scale(1.06); } 100% { filter: none; transform: scale(1); } }
+  html.pf-on .pf-pico.pf-chegou { display: inline-block; animation: pf-brilho .9s ease-out 1; transform-origin: left center; }
+
+  /* toques: tudo que dá para apertar responde */
+  html.gs-app :is(button, .gs-btn, .pv-b2, .rv-ouro, .cm-novo, a.cm-item-lista, .pu-kpi, .rv-card, .gs-card) { transition: transform .18s cubic-bezier(.2, .7, .2, 1), box-shadow .22s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+  html.gs-app :is(button, .gs-btn, .pv-b2, .rv-ouro, .cm-novo):active:not(:disabled) { transform: scale(.96); }
+  @media (hover: hover) {
+    html.gs-app :is(.rv-card, .pu-kpi, .gs-card):hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .4) !important; }
+    html.gs-app :is(.gs-btn, .rv-ouro, .cm-novo):hover:not(:disabled) { transform: translateY(-1px); }
+  }
+
+  /* barras de progresso crescem até o valor */
+  @keyframes pf-cresce { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  html.pf-on :is(.cm-prog i, .dv-prog i, .gs-barra i, .rv-prog u) { transform-origin: left center; animation: pf-cresce .9s cubic-bezier(.2, .7, .2, 1) .2s both; }
+
+  /* o fim: o botão de conclusão do site pulsa para chamar o último clique */
+  @keyframes pf-pulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, .35); } 60% { box-shadow: 0 0 0 14px rgba(0, 0, 0, 0); } }
+  html.pf-on .lx-fim .lx-btn { animation: pf-pulso 2.4s ease-out 1.2s infinite; }
+  @keyframes pf-desenha { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+  .ob svg path, .ob svg polyline { stroke-dasharray: 30; animation: pf-desenha .6s ease-out .3s both; }
+  @keyframes pf-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+  .ob > :first-child { animation: pf-pop .7s cubic-bezier(.2, .8, .3, 1.2) both; }
+  .ob li { animation: pf-pagina .5s ease-out both; }
+  .ob li:nth-child(1) { animation-delay: .5s; } .ob li:nth-child(2) { animation-delay: .65s; } .ob li:nth-child(3) { animation-delay: .8s; } .ob li:nth-child(4) { animation-delay: .95s; } .ob li:nth-child(5) { animation-delay: 1.1s; }
+}

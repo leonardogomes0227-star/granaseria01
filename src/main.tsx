@@ -24,9 +24,11 @@ import './gs/leve.css';
 import './gs/legivel.css';
 import './gs/celular.css';
 import './gs/profissional.css';
+import './gs/pico.css';
 import './gs/tema';
 import { initAnalytics } from './analytics';
 import { iniciarDestaqueNumeros } from './gs/destaqueNumeros';
+import { iniciarPicoFim } from './gs/pico';
 import { recarregarParaVersaoNova } from './gs/importar';
 
 // versão nova publicada com a página aberta: o Vite avisa que um pedaço antigo sumiu; recarrega em vez de quebrar
@@ -34,6 +36,7 @@ window.addEventListener('vite:preloadError', (ev) => { if (recarregarParaVersaoN
 
 initAnalytics();
 iniciarDestaqueNumeros();
+iniciarPicoFim();
 
 // PWA: guarda só o casco do app; nunca mexe em /api (public/sw.js)
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
