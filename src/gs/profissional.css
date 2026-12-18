@@ -564,3 +564,11 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body 
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-item-lista:has(.cm-faixa.aviso) .corpo small.cm-mudo { color: #8A5A00 !important; font-weight: 700 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-destino, .cm-resposta) b.v-neg { color: #B3261E !important; font-weight: 800 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-destino, .cm-resposta) b.v-pos { color: #137A3F !important; font-weight: 800 !important; }
+
+/* números em destaque: marca-texto automático (destaqueNumeros.ts) + negrito nos valores */
+::highlight(gs-num) { background-color: #FFEE9A; }
+html.gs-app.gs-app.gs-app.gs-app body main :is(b, strong) { font-weight: 800; font-variant-numeric: tabular-nums; }
+html.gs-app.gs-app.gs-app.gs-app body main :is(.valor, .pu-kpi b, .rv-lista em, .gs-tab) { font-variant-numeric: tabular-nums; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.ritmo-ok b.rv-hoje-v { color: #137A3F !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.ritmo-atencao b.rv-hoje-v { color: #A8650A !important; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.ritmo-risco b.rv-hoje-v, html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.aperto b.rv-hoje-v { color: #B3261E !important; }
