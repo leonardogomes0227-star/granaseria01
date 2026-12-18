@@ -565,8 +565,7 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body 
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-destino, .cm-resposta) b.v-neg { color: #B3261E !important; font-weight: 800 !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body :is(.cm-destino, .cm-resposta) b.v-pos { color: #137A3F !important; font-weight: 800 !important; }
 
-/* números em destaque: marca-texto automático (destaqueNumeros.ts) + negrito nos valores */
-::highlight(gs-num) { background-color: #FFEE9A; }
+/* números em negrito */
 html.gs-app.gs-app.gs-app.gs-app body main :is(b, strong) { font-weight: 800; font-variant-numeric: tabular-nums; }
 html.gs-app.gs-app.gs-app.gs-app body main :is(.valor, .pu-kpi b, .rv-lista em, .gs-tab) { font-variant-numeric: tabular-nums; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje.ritmo-ok b.rv-hoje-v { color: #137A3F !important; }
