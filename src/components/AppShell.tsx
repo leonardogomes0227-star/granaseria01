@@ -82,10 +82,6 @@ function dataPorExtenso(iso: string) {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-function inicialDo(nome?: string | null) {
-  return ((nome ?? '').trim().charAt(0) || 'V').toUpperCase();
-}
-
 /** Dentro do app: lateral (PC) ou barra de baixo (celular), Coach no topo e o botão de adicionar no centro. */
 function Casca({ children }: { children: ReactNode }) {
   const e = useEstado();
@@ -154,7 +150,7 @@ function Casca({ children }: { children: ReactNode }) {
           <Link to="/pagar" className="cm-sino" aria-label={urgentes ? `${urgentes} ${urgentes === 1 ? 'aviso' : 'avisos'} de contas` : 'Nenhum aviso de contas'} onClick={() => tocar('tique')}><Bell size={17} aria-hidden="true" />{urgentes > 0 && <b>{urgentes}</b>}</Link>
           <button type="button" className="gl-busca" onClick={() => abrirResolver()} aria-label="Buscar no app"><Search size={15} aria-hidden="true" /><span>Pergunte ao Midas…</span><kbd>Ctrl K</kbd></button>
           <button type="button" className="cm-novo" onClick={() => abrirMenuAdicionar()}><Plus size={14} aria-hidden="true" />Novo</button>
-          <Link to="/perfil" className="cm-avatar" aria-label="Perfil">{inicialDo(nome)}</Link>
+          <Link to="/perfil" className="cm-avatar" aria-label="Perfil"><Moeda tamanho={40} girar={false} /></Link>
         </header>
         <main id="conteudo" className="gs-principal">{children}</main>
       </div>

@@ -105,7 +105,7 @@ function Colunas({ passos, sel, onSel, m, comparar, rotuloPct }: { passos: Passo
 }
 
 /** O pico do app: o número do dia sobe animado até o valor (uma vez por abertura do app) e brilha ao chegar. */
-function useContagem(alvo: number) {
+function usePico(alvo: number) {
   const [animar] = useState(() => {
     try { if (sessionStorage.getItem('gs-pico') === '1') return false; } catch { return false; }
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -246,7 +246,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
   const abertas = contas.filter((c) => c.estado !== 'paga');
   const saldo = kpi('saldo')?.valor ?? null;
   const gastarHoje = disp.modo !== 'incompleto' ? Math.max(0, disp.porDia) : null;
-  const pico = useContagem(gastarHoje ?? 0);
+  const pico = usePico(gastarHoje ?? 0);
 
   // ---------- título e subtítulo de cada página ----------
   const titulo = useEmbaralhar('Seu mês');

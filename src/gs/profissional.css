@@ -607,3 +607,9 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .gs-principal 
 .as-chip.perigo:empty { background: #B3261E; } .as-chip.aviso:empty { background: #D49A00; } .as-chip.ok:empty { background: #1E7A46; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body main .gs-btn.link { display: inline-flex !important; align-items: center; justify-content: center; min-height: 40px !important; padding: 0 20px !important; border-radius: 12px !important; border: 1.5px solid #111111 !important; background: #FFFFFF !important; color: #111111 !important; font-weight: 800 !important; font-size: 14.5px !important; text-decoration: none !important; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .pu-funil-barra { min-width: min(100%, 250px) !important; gap: 12px; white-space: nowrap; }
+
+/* Foto de perfil do topo: a logo preenche o botão */
+html.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar { background: none; border: 0; border-radius: 10px; overflow: hidden; padding: 0; }
+html.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar img { width: 100% !important; height: 100% !important; }
+/* Fim do mês (sem nível de ritmo) e com dinheiro livre: verde, como o resto do cartão */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje:not([class*="ritmo-"]):not(.aperto) b.rv-hoje-v { color: #137A3F !important; }

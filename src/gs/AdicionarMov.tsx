@@ -11,7 +11,7 @@ import { iconeDe } from './categorias';
 import { Campo, CampoDinheiro, Folha } from './ui';
 import { useUmaVez } from './umaVez';
 import { impactoCompra } from './faturaCsv';
-import { folgaMensal } from './selectores';
+import { detalheDisponivel, folgaMensal } from './selectores';
 import { mesDe } from './datas';
 import { apagarComDesfazer, toast } from '../components/ui/Toast';
 
