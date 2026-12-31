@@ -69,3 +69,16 @@ html.gs-app:not(#_):not(#_) body .pu-funil-barra b { font-size: 18px !important;
 html.gs-app:not(#_):not(#_) body .cm-campo-busca input { border: 0 !important; background: transparent !important; box-shadow: none !important; outline: none !important; padding: 0 !important; border-radius: 0 !important; }
 html.gs-app:not(#_):not(#_) body b.v-neg { color: #B3261E !important; }
 html.gs-app:not(#_):not(#_) body b.v-pos { color: #137A3F !important; }
+
+/* Aviso de baixo: sempre inteiro na tela, com o "Desfazer" bem visível */
+@keyframes toast-sobe { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+html.gs-app:not(#_):not(#_) body .toast { transform: none !important; margin: 0 auto !important; animation: toast-sobe .34s cubic-bezier(.2, .9, .3, 1.15) both !important; }
+html.gs-app:not(#_):not(#_) body .toast button { background: #FFFFFF !important; color: #111111 !important; border: 0 !important; }
+html.gs-app:not(#_):not(#_) body .toast-tempo i { background: #FFFFFF !important; }
+@media (max-width: 760px) { html.gs-app:not(#_):not(#_) body .toast { left: 16px !important; right: 16px !important; width: auto !important; max-width: none !important; } }
+@media (prefers-reduced-motion: reduce) { html.gs-app:not(#_):not(#_) body .toast { animation: none !important; } }
+
+/* Opção escolhida dentro das janelas: preto com letra branca */
+html.gs-app:not(#_):not(#_) body [role="dialog"] :is(.gs-chip, .cm-chip, .gs-cat).on { background: #111111 !important; border-color: #111111 !important; color: #FFFFFF !important; }
+html.gs-app:not(#_):not(#_) body [role="dialog"] :is(.gs-chip, .cm-chip, .gs-cat).on * { color: #FFFFFF !important; }
+html.gs-app:not(#_):not(#_) body [role="dialog"] .gs-chip.on > i { box-shadow: 0 0 0 2px #FFFFFF; }
