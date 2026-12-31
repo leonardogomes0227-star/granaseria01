@@ -24,6 +24,7 @@ export const PASSOS_OBRIGADO: { titulo: string; texto: string; instalar?: boolea
 ];
 
 /** A URL de volta da Cakto (status, e-mail, etc.) não libera nada. Sempre falso. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function acessoLiberadoPelaPagina(_busca: string): false {
   return false;
 }

@@ -13,11 +13,11 @@ const brl = (n: number) => `R$ ${n.toLocaleString('pt-BR', { minimumFractionDigi
 function moldura(titulo: string, corpoHtml: string, botao?: { texto: string; url: string }): string {
   return `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#f8f8f8;font-family:Arial,Helvetica,sans-serif;color:#0a0a0a">
 <div style="max-width:520px;margin:0 auto;padding:28px 20px">
-<p style="margin:0 0 18px;font-size:20px;font-weight:700">Grana <span style="color:#292929">Séria</span></p>
+<p style="margin:0 0 18px;font-size:20px;font-weight:700"><img src="${SITE_URL}/icon-192-v8.png" width="40" height="40" alt="" style="border-radius:10px;vertical-align:middle;margin-right:10px">Grana Séria</p>
 <div style="background:#fff;border:1px solid #ebebeb;border-radius:16px;padding:24px">
 <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25">${esc(titulo)}</h1>
 ${corpoHtml}
-${botao ? `<p style="margin:22px 0 0"><a href="${esc(botao.url)}" style="display:inline-block;background:#333333;color:#0a0a0a;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px">${esc(botao.texto)}</a></p>` : ''}
+${botao ? `<p style="margin:22px 0 0"><a href="${esc(botao.url)}" style="display:inline-block;background:#111111;color:#ffffff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px">${esc(botao.texto)}</a></p>` : ''}
 </div>
 <p style="margin:16px 0 0;font-size:12px;color:#272727">Dúvidas? Responda este e-mail ou chame no WhatsApp. Conteúdo educativo, não é consultoria financeira.</p>
 </div></body></html>`;

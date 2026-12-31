@@ -46,6 +46,7 @@ export function humorDaRegra(regra: string): HumorMidas {
 }
 
 /** Sem emoji: o chip da dica mostra só a cor do tom (verde, âmbar, vermelho). */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function iconeDaRegra(_regra: string): string {
   return '';
 }

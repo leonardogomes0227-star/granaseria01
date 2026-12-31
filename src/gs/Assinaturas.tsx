@@ -10,7 +10,7 @@ import { ImpactoNoCaminho } from './Impacto';
 import { toast } from '../components/ui/Toast';
 import { acaoAssinaturas, conquistasAssinaturas, resumoAssinaturas, revisada } from './assinaturasLogica';
 import type { Assinatura } from './tipos';
-import { CalendarClock, Percent, Repeat, Scissors } from 'lucide-react';
+import { CalendarClock, Repeat, Scissors } from 'lucide-react';
 import { FaixaKpis, GraficoBarras } from './PainelUI';
 
 /* ---------- Gastos escondidos: o que você paga todo mês, o que usa de verdade e quanto sobra se cortar ---------- */

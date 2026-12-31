@@ -21,10 +21,10 @@ export async function tokenDaSessao(): Promise<string | null> {
   await aguardarEntrada(); // se acabou de abrir o link do WhatsApp, espera a troca pelo token longo
   const link = painelToken();
   if (link) return link;
-  let { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
+  let sessao = (await supabase?.auth.getSession())?.data.session ?? null;
   // sessão vencida mas com chave de renovação guardada: renova em silêncio em vez de pedir login de novo
-  if (!data.session) data = (await supabase?.auth.refreshSession().catch(() => null)) ?? { data: { session: null } } as never;
-  return data.session?.access_token ?? null;
+  if (!sessao) sessao = (await supabase?.auth.refreshSession().catch(() => null))?.data.session ?? null;
+  return sessao?.access_token ?? null;
 }
 
 type Cache = { t: number; v: EstadoAcesso; quem: string };

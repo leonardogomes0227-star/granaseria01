@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bell, Building2, Download, Trash2, Bot, CalendarClock, Check, ChevronDown, Compass, CreditCard, Landmark, Lock, MessageCircle, Mic, Minus, MoreVertical, PiggyBank, Play, PlusSquare, Share, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Target, TrendingUp, Wallet } from 'lucide-react';
+import { ArrowRight, Bell, Building2, Download, Trash2, CalendarClock, Check, ChevronDown, Compass, CreditCard, Landmark, Lock, MessageCircle, Mic, Play, ShieldCheck, Smartphone, Sparkles, Target, TrendingUp, Wallet } from 'lucide-react';
 import { CampoDinheiro } from './ui';
 import { Moeda } from '../components/ui/Moeda';
 import { CartoesPlanos } from './Planos';
@@ -11,6 +11,9 @@ import { FERRAMENTAS_VISIVEIS as FERRAMENTAS } from './registroFerramentas';
 import './landing.css';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
+
+/** Mês do exemplo sempre no futuro (daqui a 10 meses), para a página não envelhecer. */
+const MES_EXEMPLO = (() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + 10); return `${['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][d.getMonth()]}/${d.getFullYear()}`; })();
 
 const PROBLEMAS_FAIXA = ['Conta atrasada', 'Cartão estourado', 'Dinheiro que some', 'Dívida sem data para acabar', 'Parcelas que não fecham', 'Assinatura esquecida', 'Compra por impulso', 'Mês que não fecha'];
 
@@ -94,7 +97,7 @@ function CelularesHero() {
       <div className="lx-fone lx-fone-b" aria-hidden="true"><img src="/telas/midas.webp" width={600} height={1298} alt="" decoding="async" /></div>
       <div className="lx-fone lx-fone-a" aria-hidden="true"><img src="/telas/funil.webp" width={600} height={1298} alt="" decoding="async" fetchPriority="high" /></div>
       <div className="lx-flut a"><Wallet size={16} aria-hidden="true" /><span><small>Pode gastar hoje</small><b><Numero v={82} /></b></span></div>
-      <div className="lx-flut b"><Landmark size={16} aria-hidden="true" /><span><small>Livre das dívidas</small><b>jan/2027</b></span></div>
+      <div className="lx-flut b"><Landmark size={16} aria-hidden="true" /><span><small>Livre das dívidas</small><b>{MES_EXEMPLO}</b></span></div>
       <small className="lx-ex-hero">Telas reais, com dados de exemplo</small>
     </div>
   );
@@ -369,9 +372,9 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
             <div className="lx-chat-in" role="img" aria-label="Exemplo de conversa com o Grana Séria no WhatsApp">
               <div className="lx-zap-topo"><Moeda tamanho={26} /><b>Grana Séria</b><span>online</span></div>
               <div className="b voce">gastei 35 no mercado no pix</div>
-              <div className="b bot">✅ Anotado: <b>Mercado R$ 35</b> no Pix.<br />Hoje ainda dá para gastar <b>R$ 82</b>.</div>
+              <div className="b bot">Anotado: <b>Mercado R$ 35</b> no Pix.<br />Hoje ainda dá para gastar <b>R$ 82</b>.</div>
               <div className="b voce">contas</div>
-              <div className="b bot">📅 Vence amanhã: <b>Luz R$ 140</b>.<br />Depois: Internet R$ 99 no dia 15.</div>
+              <div className="b bot">Vence amanhã: <b>Luz R$ 140</b>.<br />Depois: Internet R$ 99 no dia 15.</div>
               <small>Exemplo ilustrativo</small>
             </div>
           </Revela>
@@ -542,39 +545,12 @@ function VideoVenda() {
   );
 }
 
-const RECURSOS: { i: typeof Wallet; t: string; d: string }[] = [
-  { i: Wallet, t: 'Quanto posso gastar hoje', d: 'Um número por dia, já descontando contas, parcelas e a reserva.' },
-  { i: MessageCircle, t: 'Anote pelo WhatsApp', d: 'Mande “mercado 35” em texto ou áudio. Em 3 segundos está no painel.' },
-  { i: Bell, t: 'Avisos de contas', d: 'Lembrete antes de vencer, para não pagar multa nem juros à toa.' },
-  { i: Target, t: 'Data para sair das dívidas', d: 'O mês em que você fica livre e quanto pagar para chegar lá.' },
-  { i: CreditCard, t: 'Cartão e fatura', d: 'Quanto vem na fatura e o que já está comprometido nos próximos meses.' },
-  { i: ShoppingBag, t: 'Compras online', d: 'Um limite mensal só seu e o gasto por loja, para não estourar.' },
-  { i: PiggyBank, t: 'Reserva e metas', d: 'Guardar sem depender de força de vontade, com prazo e valor.' },
-  { i: Bot, t: 'Midas, o assistente', d: 'Conte o problema com as suas palavras e ele acha a ferramenta certa.' },
-];
-
-const PUBLICOS: { t: string; d: string; i: typeof Wallet }[] = [
-  { i: CalendarClock, t: 'Salário fixo', d: 'Todo dia 5 cai o salário? O app divide o mês em dias e mostra quanto pode gastar em cada um.' },
-  { i: TrendingUp, t: 'Renda que varia', d: 'Autônomo, entregador, comissão, bico. Ative “mês fraco” e o app planeja com o que é seguro receber.' },
-  { i: Mic, t: 'Pouco tempo', d: 'Sem planilha e sem digitar muito: manda um áudio no WhatsApp e pronto.' },
-];
-
-const COMPARA: [string, boolean, boolean, boolean][] = [
-  ['Diz quanto dá para gastar hoje', false, false, true],
-  ['Mostra o mês em que você sai das dívidas', false, false, true],
-  ['Anota gastos por mensagem ou áudio', false, false, true],
-  ['Avisa antes das contas vencerem', false, true, true],
-  ['Funciona com renda que varia', true, false, true],
-  ['Não pede senha do banco', true, false, true],
-];
-
-
 const ZAP_ROTEIRO: { de: 'voce' | 'bot'; t: ReactNode }[] = [
   { de: 'voce', t: 'gastei 35 no mercado' },
-  { de: 'bot', t: <>✅ Anotado em <b>Mercado</b>. Hoje ainda dá para gastar <b>R$ 82</b>.</> },
+  { de: 'bot', t: <>Anotado em <b>Mercado</b>. Hoje ainda dá para gastar <b>R$ 82</b>.</> },
   { de: 'voce', t: 'recebi 300 do freela' },
-  { de: 'bot', t: <>💰 Receita anotada. Seu mês subiu <b>R$ 300</b>.</> },
-  { de: 'bot', t: <>🔔 A conta de luz vence em <b>3 dias</b>. Quer que eu marque como paga quando você pagar?</> },
+  { de: 'bot', t: <>Receita anotada. Seu mês subiu <b>R$ 300</b>.</> },
+  { de: 'bot', t: <>A conta de luz vence em <b>3 dias</b>. Quer que eu marque como paga quando você pagar?</> },
 ];
 
 /** Conversa do WhatsApp que se escreve sozinha: mensagem por mensagem, com "digitando…". Recomeça ao terminar. */
@@ -614,35 +590,6 @@ function ZapAnimado() {
         {digitando && <div className="zp-b bot zp-dig"><i /><i /><i /></div>}
       </div>
       <div className="zp-barra"><span>Mensagem</span><Mic size={18} aria-hidden="true" /></div>
-    </div>
-  );
-}
-
-/** Três mini-telas de exemplo que se animam quando aparecem. */
-function CartoesValor() {
-  const contas: [string, string, boolean][] = [['Luz', 'vence em 3 dias', true], ['Internet', 'vence em 8 dias', false], ['Cartão', 'vence em 12 dias', false]];
-  return (
-    <div className="cv-grade">
-      <Revela className="cv cv-a">
-        <span className="cv-et">Todo dia</span>
-        <h3>Um número só: <em>quanto pode gastar hoje</em></h3>
-        <p>Sem fazer conta. O app desconta contas, parcelas e reserva e te mostra o que sobra por dia.</p>
-        <div className="cv-mock cv-num"><small>Hoje você pode gastar</small><b><Numero v={82} /></b><i><u /></i></div>
-      </Revela>
-      <Revela atraso={90} className="cv cv-b">
-        <span className="cv-et">Sem susto</span>
-        <h3>Avisa <em>antes</em> de a conta vencer</h3>
-        <p>Você não paga juros por esquecimento. As contas do mês ficam em ordem de vencimento.</p>
-        <div className="cv-mock cv-contas">
-          {contas.map(([n, d, u]) => <div key={n} className={u ? 'urg' : ''}><span>{n}</span><small>{d}</small></div>)}
-        </div>
-      </Revela>
-      <Revela atraso={180} className="cv cv-c">
-        <span className="cv-et">Dívidas</span>
-        <h3>Uma <em>data</em> para sair do vermelho</h3>
-        <p>Cadastre o que deve e veja o dia em que acaba, e quanto cada atalho economiza.</p>
-        <div className="cv-mock cv-div"><small>Livre das dívidas em</small><b>jan/2027</b><i><u /></i><span>Exemplo com dados fictícios</span></div>
-      </Revela>
     </div>
   );
 }
@@ -772,7 +719,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           texto="Cadastre o que deve e veja o mês em que você fica livre, quanto pagar por mês e em que ordem pagar para economizar mais."
           cta="Quero assinar" aoClicar={() => ir('acesso')}
           pilulas={[[Landmark, 'Ordem que mais economiza'], [Target, 'Mês livre'], [ShieldCheck, 'Ajuda para negociar']]}
-          painel={<div className="rw-card rw-grande"><small>Você fica livre das dívidas em</small><b className="esc">jan/2027</b><i><u /></i><span>Exemplo com dados fictícios</span></div>}
+          painel={<div className="rw-card rw-grande"><small>Você fica livre das dívidas em</small><b className="esc">{MES_EXEMPLO}</b><i><u /></i><span>Exemplo com dados fictícios</span></div>}
           inverte
         />
       </div>
