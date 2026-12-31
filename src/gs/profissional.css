@@ -611,3 +611,5 @@ html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body 
 /* Foto de perfil do topo: a logo preenche o botão */
 html.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar { background: none; border: 0; border-radius: 10px; overflow: hidden; padding: 0; }
 html.gs-app.gs-app.gs-app.gs-app.gs-app body .cm-topo-inicio .cm-avatar img { width: 100% !important; height: 100% !important; }
+/* Fim do mês (sem nível de ritmo) e com dinheiro livre: verde, como o resto do cartão */
+html.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app.gs-app body .rv-hoje:not([class*="ritmo-"]):not(.aperto) b.rv-hoje-v { color: #137A3F !important; }

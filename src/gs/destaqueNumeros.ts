@@ -2,7 +2,7 @@
  * Usa a CSS Custom Highlight API: só estiliza o texto, não mexe no HTML (o React continua dono dele).
  * Em navegador sem suporte, simplesmente não faz nada. */
 const NUM = /R\$\s?-?\d[\d.]*(?:,\d{1,2})?|-?\d+(?:[.,]\d+)?\s?%|\b\d{1,3}(?:\.\d{3})+\b|\b\d+(?:\s?(?:dias?|meses|mês|gastos?|contas?|dívidas?|parcelas?|vezes|min|anos?|x))\b|\b\d+\/\d+\b|\b[Dd]ia \d+\b|\b\d{1,2}\s(?:de\s)?(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*\b/g;
-const PULAR = 'button, input, textarea, select, svg, script, style, a.gs-btn, .cm-novo, .rv-ouro, [role="button"], nav, [contenteditable]';
+const PULAR = '.rv-hoje-v, button, input, textarea, select, svg, script, style, a.gs-btn, .cm-novo, .rv-ouro, [role="button"], nav, [contenteditable]';
 const NEG = /atras|deve\b|devo|falta|juros|d[ií]vida|multa|venc|perig|risco|saiu|gast|corte|cobra/i;
 const POS = /sobr|livre|guard|pag[ou]|receb|entrou|econom|meta|reserva|ganh|lucro|renda/i;
 const LIMITE = 4000;
