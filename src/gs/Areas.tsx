@@ -166,7 +166,7 @@ export function AreaPagar() {
     <JanelaArea titulo="Contas" sub={<>{m(brl0(falta))} para pagar em {nomeMes(mes).split(' ')[0]}{atrasadas.length ? ` · ${atrasadas.length} ${atrasadas.length === 1 ? 'atrasada' : 'atrasadas'}` : ''}</>} abas={[{ id: 'resumo', rotulo: 'Resumo' }]} acoes={<button type="button" className="rv-ouro" onClick={() => setNova(true)}><Plus size={15} aria-hidden="true" />Nova conta</button>}>
       {(aba) => (<>
       {aba === 'resumo' && (<>
-      <section className="ini-destaque" aria-label="O que falta pagar">
+      <section className={`ini-destaque${vazio ? ' neutro' : falta <= 0 ? ' em-dia' : ''}`} aria-label="O que falta pagar">
         <span className="cm-eyebrow">Falta pagar em {nomeMes(mes).split(' ')[0]}</span>
         <b className="ini-valor">{m(brl0(falta))}</b>
         <p>{vazio ? 'Cadastre suas contas para eu te mostrar o que pagar primeiro.' : atrasadas.length ? `${atrasadas.length} ${atrasadas.length === 1 ? 'conta atrasada' : 'contas atrasadas'}. Comece por ${atrasadas.length === 1 ? 'ela' : 'elas'}.` : abertasMes.length ? `${abertasMes.length} ${abertasMes.length === 1 ? 'conta em aberto' : 'contas em aberto'} neste mês.` : 'Tudo pago por aqui. Pode respirar.'}</p>

@@ -82,3 +82,20 @@ html.gs-app:not(#_):not(#_) body .toast-tempo i { background: #FFFFFF !important
 html.gs-app:not(#_):not(#_) body [role="dialog"] :is(.gs-chip, .cm-chip, .gs-cat).on { background: #111111 !important; border-color: #111111 !important; color: #FFFFFF !important; }
 html.gs-app:not(#_):not(#_) body [role="dialog"] :is(.gs-chip, .cm-chip, .gs-cat).on * { color: #FFFFFF !important; }
 html.gs-app:not(#_):not(#_) body [role="dialog"] .gs-chip.on > i { box-shadow: 0 0 0 2px #FFFFFF; }
+
+/* menu do computador: item atual em preto cheio */
+html.gs-app:not(#_):not(#_) body .cm-lateral a.cm-item.on { background: #111111 !important; box-shadow: none !important; }
+html.gs-app:not(#_):not(#_) body .cm-lateral a.cm-item.on :is(span, svg) { color: #FFFFFF !important; }
+/* nada a pagar não é notícia ruim */
+html.gs-app:not(#_):not(#_) body .ini-destaque.neutro b.ini-valor { color: #111111 !important; }
+html.gs-app:not(#_):not(#_) body .ini-destaque.neutro b.ini-valor ~ p { color: #333333 !important; font-weight: 600 !important; }
+html.gs-app:not(#_):not(#_) body .ini-destaque.em-dia :is(b.ini-valor, b.ini-valor ~ p) { color: #137A3F !important; }
+html.gs-app:not(#_):not(#_) body .ini-config li.atual .no { background: #111111 !important; color: #FFFFFF !important; }
+html.gs-app:not(#_):not(#_) body .rv-trio b { white-space: nowrap; letter-spacing: -.02em; }
+/* celular pequeno */
+@media (max-width: 370px) {
+  html.gs-app:not(#_):not(#_) body .cm-item-lista:has(.valor):has(.cm-faixa) { gap: 6px 8px !important; }
+  html.gs-app:not(#_):not(#_) body .cm-item-lista:has(.valor):has(.cm-faixa) .valor { font-size: 16px !important; white-space: nowrap; }
+  html.gs-app:not(#_):not(#_) body .cm-item-lista:has(.valor):has(.cm-faixa) :is(.gs-btn, button) { padding: 0 9px !important; font-size: 13px !important; }
+  html.gs-app:not(#_):not(#_) body .rv-trio b { font-size: 15px !important; }
+}

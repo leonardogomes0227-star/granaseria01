@@ -12,6 +12,9 @@ import './landing.css';
 
 /* ---------- Página inicial: prende na primeira tela, mostra o valor e leva à fila ---------- */
 
+/** Mês do exemplo sempre no futuro (daqui a 10 meses), para a página não envelhecer. */
+const MES_EXEMPLO = (() => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + 10); return `${['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][d.getMonth()]}/${d.getFullYear()}`; })();
+
 const PROBLEMAS_FAIXA = ['Conta atrasada', 'Cartão estourado', 'Dinheiro que some', 'Dívida sem data para acabar', 'Parcelas que não fecham', 'Assinatura esquecida', 'Compra por impulso', 'Mês que não fecha'];
 
 const DORES: string[] = [
@@ -94,7 +97,7 @@ function CelularesHero() {
       <div className="lx-fone lx-fone-b" aria-hidden="true"><img src="/telas/midas.webp" width={600} height={1298} alt="" decoding="async" /></div>
       <div className="lx-fone lx-fone-a" aria-hidden="true"><img src="/telas/funil.webp" width={600} height={1298} alt="" decoding="async" fetchPriority="high" /></div>
       <div className="lx-flut a"><Wallet size={16} aria-hidden="true" /><span><small>Pode gastar hoje</small><b><Numero v={82} /></b></span></div>
-      <div className="lx-flut b"><Landmark size={16} aria-hidden="true" /><span><small>Livre das dívidas</small><b>jan/2027</b></span></div>
+      <div className="lx-flut b"><Landmark size={16} aria-hidden="true" /><span><small>Livre das dívidas</small><b>{MES_EXEMPLO}</b></span></div>
       <small className="lx-ex-hero">Telas reais, com dados de exemplo</small>
     </div>
   );
@@ -371,7 +374,7 @@ export function AppPorDentro({ resume, onStart, onResume }: { resume: number | n
               <div className="b voce">gastei 35 no mercado no pix</div>
               <div className="b bot">Anotado: <b>Mercado R$ 35</b> no Pix.<br />Hoje ainda dá para gastar <b>R$ 82</b>.</div>
               <div className="b voce">contas</div>
-              <div className="b bot">📅 Vence amanhã: <b>Luz R$ 140</b>.<br />Depois: Internet R$ 99 no dia 15.</div>
+              <div className="b bot">Vence amanhã: <b>Luz R$ 140</b>.<br />Depois: Internet R$ 99 no dia 15.</div>
               <small>Exemplo ilustrativo</small>
             </div>
           </Revela>
@@ -716,7 +719,7 @@ export function Landing({ resume, onStart, onResume }: { resume: number | null; 
           texto="Cadastre o que deve e veja o mês em que você fica livre, quanto pagar por mês e em que ordem pagar para economizar mais."
           cta="Quero assinar" aoClicar={() => ir('acesso')}
           pilulas={[[Landmark, 'Ordem que mais economiza'], [Target, 'Mês livre'], [ShieldCheck, 'Ajuda para negociar']]}
-          painel={<div className="rw-card rw-grande"><small>Você fica livre das dívidas em</small><b className="esc">jan/2027</b><i><u /></i><span>Exemplo com dados fictícios</span></div>}
+          painel={<div className="rw-card rw-grande"><small>Você fica livre das dívidas em</small><b className="esc">{MES_EXEMPLO}</b><i><u /></i><span>Exemplo com dados fictícios</span></div>}
           inverte
         />
       </div>

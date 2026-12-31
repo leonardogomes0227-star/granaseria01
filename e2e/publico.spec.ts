@@ -23,7 +23,7 @@ test('páginas públicas têm título, FAQ e página de obrigado', async ({ page
 test('privacidade, termos e planos abrem', async ({ page }) => {
   await page.goto('/politica-de-privacidade');
   await expect(page.getByRole('heading', { name: 'Política de privacidade' })).toBeVisible();
-  await expect(page.getByText('LGPD')).toBeVisible();
+  await expect(page.getByText('LGPD').first()).toBeVisible();
   await page.goto('/termos-de-uso');
   await expect(page.getByRole('heading', { name: 'Termos de uso' })).toBeVisible();
   await page.goto('/planos');
