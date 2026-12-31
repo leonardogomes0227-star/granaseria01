@@ -88,6 +88,7 @@ export type AnalyticsEvent =
   | 'fatura_lida'
   | 'login_link_enviado'
   | 'login_feito'
+  | 'login_codigo_whatsapp'
   | 'whatsapp_vinculado'
   | 'whatsapp_continuar'
   | 'objetivo_escolhido'

@@ -37,7 +37,7 @@ export interface Kpi {
 }
 
 export interface PassoFunil {
-  id: 'receita' | 'fixos' | 'variaveis' | 'sobrou';
+  id: 'receita' | 'fixos' | 'variaveis' | 'compromissos' | 'sobrou';
   rotulo: string;
   valor: number;
   nota: string | null;

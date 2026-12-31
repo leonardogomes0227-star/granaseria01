@@ -1,0 +1,71 @@
+/* Acabamento: correções de leitura e de encaixe achadas revisando tela por tela. Vem por último e vence os estilos antigos.
+   (O :not(#_) só dá força à regra; não existe elemento com esse id.) */
+
+/* texto claro em cima de fundo preto */
+html.gs-app:not(#_):not(#_) body .gs-avatar:has(svg) { color: #FFFFFF !important; }
+html.gs-app:not(#_):not(#_) body .ini-cards i { background: #111111 !important; color: #FFFFFF !important; }
+html.gs-app:not(#_):not(#_) body .ini-cards i svg { color: #FFFFFF !important; stroke: currentColor; }
+html.gs-app:not(#_):not(#_) body .gs-passos-lista li::before { background: #111111 !important; color: #FFFFFF !important; }
+html.gs-app:not(#_):not(#_) body .gs-check { background: #111111 !important; color: #FFFFFF !important; }
+html.gs-app:not(#_):not(#_) body .gs-check svg { color: #FFFFFF !important; }
+html.gs-app:not(#_):not(#_) body :is(.agora, .atual) > .gs-caminho-topo .gs-caminho-n { background: #111111 !important; color: #FFFFFF !important; }
+
+/* barra de fase da reserva: número legível cheio ou vazio */
+html.gs-app:not(#_):not(#_) body .gs-xp { height: auto !important; overflow: visible !important; background: none !important; padding-top: 16px; margin-top: 6px !important; }
+html.gs-app:not(#_):not(#_) body .gs-xp::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 10px; border-radius: 99px; background: #E4E4E4; }
+html.gs-app:not(#_):not(#_) body .gs-xp i { inset: 0 auto auto 0 !important; height: 10px !important; background: #111111 !important; }
+html.gs-app:not(#_):not(#_) body .gs-xp span { color: #111111 !important; text-shadow: none !important; text-align: left !important; font-size: 14px !important; line-height: 22px !important; }
+
+/* seleção: preto cheio com letra branca, no menu de baixo e nas abas */
+html.gs-app:not(#_):not(#_) body .gl-pilula { background: #111111 !important; border: 0 !important; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .6) !important; }
+html.gs-app:not(#_):not(#_) body nav.cm-abas.gl-com-pilula a.on, html.gs-app:not(#_):not(#_) body nav.cm-abas.gl-com-pilula a.on :is(span, svg, em) { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; }
+html.gs-app:not(#_):not(#_) body .gl-com-pilula > :is([aria-selected="true"], [aria-pressed="true"], .on), html.gs-app:not(#_):not(#_) body .gl-com-pilula > :is([aria-selected="true"], [aria-pressed="true"], .on) :is(span, svg, b, small) { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; }
+
+/* lista de contas no celular: nome inteiro em cima, valor e botão embaixo */
+@media (max-width: 560px) {
+  html.gs-app:not(#_):not(#_) body .cm-item-lista:has(.valor):has(.cm-faixa) { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px !important; align-items: center; }
+  html.gs-app:not(#_):not(#_) body .cm-item-lista:has(.valor):has(.cm-faixa) .cm-faixa { grid-row: 1 / span 2; align-self: center; white-space: nowrap; }
+  html.gs-app:not(#_):not(#_) body .cm-item-lista:has(.valor):has(.cm-faixa) .corpo { grid-column: 2 / -1; min-width: 0; }
+  html.gs-app:not(#_):not(#_) body .cm-item-lista:has(.valor):has(.cm-faixa) .valor { grid-column: 2; font-size: 18px !important; text-align: left; }
+  html.gs-app:not(#_):not(#_) body .cm-item-lista:has(.valor):has(.cm-faixa) :is(.gs-btn, button) { grid-column: 3; }
+}
+
+/* cartões de número: variação numa linha, desenho sem cobrir o texto */
+html.gs-app:not(#_):not(#_) body .pu-delta { flex-wrap: nowrap; white-space: nowrap; }
+html.gs-app:not(#_):not(#_) body .pu-delta.bom { color: #137A3F !important; } html.gs-app:not(#_):not(#_) body .pu-delta.ruim { color: #B3261E !important; }
+html.gs-app:not(#_):not(#_) body .pu-kpi.com-spark .pu-delta small { display: none !important; }
+
+/* gráficos de barra: valor em uma linha, rótulo sem quebrar no meio da palavra, média embaixo */
+html.gs-app:not(#_):not(#_) body .pu-barras.poucas { gap: clamp(4px, 2vw, 14px); }
+html.gs-app:not(#_):not(#_) body .pu-barras.poucas button em { white-space: nowrap; font-size: clamp(10px, 2.9vw, 13px) !important; margin: 0 -6px; }
+html.gs-app:not(#_):not(#_) body .pu-eixo.cada span { overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; line-height: 1.2 !important;  font-size: clamp(9.5px, 2.7vw, 12px) !important; }
+html.gs-app:not(#_):not(#_) body .pu-media-nota { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 13px; font-weight: 700; color: #333333; }
+html.gs-app:not(#_):not(#_) body .pu-media-nota i { width: 22px; border-top: 2px dashed #777777; }
+
+/* campo de busca com uma borda só */
+html.gs-app:not(#_):not(#_) body .gs-busca input { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+/* "+ Mais filtros": igual aos outros cartões que abrem */
+html.gs-app:not(#_):not(#_) body details.gs-aprende { border-left: 0 !important; }
+html.gs-app:not(#_):not(#_) body details.gs-aprende > summary { padding: 0 16px !important; justify-content: space-between; }
+html.gs-app:not(#_):not(#_) body details.gs-aprende > summary::before { content: none !important; }
+html.gs-app:not(#_):not(#_) body details.gs-aprende > summary::after { content: '+'; font-size: 22px; font-weight: 700; line-height: 1; }
+html.gs-app:not(#_):not(#_) body details.gs-aprende[open] > summary::after { content: '–'; }
+
+/* encaixes */
+html.gs-app:not(#_):not(#_) body .gs-acoes { gap: 10px !important; margin-bottom: 14px; }
+html.gs-app:not(#_):not(#_) body .gs-renda-conta > div { flex-wrap: wrap; } html.gs-app:not(#_):not(#_) body .gs-renda-conta small { flex: 1 1 130px; }
+html.gs-app:not(#_):not(#_) body .gs-plano-topo p b { display: inline !important; }
+html.gs-app:not(#_):not(#_) body .gs-sobre .gs-btn.link { margin: 4px 0; }
+html.gs-app:not(#_):not(#_) body .gs-principal .gs-plano-preco b { font-size: 40px !important; font-weight: 800 !important; }
+
+/* página de venda */
+html.gs-app:not(#_):not(#_) body .lx-ex-hero { padding-bottom: 14px; }
+html.gs-app:not(#_):not(#_) body .lx-vd-play b { padding: 8px 16px; border-radius: 99px; background: #111111; color: #FFFFFF; }
+html.gs-app:not(#_):not(#_) body .lx-faixa li { color: #FFFFFF !important; }
+html.gs-app:not(#_):not(#_) body .lx-faixa li::after { background: #8A8A8A !important; }
+html.gs-app:not(#_):not(#_) body .pu-eixo { height: auto !important; }
+html.gs-app:not(#_):not(#_) body .pu-funil-barra { min-width: min(100%, 290px) !important; }
+html.gs-app:not(#_):not(#_) body .pu-funil-barra b { font-size: 18px !important; }
+html.gs-app:not(#_):not(#_) body .cm-campo-busca input { border: 0 !important; background: transparent !important; box-shadow: none !important; outline: none !important; padding: 0 !important; border-radius: 0 !important; }
+html.gs-app:not(#_):not(#_) body b.v-neg { color: #B3261E !important; }
+html.gs-app:not(#_):not(#_) body b.v-pos { color: #137A3F !important; }

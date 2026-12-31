@@ -231,7 +231,7 @@ export function AdminPage() {
                   <td>{p.name ?? '—'}</td>
                   <td>{p.phone}</td>
                   <td>{p.lastSeen ? when(p.lastSeen) : '—'}</td>
-                  <td>{p.site ? '✅' : '—'}</td>
+                  <td>{p.site ? 'Sim' : '—'}</td>
                   <td className="admin-tools">{p.tools.map(toolLabel).join(', ') || '—'}</td>
                 </tr>
               ))}

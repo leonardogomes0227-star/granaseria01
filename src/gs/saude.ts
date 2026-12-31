@@ -2,7 +2,7 @@
 
 import { brl0 } from './datas.js';
 import { saldoAtual, totalDividas } from './dividas.js';
-import { contasDoMes, gastoMensalMedio, guardadoNoMes, patrimonioGuardado, totalFixos, totalVariaveis } from './selectores.js';
+import { contasDoMes, gastoMensalMedio, guardadoNoMes, patrimonioGuardado } from './selectores.js';
 import type { Estado } from './tipos.js';
 
 export interface Criterio {

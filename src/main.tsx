@@ -25,6 +25,7 @@ import './gs/legivel.css';
 import './gs/celular.css';
 import './gs/profissional.css';
 import './gs/pico.css';
+import './gs/acabamento.css';
 import './gs/tema';
 import { initAnalytics } from './analytics';
 import { iniciarDestaqueNumeros } from './gs/destaqueNumeros';

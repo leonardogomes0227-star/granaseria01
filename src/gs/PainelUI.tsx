@@ -88,6 +88,9 @@ export interface BarraDado { rotulo: string; valor: number; tom?: 'ok' | 'aviso'
 
 const compacto = (n: number) => (Math.abs(n) >= 1000 ? `${(n / 1000).toLocaleString('pt-BR', { maximumFractionDigits: Math.abs(n) >= 10000 ? 0 : 1 })} mil` : String(Math.round(n)));
 
+/** Com muitas barras, o nome não cabe: fica a primeira palavra (o nome inteiro aparece no toque). */
+const rotuloCurto = (t: string) => (t.length <= 8 ? t : t.split(' ')[0].length <= 8 ? t.split(' ')[0] : `${t.slice(0, 6)}…`);
+
 /** Barras que crescem, com grade discreta, linha da média, valor no topo (poucas barras) e balão no toque. */
 export function GraficoBarras({ titulo, sub, dados, mascara, vazio, formato = 'brl' }: { titulo: string; sub?: string; dados: BarraDado[]; mascara?: (t: string) => string; vazio?: string; formato?: 'brl' | 'pontos' | 'pct' }) {
   const [i, setI] = useState<number | null>(null);
@@ -106,7 +109,7 @@ export function GraficoBarras({ titulo, sub, dados, mascara, vazio, formato = 'b
             <div className="pu-y" aria-hidden="true"><span>{eixo(max)}</span><span>{eixo(max / 2)}</span><span>0</span></div>
             <div className="pu-plano">
               <div className="pu-grade" aria-hidden="true"><i /><i /><i /></div>
-              {media !== null && <div className="pu-media" style={{ bottom: `${(media / max) * 100}%` }} aria-hidden="true"><span>média {fmt(media)}</span></div>}
+              {media !== null && <div className="pu-media" style={{ bottom: `${(media / max) * 100}%` }} aria-hidden="true" />}
               <div className={`pu-barras${poucas ? ' poucas' : ''}`} role="img" aria-label={titulo} onPointerLeave={() => setI(null)}>
                 {dados.map((d, n) => (
                   <button key={n} type="button" tabIndex={-1} className={`${d.tom ?? ''}${n === i ? ' on' : ''}`} onPointerEnter={() => setI(n)} onClick={() => { setI(n); tocar('pop'); }} aria-label={`${d.rotulo}: ${fmt(d.valor)}`}>
@@ -119,8 +122,9 @@ export function GraficoBarras({ titulo, sub, dados, mascara, vazio, formato = 'b
             </div>
           </div>
           <div className={`pu-eixo${poucas ? ' cada' : ''}`} aria-hidden="true">
-            {poucas ? dados.map((d, n) => <span key={n}>{d.rotulo}</span>) : <><span>{dados[0]?.rotulo}</span><span>{dados[Math.floor(dados.length / 2)]?.rotulo}</span><span>{dados[dados.length - 1]?.rotulo}</span></>}
+            {poucas ? dados.map((d, n) => <span key={n}>{dados.length > 4 ? rotuloCurto(d.rotulo) : d.rotulo}</span>) : <><span>{dados[0]?.rotulo}</span><span>{dados[Math.floor(dados.length / 2)]?.rotulo}</span><span>{dados[dados.length - 1]?.rotulo}</span></>}
           </div>
+          {media !== null && <p className="pu-media-nota"><i aria-hidden="true" />média {fmt(media)}</p>}
         </>
       )}
     </section>

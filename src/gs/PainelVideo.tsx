@@ -6,7 +6,7 @@
 import { reduzivelDoMes } from './recuperacaoLogica';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, CalendarDays, Check, Lock, ArrowDownRight, ArrowUpRight, Eye, EyeOff, Flame, PiggyBank, Plus, Receipt, Share2, TrendingUp, Wallet, type LucideIcon } from 'lucide-react';
+import { Award, CalendarDays, Check, Lock, Eye, EyeOff, Flame, Plus, Share2, type LucideIcon } from 'lucide-react';
 import { brl0, mesDe, nomeMes } from './datas';
 import { useContagem } from './base';
 import { painelVidro } from './painelVidro';
@@ -32,8 +32,6 @@ import './painelRv.css';
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const dataCurta = (iso: string) => `${Number(iso.slice(8, 10))} ${MESES[Number(iso.slice(5, 7)) - 1]}`;
 const cap = (t: string) => t.charAt(0).toLocaleUpperCase('pt-BR') + t.slice(1);
-
-const ICONE_KPI: Record<string, LucideIcon> = { saldo: Wallet, receitas: TrendingUp, despesas: Receipt, divida: Receipt, guardado: PiggyBank };
 
 function N({ v, oculto }: { v: number; oculto: boolean }) {
   const n = useContagem(v, 900);
@@ -250,7 +248,7 @@ export function PainelVideo({ resumoMes, nome, onCompartilhar, onSaldo, onPagar 
 
   // ---------- título e subtítulo de cada página ----------
   const titulo = useEmbaralhar('Seu mês');
-  const subtitulo = <>{saldo === null ? 'Conte quanto você ganha para ver quanto sobra' : <>Livre neste mês, já separando as contas: <b><N v={saldo} oculto={oculto} /></b></>}</>;
+  const subtitulo = <>{saldo === null ? 'Conte quanto você ganha para ver quanto sobra' : <>Livre neste mês, já separando as contas: <b className={saldo < 0 ? 'v-neg' : 'v-pos'}><N v={saldo} oculto={oculto} /></b></>}</>;
   const [abaContas, setAbaContas] = useState<'todas' | 'atrasadas' | 'avencer'>('todas');
   const nAtrasadas = abertas.filter((c) => c.estado === 'atrasada').length;
   const proximas = [...abertas].filter((c) => abaContas === 'todas' || (abaContas === 'atrasadas' ? c.estado === 'atrasada' : c.estado !== 'atrasada')).sort((x, y) => x.dias - y.dias).slice(0, 3);

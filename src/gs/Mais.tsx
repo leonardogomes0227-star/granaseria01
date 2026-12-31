@@ -68,7 +68,7 @@ function MaisCompleto() {
   );
   const urgentes = grupos.flatMap((g) => g.itens).filter((i) => i.st.tom === 'perigo' || i.st.tom === 'aviso').slice(0, 3);
   const ja = new Set(filtro === 'tudo' ? urgentes.map((u) => u.f.id) : []); // o que já está em "Precisa de você" não repete embaixo
-  const visiveis = (filtro === 'tudo' ? grupos : grupos.filter((g) => g.id === filtro)).map((g) => ({ ...g, itens: g.itens.filter((i) => !ja.has(i.f.id)) })).filter((g) => g.itens.length > 0 || g.id === 'configurar');
+  const visiveis = (filtro === 'tudo' ? grupos : grupos.filter((g) => g.id === filtro)).map((g) => ({ ...g, itens: g.itens.filter((i) => !ja.has(i.f.id)) })).filter((g) => g.itens.length > 0);
   // só no aparelho em que o dono já entrou no painel (a senha continua sendo pedida lá)
   const dono = (() => { try { return localStorage.getItem('gs-dono') === '1'; } catch { return false; } })();
   return (

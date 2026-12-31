@@ -28,7 +28,7 @@ export function ProximoPasso() {
             {atual.acao.rota && !atual.acao.handler
               ? <Link to={atual.acao.rota} className="rv-ouro" onClick={() => tocar('tique')}>{atual.acao.rotulo} <ArrowRight size={16} aria-hidden="true" /></Link>
               : <button type="button" className="rv-ouro" onClick={() => { tocar('tique'); executar(atual); }}>{atual.acao.rotulo} <ArrowRight size={16} aria-hidden="true" /></button>}
-            <Link to="/caminho" className="pv-b2" onClick={() => tocar('tique')}>{depois > 0 ? `Ver os outros ${depois} passos` : 'Ver meu caminho'}</Link>
+            <Link to="/caminho" className="pv-b2" onClick={() => tocar('tique')}>{depois > 1 ? `Ver os outros ${depois} passos` : depois === 1 ? 'Ver o outro passo' : 'Ver meu caminho'}</Link>
           </div>
         </>
       ) : (
